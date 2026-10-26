@@ -1,18 +1,18 @@
 {
   "n_agents": 4,
-  "episode_len": 500,
+  "episode_len": 600,
   "episodes": 2500,
   "final_window": 100,
   "env_seed": 0,
   "leader_start": [
     0.0,
     0.0,
-    20.0
+    40.0
   ],
   "leader_target": [
     200.0,
     200.0,
-    25.0
+    45.0
   ],
   "randomize_start_positions": false,
   "start_position_jitter": 0.0,
@@ -22,7 +22,7 @@
     -120.0,
     120.0,
     2.0,
-    80.0
+    100.0
   ],
   "start_min_separation": 20.0,
   "observation_noise_std": 0.0,
@@ -34,41 +34,75 @@
   "initial_actor_path": null,
   "gamma": 0.99,
   "gae_lambda": 0.95,
-  "ppo_epochs": 2,
-  "actor_lr": 5e-05,
-  "critic_lr": 0.0001,
+  "ppo_epochs": 4,
+  "actor_lr": 0.0001,
+  "critic_lr": 0.0003,
   "dt": 0.1,
   "max_speed": 15.0,
   "max_vertical_speed": 8.0,
   "min_altitude": 2.0,
-  "max_altitude": 80.0,
+  "max_altitude": 100.0,
   "leader_speed": 10.0,
   "leader_acceleration": 2.0,
   "act_scale": 15.0,
   "formation_radius": 60.0,
   "formation_threshold": 25.0,
   "formation_stable_steps": 5,
+  "formation_offset_order": [
+    0,
+    2,
+    3,
+    1
+  ],
   "follow_error_threshold": 30.0,
   "follow_retention_threshold": 0.8,
   "terminal_follow_error_threshold": 30.0,
   "collision_distance": 10.0,
   "device": "cpu",
   "clip_param": 0.2,
-  "value_clip": 0.5,
-  "entropy_coef": 0.005,
+  "value_clip": 0.0,
+  "entropy_coef": 0.002,
+  "entropy_coef_max": 0.003,
   "max_grad_norm": 1.0,
+  "log_std_init": -0.5,
+  "critic_hidden": 256,
+  "minibatch_size": 256,
+  "reward_normalization": true,
+  "reward_clip": 100.0,
   "reward_scales": {
     "position": 0.5,
     "formation": 0.2,
     "success_event": 10.0,
     "success_maintenance": 5.0
   },
+  "velocity_reward_weight": 0.08,
+  "curriculum_enabled": true,
+  "curriculum_static_episodes": 400,
+  "curriculum_forced_start_step": 150,
+  "curriculum_speed_schedule": [
+    [
+      400,
+      6.0
+    ],
+    [
+      1400,
+      8.0
+    ],
+    [
+      2000,
+      10.0
+    ]
+  ],
   "phase_detection_mode": "metrics",
   "phase_window": 100,
   "phase_patience": 5,
   "phase_boundaries": {
-    "early_end": 500,
-    "mid_end": 1500
+    "early_end": 800,
+    "mid_end": 1800
+  },
+  "phase_episode_fallback": {
+    "mid": 800,
+    "late": 1800
   },
   "early_to_mid": {
     "min_episode": 200,
@@ -88,7 +122,8 @@
   "phase_param_whitelist": {
     "early": [
       "entropy_coef",
-      "w_position"
+      "w_position",
+      "w_formation"
     ],
     "mid": [
       "w_position",
@@ -195,10 +230,12 @@
     },
     "entropy_coef": {
       "min": 0.001,
-      "max": 0.02,
-      "default": 0.005
+      "max": 0.003,
+      "default": 0.002
     }
   },
+  "param_min_update_interval": 100,
+  "save_best_checkpoint": true,
   "min_effective_change_pct": 1.0,
   "stable_breakthrough_window": 100,
   "stable_breakthrough_rate": 0.8,

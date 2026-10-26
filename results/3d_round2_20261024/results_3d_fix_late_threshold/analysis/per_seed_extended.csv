@@ -1,0 +1,4 @@
+﻿method,seed,first_success_episode,stable_breakthrough_episode,final_success_rate,final_acquisition_rate,final_follow_error,final_pairwise_error,final_collision_rate,auc_window,auc_success,auc_acquisition,auc_follow_error,auc_pairwise_error,llm_consultations,parameter_updates,episodes_by_phase
+phase_aware,21,509,1058,100.0,100.0,3.402380230603833,3.1315976619720454,0.0,1000,0.13,0.937,12.434457754781205,13.391549997329712,40,46,"{'early': 203, 'mid': 1400, 'late': 897}"
+phase_aware,618,481,639,100.0,100.0,1.721606183077636,1.8498783938090009,0.0,1000,0.461,0.907,36.44051265042924,24.10640497660637,35,42,"{'early': 203, 'mid': 1400, 'late': 897}"
+phase_aware,2024,759,971,100.0,100.0,4.074616787111012,4.254931933085124,0.0,1000,0.113,0.8,61.51384905334484,54.41030592807135,35,43,"{'early': 203, 'mid': 1400, 'late': 897}"

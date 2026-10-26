@@ -1,0 +1,18 @@
+D:\2026-2027\Phi-2 QLoRA\.venv\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+WARNING: only 1 seed(s) requested. The primary paper protocol requires at least ten.
+Device: cuda | episodes/run: 35 | seeds: [21] | curriculum=False | reward_norm=True | velocity_weight=0.08 | ppo_epochs=1 | minibatch=64
+
+=== Running Phase-Aware LLM (Ours) | seed=21 ===
+WARNING: tensorboard is not installed; TensorBoard logging is disabled.
+[phase_aware             ] seed=   21 ep=   1 phase=early error=  88.22m follow=  88.22m pair=  90.83m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[phase_aware             ] seed=   21 ep=  35 phase=early error=  97.41m follow=  97.41m pair= 108.24m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  1 events=  0 updates=  0
+
+Paper statistics: mean ± sample std over 1 seeds
+Method                                   First full success   Stable breakthrough  Follow err (m)     Final pair err (m)    Full-task SR (%)   Events        
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+Phase-Aware LLM (Ours)                   36.0 ± 0.0         36.0 ± 0.0           99.3 ± 0.0         111.0 ± 0.0           0.0 ± 0.0          0.0 ± 0.0     
+  NOTE: First/Stable events reached = 0/1 and 0/1. Unreached events are represented as max_episode + 1 rather than dropped.
+
+Total wall-clock time: 0.04 hours
+Results written to: D:\2026-2027\Phi-2 QLoRA\training_3d_round3_bundle_20261024\_smoke_armF

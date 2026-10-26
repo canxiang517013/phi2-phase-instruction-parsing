@@ -20,7 +20,9 @@ import types
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+# 判分函数在仓库根 evaluation/eval_run.py；src/evaluation/eval_run.py 是 v2 评测器，
+# 它内部再 import eval_run 会形成循环，不能作为判分入口。
+sys.path.insert(0, str(ROOT))
 
 # 本机未装 llama-cpp-python；评测判分函数不依赖它，stub 掉模块导入
 sys.modules.setdefault("llama_cpp", types.SimpleNamespace(Llama=object))
@@ -43,7 +45,7 @@ def load_model(adapter_dir: str):
                              bnb_4bit_use_double_quant=True)
     base = AutoModelForCausalLM.from_pretrained(
         str(ROOT / "models" / "phi-2"), quantization_config=bnb,
-        device_map="auto", trust_remote_code=True)
+        device_map={"": 0}, trust_remote_code=True)
     model = PeftModel.from_pretrained(base, str(ROOT / "adapters" / adapter_dir))
     model.eval()
     return tok, model
@@ -51,7 +53,7 @@ def load_model(adapter_dir: str):
 
 def generate(tok, model, prompt: str) -> str:
     ids = tok(prompt, return_tensors="pt").to("cuda")
-    with torch.no_grad():
+    with torch.inference_mode():
         out = model.generate(**ids, max_new_tokens=MAX_NEW, do_sample=False,
                              pad_token_id=tok.eos_token_id)
     text = tok.decode(out[0][ids["input_ids"].shape[1]:], skip_special_tokens=True)
@@ -64,10 +66,15 @@ def evaluate(tok, model, testset: str):
     n = nonempty = acc = schema_ok_n = 0
     failures = []
     t0 = time.time()
-    for item in items:
+    for idx, item in enumerate(items, 1):
         raw = generate(tok, model, build_prompt(item))
         got = try_json(raw)
         n += 1
+        if idx % 10 == 0 or idx == len(items):
+            elapsed = time.time() - t0
+            eta = elapsed / idx * (len(items) - idx)
+            print(f"  [{testset}] {idx}/{len(items)} 已用 {elapsed:.0f}s，预计剩余 {eta:.0f}s",
+                  flush=True)
         if raw:
             nonempty += 1
         if isinstance(got, dict):

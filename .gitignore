@@ -75,3 +75,17 @@ zcode-migration-backup/
 
 # 训练迁移包原件（内容已全部入库）
 *.tar.gz
+
+# ===== 2026-10-27 返还主机原始包与本地验证产物 =====
+# 返还主机的原始数据包（413 MB，文本产物已归档到 results/）
+返还主机_*/
+# 本地服务器包解压验证目录
+_pkg_*/
+# 本地冒烟/探针产物
+_smoke_*/
+_probe_*/
+# 分析临时输出
+results/_*/
+# 临时 API 响应
+_ollama_test.json
+_tang_openalex.json

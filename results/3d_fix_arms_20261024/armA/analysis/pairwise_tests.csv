@@ -1,0 +1,9 @@
+﻿metric,a,b,n,delta,p_raw,p_holm
+auc_acquisition,baseline,phase_aware,3,-0.010000000000000009,0.24583770811459427,1.0
+auc_follow_error,baseline,phase_aware,3,3.929889830498155,1.0,1.0
+auc_pairwise_error,baseline,phase_aware,3,5.017493093106479,1.0,1.0
+auc_success,baseline,phase_aware,3,-0.03666666666666666,0.7476126193690316,1.0
+final_follow_error,baseline,phase_aware,3,0.011178650744218347,0.7481125943702814,1.0
+final_pairwise_error,baseline,phase_aware,3,0.824297325346205,0.24933753312334384,1.0
+first_success_episode,baseline,phase_aware,3,39.666666666666664,0.752562371881406,1.0
+stable_breakthrough_episode,baseline,phase_aware,3,-47.0,0.7427128643567822,1.0

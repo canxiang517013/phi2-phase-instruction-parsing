@@ -1,0 +1,7 @@
+﻿metric,a,b,n,delta,p_raw,p_holm
+auc_acquisition,baseline,phase_aware,3,0.0,1.0,1.0
+auc_follow_error,baseline,phase_aware,3,-35.08824860572815,0.2520373981300935,1.0
+auc_pairwise_error,baseline,phase_aware,3,-31.869412751091847,0.25163741812909357,1.0
+auc_success,baseline,phase_aware,3,0.0,1.0,1.0
+final_follow_error,baseline,phase_aware,3,-12.588271039458123,0.5004749762511874,1.0
+final_pairwise_error,baseline,phase_aware,3,-3.1418141695857025,0.7517624118794061,1.0

@@ -1,0 +1,37 @@
+[
+  {
+    "episode": 30,
+    "phase": "early",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 150,
+    "phase": "early",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 235,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 346,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 397,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 497,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 597,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  }
+]

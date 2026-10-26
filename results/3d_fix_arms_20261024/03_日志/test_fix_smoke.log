@@ -1,0 +1,4 @@
+PASS prompt contract
+PASS actuator lag (1s=0.73, 10s=7.32, 11s=8.05 m/s)
+PASS legacy instantaneous path
+ALL PASS

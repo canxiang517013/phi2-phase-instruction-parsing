@@ -1,0 +1,32 @@
+[
+  {
+    "episode": 30,
+    "phase": "early",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 150,
+    "phase": "early",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 234,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 356,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 506,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 605,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  }
+]

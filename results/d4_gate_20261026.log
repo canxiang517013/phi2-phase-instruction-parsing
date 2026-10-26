@@ -1,0 +1,36 @@
+D:\2026-2027\Phi-2 QLoRA\.venv\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+W1026 09:39:36.470000 11200 .venv\Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+torch 2.11.0+cu128 | cuda True
+
+===== dmpc_v6_3 =====
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.36s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.83s/it]
+D:\2026-2027\Phi-2 QLoRA\.venv\Lib\site-packages\peft\config.py:220: UserWarning: Unexpected keyword arguments ['kasa_config'] for class LoraConfig, these are ignored. This probably means that you're loading a configuration file that was saved using a higher version of the library and additional parameters have been introduced since. It is highly recommended to upgrade the PEFT version before continuing (e.g. by running `pip install -U peft`).
+  warnings.warn(
+  [basic_240] 10/100 已用 37s，预计剩余 336s
+  [basic_240] 20/100 已用 74s，预计剩余 297s
+  [basic_240] 30/100 已用 111s，预计剩余 260s
+  [basic_240] 40/100 已用 148s，预计剩余 222s
+  [basic_240] 50/100 已用 185s，预计剩余 185s
+  [basic_240] 60/100 已用 222s，预计剩余 148s
+  [basic_240] 70/100 已用 259s，预计剩余 111s
+  [basic_240] 80/100 已用 297s，预计剩余 74s
+  [basic_240] 90/100 已用 335s，预计剩余 37s
+  [basic_240] 100/100 已用 373s，预计剩余 0s
+[dmpc_v6_3/basic_240] n=100 非空率=100.0% schema=100.0% 主指标=100.0% (373s)
+  [phase_200] 10/100 已用 40s，预计剩余 356s
+  [phase_200] 20/100 已用 79s，预计剩余 317s
+  [phase_200] 30/100 已用 119s，预计剩余 278s
+  [phase_200] 40/100 已用 157s，预计剩余 235s
+  [phase_200] 50/100 已用 197s，预计剩余 197s
+  [phase_200] 60/100 已用 236s，预计剩余 158s
+  [phase_200] 70/100 已用 275s，预计剩余 118s
+  [phase_200] 80/100 已用 315s，预计剩余 79s
+  [phase_200] 90/100 已用 355s，预计剩余 39s
+  [phase_200] 100/100 已用 393s，预计剩余 0s
+[dmpc_v6_3/phase_200] n=100 非空率=100.0% schema=100.0% 主指标=73.0% (393s)
+    失败示例 P-001: '{"mode": "swarm", "formation": "line", "uav_ids": [1, 2, 3, 4], "target": [0.0, -10.0, 15.'
+    失败示例 P-003: '{"mode": "swarm", "formation": "free", "uav_ids": [1, 2, 3, 4], "target": [-30.0, 8.0, 8.0'
+    失败示例 P-006: '{"mode": "single-agent", "formation": "free", "uav_ids": [1], "target": [12.0, -9.0, 8.0]}'
+    失败示例 P-010: '{"mode": "single-agent", "formation": "free", "uav_ids": [2], "target": [18.0, 0.0, 8.0]}'
+    失败示例 P-013: '{"mode": "single-agent", "formation": "free", "uav_ids": [3], "target": [25.0, 25.0, 15.0]'

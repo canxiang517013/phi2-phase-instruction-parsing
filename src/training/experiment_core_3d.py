@@ -160,9 +160,11 @@ BASE_CFG: Dict[str, Any] = dict(
     # then starts moving at a fixed step even if formation is not acquired.
     # This prevents the "no acquisition -> never see a moving leader" trap.
     curriculum_enabled=True,
-    curriculum_static_episodes=600,
+    curriculum_static_episodes=400,
     curriculum_forced_start_step=150,
-    curriculum_speed_schedule=[(600, 5.0), (1400, 8.0), (2000, 10.0)],
+    curriculum_speed_schedule=[(400, 6.0), (1400, 8.0), (2000, 10.0)],
+    # Multiplier applied to every curriculum leader speed (1.0 = unchanged).
+    curriculum_speed_scale=1.0,
 
     # Phase detection: monotonic early -> mid -> late.
     phase_detection_mode="metrics",  # "metrics" or "fixed"
@@ -218,6 +220,26 @@ BASE_CFG: Dict[str, Any] = dict(
     param_min_update_interval=100,
     save_best_checkpoint=True,
     min_effective_change_pct=1.0,
+    # Per-phase override; late uses a smaller threshold because its smoothing
+    # (0.25) and multipliers (1.03-1.08) can never clear 1%.
+    phase_min_effective_change_pct={
+        "early": 1.0,
+        "mid": 1.0,
+        "late": 1.0,
+        "uniform": 1.0,
+    },
+
+    # Prompt contract. When True, the prompt only lists parameters that are
+    # inside the phase whitelist; otherwise all parameters are listed with an
+    # [allowed]/[not_allowed] marker.
+    prompt_only_allowed_params=False,
+    # When prompt_only_allowed_params is True, also show [min~max] bounds.
+    prompt_show_bounds=True,
+
+    # First-order actuator lag used to emulate the PX4 velocity loop.
+    # actuator_tau=0 keeps the legacy instantaneous velocity update.
+    actuator_tau=0.0,
+    actuator_accel_max=0.0,
 
     # Persistent stable-breakthrough definition used for paper reporting.
     stable_breakthrough_window=100,
@@ -525,19 +547,27 @@ class MovingLeaderFormationEnv3D:
         ).astype(np.float32)
 
     def _leader_speed_for_episode(self) -> float:
+        scale = float(self.cfg.get("curriculum_speed_scale", 1.0))
         if not bool(self.cfg.get("curriculum_enabled", False)):
-            return self.leader_speed
-        speed = self.leader_speed
-        for start_episode, stage_speed in self.cfg.get("curriculum_speed_schedule", []):
+            return self.leader_speed * scale
+        schedule = self.cfg.get("curriculum_speed_schedule") or []
+        if not schedule:
+            return self.leader_speed * scale
+        # The first stage speed applies as soon as the static stage ends, even
+        # before the first schedule episode is reached.
+        speed = float(schedule[0][1])
+        for start_episode, stage_speed in schedule:
             if self.episode_index >= int(start_episode):
                 speed = float(stage_speed)
-        return speed
+        return speed * scale
 
     def _leader_motion_allowed(self) -> bool:
         if not bool(self.cfg.get("curriculum_enabled", False)):
             return self.formation_complete
         if self.episode_index <= int(self.cfg.get("curriculum_static_episodes", 0)):
-            return self.formation_complete
+            # Strictly stationary formation stage: the leader does not move
+            # even after acquisition. Tracking starts in the next stage.
+            return False
         # After the static stage the leader moves at a fixed step even when the
         # formation is incomplete, so the policy always receives tracking data.
         forced_step = int(self.cfg.get("curriculum_forced_start_step", 10**9))
@@ -661,7 +691,21 @@ class MovingLeaderFormationEnv3D:
             error = float(np.linalg.norm(self.pos[i] - targets_before_motion[i]))
             if not following_active and error < 10.0:
                 action_scales[i] = max(0.1, error / 10.0)
-        self.vel += actions * float(self.cfg["act_scale"]) * action_scales * self.dt
+        accel = actions * float(self.cfg["act_scale"]) * action_scales
+        target_vel = self.vel + accel * self.dt
+        tau = float(self.cfg.get("actuator_tau", 0.0))
+        if tau > 0.0:
+            alpha = 1.0 - math.exp(-self.dt / tau)
+            v_prev = self.vel.copy()
+            self.vel += alpha * (target_vel - self.vel)
+            accel_max = float(self.cfg.get("actuator_accel_max", 0.0))
+            if accel_max > 0.0:
+                dv = np.clip(
+                    self.vel - v_prev, -accel_max * self.dt, accel_max * self.dt
+                )
+                self.vel = v_prev + dv
+        else:
+            self.vel = target_vel
         # 3D: horizontal/vertical split-axis speed limiting
         h_speed = np.linalg.norm(self.vel[:, :2], axis=1, keepdims=True)
         safe_h = np.maximum(h_speed, 1e-8)
@@ -1337,7 +1381,12 @@ class TrainingMonitor:
                 "change_pct": change_pct,
             }
         )
-        if change_pct < float(self.cfg["min_effective_change_pct"]):
+        min_change = float(
+            self.cfg.get("phase_min_effective_change_pct", {}).get(
+                phase, self.cfg.get("min_effective_change_pct", 1.0)
+            )
+        )
+        if change_pct < min_change:
             audit["rejection_reason"] = "minimum_effective_change"
             return None, audit
         self.current_params[param_name] = new_value
@@ -1425,11 +1474,34 @@ class LLMPromptBuilder:
             role = "你是突破加速器。目标是强化有效编队经验并促进形成稳定成功行为。"
         else:
             role = "你是稳定性守护者。目标是以保守的小幅调整减少后期性能退化。"
-        params = "\n".join(
-            f"{name}={monitor.current_params[name]:.6f} "
-            f"[{'allowed' if name in allowed else 'not_allowed'}]"
-            for name in monitor.current_params
-        )
+        only_allowed = bool(monitor.cfg.get("prompt_only_allowed_params", False))
+        if only_allowed:
+            shown = [name for name in monitor.current_params if name in allowed]
+            show_bounds = bool(monitor.cfg.get("prompt_show_bounds", True))
+            param_lines = []
+            for name in shown:
+                if show_bounds:
+                    bounds = monitor.cfg["param_stability"][name]
+                    param_lines.append(
+                        f"{name}={monitor.current_params[name]:.6f} "
+                        f"[allowed, {bounds['min']}~{bounds['max']}]"
+                    )
+                else:
+                    param_lines.append(
+                        f"{name}={monitor.current_params[name]:.6f} [allowed]"
+                    )
+            params = "\n".join(param_lines)
+            if show_bounds:
+                constraint = "只能从下列 [allowed] 参数中选择，不要提及其他参数；已到边界的参数不要再往同方向调整。\n\n"
+            else:
+                constraint = "只能从下列 [allowed] 参数中选择，不要提及其他参数。\n\n"
+        else:
+            params = "\n".join(
+                f"{name}={monitor.current_params[name]:.6f} "
+                f"[{'allowed' if name in allowed else 'not_allowed'}]"
+                for name in monitor.current_params
+            )
+            constraint = ""
         return f"""{role}
 
 Episode: {episode}/{monitor.cfg['episodes']}
@@ -1442,7 +1514,7 @@ Recent full-task success rate: {summary['full_task_success_rate'] * 100:.1f}%
 Current parameters:
 {params}
 
-Output at most {max_adjustments} lines using exactly this format:
+{constraint}Output at most {max_adjustments} lines using exactly this format:
 1. parameter_name: 增加 幅度: 轻微
 2. parameter_name: 减少 幅度: 中等
 Allowed magnitude words: 轻微, 中等, 显著
@@ -2112,6 +2184,21 @@ def train_single_run(
         "final_pairwise_formation_error": float(np.mean(pairwise_error_history[-final_window:])),
         "final_collision_episode_rate": float(np.mean(collision_history[-final_window:])) * 100.0,
         "final_mean_collision_count": float(np.mean(collision_count_history[-final_window:])),
+        # Sample-efficiency area under the first 1000 episodes (final-window
+        # metrics saturate and cannot separate methods).
+        "sample_efficiency_window": int(min(1000, len(success_history))),
+        "sample_efficiency_success_auc": float(
+            np.mean(success_history[: min(1000, len(success_history))])
+        ),
+        "sample_efficiency_acquisition_auc": float(
+            np.mean(acquisition_history[: min(1000, len(acquisition_history))])
+        ),
+        "sample_efficiency_follow_error_auc": float(
+            np.mean(follow_error_history[: min(1000, len(follow_error_history))])
+        ),
+        "sample_efficiency_pairwise_error_auc": float(
+            np.mean(pairwise_error_history[: min(1000, len(pairwise_error_history))])
+        ),
         "llm_consultation_count": len(monitor.consultation_history),
         "intervention_event_count": len(monitor.intervention_history),
         "parameter_update_count": monitor.parameter_update_count,
@@ -2163,6 +2250,9 @@ def evaluate_saved_actor(
     """Evaluate a shared actor without a critic, enabling zero-shot N-agent tests."""
     local_cfg = deepcopy(cfg)
     local_cfg["env_seed"] = int(seed)
+    # Evaluation measures the post-curriculum tracking policy, not the
+    # stationary formation stage used at the beginning of training.
+    local_cfg["curriculum_static_episodes"] = 0
     set_global_seed(seed)
     env = MovingLeaderFormationEnv3D(local_cfg)
     obs, _ = env.reset()
@@ -2666,6 +2756,46 @@ def parse_args() -> argparse.Namespace:
         default=BASE_CFG["mid_to_late"]["mean_follow_error"],
         help="Rolling mean following-error threshold for Mid-to-Late transition (m)",
     )
+    parser.add_argument(
+        "--mid-late-min-episode",
+        type=int,
+        default=None,
+        help="Minimum episode before Mid-to-Late transition (default: config value)",
+    )
+    parser.add_argument(
+        "--prompt-only-allowed",
+        action="store_true",
+        help="Only list whitelisted parameters in the LLM prompt",
+    )
+    parser.add_argument(
+        "--prompt-hide-bounds",
+        action="store_true",
+        help="With --prompt-only-allowed, hide [min~max] bounds from the prompt",
+    )
+    parser.add_argument(
+        "--curriculum-speed-scale",
+        type=float,
+        default=1.0,
+        help="Multiplier on every curriculum leader speed (1.0 = unchanged)",
+    )
+    parser.add_argument(
+        "--actuator-tau",
+        type=float,
+        default=0.0,
+        help="First-order actuator lag time constant in seconds (0 = off)",
+    )
+    parser.add_argument(
+        "--actuator-accel-max",
+        type=float,
+        default=0.0,
+        help="Actuator acceleration limit in m/s^2 (0 = unlimited)",
+    )
+    parser.add_argument(
+        "--late-min-effective-change",
+        type=float,
+        default=None,
+        help="Override minimum effective change percentage in the late phase",
+    )
     return parser.parse_args()
 
 
@@ -2701,6 +2831,16 @@ def main() -> None:
     }.items():
         if value <= 0.0:
             raise ValueError(f"{name} must be positive.")
+    if args.actuator_tau < 0.0:
+        raise ValueError("--actuator-tau must be non-negative.")
+    if args.actuator_accel_max < 0.0:
+        raise ValueError("--actuator-accel-max must be non-negative.")
+    if args.mid_late_min_episode is not None and args.mid_late_min_episode < 0:
+        raise ValueError("--mid-late-min-episode must be non-negative.")
+    if args.late_min_effective_change is not None and args.late_min_effective_change < 0:
+        raise ValueError("--late-min-effective-change must be non-negative.")
+    if args.curriculum_speed_scale <= 0.0:
+        raise ValueError("--curriculum-speed-scale must be positive.")
 
     cfg = deepcopy(BASE_CFG)
     cfg["results_dir"] = args.results_dir
@@ -2714,6 +2854,17 @@ def main() -> None:
     cfg["follow_retention_threshold"] = args.follow_retention_threshold
     cfg["terminal_follow_error_threshold"] = args.terminal_follow_error_threshold
     cfg["mid_to_late"]["mean_follow_error"] = args.mid_late_error_threshold
+    if args.mid_late_min_episode is not None:
+        cfg["mid_to_late"]["min_episode"] = int(args.mid_late_min_episode)
+    cfg["prompt_only_allowed_params"] = bool(args.prompt_only_allowed)
+    cfg["prompt_show_bounds"] = not bool(args.prompt_hide_bounds)
+    cfg["curriculum_speed_scale"] = float(args.curriculum_speed_scale)
+    cfg["actuator_tau"] = float(args.actuator_tau)
+    cfg["actuator_accel_max"] = float(args.actuator_accel_max)
+    if args.late_min_effective_change is not None:
+        cfg["phase_min_effective_change_pct"]["late"] = float(
+            args.late_min_effective_change
+        )
     cfg["ollama_base_url"] = args.ollama_url
     cfg["llm_model"] = args.llm_model
     if args.device:
