@@ -1,0 +1,10 @@
+{
+ "label": "qwen05b-v5-LoRA-Q4",
+ "model": "qwen05b-v5-Q4_K_M.gguf",
+ "testset": "basic",
+ "n": 240,
+ "vram_mb": 3062,
+ "wall_s": 48.3,
+ "note": "",
+ "ts": "2026-10-26 21:59:47"
+}

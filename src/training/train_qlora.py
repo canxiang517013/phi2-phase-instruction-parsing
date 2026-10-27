@@ -31,7 +31,14 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 # ----------------------------------------------------------------------
 import os as _os
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # 仓库根（src/training 上两级）
-MODEL_PATH = os.path.join(BASE_DIR, "models", "phi-2")     # 本地基座模型
+# PHI2_QWEN=1 时改用 Qwen2.5-0.5B-Instruct 做公平外部基线（B1b），LoRA 目标改成 q/k/v/o_proj
+_IS_QWEN = _os.environ.get("PHI2_QWEN") == "1"
+if _IS_QWEN:
+    MODEL_PATH = os.path.join(BASE_DIR, "models", "Qwen2.5-0.5B-Instruct")
+    LORA_TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj"]
+else:
+    MODEL_PATH = os.path.join(BASE_DIR, "models", "phi-2")     # 本地基座模型
+    LORA_TARGETS = ["q_proj", "k_proj", "v_proj", "dense"]
 # 可用环境变量切换数据集与版本（如 v6.3/v7 训练）：
 #   PHI2_DATA=dataset_v6_3.jsonl PHI2_VER=v6_3 python src/training/train_qlora.py
 DATA_PATH = os.path.join(BASE_DIR, "datasets", _os.environ.get("PHI2_DATA", "dataset_phased_v5.jsonl"))
@@ -70,6 +77,23 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 from peft import LoraConfig, prepare_model_for_kbit_training  # noqa: E402
 from trl import SFTConfig, SFTTrainer  # noqa: E402
 from transformers import TrainerCallback  # noqa: E402
+
+# 可选训练种子：PHI2_SEED=20261027 python src/training/train_qlora.py
+# 未设置时保持原行为（不固定种子、沿用原产物目录）。
+import random as _random  # noqa: E402
+import numpy as _np  # noqa: E402
+
+TRAIN_SEED = _os.environ.get("PHI2_SEED")
+if TRAIN_SEED:
+    TRAIN_SEED = int(TRAIN_SEED)
+    _random.seed(TRAIN_SEED)
+    _np.random.seed(TRAIN_SEED)
+    torch.manual_seed(TRAIN_SEED)
+    torch.cuda.manual_seed_all(TRAIN_SEED)
+    OUTPUT_DIR = os.path.join(BASE_DIR, "runs", "train_%s_s%d%s" % (_VER, TRAIN_SEED, "_smoke" if SMOKE_STEPS else ""))
+    ADAPTER_DIR = os.path.join(BASE_DIR, "adapters", "dmpc_%s_s%d%s" % (_VER, TRAIN_SEED, "_smoke" if SMOKE_STEPS else ""))
+    PEAK_VRAM_FILE = os.path.join(OUTPUT_DIR, "train_peak_vram.txt")
+    print(f"[train] PHI2_SEED={TRAIN_SEED} -> {ADAPTER_DIR}")
 
 
 # ----------------------------------------------------------------------
@@ -178,7 +202,7 @@ print("[train] prepare_model_for_kbit_training 完成")
 peft_config = LoraConfig(
     r=8,
     lora_alpha=16,
-    target_modules=["q_proj", "k_proj", "v_proj", "dense"],
+    target_modules=LORA_TARGETS,
     lora_dropout=0.05,
     bias="none",
     task_type="CAUSAL_LM",
@@ -209,6 +233,7 @@ print(f"[train] 训练集样本数: {len(dataset['train'])}")
 # ----------------------------------------------------------------------
 sft_config = SFTConfig(
     output_dir=OUTPUT_DIR,
+    **({"seed": TRAIN_SEED, "data_seed": TRAIN_SEED} if TRAIN_SEED else {}),
     # —— batch & 梯度累加 —— 等效 batch_size = 1 * 8 = 8
     per_device_train_batch_size=1,
     gradient_accumulation_steps=8,

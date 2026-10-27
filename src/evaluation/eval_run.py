@@ -43,9 +43,10 @@ import time
 from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-RESULTS_DIR = os.path.join(HERE, 'results_v2')
-TESTSET_DIR = os.path.join(HERE, 'testsets')
+SRC_ROOT = os.path.dirname(HERE)
+ROOT = os.path.dirname(SRC_ROOT)
+RESULTS_DIR = os.path.join(ROOT, 'evaluation', 'results_v2')
+TESTSET_DIR = os.path.join(ROOT, 'evaluation', 'testsets')
 TESTSET_FILES = {'basic': 'basic_240.jsonl', 'phase': 'phase_200.jsonl',
                  'robust': 'robust_160.jsonl', 'causal': 'causal_240.jsonl'}
 
@@ -58,9 +59,10 @@ ENVELOPE = {'abs_xy': 300.0, 'z_min': 0.0, 'z_max': 60.0,
             'formations': {'free', 'triangle', 'line', 'grid', 'wedge', 'circle'},
             'modes': {'single-agent', 'swarm'}}
 
-sys.path.insert(0, HERE)
-from eval_run import (try_json, judge_basic, judge_phase,  # noqa: E402
-                      wilson, mcnemar_exact, build_prompt)
+ROOT_DIR = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, ROOT_DIR)
+from evaluation.eval_run import (try_json, judge_basic, judge_phase,  # noqa: E402
+                                 wilson, mcnemar_exact, build_prompt)
 
 
 # ---------------------------------------------------------------- 指标部件

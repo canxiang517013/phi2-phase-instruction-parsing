@@ -26,11 +26,15 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # 仓库根（src/training 上两级）
-MODEL_PATH = os.path.join(BASE_DIR, "models", "phi-2")
-ADAPTER_DIR = os.path.join(BASE_DIR, "adapters", "dmpc_v5")
-MERGED_DIR = os.path.join(BASE_DIR, "phi2-dmpc-merged")
-FP16_GGUF = os.path.join(BASE_DIR, "phi2-fp16.gguf")
-Q6_GGUF = os.path.join(BASE_DIR, "phi2-dmpc-q6_k.gguf")
+_IS_QWEN = os.environ.get("PHI2_QWEN") == "1"
+MODEL_PATH = os.path.join(BASE_DIR, "models", "Qwen2.5-0.5B-Instruct" if _IS_QWEN else "phi-2")
+_VER = os.environ.get("PHI2_VER", "v5")
+_SEED = os.environ.get("PHI2_SEED", "")
+_SUFFIX = ("_s" + _SEED) if _SEED else ""
+ADAPTER_DIR = os.path.join(BASE_DIR, "adapters", "dmpc_%s%s" % (_VER, _SUFFIX))
+MERGED_DIR = os.path.join(BASE_DIR, "phi2-%s%s-merged" % (_VER, _SUFFIX))
+FP16_GGUF = os.path.join(BASE_DIR, "%s%s-fp16.gguf" % (_VER, _SUFFIX))
+Q6_GGUF = os.path.join(BASE_DIR, "%s%s-q6_k.gguf" % (_VER, _SUFFIX))
 
 
 def check_prereqs():

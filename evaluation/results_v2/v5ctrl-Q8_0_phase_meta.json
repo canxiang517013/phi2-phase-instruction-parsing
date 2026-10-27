@@ -1,0 +1,10 @@
+{
+ "label": "v5ctrl-Q8_0",
+ "model": "v5ctrl-Q8_0.gguf",
+ "testset": "phase",
+ "n": 200,
+ "vram_mb": 5175,
+ "wall_s": 134.2,
+ "note": "",
+ "ts": "2026-10-26 20:47:40"
+}

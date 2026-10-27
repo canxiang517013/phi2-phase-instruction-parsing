@@ -1,0 +1,22 @@
+D:\2026-2027\Phi-2 QLoRA\src\evaluation\eval_run.py:161: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml
+Traceback (most recent call last):
+  File "D:\2026-2027\Phi-2 QLoRA\src\evaluation\eval_run.py", line 406, in <module>
+    main()
+  File "D:\2026-2027\Phi-2 QLoRA\src\evaluation\eval_run.py", line 401, in main
+    run_model(args.label, os.path.join(ROOT, args.model), ts, args.limit,
+  File "D:\2026-2027\Phi-2 QLoRA\src\evaluation\eval_run.py", line 164, in run_model
+    with open(path, encoding='utf-8') as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\2026-2027\\Phi-2 QLoRA\\src\\evaluation\\testsets\\phase_200.jsonl'
+D:\2026-2027\Phi-2 QLoRA\src\evaluation\eval_run.py:161: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml
+Traceback (most recent call last):
+  File "D:\2026-2027\Phi-2 QLoRA\src\evaluation\eval_run.py", line 406, in <module>
+    main()
+  File "D:\2026-2027\Phi-2 QLoRA\src\evaluation\eval_run.py", line 401, in main
+    run_model(args.label, os.path.join(ROOT, args.model), ts, args.limit,
+  File "D:\2026-2027\Phi-2 QLoRA\src\evaluation\eval_run.py", line 164, in run_model
+    with open(path, encoding='utf-8') as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\2026-2027\\Phi-2 QLoRA\\src\\evaluation\\testsets\\phase_200.jsonl'

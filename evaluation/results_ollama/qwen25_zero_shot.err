@@ -1,0 +1,24 @@
+  [basic] 20/240 acc=0.0%
+  [basic] 40/240 acc=0.0%
+  [basic] 60/240 acc=0.0%
+  [basic] 80/240 acc=0.0%
+  [basic] 100/240 acc=0.0%
+  [basic] 120/240 acc=0.0%
+  [basic] 140/240 acc=0.0%
+  [basic] 160/240 acc=0.0%
+  [basic] 180/240 acc=0.0%
+  [basic] 200/240 acc=0.0%
+  [basic] 220/240 acc=0.0%
+  [basic] 240/240 acc=0.0%
+[qwen25-0.5b-zero-shot/basic] n=240 非空=100.0% 主指标=0.0% (353s)
+  [phase] 20/200 acc=0.0%
+  [phase] 40/200 acc=0.0%
+  [phase] 60/200 acc=0.0%
+  [phase] 80/200 acc=0.0%
+  [phase] 100/200 acc=0.0%
+  [phase] 120/200 acc=0.0%
+  [phase] 140/200 acc=0.0%
+  [phase] 160/200 acc=0.0%
+  [phase] 180/200 acc=0.0%
+  [phase] 200/200 acc=0.0%
+[qwen25-0.5b-zero-shot/phase] n=200 非空=100.0% 主指标=0.0% (239s)

@@ -1,0 +1,10 @@
+{
+ "label": "redo-v5orig-Q4",
+ "model": "phi2-v5-q4_k_m.gguf",
+ "testset": "phase",
+ "n": 200,
+ "vram_mb": 4255,
+ "wall_s": 122.9,
+ "note": "",
+ "ts": "2026-10-26 20:52:20"
+}

@@ -11,9 +11,13 @@ source /opt/ros/humble/setup.bash
 source ~/px4_ws/install/setup.bash
 
 LOG_JSONL=/tmp/mappo_p04_$(date +%Y%m%d_%H%M%S).jsonl
+# 端侧 SLM 模型（llama.cpp server 的 model 名）；用于 v5/Q4/外部基线切换
+PHI2_MODEL="${PHI2_MODEL:-phi2-phased-v5-q5_k_m.gguf}"
+PHI2_BASE_URL="${PHI2_BASE_URL:-http://172.21.112.1:8080/v1}"
 
 echo "============================================"
 echo "  P0-4 闭环 | 相位→SLM→MAPPO→PX4 | 高度30m"
+echo "  SLM: $PHI2_MODEL @ $PHI2_BASE_URL"
 echo "============================================"
 
 # ---- 0. 清理 ----
@@ -61,6 +65,8 @@ sleep 2
 echo "[5] 任务指挥节点..."
 ros2 run uav_adversarial mission_commander --ros-args \
     -p log_file:=/tmp/mission_commander.jsonl \
+    -p phi2_model:="$PHI2_MODEL" \
+    -p phi2_base_url:="$PHI2_BASE_URL" \
     > /tmp/p04_commander.log 2>&1 &
 sleep 2
 

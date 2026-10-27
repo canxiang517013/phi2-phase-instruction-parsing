@@ -62,6 +62,10 @@ OllamaSetup.exe
 # 策略变更：训练产出的 LoRA 权重现统一入库到 adapters/<task>_<version>/
 # （旧的 phi2-*-adapter/ 排除规则保留，仅为兼容历史目录名）
 adapters/*_smoke/
+# 量化多 seed 实验的临时 adapter（15MB/seed，不随主仓库入库）
+adapters/dmpc_v5_s*/
+# 外部基线仓库（LMUCS，约 277MB，不入库）
+external/
 
 # 训练运行产物（checkpoint/日志可再生；里程碑记录归档到 docs/training_runs/）
 runs/
