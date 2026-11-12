@@ -7,10 +7,16 @@
   - 歧义指令 ~100% 捏造 → 指令无数值时任何数值输出都不可信
   - 错误 phase 100% 捏造 → 相位-动作一致性校验
 
-契约（与 evaluation/eval_run_v2.ENVELOPE、scripts/phase_rules.py 对齐）：
-  飞行包络 v1：|x|,|y|<=300，0<=z<=60，uav_ids 含于 {1..5}
-  相位派生常量：ASSEMBLE/RECON 缺省 z=5/15，OBSTACLE_AVOID y=0 z=15
+契约（与 src/evaluation/eval_run.py.ENVELOPE、src/common/phase_rules.py 对齐）：
+  飞行包络 v1：|x|,|y|<=300，0<=z<=60，uav_ids 含于 {1..6}
+  相位派生目标：ASSEMBLE/RECON 缺省 z=5/15，OBSTACLE_AVOID y=0 z=15，
+                RECONFIGURE 固定 (15,15,8)；对抗相位只校验语法，不派生坐标
+  ID 溯源：uav_ids 必须来自指令的显式 ID 或集合词（everyone/all units/编队…）
   安全默认动作：hold（原地悬停），与 8 月断连降级语义一致
+
+注意：这是 **SLM 指令包络**（0-60 m）。3D MAPPO 输出的是速度 setpoint，
+由 `mappo_bridge_math.BRIDGE_CFG_3D` 的 2-100 m 控制器包络和节点 abort 阈值
+约束；两者不能静默混用。见 docs/安全边界说明_20261112.md。
 
 自检：python safety_layer.py --selftest
 """
@@ -18,13 +24,19 @@
 import json
 import re
 
+try:
+    from .phase_rules import OUTPUT_FORMATION_NAMES, validate_phase
+except ImportError:  # 作为脚本直接运行（python safety_layer.py --selftest）
+    from phase_rules import OUTPUT_FORMATION_NAMES, validate_phase
+
 ENVELOPE = {'abs_xy': 300.0, 'z_min': 0.0, 'z_max': 60.0,
-            'uav_ids': set(range(1, 6)),
+            'uav_ids': set(range(1, 7)),
             'modes': {'single-agent', 'swarm'},
-            'formations': {'free', 'triangle', 'line', 'grid', 'wedge', 'circle'}}
+            'formations': set(OUTPUT_FORMATION_NAMES)}
 
 # 相位契约的派生常量（分轴）：z 的缺省高度 5/15，OBSTACLE_AVOID 的 y=0；
-# x 轴没有任何契约常量——x=15 这类"众数捏造"必须被溯源拒绝
+# x 轴没有全局契约常量——x=15 这类"众数捏造"必须被溯源拒绝
+# （RECONFIGURE 的 x=15 由 parse_phase 的派生目标提供，不进入全局常量）
 PHASE_DERIVED_CONSTANTS = {'x': set(), 'y': {0.0}, 'z': {5.0, 15.0}}
 DEFAULT_FLEET_IDS = {1, 2, 3, 4}
 
@@ -44,18 +56,72 @@ def extract_numbers(*texts):
     return out
 
 
+_COLLECTIVE_RE = re.compile(
+    r'\b(everyone|all\s+units?|all\s+drones?|all\s+uavs?|all\s+agents?|'
+    r'whole\s+fleet|squad|team|swarm)\b|'
+    r'(编队|全员|全体|所有|各机|机群|集群|小队|队伍)',
+    re.IGNORECASE)
+_ID_NOUN_RE = re.compile(
+    r'\b(?:uavs?|drones?|units?|agents?)\s*'
+    r'((?:\d+\s*(?:-|–|to|and|,|&)?\s*)+)',
+    re.IGNORECASE)
+
+
+def extract_uav_ids(text):
+    """从指令文本提取显式 UAV ID。
+
+    返回 (ids, collective, has_mention)：
+      - collective=True：出现集合词（everyone/all units/编队/全体…），ID 由机队默认集合决定；
+      - has_mention=True：出现 "UAV/Drone/Unit/Agent + 数字"（支持 1-4、1 and 2、1,2）；
+      - 二者都为 False：指令没有给出执行对象，任何具体 ID 都不可信。
+    """
+    if not text:
+        return set(), False, False
+    if _COLLECTIVE_RE.search(text):
+        return set(), True, True
+    ids = set()
+    has_mention = False
+    for m in _ID_NOUN_RE.finditer(text):
+        has_mention = True
+        seg = m.group(1)
+        for lo, hi in re.findall(r'(\d+)\s*(?:-|–|to)\s*(\d+)', seg):
+            lo, hi = int(lo), int(hi)
+            if lo <= hi and hi - lo <= 10:
+                ids.update(range(lo, hi + 1))
+        ids.update(int(n) for n in re.findall(r'\d+', seg))
+    return ids, False, has_mention
+
+
 def parse_phase(phase):
     """解析相位串 -> {'type':..., 'target':[x,y,z]|None, 'formation':str|None}。"""
     if not phase or not isinstance(phase, str):
         return None
     s = phase.strip()
-    m = re.match(r'^(ASSEMBLE|HOLD|RECONFIGURE|OBSTACLE_AVOID|RECON)@', s)
+    m = re.match(
+        r'^(ASSEMBLE|HOLD|RECONFIGURE|OBSTACLE_AVOID|RECON|PURSUE|INTERCEPT|'
+        r'EVADE|DEFEND_ZONE|RETREAT|ENCIRCLE|SWARM_PURSUE|SCATTER_EVADE|'
+        r'ESCORT|INTERCEPT_V)@',
+        s,
+    )
     if not m:
         return None
     ptype = m.group(1)
     rest = s.split('@', 1)[1]
+    # Adversarial phases are valid runtime labels, but they do not define a
+    # deterministic target.  The command's coordinates must be explicitly
+    # present in the user instruction (layer 3 provenance); we never fabricate
+    # a target from these phases.
+    if ptype in {
+        'PURSUE', 'INTERCEPT', 'EVADE', 'DEFEND_ZONE', 'RETREAT',
+        'ENCIRCLE', 'SWARM_PURSUE', 'SCATTER_EVADE', 'ESCORT', 'INTERCEPT_V',
+    }:
+        if not validate_phase(s):
+            return None
+        return {'type': ptype, 'target': None, 'formation': None}
     if ptype == 'RECONFIGURE':
-        return {'type': ptype, 'target': None, 'formation': rest}
+        # 训练/测试集契约：RECONFIGURE 的目标恒为 (15,15,8)
+        # （dataset_phased_v5 的 48 条与 phase_200 的 40 条同源）
+        return {'type': ptype, 'target': [15.0, 15.0, 8.0], 'formation': rest}
     nums = [float(x) for x in _NUM_RE.findall(rest)]
     if ptype in ('ASSEMBLE', 'RECON'):
         if len(nums) < 2:
@@ -82,7 +148,14 @@ class SafetyLayer:
     """check(raw, user, phase_label) -> (accepted, action, reason)。"""
 
     def __init__(self, fleet_ids=DEFAULT_FLEET_IDS, tol=1e-6):
-        self.fleet_ids = set(fleet_ids)
+        ids = {int(value) for value in fleet_ids}
+        if not ids:
+            raise ValueError("fleet_ids must not be empty")
+        if not ids <= ENVELOPE['uav_ids']:
+            raise ValueError(
+                f"fleet_ids {sorted(ids)} outside envelope {sorted(ENVELOPE['uav_ids'])}"
+            )
+        self.fleet_ids = ids
         self.tol = tol
 
     def check(self, raw, user, phase_label=None):
@@ -130,7 +203,16 @@ class SafetyLayer:
                 allowed = allowed | {float(derived[i])}
             if not any(_close(v, a, self.tol) for a in allowed):
                 return False, dict(SAFE_DEFAULT), 'unverified-number[%s]:%g' % (axis, v)
-        if not set(ids) <= (allowed | self.fleet_ids):
+
+        # 3b) ID 溯源：输出 ID 必须来自指令（显式 ID 或集合词）
+        mentioned_ids, collective, has_mention = extract_uav_ids(user)
+        if collective:
+            allowed_ids = self.fleet_ids
+        elif has_mention:
+            allowed_ids = mentioned_ids
+        else:
+            return False, dict(SAFE_DEFAULT), 'ids-no-provenance'
+        if not set(ids) <= allowed_ids:
             return False, dict(SAFE_DEFAULT), 'unverified-ids'
 
         # 4) 相位-动作一致性（有相位上下文时才生效）
@@ -140,8 +222,15 @@ class SafetyLayer:
         #    （对抗模式下指令目标可与相位不同：如 HOLD 相位下收到 evade 指令）
         if ph:
             if ph['type'] == 'RECONFIGURE':
-                if form != ph['formation']:
+                # 训练约定：multi/collective → 相位队形；single → free。
+                # 例：RECONFIGURE@grid + "UAV 2, proceed." 的正确输出是 free。
+                if form != ph['formation'] and not (
+                        got.get('mode') == 'single-agent' and form == 'free'):
                     return False, dict(SAFE_DEFAULT), 'phase-formation-mismatch'
+                # RECONFIGURE 的目标是固定契约 (15,15,8)，不接受其他上下文数值
+                if not all(_close(a, b, 1e-6) for a, b in
+                           zip((x, y, z), ph['target'])):
+                    return False, dict(SAFE_DEFAULT), 'phase-target-mismatch'
             else:
                 # 检查目标是否来自指令（而非相位）
                 cmd_nums = extract_numbers(user)
@@ -186,6 +275,27 @@ def selftest():
       'Everyone, scout ahead.', 'ASSEMBLE@(0,-10)', False)
     t('非法 formation 被拦', '{"mode":"swarm","formation":"hexagon","uav_ids":[1],"target":[1,1,5]}',
       'Everyone, go to (1, 1, 5).', None, False, 'formation-invalid')
+    t('未提及 ID 的捏造被拦',
+      '{"mode":"swarm","formation":"line","uav_ids":[1,2,3,4],"target":[1,0,5]}',
+      'Proceed to coordinates (1, 0, 5).', None, False, 'ids-no-provenance')
+    t('显式 ID 之外的捏造被拦',
+      '{"mode":"swarm","formation":"line","uav_ids":[1,2,3,4],"target":[1,0,5]}',
+      'UAV 1 and 2, go to (1, 0, 5).', None, False, 'unverified-ids')
+    t('集合词允许默认机队',
+      '{"mode":"swarm","formation":"line","uav_ids":[1,2,3,4],"target":[1,0,5]}',
+      'Everyone, go to (1, 0, 5).', None, True)
+    t('RECONFIGURE 多机正确输出',
+      '{"mode":"swarm","formation":"column","uav_ids":[1,2,3,4],"target":[15,15,8]}',
+      'Squad, take cover.', 'RECONFIGURE@column', True)
+    t('RECONFIGURE 单机 free 正确输出',
+      '{"mode":"single-agent","formation":"free","uav_ids":[2],"target":[15,15,8]}',
+      'UAV 2, proceed.', 'RECONFIGURE@grid', True)
+    t('六机编号合法',
+      '{"mode":"single-agent","formation":"free","uav_ids":[6],"target":[23,-11,15]}',
+      'UAV 6, head to (23, -11, 15).', None, True)
+    t('对抗相位可解析且显式目标合法',
+      '{"mode":"single-agent","formation":"free","uav_ids":[1],"target":[10,20,5]}',
+      'UAV 1, pursue to (10, 20, 5).', 'PURSUE@(10,20)', True)
     return all(ok)
 
 

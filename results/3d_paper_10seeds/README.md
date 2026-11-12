@@ -56,8 +56,10 @@ cd results/3d_paper_10seeds && sha256sum -c MANIFEST.sha256
 # 解压单个 run 的完整历史
 python -c "import gzip,shutil; shutil.copyfileobj(gzip.open('02_逐run文本/phase_aware_seed21/results.json.gz'), open('/tmp/r.json','w'))"
 
-# 服务器端复算汇总指标（需原始包）
-python 04_分析脚本/analyze_results.py --results-dir 02_原始结果/results_3d_paper
+# 从仓库根复算汇总指标（文本归档即可，不需要 .pth）
+python scripts/analyze_3d_protocol.py \
+  --results-dir results/3d_paper_10seeds \
+  --out-dir results/3d_paper_10seeds/analysis
 ```
 
 ## 相关文档

@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-11-12T08:42:00+00:00",
+  "command": [
+    "python",
+    "src/training/train_game_3v3.py",
+    "--episodes",
+    "100"
+  ],
+  "seed": 20261103,
+  "note": "3v3 MAPPO 100 episodes; final eval has 50 identical rows, effective n~1",
+  "config": {
+    "path": "results/game_3v3_train100/config_snapshot.json",
+    "exists": true,
+    "bytes": "3721",
+    "sha256": "3d4213f530d845b17eeeb5c03b765221d05df7570f4ed384b9f1efad5e10a8e8"
+  },
+  "datasets": [],
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "git": {
+    "commit": "70703f8ad387056030391818278bf013ea8dcab6",
+    "dirty": true
+  },
+  "extra": {},
+  "reconstructed": true,
+  "reconstructed_note": "Written during 2026-11-12 P0 audit from existing result directory; original run code was not committed (HEAD 70703f8, dirty)."
+}

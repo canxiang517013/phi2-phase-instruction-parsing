@@ -1,0 +1,32 @@
+{
+  "created_utc": "2026-11-12T08:41:58+00:00",
+  "command": [
+    "python",
+    "scripts/run_direction_pilot.py",
+    "--comm-profile",
+    "factorial",
+    "--comm-speeds",
+    "0.30,0.40,0.50",
+    "--only-comm",
+    "--seed",
+    "20261111"
+  ],
+  "seed": 20261111,
+  "note": "B factorial: 6 arms x 3 speeds x 10 episodes; historical run, effective n is recorded separately",
+  "config": {
+    "path": "results/comm_factorial_20261111/comm_config.json",
+    "exists": true,
+    "bytes": "1073",
+    "sha256": "bd2da0a958a98054f7e462cd6e0dbb5ef301cec62d7dc270969809ea38545b3a"
+  },
+  "datasets": [],
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "git": {
+    "commit": "70703f8ad387056030391818278bf013ea8dcab6",
+    "dirty": true
+  },
+  "extra": {},
+  "reconstructed": true,
+  "reconstructed_note": "Written during 2026-11-12 P0 audit from existing result directory; original run code was not committed (HEAD 70703f8, dirty)."
+}

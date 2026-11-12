@@ -139,6 +139,7 @@ class NLCommandNodeP04(Node):
         self.declare_parameter('fmu_prefix', '/fmu')
         self.declare_parameter('nl_topic', '/nl_input')
         self.declare_parameter('target_system', 1)
+        self.declare_parameter('fleet_ids', [1, 2, 3, 4])
         self.declare_parameter('log_file', '/tmp/p04_episode.jsonl')
         self.declare_parameter('phase_topic', '/cloud/phase')
         self.declare_parameter('heartbeat_topic', '/cloud/heartbeat')
@@ -150,10 +151,11 @@ class NLCommandNodeP04(Node):
         self.fmu_prefix = self.get_parameter('fmu_prefix').value
         self.nl_topic = self.get_parameter('nl_topic').value
         self.target_system = int(self.get_parameter('target_system').value)
+        self.fleet_ids = [int(value) for value in self.get_parameter('fleet_ids').value]
         self.log_file = self.get_parameter('log_file').value
 
         self.link = P04Link(self.get_logger().info)
-        self.safety = SafetyLayer()
+        self.safety = SafetyLayer(fleet_ids=self.fleet_ids)
         self._episode = 0
 
         px4_qos = QoSProfile(

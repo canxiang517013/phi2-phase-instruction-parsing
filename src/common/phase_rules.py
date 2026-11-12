@@ -31,6 +31,11 @@ DEFAULT_PHASE = 'HOLD@(0,0,5)'
 
 FORMATION_NAMES = ('column', 'circle', 'grid', 'wedge', 'line')
 
+# 端侧 JSON 输出允许的队形：相位队形 ∪ 单机 free / 基础 triangle。
+# PHASE_PATTERNS 里的 RECONFIGURE 仍只接受 FORMATION_NAMES，
+# 因此 RECONFIGURE@triangle 这类相位标签不会被误放行。
+OUTPUT_FORMATION_NAMES = FORMATION_NAMES + ('free', 'triangle')
+
 _NUM = r'-?\d+(?:\.\d+)?'
 PHASE_PATTERNS = (
     re.compile(r'^ASSEMBLE@\(%s,%s\)$' % (_NUM, _NUM)),

@@ -17,10 +17,21 @@
 """
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 from typing import Dict, Tuple
 
 import numpy as np
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.common.control_math_3d import (  # noqa: E402
+    feedforward_velocity,
+    limit_velocity_3d,
+    smooth_actions,
+)
 
 # 与 results_repro/baseline_seed555/config_snapshot.json 逐项核对过的 2D 训练配置
 BRIDGE_CFG: Dict[str, float] = dict(
@@ -70,6 +81,9 @@ BRIDGE_CFG_3D: Dict[str, float] = dict(
     near_target_radius=10.0,
     near_target_floor=0.1,
     forced_move_step=150,
+    feedforward_gain=0.0,
+    action_tau=0.0,
+    max_action_delta=0.0,
 )
 
 # 与 experiment_core_3d.TETRAHEDRON_OFFSETS 完全一致；agent->顶点顺序
@@ -128,22 +142,45 @@ def velocity_command_3d(
     action: np.ndarray,
     near_scale: np.ndarray,
     cfg=None,
+    leader_vel: np.ndarray | None = None,
+    following_active: bool = False,
 ) -> np.ndarray:
-    """v_cmd = v + a*act_scale*dt*near_scale；水平范数 ≤ max_speed、垂直 ±max_vertical_speed。
+    """v_cmd = v + a*act_scale*dt*near_scale + k_ff*(leader_vel-v)。
 
+    `action` 必须已经过 smooth_actions()；水平范数 ≤ max_speed、垂直 ±max_vertical_speed。
     与 experiment_core_3d.step() 的分轴限幅逐条一致。
     """
     cfg = cfg or BRIDGE_CFG_3D
-    v_cmd = v_actual + action * float(cfg["act_scale"]) * float(cfg["dt"]) * near_scale
-    v_cmd = np.asarray(v_cmd, dtype=np.float32).copy()
-    h_speed = np.linalg.norm(v_cmd[:, :2], axis=1, keepdims=True)
-    safe_h = np.maximum(h_speed, 1e-8)
-    limit = float(cfg["max_speed"])
-    factor = np.minimum(1.0, limit / safe_h)
-    v_cmd[:, :2] = v_cmd[:, :2] * factor
-    v_max = float(cfg["max_vertical_speed"])
-    v_cmd[:, 2] = np.clip(v_cmd[:, 2], -v_max, v_max)
-    return v_cmd
+    if leader_vel is None:
+        leader_vel = np.zeros(3, dtype=np.float32)
+    v_cmd = feedforward_velocity(
+        v_actual,
+        action,
+        leader_vel,
+        near_scale,
+        float(cfg["act_scale"]),
+        float(cfg["dt"]),
+        float(cfg.get("feedforward_gain", 0.0)),
+        bool(following_active),
+    )
+    return limit_velocity_3d(
+        v_cmd,
+        float(cfg["max_speed"]),
+        float(cfg["max_vertical_speed"]),
+    )
+
+
+def altitude_abort_bounds(cfg) -> tuple[float, float]:
+    """Hard abort bounds used by the bridge node.
+
+    The 1 m / 5 m margins preserve the historical 2-100 m behavior
+    (floor 1, ceiling 105) and become 1/65 for a 60 m controller profile.
+    They are deliberately derived from cfg, not hard-coded, so changing the
+    formation profile cannot silently keep a 105 m ceiling.
+    """
+    floor = max(0.0, float(cfg["min_altitude"]) - 1.0)
+    ceiling = float(cfg["max_altitude"]) + 5.0
+    return floor, ceiling
 
 
 class NumpyActor:

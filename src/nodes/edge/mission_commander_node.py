@@ -78,14 +78,16 @@ class MissionCommanderNode(Node):
         self.declare_parameter('phase_topic', '/cloud/phase')
         self.declare_parameter('heartbeat_topic', '/cloud/heartbeat')
         self.declare_parameter('primitive_topic', '/mission/primitive')
+        self.declare_parameter('fleet_ids', [1, 2, 3, 4])
         self.declare_parameter('log_file', '/tmp/mission_commander.jsonl')
 
         self.base_url = validate_base_url(str(self.get_parameter('phi2_base_url').value))
         self.model = str(self.get_parameter('phi2_model').value)
         self.log_path = Path(str(self.get_parameter('log_file').value))
+        self.fleet_ids = [int(value) for value in self.get_parameter('fleet_ids').value]
 
         self.link = P04Link(self.get_logger().info)
-        self.safety = SafetyLayer()
+        self.safety = SafetyLayer(fleet_ids=self.fleet_ids)
         self._processing = False
 
         latched = QoSProfile(depth=1,

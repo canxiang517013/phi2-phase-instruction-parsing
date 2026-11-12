@@ -93,3 +93,8 @@ results/_*/
 # 临时 API 响应
 _ollama_test.json
 _tang_openalex.json
+
+# ===== 2026-11-12 P0 审计：临时目录/SSH 配置不得入库 =====
+.tmp_*/
+.tmp_ssh_home/
+docx_word_build/

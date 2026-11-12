@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-11-12T08:41:59+00:00",
+  "command": [
+    "python",
+    "scripts/run_direction_pilot.py",
+    "--only-alloc",
+    "--seed",
+    "20261112"
+  ],
+  "seed": 20261112,
+  "note": "C allocation: 4 methods x 10 episodes (5 per speed cell); historical run",
+  "config": {
+    "path": "results/alloc_enhanced_40_20261112/alloc_config.json",
+    "exists": false,
+    "sha256": null
+  },
+  "datasets": [],
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "git": {
+    "commit": "70703f8ad387056030391818278bf013ea8dcab6",
+    "dirty": true
+  },
+  "extra": {},
+  "reconstructed": true,
+  "reconstructed_note": "Written during 2026-11-12 P0 audit from existing result directory; original run code was not committed (HEAD 70703f8, dirty)."
+}

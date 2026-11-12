@@ -67,6 +67,7 @@ start_node() {
         -r __node:=$NAME \
         -p nl_topic:=$NL -p fmu_prefix:=$FMU -p target_system:=$SYS \
         -p phase_topic:=$PH -p heartbeat_topic:=$HB \
+        -p 'fleet_ids:=[1,2,3,4,5,6]' \
         -p log_file:=$LOG > $OUT 2>&1 &
     sleep 1.5
 }

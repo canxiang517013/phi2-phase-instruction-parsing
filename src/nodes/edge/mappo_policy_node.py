@@ -84,6 +84,11 @@ class MappoFormationNode(Node):
         # 动作翻转（每 tick 最多 3 m/s）会激励闭环形成 15 m/s 环绕极限环。
         # 取 MPC_ACC_HOR_MAX(8 m/s^2) × dt(0.1 s) = 0.8，保证指令可跟踪。
         self.declare_parameter('max_cmd_delta', 0.8)
+        # 3D 动作平滑与前馈。默认 0 保持旧行为；11/3 probe 用
+        # 1.0/0.2/0.5，桥接侧通过同一组参数复现。
+        self.declare_parameter('feedforward_gain', 0.0)
+        self.declare_parameter('action_tau', 0.0)
+        self.declare_parameter('max_action_delta', 0.0)
         # 集结阶段（leader 未动）的水平指令限速。训练环境的策略依赖
         # "速度矢量可瞬时旋转"的动力学；PX4 以 15 m/s 飞行时转弯半径
         # v^2/a ≈ 60-70 m，接近槽位后无法及时转向，会形成稳定环绕。
@@ -127,6 +132,9 @@ class MappoFormationNode(Node):
         self.max_flight_s = float(self.get_parameter('max_flight_seconds').value)
         self.prepos_radius = float(self.get_parameter('prepos_accept_radius').value)
         self.max_cmd_delta = float(self.get_parameter('max_cmd_delta').value)
+        self.feedforward_gain = float(self.get_parameter('feedforward_gain').value)
+        self.action_tau = float(self.get_parameter('action_tau').value)
+        self.max_action_delta = float(self.get_parameter('max_action_delta').value)
         self.assemble_cap = float(self.get_parameter('assemble_speed_cap').value)
         self.release_error = float(self.get_parameter('leader_release_error').value)
         self.release_steps = int(self.get_parameter('leader_release_steps').value)
@@ -151,6 +159,9 @@ class MappoFormationNode(Node):
         else:
             self.cfg = dict(bm.BRIDGE_CFG)
             self.cfg['formation_name'] = self._formation_param
+        self.cfg['feedforward_gain'] = self.feedforward_gain
+        self.cfg['action_tau'] = self.action_tau
+        self.cfg['max_action_delta'] = self.max_action_delta
         self.cfg['n_agents'] = self.n
         self.dim = self.policy_dim
         force_param = int(self.get_parameter('leader_force_move_step').value)
@@ -224,6 +235,7 @@ class MappoFormationNode(Node):
         self.release_count = 0
         self.leader_released = False
         self.ep_t = 0
+        self._action_prev = np.zeros((self.n, self.dim), dtype=np.float32)
         self.follow_steps = 0
         self.follow_valid = np.zeros(self.n, dtype=np.int64)
         self.err_sum = 0.0
@@ -611,6 +623,7 @@ class MappoFormationNode(Node):
         self.release_count = 0
         self.leader_released = False
         self.ep_t = 0
+        self._action_prev.fill(0.0)
         self.follow_steps = 0
         self.follow_valid = np.zeros(self.n, dtype=np.int64)
         self.err_sum = 0.0
@@ -665,11 +678,13 @@ class MappoFormationNode(Node):
         for i, d in enumerate(self.drones):
             up = -d['pos_ned'][2]
             if self.dim == 3:
-                # 训练环境的硬边界是 [2,100]；低位槽位 z≈5.4 m，PX4 瞬态
-                # 下冲 1-2 m 属正常跟踪行为，不能据此中止（2026-10-22 首飞
-                # 实测：3.85 m 误触发）。只有真正危险的高度才中止。
-                if up < 1.0 or up > 105.0:
-                    self._emit('abort', reason='altitude_unsafe', drone=i, up=up)
+                # 低位槽位 z≈5.4 m，PX4 瞬态下冲 1-2 m 属正常跟踪行为，
+                # 不能据此中止（2026-10-22 首飞实测：3.85 m 误触发）。
+                # 硬边界从 cfg 推导：2-100 m -> 1/105，60 m profile -> 1/65。
+                hard_floor, hard_ceiling = bm.altitude_abort_bounds(self.cfg)
+                if up < hard_floor or up > hard_ceiling:
+                    self._emit('abort', reason='altitude_unsafe', drone=i, up=up,
+                               hard_floor=hard_floor, hard_ceiling=hard_ceiling)
                     self._summarize_episode(leader_reached=False)
                     self._set_phase(PH_HOVER)
                     return
@@ -703,6 +718,15 @@ class MappoFormationNode(Node):
                                self.leader.vel, self.tracker.phase_flag,
                                self.tracker.complete)
         action = self.actor.act(obs)
+        if self.dim == 3:
+            action = bm.smooth_actions(
+                self._action_prev,
+                action,
+                float(self.cfg['dt']),
+                float(self.cfg.get('action_tau', 0.0)),
+                float(self.cfg.get('max_action_delta', 0.0)),
+            )
+            self._action_prev = action.copy()
 
         following_active = bool(self.tracker.complete)
         released = self.leader_released
@@ -727,7 +751,9 @@ class MappoFormationNode(Node):
                                                self.cfg)] for i in range(self.n)],
                         dtype=np.float32)
         if self.dim == 3:
-            v_cmd = bm.velocity_command_3d(vel, action, near, self.cfg)
+            v_cmd = bm.velocity_command_3d(
+                vel, action, near, self.cfg, self.leader.vel,
+                bool(following_active or self.leader.moving))
         else:
             v_cmd = bm.velocity_command(vel, action, near, self.cfg)
         for i, d in enumerate(self.drones):

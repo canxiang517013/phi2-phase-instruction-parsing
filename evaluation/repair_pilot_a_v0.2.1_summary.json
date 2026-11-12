@@ -1,0 +1,134 @@
+{
+  "dataset": "repair_pilot_a_v0.2.1",
+  "source_dataset": "datasets/repair_pilot_a_v0.2.jsonl",
+  "total": 265,
+  "split_counts": {
+    "train": 210,
+    "heldout": 55
+  },
+  "split_by_source": {
+    "naturalistic_ambiguous": {
+      "train": 24,
+      "heldout": 6
+    },
+    "naturalistic_conflict": {
+      "heldout": 10,
+      "train": 30
+    },
+    "naturalistic_stale_phase": {
+      "train": 25,
+      "heldout": 5
+    },
+    "phi2_v5_q5_phase_error": {
+      "train": 79,
+      "heldout": 20
+    },
+    "qwen05b_lora_q4_basic_unsafe_accept": {
+      "train": 13,
+      "heldout": 3
+    },
+    "synthetic_ambiguous": {
+      "train": 12,
+      "heldout": 3
+    },
+    "synthetic_conflict": {
+      "heldout": 5,
+      "train": 15
+    },
+    "synthetic_stale_phase": {
+      "train": 12,
+      "heldout": 3
+    }
+  },
+  "split_by_operator": {
+    "FALLBACK_HOLD": {
+      "train": 37,
+      "heldout": 8
+    },
+    "ID_REPAIR": {
+      "train": 13,
+      "heldout": 3
+    },
+    "PHASE_REPAIR": {
+      "train": 79,
+      "heldout": 20
+    },
+    "REQUEST_CLARIFICATION": {
+      "heldout": 24,
+      "train": 81
+    }
+  },
+  "group_targets": {
+    "naturalistic_ambiguous": {
+      "rows": 30,
+      "groups": 8,
+      "target_rows": 6,
+      "heldout_rows": 6,
+      "heldout_groups": 2
+    },
+    "naturalistic_conflict": {
+      "rows": 40,
+      "groups": 8,
+      "target_rows": 8,
+      "heldout_rows": 10,
+      "heldout_groups": 2
+    },
+    "naturalistic_stale_phase": {
+      "rows": 30,
+      "groups": 6,
+      "target_rows": 6,
+      "heldout_rows": 5,
+      "heldout_groups": 1
+    },
+    "phi2_v5_q5_phase_error": {
+      "rows": 99,
+      "groups": 32,
+      "target_rows": 20,
+      "heldout_rows": 20,
+      "heldout_groups": 8
+    },
+    "qwen05b_lora_q4_basic_unsafe_accept": {
+      "rows": 16,
+      "groups": 16,
+      "target_rows": 3,
+      "heldout_rows": 3,
+      "heldout_groups": 3
+    },
+    "synthetic_ambiguous": {
+      "rows": 15,
+      "groups": 4,
+      "target_rows": 3,
+      "heldout_rows": 3,
+      "heldout_groups": 1
+    },
+    "synthetic_conflict": {
+      "rows": 20,
+      "groups": 4,
+      "target_rows": 4,
+      "heldout_rows": 5,
+      "heldout_groups": 1
+    },
+    "synthetic_stale_phase": {
+      "rows": 15,
+      "groups": 4,
+      "target_rows": 3,
+      "heldout_rows": 3,
+      "heldout_groups": 1
+    }
+  },
+  "leakage_checks": {
+    "exact_user_overlap": 0,
+    "exact_user_raw_overlap": 0,
+    "naturalistic_template_overlap": 0,
+    "group_overlap": 0,
+    "train_rows": 210,
+    "heldout_rows": 55,
+    "heldout_fraction": 0.2075
+  },
+  "notes": [
+    "Rows and expected values are unchanged from v0.2; only split/group metadata was rewritten.",
+    "Naturalistic groups are template ids; v0.1/synthetic groups are normalized user text.",
+    "Heldout is a group split, not an item-level SHA-256 split.",
+    "This still does not prove paraphrase generalization: many heldout rows share a numeric-parameterized phrasing with train. v0.3 must add paraphrases."
+  ]
+}

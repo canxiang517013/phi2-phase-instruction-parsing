@@ -37,12 +37,27 @@ import math
 import os
 import random
 import re
+import sys
 import time
 from collections import deque
 from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.common.control_math_3d import (  # noqa: E402
+    feedforward_velocity,
+    limit_velocity_3d,
+    smooth_action,
+)
+from src.training.formation_3d_profiles import (  # noqa: E402
+    FORMATION_PROFILES,
+    apply_formation_profile,
+)
 
 import matplotlib
 matplotlib.use("Agg")
@@ -162,6 +177,10 @@ BASE_CFG: Dict[str, Any] = dict(
     curriculum_enabled=True,
     curriculum_static_episodes=400,
     curriculum_forced_start_step=150,
+    # Extra steps after leader arrival before the episode terminates.  With
+    # actuator lag, terminating at arrival leaves no time for followers to
+    # settle and makes FULL unreachable. 0 preserves legacy behavior.
+    leader_settle_steps=0,
     curriculum_speed_schedule=[(400, 6.0), (1400, 8.0), (2000, 10.0)],
     # Multiplier applied to every curriculum leader speed (1.0 = unchanged).
     curriculum_speed_scale=1.0,
@@ -240,6 +259,10 @@ BASE_CFG: Dict[str, Any] = dict(
     # actuator_tau=0 keeps the legacy instantaneous velocity update.
     actuator_tau=0.0,
     actuator_accel_max=0.0,
+    # Policy-action smoothing and leader-velocity feed-forward.
+    feedforward_gain=0.0,
+    action_tau=0.0,
+    max_action_delta=0.0,
 
     # Persistent stable-breakthrough definition used for paper reporting.
     stable_breakthrough_window=100,
@@ -392,6 +415,7 @@ class MovingLeaderFormationEnv3D:
         self.cfg = cfg
         self.n = int(cfg["n_agents"])
         self.dt = float(cfg["dt"])
+        self.action_prev = np.zeros((self.n, 3), dtype=np.float32)
         self.max_speed = float(cfg["max_speed"])
         self.leader_speed = float(cfg["leader_speed"])
         self.leader_acceleration = float(cfg["leader_acceleration"])
@@ -484,10 +508,12 @@ class MovingLeaderFormationEnv3D:
                     -jitter, jitter, size=self.pos.shape
                 ).astype(np.float32)
         self.vel = np.zeros((self.n, 3), dtype=np.float32)
+        self.action_prev.fill(0.0)
         self.leader_pos = np.asarray(
             self.cfg.get("leader_start", [0.0, 0.0, 20.0]), dtype=np.float32
         ).copy()
         self.leader_vel = np.array([0.0, 0.0, 0.0], dtype=np.float32)
+        self.leader_reached_goal_step: Optional[int] = None
         self.leader_target = np.asarray(
             self.cfg.get("leader_target", [200.0, 200.0, 25.0]), dtype=np.float32
         ).copy()
@@ -685,14 +711,31 @@ class MovingLeaderFormationEnv3D:
                 0.0, action_sigma, size=actions.shape
             ).astype(np.float32)
         actions = np.clip(actions, -1.0, 1.0)
+        actions = smooth_action(
+            self.action_prev,
+            actions,
+            self.dt,
+            float(self.cfg.get("action_tau", 0.0)),
+            float(self.cfg.get("max_action_delta", 0.0)),
+        )
+        self.action_prev = actions.copy()
         targets_before_motion = self.targets()
         action_scales = np.ones_like(actions)
         for i in range(self.n):
             error = float(np.linalg.norm(self.pos[i] - targets_before_motion[i]))
             if not following_active and error < 10.0:
                 action_scales[i] = max(0.1, error / 10.0)
-        accel = actions * float(self.cfg["act_scale"]) * action_scales
-        target_vel = self.vel + accel * self.dt
+        leader_moving = float(np.linalg.norm(self.leader_vel)) > 0.1
+        target_vel = feedforward_velocity(
+            self.vel,
+            actions,
+            self.leader_vel,
+            action_scales,
+            float(self.cfg["act_scale"]),
+            self.dt,
+            float(self.cfg.get("feedforward_gain", 0.0)),
+            bool(following_active or leader_moving),
+        )
         tau = float(self.cfg.get("actuator_tau", 0.0))
         if tau > 0.0:
             alpha = 1.0 - math.exp(-self.dt / tau)
@@ -707,15 +750,11 @@ class MovingLeaderFormationEnv3D:
         else:
             self.vel = target_vel
         # 3D: horizontal/vertical split-axis speed limiting
-        h_speed = np.linalg.norm(self.vel[:, :2], axis=1, keepdims=True)
-        safe_h = np.maximum(h_speed, 1e-8)
-        self.vel[:, :2] = np.where(
-            h_speed > self.max_speed,
-            self.vel[:, :2] / safe_h * self.max_speed,
-            self.vel[:, :2],
+        self.vel = limit_velocity_3d(
+            self.vel,
+            self.max_speed,
+            float(self.cfg.get("max_vertical_speed", 8.0)),
         )
-        max_v = float(self.cfg.get("max_vertical_speed", 8.0))
-        self.vel[:, 2] = np.clip(self.vel[:, 2], -max_v, max_v)
         self.pos += self.vel * self.dt
         # 3D: altitude hard bounds
         min_alt = float(self.cfg.get("min_altitude", 0.0))
@@ -741,9 +780,19 @@ class MovingLeaderFormationEnv3D:
             position_errors, pairwise_per_agent, collision_counts, just_completed
         )
         leader_distance = float(np.linalg.norm(self.leader_pos - self.leader_target))
-        terminated = leader_distance < 5.0
+        if leader_distance < 5.0:
+            if self.leader_reached_goal_step is None:
+                self.leader_reached_goal_step = int(self.t)
+            self.leader_pos = self.leader_target.copy()
+            self.leader_vel = np.zeros(3, dtype=np.float32)
+        leader_reached_goal = self.leader_reached_goal_step is not None
+        settle_steps = int(self.cfg.get("leader_settle_steps", 0))
+        terminated = bool(
+            leader_reached_goal
+            and (settle_steps <= 0
+                 or self.t >= self.leader_reached_goal_step + settle_steps)
+        )
         truncated = self.t >= int(self.cfg["episode_len"])
-        leader_reached_goal = bool(terminated)
         if self.follow_step_count > 0:
             per_agent_follow_retention = (
                 self.follow_valid_step_counts.astype(np.float64)
@@ -795,6 +844,7 @@ class MovingLeaderFormationEnv3D:
             "just_completed": bool(just_completed),
             "formation_stable_count": int(self.formation_stable_count),
             "leader_reached_goal": leader_reached_goal,
+            "leader_reached_goal_step": self.leader_reached_goal_step,
             "follow_step_count": int(self.follow_step_count),
             "follow_valid_step_count": int(np.min(self.follow_valid_step_counts)),
             "follow_valid_step_counts": self.follow_valid_step_counts.astype(int).tolist(),
@@ -2588,6 +2638,12 @@ def parse_args() -> argparse.Namespace:
         "--results-dir", default=BASE_CFG["results_dir"], help="Output directory"
     )
     parser.add_argument(
+        "--formation-profile",
+        choices=sorted(FORMATION_PROFILES),
+        default="legacy",
+        help="Central formation/safety geometry profile (legacy preserves old results)",
+    )
+    parser.add_argument(
         "--methods",
         nargs="+",
         choices=[
@@ -2650,6 +2706,12 @@ def parse_args() -> argparse.Namespace:
         type=int,
         default=None,
         help="Step at which the leader starts moving even without acquisition",
+    )
+    parser.add_argument(
+        "--leader-settle-steps",
+        type=int,
+        default=None,
+        help="Steps to continue after leader arrival before terminating (0 = legacy)",
     )
     parser.add_argument(
         "--no-reward-norm",
@@ -2791,6 +2853,24 @@ def parse_args() -> argparse.Namespace:
         help="Actuator acceleration limit in m/s^2 (0 = unlimited)",
     )
     parser.add_argument(
+        "--feedforward-gain",
+        type=float,
+        default=0.0,
+        help="Leader-velocity feed-forward gain (0 = off)",
+    )
+    parser.add_argument(
+        "--action-tau",
+        type=float,
+        default=0.0,
+        help="First-order low-pass time constant on policy actions (0 = off)",
+    )
+    parser.add_argument(
+        "--max-action-delta",
+        type=float,
+        default=0.0,
+        help="L2 limit on per-tick action change (0 = unlimited)",
+    )
+    parser.add_argument(
         "--late-min-effective-change",
         type=float,
         default=None,
@@ -2835,14 +2915,23 @@ def main() -> None:
         raise ValueError("--actuator-tau must be non-negative.")
     if args.actuator_accel_max < 0.0:
         raise ValueError("--actuator-accel-max must be non-negative.")
+    if args.feedforward_gain < 0.0:
+        raise ValueError("--feedforward-gain must be non-negative.")
+    if args.action_tau < 0.0:
+        raise ValueError("--action-tau must be non-negative.")
+    if args.max_action_delta < 0.0:
+        raise ValueError("--max-action-delta must be non-negative.")
     if args.mid_late_min_episode is not None and args.mid_late_min_episode < 0:
         raise ValueError("--mid-late-min-episode must be non-negative.")
     if args.late_min_effective_change is not None and args.late_min_effective_change < 0:
         raise ValueError("--late-min-effective-change must be non-negative.")
     if args.curriculum_speed_scale <= 0.0:
         raise ValueError("--curriculum-speed-scale must be positive.")
+    if args.leader_settle_steps is not None and args.leader_settle_steps < 0:
+        raise ValueError("--leader-settle-steps must be non-negative.")
 
     cfg = deepcopy(BASE_CFG)
+    cfg = apply_formation_profile(cfg, args.formation_profile)
     cfg["results_dir"] = args.results_dir
     cfg["episodes"] = args.episodes
     cfg["phase_detection_mode"] = args.phase_mode
@@ -2861,6 +2950,9 @@ def main() -> None:
     cfg["curriculum_speed_scale"] = float(args.curriculum_speed_scale)
     cfg["actuator_tau"] = float(args.actuator_tau)
     cfg["actuator_accel_max"] = float(args.actuator_accel_max)
+    cfg["feedforward_gain"] = float(args.feedforward_gain)
+    cfg["action_tau"] = float(args.action_tau)
+    cfg["max_action_delta"] = float(args.max_action_delta)
     if args.late_min_effective_change is not None:
         cfg["phase_min_effective_change_pct"]["late"] = float(
             args.late_min_effective_change
@@ -2875,6 +2967,8 @@ def main() -> None:
         cfg["curriculum_static_episodes"] = int(args.curriculum_static_episodes)
     if args.curriculum_forced_start_step is not None:
         cfg["curriculum_forced_start_step"] = int(args.curriculum_forced_start_step)
+    if args.leader_settle_steps is not None:
+        cfg["leader_settle_steps"] = int(args.leader_settle_steps)
     if args.no_reward_norm:
         cfg["reward_normalization"] = False
     if args.velocity_weight is not None:
@@ -2898,7 +2992,8 @@ def main() -> None:
         f"Device: {cfg['device']} | episodes/run: {cfg['episodes']} | seeds: {args.seeds} | "
         f"curriculum={cfg['curriculum_enabled']} | reward_norm={cfg['reward_normalization']} | "
         f"velocity_weight={cfg['velocity_reward_weight']} | ppo_epochs={cfg['ppo_epochs']} | "
-        f"minibatch={cfg['minibatch_size']}"
+        f"minibatch={cfg['minibatch_size']} | ff={cfg['feedforward_gain']} | "
+        f"action_tau={cfg['action_tau']} | max_action_delta={cfg['max_action_delta']}"
     )
 
     # The proposed method must run first because it creates the matched schedule

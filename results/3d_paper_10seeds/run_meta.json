@@ -1,0 +1,29 @@
+{
+  "created_utc": "2026-11-12T08:41:56+00:00",
+  "command": [
+    "python",
+    "scripts/analyze_3d_protocol.py",
+    "--results-dir",
+    "results/3d_paper_10seeds",
+    "--out-dir",
+    "results/3d_paper_10seeds/analysis"
+  ],
+  "seed": null,
+  "note": "3D 10-seed protocol: 5 methods x 10 seeds x 2500 episodes; historical run, code commit 70703f8 dirty",
+  "config": {
+    "path": "results/3d_paper_10seeds/01_汇总/experiment_config.json",
+    "exists": true,
+    "bytes": "4807",
+    "sha256": "047197898663507b313794edfd7e14471301bbd2086db9b2f96c295a504ba0c4"
+  },
+  "datasets": [],
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "git": {
+    "commit": "70703f8ad387056030391818278bf013ea8dcab6",
+    "dirty": true
+  },
+  "extra": {},
+  "reconstructed": true,
+  "reconstructed_note": "Written during 2026-11-12 P0 audit from existing result directory; original run code was not committed (HEAD 70703f8, dirty)."
+}

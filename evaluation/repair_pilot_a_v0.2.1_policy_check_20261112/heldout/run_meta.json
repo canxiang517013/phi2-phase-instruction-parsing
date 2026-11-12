@@ -1,0 +1,25 @@
+{
+  "created_utc": "2026-11-12T08:58:33+00:00",
+  "command": [
+    "F:\\Anaconda\\python.exe",
+    "scripts/run_repair_pilot_eval.py",
+    "--dataset",
+    "datasets/repair_pilot_a_v0.2.1.jsonl",
+    "--out-dir",
+    "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout",
+    "--split",
+    "heldout"
+  ],
+  "dataset": "datasets\\repair_pilot_a_v0.2.1.jsonl",
+  "dataset_sha256": "ef6ba0d83a163f8a50e55e8a4a56425d49e70b2b748640dd9cb1460710c777c3",
+  "split": "heldout",
+  "rows": 55,
+  "seed": null,
+  "seed_note": "deterministic operators; no sampling seed",
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "git": {
+    "commit": "70703f8ad387056030391818278bf013ea8dcab6",
+    "dirty": true
+  }
+}

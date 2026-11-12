@@ -1,0 +1,31 @@
+{
+  "created_utc": "2026-11-12T08:42:08+00:00",
+  "command": [
+    "python",
+    "scripts/run_repair_pilot_eval.py",
+    "--dataset",
+    "datasets/repair_pilot_a_v0.1.jsonl",
+    "--out-dir",
+    "evaluation/repair_pilot_a_v0.1_before_after_20261110"
+  ],
+  "seed": null,
+  "note": "A v0.1 before/after; historical deterministic policy; superseded by v0.2.1 split/metrics",
+  "config": null,
+  "datasets": [
+    {
+      "path": "datasets/repair_pilot_a_v0.1.jsonl",
+      "exists": true,
+      "bytes": "213912",
+      "sha256": "8fde2bfeedad26e2a5cb06b89b5fe049e58dbefa0fcd9c4264896121b6d73530"
+    }
+  ],
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "git": {
+    "commit": "70703f8ad387056030391818278bf013ea8dcab6",
+    "dirty": true
+  },
+  "extra": {},
+  "reconstructed": true,
+  "reconstructed_note": "Written during 2026-11-12 P0 audit from existing result directory; original run code was not committed (HEAD 70703f8, dirty)."
+}
