@@ -1,37 +1,95 @@
-# 2026-11-19 Gate A2b: prevent autocrlf from converting SafePlan MANIFEST/data to CRLF.
-# Scope deliberately narrowed to SafePlan paths only — AST legacy .jsonl files
-# (evaluation/results_v2/, phase-aware-repro/, etc.) are mostly CRLF in the
-# working tree and a global *.jsonl -text would change their checkout behavior.
+# 2026-11-19 Gate A2c: byte-exact checkout for the SafePlan frozen baseline.
+#
+# core.autocrlf=true converts any text file without an explicit -text attribute
+# to CRLF on checkout, changing its SHA-256 and breaking MANIFEST verification.
+# Scope is limited to SafePlan paths; AST legacy .jsonl/.md behavior is unchanged.
+#
+# The frozen artifacts contain two line-ending classes:
+#   (a) the Git blob already stores CRLF (committed earlier with -text):
+#       keep -text so checkout returns the blob bytes unchanged;
+#   (b) the blob is canonical LF, but the archived/hashed worktree artifact is
+#       CRLF: text eol=crlf reproduces the hashed bytes on checkout while the
+#       blob stays canonical LF.
+# A blanket -text rule would silently turn class (b) into LF and break 20
+# MANIFEST/backup hashes, so those paths are listed explicitly below.
 
-# Hash manifests must stay byte-exact (applies to all: SafePlan + AST + legacy)
+# Hash manifests must stay byte-exact (SafePlan + AST + legacy)
 *.sha256 -text
+# Keep the attribute file itself and the external-asset policy LF-stable
+.gitattributes -text
+configs/manifest_external_assets.json -text
 
-# SafePlan dataset JSONL files (byte-sensitive for integrity checks)
-datasets/repair_pilot_a_v0.3.jsonl -text
-datasets/repair_pilot_a_v0.3_examples_draft.jsonl -text
-datasets/repair_pilot_a_v0.4.jsonl -text
-datasets/qwen05b_repair_sft_train_v03_20261119.jsonl -text
-datasets/qwen_ablation_prompt_fields_20261120/*.jsonl -text
-datasets/qwen05b_v04_sft_20261120/*.jsonl -text
+# ---- SafePlan research workspace ----
+research_safeplan/** -text
 
-# SafePlan evaluation/result JSONL and CSV (hash-verified via MANIFEST)
-evaluation/repair_pilot_a_v0.3_pipeline_20261118/*.csv -text
-evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/*.csv -text
-results/qwen_sft_v03_20261119/evaluation/*.jsonl -text
-results/qwen_v04_20261120/*/eval.jsonl -text
-results/qwen_ablation_prompt_fields_20261120/*.jsonl -text
-results/qwen_ablation_prompt_fields_20261120/*/eval.jsonl -text
+# ---- SafePlan documents (exact prefixes; AST docs unaffected) ----
+docs/SafePlan* -text
+docs/RepairPilotA_v0.3* -text
+docs/Qwen05B* -text
+docs/v0.4* -text
+docs/3v3* -text
+docs/11月16-20* -text
+docs/问题成因* -text
 
-# SafePlan JSON config/summary (hash-verified)
-datasets/repair_pilot_a_v0.3_summary.json -text
-datasets/repair_pilot_a_v0.3_schema_draft.json -text
-datasets/qwen05b_repair_sft_train_v03_20261119_summary.json -text
-datasets/qwen05b_v04_sft_20261120/summary.json -text
-evaluation/repair_pilot_a_v0.3_pipeline_20261118/summary.json -text
-evaluation/repair_pilot_a_v0.3_pipeline_20261118/run_meta.json -text
-evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/summary.json -text
-evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/run_meta.json -text
-results/qwen_sft_v03_20261119/run_meta.json -text
-results/qwen_v04_20261120/run_meta.json -text
-results/qwen_ablation_prompt_fields_20261120/run_meta.json -text
-results/game_3v3_randomized_3seeds_20261120/run_meta.json -text
+# ---- SafePlan datasets (all text artifacts, not just jsonl) ----
+datasets/repair_pilot_a_v0.3* -text
+datasets/repair_pilot_a_v0.4* -text
+datasets/qwen05b_repair_sft_train_v03_20261119* -text
+datasets/qwen_ablation_prompt_fields_20261120/** -text
+datasets/qwen05b_v04_sft_20261120/** -text
+
+# ---- SafePlan evaluation results ----
+evaluation/repair_pilot_a_v0.2_policy_check_20261112/** -text
+evaluation/repair_pilot_a_v0.3_pipeline_20261118/** -text
+evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/** -text
+
+# ---- SafePlan training/eval results ----
+results/qwen_sft_v03_20261119/** -text
+results/qwen_v04_20261120/** -text
+results/qwen_ablation_prompt_fields_20261120/** -text
+results/game_3v3_randomized_3seeds_20261120/** -text
+
+# ---- SafePlan configs and scripts ----
+configs/game_3v3_randomized.json -text
+scripts/validate_research_artifacts.py -text
+scripts/run_repair_pilot_eval.py -text
+scripts/run_repair_pilot_a_v03_pipeline_20261118.py -text
+scripts/build_repair_pilot_a_v03_20261117.py -text
+scripts/build_repair_pilot_a_v04_20261120.py -text
+scripts/build_qwen_sft_train_v03_20261119.py -text
+scripts/build_qwen_prompt_field_ablation_20261120.py -text
+scripts/train_qwen05b_repair_sft_smoke_v03_20261119.py -text
+scripts/eval_qwen05b_sft_heldout_v03_20261119.py -text
+scripts/eval_qwen_ablation_dev_20261120.py -text
+scripts/compare_three_methods_heldout_20261120.py -text
+tests/test_repair_pilot_a_v03.py -text
+
+# ---- Artifact-preserving CRLF exceptions (class b) ----
+# These 20 files are CRLF in the archived/hashed artifact but canonical LF in
+# the Git blob.  Do not replace with -text: that would change 20 recorded
+# SHA-256 values on the next clean checkout.
+docs/11月16-20日工作核验与偏差清单_20261120.md text eol=crlf
+evaluation/repair_pilot_a_v0.2_policy_check_20261112/baseline.csv text eol=crlf
+evaluation/repair_pilot_a_v0.2_policy_check_20261112/repair_results.csv text eol=crlf
+evaluation/repair_pilot_a_v0.2_policy_check_20261112/run_meta.json text eol=crlf
+evaluation/repair_pilot_a_v0.2_policy_check_20261112/summary.json text eol=crlf
+evaluation/repair_pilot_a_v0.2_policy_check_20261112/summary.md text eol=crlf
+evaluation/repair_pilot_a_v0.3_pipeline_20261118/summary.md text eol=crlf
+evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/summary.md text eol=crlf
+results/game_3v3_randomized_3seeds_20261120/seed_20261121/eval_final/eval_episodes.csv text eol=crlf
+results/game_3v3_randomized_3seeds_20261120/seed_20261121/train_history.csv text eol=crlf
+results/game_3v3_randomized_3seeds_20261120/seed_20261122/eval_final/eval_episodes.csv text eol=crlf
+results/game_3v3_randomized_3seeds_20261120/seed_20261122/train_history.csv text eol=crlf
+results/game_3v3_randomized_3seeds_20261120/seed_20261123/eval_final/eval_episodes.csv text eol=crlf
+results/game_3v3_randomized_3seeds_20261120/seed_20261123/train_history.csv text eol=crlf
+scripts/build_qwen_sft_train_v03_20261119.py text eol=crlf
+scripts/build_repair_pilot_a_v03_20261117.py text eol=crlf
+scripts/compare_three_methods_heldout_20261120.py text eol=crlf
+scripts/eval_qwen05b_sft_heldout_v03_20261119.py text eol=crlf
+scripts/run_repair_pilot_a_v03_pipeline_20261118.py text eol=crlf
+scripts/train_qwen05b_repair_sft_smoke_v03_20261119.py text eol=crlf
+
+# Mixed EOL in the archived artifact (264 CRLF + 11 bare LF): no Git attribute
+# can reproduce those exact bytes.  Keep Git's normal text normalization so the
+# index stays clean; this file is verified by content, not by byte hash.
+docs/Qwen05BRepairSFT_smoke_20261119.md text

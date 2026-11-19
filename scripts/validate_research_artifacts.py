@@ -13,11 +13,12 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import re
 import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent.parent
 KB_PAPERS = ROOT / "knowledge_base" / "data" / "papers.json"
@@ -37,6 +38,26 @@ REQUIRED_AGENTS = {
     "writer-reviewer",
     "archivist",
 }
+
+# Manifest verification has two explicit levels:
+#   full       - every entry must exist and match its SHA-256 (default, strict)
+#   repository - Git-archived entries must match; entries listed in the
+#                declaration file may be absent from a clean checkout and are
+#                reported as EXTERNAL_MISSING instead of ERROR.
+MANIFEST_DECLARATIONS = ROOT / "configs" / "manifest_external_assets.json"
+REPO_TOP_DIRS = {
+    "archive", "configs", "datasets", "docs", "evaluation", "knowledge_base",
+    "research", "research_safeplan", "results", "scripts", "src", "tests",
+}
+SAFEPLAN_EXTRA_MANIFESTS = [
+    "datasets/repair_pilot_a_v0.3_manifest.sha256",
+    "datasets/repair_pilot_a_v0.4_manifest.sha256",
+    "datasets/qwen05b_v04_sft_20261120/MANIFEST.sha256",
+    "datasets/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256",
+]
+MANIFEST_LINE_RE = re.compile(r"^([0-9a-fA-F]{64})\s+\*?(.+?)\s*$")
+_DECL_CACHE: dict[str, list[str]] | None = None
+_TRACKED_CACHE: set[str] | None = None
 
 # Phrases that must not appear in manuscript prose for each workspace.
 # Context-aware: an occurrence is allowed when its sentence carries a limiting
@@ -194,7 +215,15 @@ def validate_claims_evidence_links(claims, evidence_ids, errors):
                 errors.append(f"{c.get('id')}: evidence id not in ledger: {eid}")
 
 
-def validate_experiments(root: Path, claim_ids: set[str], errors, warnings, check_manifests: bool):
+def validate_experiments(
+    root: Path,
+    claim_ids: set[str],
+    errors,
+    warnings,
+    check_manifests: bool,
+    manifest_mode: str,
+    manifest_reports: list[str],
+):
     path = root / "experiments" / "experiments.json"
     if not path.exists():
         errors.append(f"missing artifact: {path.relative_to(ROOT)}")
@@ -230,41 +259,214 @@ def validate_experiments(root: Path, claim_ids: set[str], errors, warnings, chec
                 metas.append(p)
     if check_manifests:
         for d in dirs:
-            validate_manifest(d, errors, warnings)
+            validate_manifest_file(
+                d / "MANIFEST.sha256",
+                manifest_mode,
+                errors,
+                warnings,
+                manifest_reports,
+                required=False,
+            )
         for m in metas:
             validate_run_meta(m, errors, warnings)
     return ids
 
 
-def validate_manifest(dir_path: Path, errors, warnings):
-    man = dir_path / "MANIFEST.sha256"
-    if not man.exists():
-        warnings.append(f"no MANIFEST.sha256 in {dir_path.relative_to(ROOT)}")
-        return
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def parse_manifest(path: Path) -> list[tuple[str, str]]:
+    entries: list[tuple[str, str]] = []
+    text = path.read_text(encoding="utf-8", errors="replace")
+    for lineno, line in enumerate(text.splitlines(), 1):
+        if not line.strip():
+            continue
+        match = MANIFEST_LINE_RE.match(line)
+        if not match:
+            raise ValueError(f"line {lineno}: cannot parse {line[:120]!r}")
+        entries.append((match.group(1).lower(), match.group(2).replace("\\", "/")))
+    return entries
+
+
+def manifest_base(manifest_path: Path, entries: list[tuple[str, str]]) -> Path:
+    """Return the directory that manifest entries are relative to.
+
+    SafePlan has two historical conventions: dataset manifests are repo-root
+    relative, while evaluation/result manifests are directory-relative.
+    """
+    if not entries:
+        return manifest_path.parent
+    first = entries[0][1].lstrip("./")
+    if first.split("/", 1)[0] in REPO_TOP_DIRS:
+        return ROOT
+    repo_hits = sum(1 for _, rel in entries if (ROOT / rel).exists())
+    dir_hits = sum(1 for _, rel in entries if (manifest_path.parent / rel).exists())
+    return ROOT if repo_hits > dir_hits else manifest_path.parent
+
+
+def matches_patterns(rel: str, patterns: list[str]) -> bool:
+    rel_path = PurePosixPath(rel)
+    return any(rel_path.match(pat) for pat in patterns)
+
+
+def load_manifest_declarations(warnings: list[str]) -> dict[str, list[str]]:
+    global _DECL_CACHE
+    if _DECL_CACHE is not None:
+        return _DECL_CACHE
+    if not MANIFEST_DECLARATIONS.exists():
+        warnings.append(
+            f"no external-asset declaration file: {MANIFEST_DECLARATIONS.relative_to(ROOT)}"
+        )
+        _DECL_CACHE = {}
+        return _DECL_CACHE
+    try:
+        data = json.loads(MANIFEST_DECLARATIONS.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        warnings.append(f"invalid external-asset declaration file: {exc}")
+        _DECL_CACHE = {}
+        return _DECL_CACHE
+    declarations: dict[str, list[str]] = {}
+    for key, patterns in (data.get("manifests") or {}).items():
+        rel_key = str(key).replace("\\", "/").strip("/")
+        if not isinstance(patterns, list) or not all(isinstance(p, str) for p in patterns):
+            warnings.append(f"external declaration for {rel_key}: patterns must be a list of strings")
+            continue
+        if not (ROOT / rel_key).exists():
+            warnings.append(f"external declaration key has no manifest: {rel_key}")
+        declarations[rel_key] = [p.replace("\\", "/") for p in patterns]
+    _DECL_CACHE = declarations
+    return declarations
+
+
+def git_tracked_files() -> set[str] | None:
+    global _TRACKED_CACHE
+    if _TRACKED_CACHE is not None:
+        return _TRACKED_CACHE
     try:
         proc = subprocess.run(
-            ["sha256sum", "-c", "MANIFEST.sha256"],
-            cwd=dir_path,
+            ["git", "-c", "core.quotepath=false", "ls-files", "-z"],
+            cwd=ROOT,
             capture_output=True,
-            timeout=180,
+            timeout=120,
         )
-    except Exception as exc:  # noqa: BLE001
-        warnings.append(f"manifest check failed in {dir_path.relative_to(ROOT)}: {exc}")
-        return
-    # Decode bytes with fallback: sha256sum output may contain non-ASCII file
-    # names that don't decode under the console's default code page (e.g. GBK).
-    # Success/failure is judged by returncode only; decoded text is for logging.
-    raw = proc.stdout or b""
-    try:
-        out_text = raw.decode("utf-8")
-    except UnicodeDecodeError:
-        out_text = raw.decode("utf-8", errors="replace")
+    except Exception:  # noqa: BLE001
+        return None
     if proc.returncode != 0:
-        failed = [l for l in out_text.splitlines() if "FAILED" in l]
-        errors.append(
-            f"manifest verify failed in {dir_path.relative_to(ROOT)} "
-            f"(rc={proc.returncode}): {failed[:3] if failed else out_text.strip()[:200]}"
+        return None
+    _TRACKED_CACHE = {
+        p for p in proc.stdout.decode("utf-8", errors="replace").split("\0") if p
+    }
+    return _TRACKED_CACHE
+
+
+def validate_manifest_file(
+    manifest_path: Path,
+    mode: str,
+    errors: list[str],
+    warnings: list[str],
+    reports: list[str],
+    required: bool = True,
+) -> None:
+    try:
+        rel_manifest = manifest_path.relative_to(ROOT).as_posix()
+    except ValueError:
+        rel_manifest = str(manifest_path)
+    if not manifest_path.exists():
+        message = f"missing MANIFEST: {rel_manifest}"
+        (errors if required else warnings).append(message)
+        return
+    try:
+        entries = parse_manifest(manifest_path)
+    except ValueError as exc:
+        errors.append(f"{rel_manifest}: invalid manifest ({exc})")
+        return
+    if not entries:
+        errors.append(f"{rel_manifest}: manifest has no entries")
+        return
+
+    base = manifest_base(manifest_path, entries)
+    declarations = load_manifest_declarations(warnings)
+    patterns = declarations.get(rel_manifest, [])
+    tracked = git_tracked_files() if mode == "repository" else None
+    if tracked is not None and rel_manifest not in tracked:
+        warnings.append(f"{rel_manifest}: manifest file is not Git-tracked")
+
+    matched = external_missing = missing_undeclared = mismatched = untracked_present = 0
+    for digest, entry in entries:
+        entry_path = PurePosixPath(entry)
+        if entry_path.is_absolute() or ".." in entry_path.parts:
+            errors.append(f"{rel_manifest}: unsafe manifest path: {entry}")
+            continue
+        file_path = (base / entry).resolve()
+        try:
+            rel_root = file_path.relative_to(ROOT).as_posix()
+        except ValueError:
+            errors.append(f"{rel_manifest}: entry escapes repo root: {entry}")
+            continue
+        declared_external = matches_patterns(entry, patterns)
+        if file_path.is_dir():
+            mismatched += 1
+            errors.append(f"{rel_manifest}: entry is a directory, not a file: {entry}")
+        elif file_path.exists():
+            actual = sha256_file(file_path)
+            if actual != digest:
+                mismatched += 1
+                errors.append(
+                    f"{rel_manifest}: hash mismatch for {entry}: "
+                    f"expected {digest[:12]}..., got {actual[:12]}..."
+                )
+            else:
+                matched += 1
+            if (
+                mode == "repository"
+                and tracked is not None
+                and rel_root not in tracked
+                and not declared_external
+            ):
+                untracked_present += 1
+        elif mode == "repository" and declared_external:
+            external_missing += 1
+        else:
+            missing_undeclared += 1
+            errors.append(f"{rel_manifest}: missing manifest entry: {entry}")
+
+    if untracked_present:
+        warnings.append(
+            f"{rel_manifest}: {untracked_present} manifest entry/entries present "
+            f"but not Git-tracked and not declared external"
         )
+    if patterns and not any(matches_patterns(entry, patterns) for _, entry in entries):
+        warnings.append(f"{rel_manifest}: external declaration matches no manifest entry (stale?)")
+    if mode == "repository" and external_missing:
+        warnings.append(
+            f"EXTERNAL_MISSING {rel_manifest}: {external_missing} declared external "
+            f"asset(s) absent from this checkout (patterns: {', '.join(patterns)})"
+        )
+    reports.append(
+        f"{rel_manifest} [{mode}] base={'repo' if base == ROOT else 'dir'} "
+        f"entries={len(entries)} matched={matched} "
+        f"external_missing={external_missing} missing={missing_undeclared} "
+        f"mismatch={mismatched} untracked_present={untracked_present}"
+    )
+
+
+def validate_extra_manifests(
+    root: Path,
+    mode: str,
+    errors: list[str],
+    warnings: list[str],
+    reports: list[str],
+) -> None:
+    if root.name != "research_safeplan":
+        return
+    for rel in SAFEPLAN_EXTRA_MANIFESTS:
+        validate_manifest_file(ROOT / rel, mode, errors, warnings, reports, required=True)
+
 
 
 def validate_run_meta(path: Path, errors, warnings):
@@ -312,13 +514,24 @@ def validate_matrices(root: Path, claim_ids, evidence_ids, errors, warnings):
     if not m2.exists():
         errors.append(f"missing artifact: {m2.relative_to(ROOT)}")
         return
-    papers = json.loads(KB_PAPERS.read_text(encoding="utf-8"))
-    paper_ids = {p["id"] for p in papers.get("papers", [])}
+    paper_ids: set[str] | None = None
+    if not KB_PAPERS.exists():
+        # knowledge_base/ is not part of the Git baseline; a clean checkout
+        # must still be able to validate everything else.  Degrade explicitly.
+        warnings.append(
+            f"paper matrix paper-ID check skipped: missing {KB_PAPERS.relative_to(ROOT)}"
+        )
+    else:
+        try:
+            papers = json.loads(KB_PAPERS.read_text(encoding="utf-8"))
+            paper_ids = {p["id"] for p in papers.get("papers", [])}
+        except (json.JSONDecodeError, KeyError, TypeError) as exc:
+            warnings.append(f"paper matrix paper-ID check skipped: invalid papers.json ({exc})")
     with m2.open(encoding="utf-8", newline="") as fh:
         for row in csv.DictReader(fh):
             if row.get("claim_id") not in claim_ids:
                 errors.append(f"paper matrix: unknown claim {row.get('claim_id')}")
-            if row.get("paper_id") not in paper_ids:
+            if paper_ids is not None and row.get("paper_id") not in paper_ids:
                 warnings.append(f"paper matrix: paper not in papers.json: {row.get('paper_id')}")
 
 
@@ -399,6 +612,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default="research", help="workspace dir name under repo root")
     parser.add_argument("--no-manifest", action="store_true", help="skip sha256 manifest checks")
+    parser.add_argument(
+        "--manifest-mode",
+        choices=["full", "repository"],
+        default="full",
+        help=(
+            "full (default): every MANIFEST entry must exist and hash-match; "
+            "repository: verify Git-archived entries and report declared external "
+            "assets as EXTERNAL_MISSING"
+        ),
+    )
     args = parser.parse_args()
 
     root = ROOT / args.root
@@ -408,13 +631,24 @@ def main() -> int:
 
     errors: list[str] = []
     warnings: list[str] = []
+    manifest_reports: list[str] = []
 
     claims, claim_forbidden = validate_claims(root, errors, warnings)
     claim_ids = {c.get("id") for c in claims.get("claims", [])} if claims else set()
     evidence_ids = validate_ledger(root, claim_ids, errors, warnings)
     if claims:
         validate_claims_evidence_links(claims, evidence_ids, errors)
-    exp_ids = validate_experiments(root, claim_ids, errors, warnings, not args.no_manifest)
+    exp_ids = validate_experiments(
+        root,
+        claim_ids,
+        errors,
+        warnings,
+        not args.no_manifest,
+        args.manifest_mode,
+        manifest_reports,
+    )
+    if not args.no_manifest:
+        validate_extra_manifests(root, args.manifest_mode, errors, warnings, manifest_reports)
     validate_matrices(root, claim_ids, evidence_ids, errors, warnings)
     validate_decisions(root, errors)
     agent_names = validate_agents(errors)
@@ -424,6 +658,8 @@ def main() -> int:
         f"root={args.root} | claims: {len(claim_ids)} | evidence: {len(evidence_ids)} | "
         f"experiments: {len(exp_ids)} | agents: {len(agent_names)}"
     )
+    for report in manifest_reports:
+        print("MANIFEST:", report)
     for w in warnings:
         print("WARN:", w)
     for e in errors:
