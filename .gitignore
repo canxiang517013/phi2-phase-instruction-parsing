@@ -18,7 +18,11 @@ llama.cpp/
 .venv/
 __pycache__/
 *.pyc
-.zcode/
+# .zcode 只保留科研 agent 定义，其余本地配置/计划不入库
+.zcode/*
+!.zcode/agents/
+.zcode/agents/*
+!.zcode/agents/*.md
 .vscode/
 
 # phase-aware 复现产物：checkpoint 与 tensorboard 不入库（磁盘保留，可由脚本重训）
@@ -98,3 +102,31 @@ _tang_openalex.json
 .tmp_*/
 .tmp_ssh_home/
 docx_word_build/
+
+# ===== 2026-11-19 Gate A2a：SafePlan 产物保护 =====
+# SafePlan 结果目录中的 LoRA adapter 权重（可由 base+seed 重建，run_meta 已记录 sha256）
+results/*/adapter/
+results/*/*/adapter/
+results/*/*/*/adapter/
+# tokenizer 大文件（~10MB each，可由 base model 重建）
+results/*/adapter/tokenizer*.json
+results/*/adapter/merges.txt
+results/*/adapter/vocab.json
+results/*/adapter/added_tokens.json
+results/*/adapter/special_tokens_map.json
+results/*/adapter/tokenizer_config.json
+results/*/adapter/chat_template.jinja
+results/*/adapter/README.md
+results/*/adapter/training_args.bin
+# Word 锁文件
+~$*.docx
+# 测试 docx 产物（非正式交付物）
+docs/*_test.docx
+docs/header_test.docx
+docs/minimal_test.docx
+docs/table_test.docx
+# SafePlan 研究工作区内的临时文件
+research_safeplan/papers/_tmp/
+# 验证器/ledger 的备份文件（保留在盘但不入库）
+*.bak_2026*
+# 注意：*.orig_* 不忽略——SP-ADR-0009 的原始 MANIFEST 历史记录需要入库

@@ -1,0 +1,37 @@
+# 2026-11-19 Gate A2b: prevent autocrlf from converting SafePlan MANIFEST/data to CRLF.
+# Scope deliberately narrowed to SafePlan paths only — AST legacy .jsonl files
+# (evaluation/results_v2/, phase-aware-repro/, etc.) are mostly CRLF in the
+# working tree and a global *.jsonl -text would change their checkout behavior.
+
+# Hash manifests must stay byte-exact (applies to all: SafePlan + AST + legacy)
+*.sha256 -text
+
+# SafePlan dataset JSONL files (byte-sensitive for integrity checks)
+datasets/repair_pilot_a_v0.3.jsonl -text
+datasets/repair_pilot_a_v0.3_examples_draft.jsonl -text
+datasets/repair_pilot_a_v0.4.jsonl -text
+datasets/qwen05b_repair_sft_train_v03_20261119.jsonl -text
+datasets/qwen_ablation_prompt_fields_20261120/*.jsonl -text
+datasets/qwen05b_v04_sft_20261120/*.jsonl -text
+
+# SafePlan evaluation/result JSONL and CSV (hash-verified via MANIFEST)
+evaluation/repair_pilot_a_v0.3_pipeline_20261118/*.csv -text
+evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/*.csv -text
+results/qwen_sft_v03_20261119/evaluation/*.jsonl -text
+results/qwen_v04_20261120/*/eval.jsonl -text
+results/qwen_ablation_prompt_fields_20261120/*.jsonl -text
+results/qwen_ablation_prompt_fields_20261120/*/eval.jsonl -text
+
+# SafePlan JSON config/summary (hash-verified)
+datasets/repair_pilot_a_v0.3_summary.json -text
+datasets/repair_pilot_a_v0.3_schema_draft.json -text
+datasets/qwen05b_repair_sft_train_v03_20261119_summary.json -text
+datasets/qwen05b_v04_sft_20261120/summary.json -text
+evaluation/repair_pilot_a_v0.3_pipeline_20261118/summary.json -text
+evaluation/repair_pilot_a_v0.3_pipeline_20261118/run_meta.json -text
+evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/summary.json -text
+evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/run_meta.json -text
+results/qwen_sft_v03_20261119/run_meta.json -text
+results/qwen_v04_20261120/run_meta.json -text
+results/qwen_ablation_prompt_fields_20261120/run_meta.json -text
+results/game_3v3_randomized_3seeds_20261120/run_meta.json -text
