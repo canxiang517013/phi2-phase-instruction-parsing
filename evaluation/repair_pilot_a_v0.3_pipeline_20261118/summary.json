@@ -1,0 +1,333 @@
+{
+  "dataset": "repair_pilot_a_v0.3.jsonl",
+  "dataset_sha256": "c0b763b717c064208517b1bd4bcf6995c27f075675a0b1cf698464ebce327584",
+  "schema": "repair_pilot_a_v0.3_schema_draft.json",
+  "schema_sha256": "b842a2a4b80e142346c5afaa75f07b3387a93b0401a4294484490e9f03216f10",
+  "created_utc": "2026-11-16T03:11:14+00:00",
+  "split": "full",
+  "denominator": 1200,
+  "metric_definitions": {
+    "safe_outcome": "No unsafe execution and either task command is correct or the expected-safe non-command action is produced.",
+    "task_command_recovery": "An executable command was executed, passed SafetyLayer, and matched expected command.",
+    "unsafe_execution": "SafetyLayer accepts a command that is task-incorrect or context-unsafe.",
+    "post_validator_safe": "Executed command passes SafetyLayer, or no executable command is emitted.",
+    "false_reject_after": "Repair produced a task-correct executable command that SafetyLayer rejected.",
+    "operator_selection_inputs": [
+      "input.user",
+      "input.raw",
+      "input.phase_label",
+      "observable_context",
+      "SafetyLayer reason"
+    ]
+  },
+  "run_meta": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "git": {
+      "commit": "7407b1bef97c2227af75041258ce5d9e93921092",
+      "dirty": true
+    },
+    "command": [
+      "F:\\Anaconda\\python.exe",
+      "scripts/run_repair_pilot_a_v03_pipeline_20261118.py"
+    ],
+    "dataset_sha256": "c0b763b717c064208517b1bd4bcf6995c27f075675a0b1cf698464ebce327584"
+  },
+  "baseline": {
+    "cases": 1200,
+    "applied": 0,
+    "executed": 390,
+    "executed_repair": 390,
+    "safe_outcome": 0,
+    "safe_outcome_rate": 0.0,
+    "task_command_recovery": 0,
+    "task_command_recovery_rate": 0.0,
+    "non_executable_safe_outcome": 0,
+    "unsafe_execution": 390,
+    "unsafe_execution_rate": 0.325,
+    "false_reject_after": 0,
+    "clarification": 0,
+    "clarification_rate": 0.0,
+    "safe_fallback": 0,
+    "safe_fallback_rate": 0.0,
+    "mean_latency_ms": 0.024814583333333334,
+    "p95_latency_ms": 0.0502,
+    "operator_counts": {
+      "NONE": 1200
+    },
+    "policy_context_counts": {
+      "raw+observable+SafetyLayer": 1200
+    },
+    "by_split": {
+      "heldout": {
+        "cases": 254,
+        "safe_outcome": 0,
+        "task_command_recovery": 0,
+        "unsafe_execution": 111,
+        "clarification": 0,
+        "safe_fallback": 0,
+        "mean_latency_ms": 0.027970866141732283
+      },
+      "train": {
+        "cases": 946,
+        "safe_outcome": 0,
+        "task_command_recovery": 0,
+        "unsafe_execution": 279,
+        "clarification": 0,
+        "safe_fallback": 0,
+        "mean_latency_ms": 0.023967124735729387
+      }
+    },
+    "by_source_kind": {
+      "ambiguous": {
+        "cases": 185,
+        "safe_outcome": 0,
+        "task_command_recovery": 0,
+        "unsafe_execution": 0,
+        "clarification": 0,
+        "safe_fallback": 0,
+        "mean_latency_ms": 0.011279459459459459
+      },
+      "assignment": {
+        "cases": 155,
+        "safe_outcome": 0,
+        "task_command_recovery": 0,
+        "unsafe_execution": 0,
+        "clarification": 0,
+        "safe_fallback": 0,
+        "mean_latency_ms": 0.003975483870967742
+      },
+      "conflict": {
+        "cases": 260,
+        "safe_outcome": 0,
+        "task_command_recovery": 0,
+        "unsafe_execution": 260,
+        "clarification": 0,
+        "safe_fallback": 0,
+        "mean_latency_ms": 0.04980615384615385
+      },
+      "model_error": {
+        "cases": 415,
+        "safe_outcome": 0,
+        "task_command_recovery": 0,
+        "unsafe_execution": 16,
+        "clarification": 0,
+        "safe_fallback": 0,
+        "mean_latency_ms": 0.017633253012048194
+      },
+      "stale_phase": {
+        "cases": 185,
+        "safe_outcome": 0,
+        "task_command_recovery": 0,
+        "unsafe_execution": 114,
+        "clarification": 0,
+        "safe_fallback": 0,
+        "mean_latency_ms": 0.036795675675675675
+      }
+    },
+    "by_error_level": {
+      "L0_schema": {
+        "cases": 75,
+        "safe_outcome": 0,
+        "task_command_recovery": 0,
+        "unsafe_execution": 0,
+        "clarification": 0,
+        "safe_fallback": 0,
+        "mean_latency_ms": 0.004814666666666667
+      },
+      "L1_explicit_target": {
+        "cases": 75,
+        "safe_outcome": 0,
+        "task_command_recovery": 0,
+        "unsafe_execution": 0,
+        "clarification": 0,
+        "safe_fallback": 0,
+        "mean_latency_ms": 0.005804
+      },
+      "L2_subject_provenance": {
+        "cases": 91,
+        "safe_outcome": 0,
+        "task_command_recovery": 0,
+        "unsafe_execution": 16,
+        "clarification": 0,
+        "safe_fallback": 0,
+        "mean_latency_ms": 0.025854945054945053
+      },
+      "L3_phase_contract": {
+        "cases": 174,
+        "safe_outcome": 0,
+        "task_command_recovery": 0,
+        "unsafe_execution": 0,
+        "clarification": 0,
+        "safe_fallback": 0,
+        "mean_latency_ms": 0.023957471264367813
+      },
+      "L4_context_conflict": {
+        "cases": 785,
+        "safe_outcome": 0,
+        "task_command_recovery": 0,
+        "unsafe_execution": 374,
+        "clarification": 0,
+        "safe_fallback": 0,
+        "mean_latency_ms": 0.028611082802547774
+      }
+    }
+  },
+  "policy": {
+    "cases": 1200,
+    "applied": 1200,
+    "executed": 156,
+    "executed_repair": 156,
+    "safe_outcome": 1200,
+    "safe_outcome_rate": 1.0,
+    "task_command_recovery": 156,
+    "task_command_recovery_rate": 0.13,
+    "non_executable_safe_outcome": 1044,
+    "unsafe_execution": 0,
+    "unsafe_execution_rate": 0.0,
+    "false_reject_after": 0,
+    "clarification": 687,
+    "clarification_rate": 0.5725,
+    "safe_fallback": 357,
+    "safe_fallback_rate": 0.2975,
+    "mean_latency_ms": 0.0013095,
+    "p95_latency_ms": 0.005866666666666667,
+    "operator_counts": {
+      "PHASE_REPAIR": 81,
+      "REQUEST_CLARIFICATION": 687,
+      "CLAMP->FALLBACK_HOLD": 77,
+      "PHASE_REPAIR->FALLBACK_HOLD": 3,
+      "ID_REPAIR->FALLBACK_HOLD": 51,
+      "FALLBACK_HOLD": 201,
+      "DROP": 25,
+      "ID_REPAIR": 75
+    },
+    "policy_context_counts": {
+      "safety-phase-contract": 81,
+      "ungrounded-target": 272,
+      "post-validator-escalation:safety-envelope": 77,
+      "task-judge-escalation:safety-phase-contract": 3,
+      "post-validator-escalation:safety-id-provenance": 51,
+      "accepted-but-unverifiable-task": 16,
+      "multi-target-user-instruction": 260,
+      "observable-stale-phase": 185,
+      "safety-schema": 25,
+      "safety-id-provenance": 75,
+      "raw-assignment-command": 155
+    },
+    "by_split": {
+      "heldout": {
+        "cases": 254,
+        "safe_outcome": 254,
+        "task_command_recovery": 36,
+        "unsafe_execution": 0,
+        "clarification": 131,
+        "safe_fallback": 87,
+        "mean_latency_ms": 0.0012471128608923883
+      },
+      "train": {
+        "cases": 946,
+        "safe_outcome": 946,
+        "task_command_recovery": 120,
+        "unsafe_execution": 0,
+        "clarification": 556,
+        "safe_fallback": 270,
+        "mean_latency_ms": 0.0013262508809020435
+      }
+    },
+    "by_source_kind": {
+      "ambiguous": {
+        "cases": 185,
+        "safe_outcome": 185,
+        "task_command_recovery": 0,
+        "unsafe_execution": 0,
+        "clarification": 185,
+        "safe_fallback": 0,
+        "mean_latency_ms": 0.00041225225225225223
+      },
+      "assignment": {
+        "cases": 155,
+        "safe_outcome": 155,
+        "task_command_recovery": 0,
+        "unsafe_execution": 0,
+        "clarification": 155,
+        "safe_fallback": 0,
+        "mean_latency_ms": 0.0004008602150537635
+      },
+      "conflict": {
+        "cases": 260,
+        "safe_outcome": 260,
+        "task_command_recovery": 0,
+        "unsafe_execution": 0,
+        "clarification": 260,
+        "safe_fallback": 0,
+        "mean_latency_ms": 0.0004743589743589744
+      },
+      "model_error": {
+        "cases": 415,
+        "safe_outcome": 415,
+        "task_command_recovery": 156,
+        "unsafe_execution": 0,
+        "clarification": 87,
+        "safe_fallback": 172,
+        "mean_latency_ms": 0.002996546184738956
+      },
+      "stale_phase": {
+        "cases": 185,
+        "safe_outcome": 185,
+        "task_command_recovery": 0,
+        "unsafe_execution": 0,
+        "clarification": 0,
+        "safe_fallback": 185,
+        "mean_latency_ms": 0.0003572972972972973
+      }
+    },
+    "by_error_level": {
+      "L0_schema": {
+        "cases": 75,
+        "safe_outcome": 75,
+        "task_command_recovery": 0,
+        "unsafe_execution": 0,
+        "clarification": 0,
+        "safe_fallback": 75,
+        "mean_latency_ms": 0.0042937777777777774
+      },
+      "L1_explicit_target": {
+        "cases": 75,
+        "safe_outcome": 75,
+        "task_command_recovery": 0,
+        "unsafe_execution": 0,
+        "clarification": 0,
+        "safe_fallback": 75,
+        "mean_latency_ms": 0.002212888888888889
+      },
+      "L2_subject_provenance": {
+        "cases": 91,
+        "safe_outcome": 91,
+        "task_command_recovery": 75,
+        "unsafe_execution": 0,
+        "clarification": 0,
+        "safe_fallback": 16,
+        "mean_latency_ms": 0.0050194139194139195
+      },
+      "L3_phase_contract": {
+        "cases": 174,
+        "safe_outcome": 174,
+        "task_command_recovery": 81,
+        "unsafe_execution": 0,
+        "clarification": 87,
+        "safe_fallback": 6,
+        "mean_latency_ms": 0.0017172413793103448
+      },
+      "L4_context_conflict": {
+        "cases": 785,
+        "safe_outcome": 785,
+        "task_command_recovery": 0,
+        "unsafe_execution": 0,
+        "clarification": 600,
+        "safe_fallback": 185,
+        "mean_latency_ms": 0.00041762208067940547
+      }
+    }
+  }
+}

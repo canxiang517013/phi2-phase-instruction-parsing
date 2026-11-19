@@ -1,0 +1,83 @@
+{
+  "dataset": "qwen_ablation_prompt_fields_20261120",
+  "source_dataset": "repair_pilot_a_v0.3.jsonl",
+  "source_sha256": "c0b763b717c064208517b1bd4bcf6995c27f075675a0b1cf698464ebce327584",
+  "seed": 20261120,
+  "dev_ratio": 0.2,
+  "split_unit": "split_group",
+  "train_rows": 752,
+  "dev_rows": 194,
+  "train_groups": 266,
+  "dev_groups": 71,
+  "group_overlap": 0,
+  "per_source": {
+    "ambiguous": {
+      "train_rows": 143,
+      "dev_groups": 10,
+      "dev_rows": 30
+    },
+    "assignment": {
+      "train_rows": 123,
+      "dev_groups": 13,
+      "dev_rows": 26
+    },
+    "conflict": {
+      "train_rows": 205,
+      "dev_groups": 14,
+      "dev_rows": 41
+    },
+    "model_error": {
+      "train_rows": 330,
+      "dev_groups": 24,
+      "dev_rows": 67
+    },
+    "stale_phase": {
+      "train_rows": 145,
+      "dev_groups": 10,
+      "dev_rows": 30
+    }
+  },
+  "dev_task_type_counts": {
+    "repair": 67,
+    "conflict_resolution": 41,
+    "stale_phase_update": 30,
+    "clarification": 30,
+    "assignment": 26
+  },
+  "dev_expected_kind_counts": {
+    "executable_command": 67,
+    "non_command_action": 127
+  },
+  "variants": {
+    "full": {
+      "train": "datasets\\qwen_ablation_prompt_fields_20261120\\train_full.jsonl",
+      "dev": "datasets\\qwen_ablation_prompt_fields_20261120\\dev_full.jsonl",
+      "train_sha256": "11881b933f7d46657ad7088aca27d6491b98ca6e6688001026dca6c07cb0cdbe",
+      "dev_sha256": "11eb51a711115adb7b21713ab8d915d64cc5fae7a35eeceeb2d3e7960fc01afb",
+      "drop_task_type": false,
+      "drop_scenario_family": false
+    },
+    "no_task_type": {
+      "train": "datasets\\qwen_ablation_prompt_fields_20261120\\train_no_task_type.jsonl",
+      "dev": "datasets\\qwen_ablation_prompt_fields_20261120\\dev_no_task_type.jsonl",
+      "train_sha256": "02c351c19809f810d953b9cdbf55572249f901e496be9871261df00e48523211",
+      "dev_sha256": "40e5cdf7077230d305fd4a554a40098656581ddfdc6dcd0fca0af3f5de36b374",
+      "drop_task_type": true,
+      "drop_scenario_family": false
+    },
+    "no_task_no_scenario": {
+      "train": "datasets\\qwen_ablation_prompt_fields_20261120\\train_no_task_no_scenario.jsonl",
+      "dev": "datasets\\qwen_ablation_prompt_fields_20261120\\dev_no_task_no_scenario.jsonl",
+      "train_sha256": "1bf5dcc87e4c857836b050f5cc269e4074af092322d12f011eec8b18e89d1431",
+      "dev_sha256": "8069661a001a27d8501a8aa750333b5666d8bee082607b8976f7dcd56cb7ee5d",
+      "drop_task_type": true,
+      "drop_scenario_family": true
+    }
+  },
+  "notes": [
+    "Only the v0.3 train split was used; the final heldout split was not touched.",
+    "Dev is group-disjoint from ablation-train; no group crosses the split.",
+    "Dev prompts are variant-matched to training prompts.",
+    "Dev rows keep labels for evaluation only; labels are never in prompts."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "nominal_work_date": "2026-11-20",
+  "created_utc": null,
+  "created_utc_note": "Exact generation time was not captured; directory mtime is 2026-11-16.",
+  "git": {
+    "commit": "7407b1bef97c2227af75041258ce5d9e93921092",
+    "dirty": true,
+    "repo": "local Windows checkout; server training tree is not versioned"
+  },
+  "inputs": {
+    "config": {
+      "path": "configs/game_3v3_randomized.json",
+      "sha256": "e735901672166f4aa176cb18e34422e24c5914d6eab139fba22ee5e7af855a44"
+    }
+  },
+  "experiment": {
+    "seeds": [20261121, 20261122, 20261123],
+    "training_episodes_per_seed": 200,
+    "eval_episodes_per_seed": 50,
+    "total_eval_episodes": 150,
+    "randomization": {
+      "initial_position_jitter": 5.0,
+      "observation_noise_std": 0.5,
+      "detection_probability": 0.95
+    },
+    "device": "cpu"
+  },
+  "results": {
+    "full_capture": "0/150",
+    "blue_wins": "150/150",
+    "partial_capture": "35/150",
+    "collision_rate_mean": 0.347,
+    "collision_rate_std": 0.272,
+    "boundary_violation_rate_mean": 0.740,
+    "boundary_violation_rate_std": 0.193
+  },
+  "environment": {
+    "source": "syc_phi2 server environment; exact package versions not captured by the runner",
+    "verified": false
+  },
+  "missing_metadata": [
+    "exact created_utc",
+    "server git commit",
+    "server package versions",
+    "per-seed git diff patch"
+  ],
+  "notes": [
+    "3 seeds are descriptive; seed-level exact two-sided minimum p≈0.25.",
+    "capture_success_rate is mean(red_win); partial capture is reported separately.",
+    "Retired as a main line; retained as negative control (claim H / research_safeplan E24)."
+  ]
+}

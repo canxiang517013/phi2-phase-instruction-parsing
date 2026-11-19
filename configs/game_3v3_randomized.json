@@ -1,0 +1,157 @@
+{
+  "seed": 20261120,
+  "dynamics": {
+    "model": "double_integrator",
+    "integration_method": "semi_implicit_euler",
+    "coordinate_frame": "ENU",
+    "dt": 0.1,
+    "max_speed": 15.0,
+    "max_vertical_speed": 8.0,
+    "accel_max": 3.0,
+    "actuator_tau": 0.2
+  },
+  "game": {
+    "game_type": "general_sum",
+    "n_red": 3,
+    "n_blue": 3,
+    "red_role": "pursuer",
+    "blue_role": "evader",
+    "red_policy": "mappo",
+    "blue_policy": "rule_based",
+    "opponent_update_mode": "fixed",
+    "self_play_enabled": false,
+    "episode_len": 600,
+    "arena_xy": 120.0,
+    "min_altitude": 5.0,
+    "max_altitude": 60.0,
+    "capture_radius": 15.0,
+    "capture_hold_steps": 1,
+    "capture_assignment": "any_to_any",
+    "safe_zone_center": [
+      85.0,
+      85.0
+    ],
+    "safe_zone_radius": 12.0,
+    "safe_zone_z_range": [
+      5.0,
+      55.0
+    ],
+    "termination_mode": "capture_or_escape_or_timeout",
+    "simultaneous_event_priority": "safety_first",
+    "collision_distance": 2.0,
+    "red_rule_speed_factor": 0.95,
+    "blue_rule_speed_factor": 0.2,
+    "initial_positions": {
+      "red": [
+        [
+          40.0,
+          40.0,
+          20.0
+        ],
+        [
+          48.0,
+          40.0,
+          20.0
+        ],
+        [
+          32.0,
+          40.0,
+          20.0
+        ]
+      ],
+      "blue": [
+        [
+          60.0,
+          60.0,
+          20.0
+        ],
+        [
+          68.0,
+          60.0,
+          20.0
+        ],
+        [
+          52.0,
+          60.0,
+          20.0
+        ]
+      ]
+    },
+    "initial_position_jitter": 5.0
+  },
+  "perception": {
+    "enabled": true,
+    "observation_mode": "local",
+    "sensing_radius": 100.0,
+    "horizontal_fov_deg": 360.0,
+    "vertical_fov_deg": 180.0,
+    "detection_probability": 0.95,
+    "max_observed_agents": 5,
+    "observation_noise_std": 0.5
+  },
+  "communication": {
+    "enabled": false,
+    "communication_radius": 200.0,
+    "communication_delay": 0.0,
+    "packet_loss_rate": 0.0,
+    "topology": "distance_based",
+    "information_update_rate": 10.0,
+    "observation_staleness_limit": 0.5
+  },
+  "game_reward": {
+    "w_capture": 10.0,
+    "w_escape": 10.0,
+    "w_distance_progress": 0.5,
+    "w_team_cooperation": 0.2,
+    "w_formation": 0.2,
+    "w_collision": 10.0,
+    "w_boundary": 5.0,
+    "w_energy": 0.01,
+    "reward_sharing_mode": "team",
+    "reward_clip": 100.0
+  },
+  "training": {
+    "episodes": 200,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "actor_lr": 0.0001,
+    "critic_lr": 0.0003,
+    "clip_param": 0.2,
+    "ppo_epochs": 4,
+    "minibatch_size": 256,
+    "entropy_coef": 0.002,
+    "max_grad_norm": 1.0,
+    "value_clip": 0.0,
+    "reward_normalization": true,
+    "log_std_init": -0.5,
+    "critic_hidden": 256,
+    "device": "cpu",
+    "training_mode": "centralized_training",
+    "parameter_sharing": "within_team",
+    "critic_mode": "centralized",
+    "rollout_length": 600,
+    "self_play_enabled": false,
+    "opponent_pool_size": 5,
+    "opponent_sampling_mode": "uniform"
+  },
+  "evaluation": {
+    "eval_interval": 50,
+    "eval_episodes": 50,
+    "capture_success_rate": true,
+    "escape_success_rate": true,
+    "mean_capture_time": true,
+    "mean_team_reward": true,
+    "min_inter_uav_distance": true,
+    "collision_rate": true,
+    "boundary_violation_rate": true,
+    "formation_error": true,
+    "communication_cost": true,
+    "energy_proxy": true
+  },
+  "visualization": {
+    "enabled": true,
+    "trajectory_episode": 0,
+    "show_safe_zone": true,
+    "show_boundary": true
+  }
+}

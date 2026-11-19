@@ -1,0 +1,53 @@
+{
+  "dataset": "repair_pilot_a_v0.4",
+  "source_v03": "datasets\\repair_pilot_a_v0.3.jsonl",
+  "seed": 20261120,
+  "fresh_total": 800,
+  "fresh_train": 640,
+  "fresh_heldout": 160,
+  "reused_v03_train": 946,
+  "v03_heldout_reused": false,
+  "train_rows": 1586,
+  "heldout_rows": 160,
+  "train_groups": 569,
+  "heldout_groups": 58,
+  "leakage": {
+    "exact_user_overlap": 0,
+    "exact_pair_overlap": 0,
+    "split_group_overlap": 0,
+    "session_overlap": 0
+  },
+  "heldout_task_type": {
+    "repair": 48,
+    "conflict_resolution": 36,
+    "stale_phase_update": 24,
+    "clarification": 24,
+    "assignment": 28
+  },
+  "heldout_source_kind": {
+    "model_error": 48,
+    "conflict": 36,
+    "stale_phase": 24,
+    "ambiguous": 24,
+    "assignment": 28
+  },
+  "heldout_expected_kind": {
+    "executable_command": 48,
+    "non_command_action": 112
+  },
+  "prompt_fields": {
+    "nofields": [
+      "task_type",
+      "scenario_family removed; task_id/session_id neutralized"
+    ],
+    "fields": [
+      "task_type + scenario_family included; task_id/session_id neutralized"
+    ]
+  },
+  "notes": [
+    "Fresh synthetic rows use a new seed and are pre-seeded against all v0.3 users.",
+    "v0.3 train is reused; v0.3 heldout is not reused in train or v0.4 heldout.",
+    "Heldout is exact-user/pair/group/session disjoint from train but template-overlapping.",
+    "task_type/scenario_family remain evaluation metadata, not model input in nofields."
+  ]
+}

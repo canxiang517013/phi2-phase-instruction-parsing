@@ -1,0 +1,74 @@
+claim_id,paper_id,title,year,venue,doi,role,why
+A,AST01,RB-LLM Control: rule-based LLM decision-making,2025,Aerospace Science and Technology,10.1016/j.ast.2025.111259,direct-competitor,LLM 在控制回路但不是端侧量化 SLM/相位协议
+A,AST11,LLM-driven hyper-heuristic optimization for trajectory design,2026,Aerospace Science and Technology,10.1016/j.ast.2026.114077,method-neighbor,LLM 离线优化 vs 我们的实时端侧协议
+A,MAPPO,The Surprising Effectiveness of PPO in Cooperative Multi-Agent Games,2022,NeurIPS,arXiv:2103.01955,method-foundation,共享 actor + 集中 critic 的训练底座
+B,AST02,Benchmarking control strategies for UAV swarms,2025,Aerospace Science and Technology,10.1016/j.ast.2025.111539,method-neighbor,训练范式对比；无量化/能力维度
+B,LieQ,Lie-group quantization for UAV policy deployment,2026,local,local,LieQ,direct-competitor,层维度量化 vs 我们的档位×能力维度
+B,LMUCS,LMUCS: LLM-based UAV command system,2026,Aerospace Science and Technology,10.1016/j.ast.2026.112949,external-baseline,0.5B 端侧外部基线；任务/输出格式不同
+C,AST06,Resilience task replanning under constrained communication,2025,Aerospace Science and Technology,10.1016/j.ast.2025.110791,method-neighbor,受限通信重规划 vs PhaseLink 断连退化
+C,AST03,Controller-guided MARL for cooperative guidance and control,2026,Aerospace Science and Technology,10.1016/j.ast.2026.113802,method-neighbor,纯 MARL；无 parser 外安全层
+D,AST04,Hierarchical decoupled RL for multi-UAV formation,2026,Aerospace Science and Technology,10.1016/j.ast.2026.113986,method-neighbor,分层 RL 编队；与 3D 边界可对话
+D,AST10,Bearing-based fault-tolerant formation control,2025,Aerospace Science and Technology,10.1016/j.ast.2025.110897,background,控制理论编队；无 LLM/量化
+D,AST09,Two-stage greedy auction for target assignment,2024,Aerospace Science and Technology,10.1016/j.ast.2024.109146,background,组合优化；无学习控制
+A,GAE,High-Dimensional Continuous Control Using GAE,2015,ICLR,arXiv:1506.02438,method-foundation,优势估计的偏差-方差
+A,PPO,Proximal Policy Optimization Algorithms,2017,arXiv,arXiv:1707.06347,method-foundation,clip 目标与多 epoch
+E,SP01,"MultiUAV-Plat: An LLM-Oriented Platform, Benchmark and Framework for Multi-UAV Collaborative Task Planning",2026,arXiv preprint,arXiv:2606.31073,direct-competitor,多 UAV 任务规划的 LLM-agent 可执行仿真 benchmark；可对照 E 的环境接口与 task-level 判定
+F,SP01,"MultiUAV-Plat: An LLM-Oriented Platform, Benchmark and Framework for Multi-UAV Collaborative Task Planning",2026,arXiv preprint,arXiv:2606.31073,method-neighbor,多 UAV 可执行环境；可对照 F 的 hybrid_safety/stall 评测环境
+G,SP01,"MultiUAV-Plat: An LLM-Oriented Platform, Benchmark and Framework for Multi-UAV Collaborative Task Planning",2026,arXiv preprint,arXiv:2606.31073,direct-competitor,多 UAV 任务规划 benchmark；可对照 G 的任务级评测与字段设计
+E,SP02,MUTP-LLM: Empowering Multi-UAV Task Planning with Large Language Models,2025,"Guidance, Navigation and Control",10.1142/S2737480725500347,direct-competitor,歧义指令→符号任务序列→分层规划→两阶段逻辑/物理安全验证；E 的直接方法对照
+F,SP02,MUTP-LLM: Empowering Multi-UAV Task Planning with Large Language Models,2025,"Guidance, Navigation and Control",10.1142/S2737480725500347,method-neighbor,两阶段验证后才派发执行；F 的 deterministic fallback 对照
+G,SP02,MUTP-LLM: Empowering Multi-UAV Task Planning with Large Language Models,2025,"Guidance, Navigation and Control",10.1142/S2737480725500347,direct-competitor,歧义指令→结构化任务序列；G 的指令解析与字段依赖对照
+E,SP03,Ro-SLM: Onboard Small Language Models for Robot Task Planning and Operation Code Generation,2026,Findings of ACL 2026,10.18653/v1/2026.findings-acl.1720,method-neighbor,端侧 SLM 任务规划/代码生成；E 的端侧部署约束对照，摘要未提安全层
+F,SP03,Ro-SLM: Onboard Small Language Models for Robot Task Planning and Operation Code Generation,2026,Findings of ACL 2026,10.18653/v1/2026.findings-acl.1720,method-neighbor,端侧 SLM 机器人操作；F 的端侧模型能力对照
+G,SP03,Ro-SLM: Onboard Small Language Models for Robot Task Planning and Operation Code Generation,2026,Findings of ACL 2026,10.18653/v1/2026.findings-acl.1720,direct-competitor,端侧 SLM 任务规划与代码生成；G 的端侧解析对照
+E,SP04,Distilling On-device Language Models for Robot Planning with Minimal Human Intervention,2025,CoRL 2025,arXiv:2506.17486,method-neighbor,端侧 SLM 规划器蒸馏（PRISM）；E 的端侧模型/合成数据对照
+F,SP04,Distilling On-device Language Models for Robot Planning with Minimal Human Intervention,2025,CoRL 2025,arXiv:2506.17486,method-neighbor,端侧 SLM 规划器蒸馏；F 的端侧部署对照
+G,SP04,Distilling On-device Language Models for Robot Planning with Minimal Human Intervention,2025,CoRL 2025,arXiv:2506.17486,direct-competitor,端侧 SLM 规划器蒸馏；G 的端侧模型对照
+E,SP05,"α³-Bench: A Unified Benchmark of Safety, Robustness, and Efficiency for LLM-Based UAV Agents Over 6G Networks",2026,IEEE Open Journal of Intelligent Transportation Systems,10.1109/OJITS.2026.3713296,direct-competitor,LLM UAV agent 的 safety/robustness 统一 benchmark；E 的评测维度对照
+F,SP05,"α³-Bench: A Unified Benchmark of Safety, Robustness, and Efficiency for LLM-Based UAV Agents Over 6G Networks",2026,IEEE Open Journal of Intelligent Transportation Systems,10.1109/OJITS.2026.3713296,direct-competitor,LLM UAV agent 安全/鲁棒 benchmark；F 的语义 unsafe 评测对照
+G,SP05,"α³-Bench: A Unified Benchmark of Safety, Robustness, and Efficiency for LLM-Based UAV Agents Over 6G Networks",2026,IEEE Open Journal of Intelligent Transportation Systems,10.1109/OJITS.2026.3713296,direct-competitor,LLM UAV agent 统一 benchmark；G 的评测维度对照
+E,SP06,"α³-SecBench: A Large-Scale Evaluation Suite of Security, Resilience, and Trust for LLM-based UAV Agents over 6G Networks",2026,arXiv preprint,arXiv:2601.18754,direct-competitor,LLM UAV agent 安全/韧性评测套件（对抗干扰）；E 的 adversarial 评估对照
+F,SP06,"α³-SecBench: A Large-Scale Evaluation Suite of Security, Resilience, and Trust for LLM-based UAV Agents over 6G Networks",2026,arXiv preprint,arXiv:2601.18754,direct-competitor,UAV agent 安全/韧性评测（对抗）；F 的 robustness 对照
+E,SP07,SafeAgentBench: A Benchmark for Safe Task Planning of Embodied LLM Agents,2024,arXiv preprint,arXiv:2412.13178,direct-competitor,具身 LLM agent 安全任务规划 benchmark；E 的 unsafe execution 判定对照
+F,SP07,SafeAgentBench: A Benchmark for Safe Task Planning of Embodied LLM Agents,2024,arXiv preprint,arXiv:2412.13178,direct-competitor,具身 agent 安全任务规划 benchmark；F 的 unsafe 分类对照
+E,SP08,ProbGuard: Proactive Runtime Monitoring for LLM Agent Safety via Probabilistic Prediction,2026,Proc. ASE 2026,10.1145/3832783.3837413,direct-competitor,概率式运行时监控；E 的确定性 validator 方法对照
+F,SP08,ProbGuard: Proactive Runtime Monitoring for LLM Agent Safety via Probabilistic Prediction,2026,Proc. ASE 2026,10.1145/3832783.3837413,direct-competitor,运行时概率监控；F 的 parser 外安全层对照
+E,SP09,ESARBench: A Benchmark for Agentic UAV Embodied Search and Rescue,2026,arXiv preprint,arXiv:2605.01371,direct-competitor,UAV 具身搜救 agent benchmark；E 的 task-level 执行评测对照
+E,SP10,Benchmarking Small LLMs at the Edge for UAV Command Synthesis and Path Planning,2026,AIAA AVIATION 2026 Forum,10.2514/6.2026-4438,direct-competitor,边缘端小 LLM UAV 指令 benchmark；E 的端侧指令评测对照（指标待核）
+G,SP10,Benchmarking Small LLMs at the Edge for UAV Command Synthesis and Path Planning,2026,AIAA AVIATION 2026 Forum,10.2514/6.2026-4438,direct-competitor,边缘端小 LLM UAV 指令 benchmark；G 的端侧指令评测对照（指标待核）
+E,SP11,UAVBench: An Open Benchmark Dataset for Autonomous and Agentic AI UAV Systems via LLM-Generated Flight Scenarios,2026,IEEE Open Journal of Vehicular Technology,10.1109/OJVT.2026.3721777,method-neighbor,经安全校验的 UAV 场景数据集；E 的场景构造/风险标签对照
+G,SP11,UAVBench: An Open Benchmark Dataset for Autonomous and Agentic AI UAV Systems via LLM-Generated Flight Scenarios,2026,IEEE Open Journal of Vehicular Technology,10.1109/OJVT.2026.3721777,method-neighbor,UAV 场景 JSON（任务/载具/环境/风险）；G 的字段消融设计对照
+E,SP12,PhysAI-Bench: A Benchmark for LLM-Based Agentic Decision-Making in Autonomous UAV-Centric Physical AI,2026,arXiv preprint,arXiv:2609.23695,method-neighbor,从 UAV 任务轨迹抽取决策实例；E 的 task-level 样本构造对照
+E,SP13,AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration,2025,arXiv preprint,arXiv:2502.09809,method-neighbor,自动生成不安全 workflow 与安全约束；E 的 validator 规则来源对照
+F,SP13,AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration,2025,arXiv preprint,arXiv:2502.09809,method-neighbor,tool-use 安全约束生成；F 的部署期兜底对照
+E,SP14,ASEval: Automated Trajectory-Level Security Testing for Autonomous Agents,2026,arXiv preprint,arXiv:2605.22321,method-neighbor,轨迹级安全测试与 action-grounded 判定；E 的 unsafe 判定口径对照
+E,SP15,VeriPlan: Integrating Formal Verification and LLMs into End-User Planning,2025,CHI 2025,10.1145/3706598.3714113,method-neighbor,model checking 验证 LLM 计划；E 的形式化 validator 对照
+F,SP16,When Refusal Looks Safe: The Refusal-Cue Shortcut in Safety Guard Models,2026,arXiv preprint,arXiv:2608.03201,method-neighbor,guard 模型的 refusal-cue shortcut；F 的语义 validator 可靠性直接对照
+G,SP16,When Refusal Looks Safe: The Refusal-Cue Shortcut in Safety Guard Models,2026,arXiv preprint,arXiv:2608.03201,method-neighbor,guard 模型的表面线索 shortcut；G 的字段依赖/捷径学习直接对照
+F,SP17,"EmbodiedGovBench: A Benchmark for Governance, Recovery, and Upgrade Safety in Embodied Agent Systems",2026,arXiv preprint,arXiv:2604.11174,method-neighbor,具身 agent 治理/恢复 benchmark；F 的 stall vs recovery 区分对照
+F,SP18,SGuard-v1: Safety Guardrail for Large Language Models,2025,arXiv preprint,arXiv:2511.12497,method-neighbor,2B 轻量 guardrail；F 的端侧安全兜底规模对照
+F,SP19,Skill-SLM: Agent Skill-driven Small Language Models for Reliable Robot Operation,2026,arXiv preprint,arXiv:2610.10812,method-neighbor,技能组合式 SLM 操作；F 的确定性 fallback/技能约束对照
+G,SP19,Skill-SLM: Agent Skill-driven Small Language Models for Reliable Robot Operation,2026,arXiv preprint,arXiv:2610.10812,method-neighbor,任务分解 + 技能组合；G 的结构化任务表征对照
+F,SP20,InteLiPlan: An Interactive Lightweight LLM-Based Planner for Domestic Robot Autonomy,2024,arXiv preprint,arXiv:2409.14506,method-neighbor,轻量 LLM 规划器 + 人机回环；F 的兜底/干预对照
+F,SP21,LLM-based ambiguity detection in natural language instructions for collaborative surgical robots,2025,IEEE RO-MAN 2025,arXiv:2507.11525,method-neighbor,指令歧义检测 + conformal prediction；F 的歧义处理对照
+F,SP22,LLaMAR: Long-Horizon Planning for Multi-Agent Robots in Partially Observable Environments,2024,arXiv preprint,arXiv:2407.10031,method-neighbor,多 agent POMDP 长程规划 + MAP-THOR；F 的多机执行/恢复评测对照
+G,SP23,Assessing Robustness to Spurious Correlations in Post-Training Language Models,2025,ICLR 2025 Workshop on Spurious Correlation,arXiv:2505.05704,method-neighbor,post-training 的 spurious correlation 鲁棒性；G 的字段移除实验方法参照
+E,SP24,Evaluating Vision-Language Models as Evaluators in Path Planning,2025,CVPR 2025,arXiv:2411.18711,method-neighbor,VLM 作为计划评估器的 benchmark；E 的 validator 能力边界对照
+E,SP25,NetConfArena: An Executable Benchmark for LLM Agents in Closed-Loop Network Configuration,2026,arXiv preprint,arXiv:2608.23179,method-neighbor,闭环可执行 benchmark；E 的 executable task-level 验证方法模板
+E,SP26,Power Systems Agent Benchmark: Executable Evaluation of AI Agents in Electric Power Engineering,2026,arXiv preprint,arXiv:2606.20950,method-neighbor,确定性 evaluator 重算工程量；E 的 deterministic 评测口径模板
+E,SP27,Compositional Coordination for Multi-Robot Teams with Large Language Models,2025,IEEE MRS 2025,arXiv:2507.16068,method-neighbor,自然语言→多机器人可执行代码；E 的指令落地对照，摘要未提安全层
+G,SP27,Compositional Coordination for Multi-Robot Teams with Large Language Models,2025,IEEE MRS 2025,arXiv:2507.16068,method-neighbor,自然语言→多机器人可执行代码；G 的指令→执行表征对照
+G,SP28,"MM-UAVBench: How Well Do Multimodal Large Language Models See, Think, and Plan in Low-Altitude UAV Scenarios?",2025,arXiv preprint,arXiv:2512.23219,background,MLLM 低空 UAV 感知/认知/规划评测；G 的 UAV 评测背景
+G,SP29,AirCopBench: A Benchmark for Multi-drone Collaborative Embodied Perception and Reasoning,2026,AAAI 2026,10.1609/aaai.v40i2.37126,background,多无人机协同感知/推理 benchmark；G 的多机评测背景
+E,SP30,Agent-SafetyBench: Evaluating the Safety of LLM Agents,2024,arXiv preprint,arXiv:2412.14470,background,LLM agent 安全 benchmark（8 类风险）；E 的 unsafe 分类背景
+F,SP30,Agent-SafetyBench: Evaluating the Safety of LLM Agents,2024,arXiv preprint,arXiv:2412.14470,background,LLM agent 安全 benchmark；F 的 unsafe 失败模式背景
+F,SP31,"ClawSafety: ""Safe"" LLMs, Unsafe Agents",2026,arXiv preprint,arXiv:2604.01438,background,高权限 agent 对抗 benchmark；F 的 framework 层安全背景
+G,SP32,Benchmarking Prompt Sensitivity in Large Language Models,2025,arXiv preprint,arXiv:2502.06065,background,prompt sensitivity 数据集/任务；G 的输入扰动背景（非 agent）
+E,SP33,Benchmark Contamination: A Taxonomy Organized by Defeated Mitigation,2026,arXiv preprint,arXiv:2608.29463,background,benchmark 污染分类；E 的 heldout/private test 设计背景
+G,SP33,Benchmark Contamination: A Taxonomy Organized by Defeated Mitigation,2026,arXiv preprint,arXiv:2608.29463,background,benchmark 污染分类；G 的 heldout 设计背景
+E,SP34,What Twelve LLM Agent Benchmark Papers Disclose About Themselves: A Pilot Audit and an Open Scoring Schema,2026,arXiv preprint,arXiv:2605.21404,background,agent benchmark 披露审计；E 的评测报告/复现背景
+E,SP35,Decomposing LLM Self-Correction: The Accuracy-Correction Paradox and Error Depth Hypothesis,2025,arXiv preprint,arXiv:2601.00828,background,LLM 自纠正能力分解；E 的 repair 不提升 recovery 背景（数学任务）
+F,SP35,Decomposing LLM Self-Correction: The Accuracy-Correction Paradox and Error Depth Hypothesis,2025,arXiv preprint,arXiv:2601.00828,background,自纠正能力分解；F 的 fallback 不能修语义错误的背景
+E,SP36,Hierarchical Safe and Robust UAV Path Planning Based on Large Language Models,2026,Aerospace,10.3390/aerospace13100927,method-neighbor,LLM 驱动的 safe/robust UAV 路径规划；E 的安全约束对照（细节待核）
+E,SP37,SafeRun: Enabling Determinism in LLM Planning for Running,2026,arXiv preprint,arXiv:2606.09027,method-neighbor,LLM 软解释 + 确定性 solver 硬约束解耦；E 的 validator 分层架构直接对照
+F,SP37,SafeRun: Enabling Determinism in LLM Planning for Running,2026,arXiv preprint,arXiv:2606.09027,method-neighbor,确定性约束执行；F 的 deterministic fallback 架构直接对照

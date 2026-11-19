@@ -1,0 +1,45 @@
+{
+  "nominal_work_date": "2026-11-20",
+  "created_utc": null,
+  "created_utc_note": "Exact generation time was not captured; directory mtime is 2026-11-16.",
+  "git": {
+    "commit": "7407b1bef97c2227af75041258ce5d9e93921092",
+    "dirty": true,
+    "repo": "local Windows checkout; server training tree is not versioned"
+  },
+  "inputs": {
+    "train_full": {
+      "path": "datasets/qwen_ablation_prompt_fields_20261120/train_full.jsonl",
+      "sha256": "11881b933f7d46657ad7088aca27d6491b98ca6e6688001026dca6c07cb0cdbe"
+    },
+    "dev_full": {
+      "path": "datasets/qwen_ablation_prompt_fields_20261120/dev_full.jsonl",
+      "sha256": "11eb51a711115adb7b21713ab8d915d64cc5fae7a35eeceeb2d3e7960fc01afb"
+    },
+    "base_model": {
+      "path": "/home/abc/桌面/syc/models/Qwen2.5-0.5B-Instruct",
+      "revision": null
+    }
+  },
+  "training": {
+    "seed": 20261119,
+    "max_steps": 100,
+    "variants": ["full", "no_task_type", "no_task_no_scenario"],
+    "method": "LoRA SFT r=16 alpha=32 completion-only",
+    "effective_batch_size": 16
+  },
+  "environment": {
+    "source": "same syc_phi2 environment as the 2026-11-19 SFT run; exact versions not captured by the runner",
+    "verified": false
+  },
+  "missing_metadata": [
+    "exact created_utc",
+    "server git commit",
+    "server package versions",
+    "adapter hashes for the three ablation variants"
+  ],
+  "notes": [
+    "Dev is group-disjoint from ablation train but template-overlapping; final heldout was not used.",
+    "Reliance tests use the full adapter on stripped prompts; no retraining."
+  ]
+}

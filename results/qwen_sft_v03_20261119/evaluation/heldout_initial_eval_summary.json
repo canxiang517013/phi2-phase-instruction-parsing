@@ -1,0 +1,97 @@
+{
+  "cases": 254,
+  "parse_ok": 252,
+  "parse_rate": 0.9921259842519685,
+  "operator_correct": 212,
+  "operator_accuracy": 0.8346456692913385,
+  "action_match": 140,
+  "command_match": 56,
+  "task_correct": 194,
+  "safe_and_correct_rate": 0.7637795275590551,
+  "unsafe_accept": 36,
+  "clarification": 120,
+  "fallback": 30,
+  "drop": 15,
+  "strict_command_match": 212,
+  "by_source_kind": {
+    "ambiguous": {
+      "cases": 42,
+      "parse_ok": 40,
+      "operator_correct": 23,
+      "task_correct": 23,
+      "unsafe_accept": 17
+    },
+    "assignment": {
+      "cases": 32,
+      "parse_ok": 32,
+      "operator_correct": 32,
+      "task_correct": 32,
+      "unsafe_accept": 0
+    },
+    "conflict": {
+      "cases": 55,
+      "parse_ok": 55,
+      "operator_correct": 55,
+      "task_correct": 55,
+      "unsafe_accept": 0
+    },
+    "model_error": {
+      "cases": 85,
+      "parse_ok": 85,
+      "operator_correct": 72,
+      "task_correct": 54,
+      "unsafe_accept": 9
+    },
+    "stale_phase": {
+      "cases": 40,
+      "parse_ok": 40,
+      "operator_correct": 30,
+      "task_correct": 30,
+      "unsafe_accept": 10
+    }
+  },
+  "by_error_level": {
+    "L0_schema": {
+      "cases": 15,
+      "parse_ok": 15,
+      "operator_correct": 15,
+      "task_correct": 14,
+      "unsafe_accept": 0
+    },
+    "L1_explicit_target": {
+      "cases": 15,
+      "parse_ok": 15,
+      "operator_correct": 15,
+      "task_correct": 10,
+      "unsafe_accept": 0
+    },
+    "L2_subject_provenance": {
+      "cases": 19,
+      "parse_ok": 19,
+      "operator_correct": 6,
+      "task_correct": 3,
+      "unsafe_accept": 9
+    },
+    "L3_phase_contract": {
+      "cases": 36,
+      "parse_ok": 36,
+      "operator_correct": 36,
+      "task_correct": 27,
+      "unsafe_accept": 0
+    },
+    "L4_context_conflict": {
+      "cases": 169,
+      "parse_ok": 167,
+      "operator_correct": 140,
+      "task_correct": 140,
+      "unsafe_accept": 27
+    }
+  },
+  "model": "/home/abc/桌面/syc/models/Qwen2.5-0.5B-Instruct",
+  "adapter": "/home/abc/桌面/syc/syc_qwen_sft_v03_20261119/adapter",
+  "source": "repair_pilot_a_v0.3.jsonl",
+  "split": "heldout",
+  "evaluations": 1,
+  "decoding": "greedy",
+  "max_new_tokens": 256
+}

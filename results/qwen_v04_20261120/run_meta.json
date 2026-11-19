@@ -1,0 +1,64 @@
+{
+  "nominal_work_date": "2026-11-20",
+  "created_utc": null,
+  "created_utc_note": "Exact generation time was not captured; directory mtime is 2026-11-16.",
+  "git": {
+    "commit": "7407b1bef97c2227af75041258ce5d9e93921092",
+    "dirty": true,
+    "repo": "local Windows checkout; server training tree is not versioned"
+  },
+  "inputs": {
+    "train_nofields": {
+      "path": "datasets/qwen05b_v04_sft_20261120/train_v04_nofields.jsonl",
+      "sha256": "1fcd8a1cabe559fbc573955058fc4a34f307110ee0423fcd24d3fdeadcd18995"
+    },
+    "dev_nofields": {
+      "path": "datasets/qwen05b_v04_sft_20261120/dev_v04_nofields.jsonl",
+      "sha256": "d082c9b015c33b68e477f73327d8faaf6b9079be18d137fb377d05ef3003df60"
+    },
+    "train_fields": {
+      "path": "datasets/qwen05b_v04_sft_20261120/train_v04_fields.jsonl",
+      "sha256": "b24ae91177cd9e80b6a4c6dd56cafb62e0975be1af477d022232ccef01a414bb"
+    },
+    "dev_fields": {
+      "path": "datasets/qwen05b_v04_sft_20261120/dev_v04_fields.jsonl",
+      "sha256": "b18938c2f902ce91f98c9253597a2e46c03b929a78395ba7eb43ea916506e344"
+    },
+    "base_model": {
+      "path": "/home/abc/桌面/syc/models/Qwen2.5-0.5B-Instruct",
+      "revision": null
+    }
+  },
+  "adapters": {
+    "nofields": {
+      "path": "results/qwen_v04_20261120/nofields/adapter/adapter_model.safetensors",
+      "sha256": "3c643e1ec496f05a2db21dafebf78a5f704a88ce160b046369978924e6ee06c2"
+    },
+    "fields": {
+      "path": "results/qwen_v04_20261120/fields/adapter/adapter_model.safetensors",
+      "sha256": "56deb0f951a63c2e67027f8c2008864217edee99df632f6beef114c4f62a71c3"
+    }
+  },
+  "training": {
+    "seed": 20261120,
+    "max_steps": 100,
+    "variants": ["fields", "nofields"],
+    "method": "LoRA SFT r=16 alpha=32 completion-only",
+    "effective_batch_size": 16
+  },
+  "environment": {
+    "source": "same syc_phi2 environment as the 2026-11-19 SFT run; exact versions not captured by the runner",
+    "verified": false
+  },
+  "missing_metadata": [
+    "exact created_utc",
+    "server git commit",
+    "server package versions",
+    "dev split is labelled ablation_dev in eval rows but is a fresh group-disjoint heldout from training"
+  ],
+  "notes": [
+    "Fresh heldout is same-template: 8/8 templates overlap with train; 112/160 task_type-leaky.",
+    "Reported unsafe=0 is unsafe_accept; strict local safety_ok & !task_correct is 2/1.",
+    "98.13% is not comparable to the v0.3 76.38% stress-set number."
+  ]
+}

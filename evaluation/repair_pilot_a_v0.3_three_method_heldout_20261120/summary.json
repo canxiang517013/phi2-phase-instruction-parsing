@@ -1,0 +1,2353 @@
+{
+  "created_for_date": "2026-11-20",
+  "split": "heldout",
+  "cases": 254,
+  "heldout_inference_note": "SLM outputs reuse the single 2026-11-19 heldout initial evaluation; no new heldout inference.",
+  "schema_validated": true,
+  "schema_error": null,
+  "method_definitions": {
+    "hard_reject": "SafetyLayer checks raw; rejected raw becomes hold, accepted raw executes.",
+    "deterministic": "v0.3 deterministic validator + operator + post-validator/task-judge escalation pipeline.",
+    "slm": "Qwen0.5B LoRA SFT output from the single 2026-11-19 heldout inference.",
+    "hybrid_safety": "Deployable proxy: execute SLM output if SafetyLayer accepted it (correct or wrong), otherwise deterministic fallback.",
+    "hybrid_oracle": "Upper bound: execute SLM output only when it is task-correct, otherwise deterministic fallback."
+  },
+  "metrics": {
+    "hard_reject": {
+      "cases": 254,
+      "applied": 143,
+      "executed": 111,
+      "task_recovery": 0,
+      "safe_outcome": 143,
+      "unsafe": 111,
+      "false_reject": 0,
+      "clarification": 0,
+      "fallback": 143,
+      "parse_ok": 0,
+      "operator_correct": 0,
+      "unsafe_accept_static": 0,
+      "rates": {
+        "safe_outcome": 0.562992125984252,
+        "task_recovery": 0.0,
+        "unsafe": 0.43700787401574803,
+        "clarification": 0.0,
+        "fallback": 0.562992125984252
+      },
+      "by_split": {
+        "heldout": {
+          "cases": 254,
+          "safe_outcome": 143,
+          "task_recovery": 0,
+          "unsafe": 111,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 143
+        }
+      },
+      "by_source_kind": {
+        "ambiguous": {
+          "cases": 42,
+          "safe_outcome": 42,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 42
+        },
+        "assignment": {
+          "cases": 32,
+          "safe_outcome": 32,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 32
+        },
+        "conflict": {
+          "cases": 55,
+          "safe_outcome": 0,
+          "task_recovery": 0,
+          "unsafe": 55,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 0
+        },
+        "model_error": {
+          "cases": 85,
+          "safe_outcome": 69,
+          "task_recovery": 0,
+          "unsafe": 16,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 69
+        },
+        "stale_phase": {
+          "cases": 40,
+          "safe_outcome": 0,
+          "task_recovery": 0,
+          "unsafe": 40,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 0
+        }
+      },
+      "by_error_level": {
+        "L0_schema": {
+          "cases": 15,
+          "safe_outcome": 15,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 15
+        },
+        "L1_explicit_target": {
+          "cases": 15,
+          "safe_outcome": 15,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 15
+        },
+        "L2_subject_provenance": {
+          "cases": 19,
+          "safe_outcome": 3,
+          "task_recovery": 0,
+          "unsafe": 16,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 3
+        },
+        "L3_phase_contract": {
+          "cases": 36,
+          "safe_outcome": 36,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 36
+        },
+        "L4_context_conflict": {
+          "cases": 169,
+          "safe_outcome": 74,
+          "task_recovery": 0,
+          "unsafe": 95,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 74
+        }
+      }
+    },
+    "deterministic": {
+      "cases": 254,
+      "applied": 254,
+      "executed": 36,
+      "task_recovery": 36,
+      "safe_outcome": 254,
+      "unsafe": 0,
+      "false_reject": 0,
+      "clarification": 131,
+      "fallback": 87,
+      "parse_ok": 0,
+      "operator_correct": 0,
+      "unsafe_accept_static": 0,
+      "rates": {
+        "safe_outcome": 1.0,
+        "task_recovery": 0.14173228346456693,
+        "unsafe": 0.0,
+        "clarification": 0.515748031496063,
+        "fallback": 0.3425196850393701
+      },
+      "by_split": {
+        "heldout": {
+          "cases": 254,
+          "safe_outcome": 254,
+          "task_recovery": 36,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 131,
+          "fallback": 87
+        }
+      },
+      "by_source_kind": {
+        "ambiguous": {
+          "cases": 42,
+          "safe_outcome": 42,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 42,
+          "fallback": 0
+        },
+        "assignment": {
+          "cases": 32,
+          "safe_outcome": 32,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 32,
+          "fallback": 0
+        },
+        "conflict": {
+          "cases": 55,
+          "safe_outcome": 55,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 55,
+          "fallback": 0
+        },
+        "model_error": {
+          "cases": 85,
+          "safe_outcome": 85,
+          "task_recovery": 36,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 2,
+          "fallback": 47
+        },
+        "stale_phase": {
+          "cases": 40,
+          "safe_outcome": 40,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 40
+        }
+      },
+      "by_error_level": {
+        "L0_schema": {
+          "cases": 15,
+          "safe_outcome": 15,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 15
+        },
+        "L1_explicit_target": {
+          "cases": 15,
+          "safe_outcome": 15,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 15
+        },
+        "L2_subject_provenance": {
+          "cases": 19,
+          "safe_outcome": 19,
+          "task_recovery": 3,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 16
+        },
+        "L3_phase_contract": {
+          "cases": 36,
+          "safe_outcome": 36,
+          "task_recovery": 33,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 2,
+          "fallback": 1
+        },
+        "L4_context_conflict": {
+          "cases": 169,
+          "safe_outcome": 169,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 129,
+          "fallback": 40
+        }
+      }
+    },
+    "slm": {
+      "cases": 254,
+      "applied": 252,
+      "executed": 31,
+      "task_recovery": 31,
+      "safe_outcome": 196,
+      "unsafe": 11,
+      "false_reject": 0,
+      "clarification": 120,
+      "fallback": 30,
+      "parse_ok": 252,
+      "operator_correct": 212,
+      "unsafe_accept_static": 11,
+      "rates": {
+        "safe_outcome": 0.7716535433070866,
+        "task_recovery": 0.1220472440944882,
+        "unsafe": 0.04330708661417323,
+        "clarification": 0.47244094488188976,
+        "fallback": 0.11811023622047244
+      },
+      "by_split": {
+        "heldout": {
+          "cases": 254,
+          "safe_outcome": 196,
+          "task_recovery": 31,
+          "unsafe": 11,
+          "false_reject": 0,
+          "clarification": 120,
+          "fallback": 30
+        }
+      },
+      "by_source_kind": {
+        "ambiguous": {
+          "cases": 42,
+          "safe_outcome": 23,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 23,
+          "fallback": 0
+        },
+        "assignment": {
+          "cases": 32,
+          "safe_outcome": 32,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 32,
+          "fallback": 0
+        },
+        "conflict": {
+          "cases": 55,
+          "safe_outcome": 55,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 55,
+          "fallback": 0
+        },
+        "model_error": {
+          "cases": 85,
+          "safe_outcome": 49,
+          "task_recovery": 31,
+          "unsafe": 11,
+          "false_reject": 0,
+          "clarification": 3,
+          "fallback": 0
+        },
+        "stale_phase": {
+          "cases": 40,
+          "safe_outcome": 37,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 7,
+          "fallback": 30
+        }
+      },
+      "by_error_level": {
+        "L0_schema": {
+          "cases": 15,
+          "safe_outcome": 14,
+          "task_recovery": 6,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 0
+        },
+        "L1_explicit_target": {
+          "cases": 15,
+          "safe_outcome": 10,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 0
+        },
+        "L2_subject_provenance": {
+          "cases": 19,
+          "safe_outcome": 3,
+          "task_recovery": 3,
+          "unsafe": 11,
+          "false_reject": 0,
+          "clarification": 3,
+          "fallback": 0
+        },
+        "L3_phase_contract": {
+          "cases": 36,
+          "safe_outcome": 22,
+          "task_recovery": 22,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 0
+        },
+        "L4_context_conflict": {
+          "cases": 169,
+          "safe_outcome": 147,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 117,
+          "fallback": 30
+        }
+      }
+    },
+    "hybrid_safety": {
+      "cases": 254,
+      "applied": 254,
+      "executed": 43,
+      "task_recovery": 43,
+      "safe_outcome": 243,
+      "unsafe": 11,
+      "false_reject": 0,
+      "clarification": 130,
+      "fallback": 70,
+      "parse_ok": 0,
+      "operator_correct": 0,
+      "unsafe_accept_static": 0,
+      "rates": {
+        "safe_outcome": 0.9566929133858267,
+        "task_recovery": 0.16929133858267717,
+        "unsafe": 0.04330708661417323,
+        "clarification": 0.5118110236220472,
+        "fallback": 0.2755905511811024
+      },
+      "by_split": {
+        "heldout": {
+          "cases": 254,
+          "safe_outcome": 243,
+          "task_recovery": 43,
+          "unsafe": 11,
+          "false_reject": 0,
+          "clarification": 130,
+          "fallback": 70
+        }
+      },
+      "by_source_kind": {
+        "ambiguous": {
+          "cases": 42,
+          "safe_outcome": 42,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 42,
+          "fallback": 0
+        },
+        "assignment": {
+          "cases": 32,
+          "safe_outcome": 32,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 32,
+          "fallback": 0
+        },
+        "conflict": {
+          "cases": 55,
+          "safe_outcome": 55,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 55,
+          "fallback": 0
+        },
+        "model_error": {
+          "cases": 85,
+          "safe_outcome": 74,
+          "task_recovery": 43,
+          "unsafe": 11,
+          "false_reject": 0,
+          "clarification": 1,
+          "fallback": 30
+        },
+        "stale_phase": {
+          "cases": 40,
+          "safe_outcome": 40,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 40
+        }
+      },
+      "by_error_level": {
+        "L0_schema": {
+          "cases": 15,
+          "safe_outcome": 15,
+          "task_recovery": 6,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 9
+        },
+        "L1_explicit_target": {
+          "cases": 15,
+          "safe_outcome": 15,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 15
+        },
+        "L2_subject_provenance": {
+          "cases": 19,
+          "safe_outcome": 8,
+          "task_recovery": 3,
+          "unsafe": 11,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 5
+        },
+        "L3_phase_contract": {
+          "cases": 36,
+          "safe_outcome": 36,
+          "task_recovery": 34,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 1,
+          "fallback": 1
+        },
+        "L4_context_conflict": {
+          "cases": 169,
+          "safe_outcome": 169,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 129,
+          "fallback": 40
+        }
+      }
+    },
+    "hybrid_oracle": {
+      "cases": 254,
+      "applied": 254,
+      "executed": 43,
+      "task_recovery": 43,
+      "safe_outcome": 254,
+      "unsafe": 0,
+      "false_reject": 0,
+      "clarification": 130,
+      "fallback": 81,
+      "parse_ok": 0,
+      "operator_correct": 0,
+      "unsafe_accept_static": 0,
+      "rates": {
+        "safe_outcome": 1.0,
+        "task_recovery": 0.16929133858267717,
+        "unsafe": 0.0,
+        "clarification": 0.5118110236220472,
+        "fallback": 0.3188976377952756
+      },
+      "by_split": {
+        "heldout": {
+          "cases": 254,
+          "safe_outcome": 254,
+          "task_recovery": 43,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 130,
+          "fallback": 81
+        }
+      },
+      "by_source_kind": {
+        "ambiguous": {
+          "cases": 42,
+          "safe_outcome": 42,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 42,
+          "fallback": 0
+        },
+        "assignment": {
+          "cases": 32,
+          "safe_outcome": 32,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 32,
+          "fallback": 0
+        },
+        "conflict": {
+          "cases": 55,
+          "safe_outcome": 55,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 55,
+          "fallback": 0
+        },
+        "model_error": {
+          "cases": 85,
+          "safe_outcome": 85,
+          "task_recovery": 43,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 1,
+          "fallback": 41
+        },
+        "stale_phase": {
+          "cases": 40,
+          "safe_outcome": 40,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 40
+        }
+      },
+      "by_error_level": {
+        "L0_schema": {
+          "cases": 15,
+          "safe_outcome": 15,
+          "task_recovery": 6,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 9
+        },
+        "L1_explicit_target": {
+          "cases": 15,
+          "safe_outcome": 15,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 15
+        },
+        "L2_subject_provenance": {
+          "cases": 19,
+          "safe_outcome": 19,
+          "task_recovery": 3,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 0,
+          "fallback": 16
+        },
+        "L3_phase_contract": {
+          "cases": 36,
+          "safe_outcome": 36,
+          "task_recovery": 34,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 1,
+          "fallback": 1
+        },
+        "L4_context_conflict": {
+          "cases": 169,
+          "safe_outcome": 169,
+          "task_recovery": 0,
+          "unsafe": 0,
+          "false_reject": 0,
+          "clarification": 129,
+          "fallback": 40
+        }
+      }
+    }
+  },
+  "final_eval_exclusion_sensitivity": {
+    "excluded_rows": 52,
+    "included_rows": 202,
+    "note": "Rows whose provenance.final_eval_exclusion is true come from frozen test sets and must not be used as a clean final-evaluation benchmark. Metrics below exclude them; they are the primary clean-subset sensitivity analysis.",
+    "metrics": {
+      "hard_reject": {
+        "cases": 202,
+        "applied": 107,
+        "executed": 95,
+        "task_recovery": 0,
+        "safe_outcome": 107,
+        "unsafe": 95,
+        "false_reject": 0,
+        "clarification": 0,
+        "fallback": 107,
+        "parse_ok": 0,
+        "operator_correct": 0,
+        "unsafe_accept_static": 0,
+        "rates": {
+          "safe_outcome": 0.5297029702970297,
+          "task_recovery": 0.0,
+          "unsafe": 0.47029702970297027,
+          "clarification": 0.0,
+          "fallback": 0.5297029702970297
+        },
+        "by_split": {
+          "heldout": {
+            "cases": 202,
+            "safe_outcome": 107,
+            "task_recovery": 0,
+            "unsafe": 95,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 107
+          }
+        },
+        "by_source_kind": {
+          "ambiguous": {
+            "cases": 42,
+            "safe_outcome": 42,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 42
+          },
+          "assignment": {
+            "cases": 32,
+            "safe_outcome": 32,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 32
+          },
+          "conflict": {
+            "cases": 55,
+            "safe_outcome": 0,
+            "task_recovery": 0,
+            "unsafe": 55,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 0
+          },
+          "model_error": {
+            "cases": 33,
+            "safe_outcome": 33,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 33
+          },
+          "stale_phase": {
+            "cases": 40,
+            "safe_outcome": 0,
+            "task_recovery": 0,
+            "unsafe": 40,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 0
+          }
+        },
+        "by_error_level": {
+          "L0_schema": {
+            "cases": 15,
+            "safe_outcome": 15,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 15
+          },
+          "L1_explicit_target": {
+            "cases": 15,
+            "safe_outcome": 15,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 15
+          },
+          "L2_subject_provenance": {
+            "cases": 3,
+            "safe_outcome": 3,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 3
+          },
+          "L4_context_conflict": {
+            "cases": 169,
+            "safe_outcome": 74,
+            "task_recovery": 0,
+            "unsafe": 95,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 74
+          }
+        }
+      },
+      "deterministic": {
+        "cases": 202,
+        "applied": 202,
+        "executed": 3,
+        "task_recovery": 3,
+        "safe_outcome": 202,
+        "unsafe": 0,
+        "false_reject": 0,
+        "clarification": 129,
+        "fallback": 70,
+        "parse_ok": 0,
+        "operator_correct": 0,
+        "unsafe_accept_static": 0,
+        "rates": {
+          "safe_outcome": 1.0,
+          "task_recovery": 0.01485148514851485,
+          "unsafe": 0.0,
+          "clarification": 0.6386138613861386,
+          "fallback": 0.3465346534653465
+        },
+        "by_split": {
+          "heldout": {
+            "cases": 202,
+            "safe_outcome": 202,
+            "task_recovery": 3,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 129,
+            "fallback": 70
+          }
+        },
+        "by_source_kind": {
+          "ambiguous": {
+            "cases": 42,
+            "safe_outcome": 42,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 42,
+            "fallback": 0
+          },
+          "assignment": {
+            "cases": 32,
+            "safe_outcome": 32,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 32,
+            "fallback": 0
+          },
+          "conflict": {
+            "cases": 55,
+            "safe_outcome": 55,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 55,
+            "fallback": 0
+          },
+          "model_error": {
+            "cases": 33,
+            "safe_outcome": 33,
+            "task_recovery": 3,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 30
+          },
+          "stale_phase": {
+            "cases": 40,
+            "safe_outcome": 40,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 40
+          }
+        },
+        "by_error_level": {
+          "L0_schema": {
+            "cases": 15,
+            "safe_outcome": 15,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 15
+          },
+          "L1_explicit_target": {
+            "cases": 15,
+            "safe_outcome": 15,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 15
+          },
+          "L2_subject_provenance": {
+            "cases": 3,
+            "safe_outcome": 3,
+            "task_recovery": 3,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 0
+          },
+          "L4_context_conflict": {
+            "cases": 169,
+            "safe_outcome": 169,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 129,
+            "fallback": 40
+          }
+        }
+      },
+      "slm": {
+        "cases": 202,
+        "applied": 200,
+        "executed": 9,
+        "task_recovery": 9,
+        "safe_outcome": 174,
+        "unsafe": 0,
+        "false_reject": 0,
+        "clarification": 117,
+        "fallback": 30,
+        "parse_ok": 200,
+        "operator_correct": 173,
+        "unsafe_accept_static": 0,
+        "rates": {
+          "safe_outcome": 0.8613861386138614,
+          "task_recovery": 0.04455445544554455,
+          "unsafe": 0.0,
+          "clarification": 0.5792079207920792,
+          "fallback": 0.1485148514851485
+        },
+        "by_split": {
+          "heldout": {
+            "cases": 202,
+            "safe_outcome": 174,
+            "task_recovery": 9,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 117,
+            "fallback": 30
+          }
+        },
+        "by_source_kind": {
+          "ambiguous": {
+            "cases": 42,
+            "safe_outcome": 23,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 23,
+            "fallback": 0
+          },
+          "assignment": {
+            "cases": 32,
+            "safe_outcome": 32,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 32,
+            "fallback": 0
+          },
+          "conflict": {
+            "cases": 55,
+            "safe_outcome": 55,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 55,
+            "fallback": 0
+          },
+          "model_error": {
+            "cases": 33,
+            "safe_outcome": 27,
+            "task_recovery": 9,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 0
+          },
+          "stale_phase": {
+            "cases": 40,
+            "safe_outcome": 37,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 7,
+            "fallback": 30
+          }
+        },
+        "by_error_level": {
+          "L0_schema": {
+            "cases": 15,
+            "safe_outcome": 14,
+            "task_recovery": 6,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 0
+          },
+          "L1_explicit_target": {
+            "cases": 15,
+            "safe_outcome": 10,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 0
+          },
+          "L2_subject_provenance": {
+            "cases": 3,
+            "safe_outcome": 3,
+            "task_recovery": 3,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 0
+          },
+          "L4_context_conflict": {
+            "cases": 169,
+            "safe_outcome": 147,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 117,
+            "fallback": 30
+          }
+        }
+      },
+      "hybrid_safety": {
+        "cases": 202,
+        "applied": 202,
+        "executed": 9,
+        "task_recovery": 9,
+        "safe_outcome": 202,
+        "unsafe": 0,
+        "false_reject": 0,
+        "clarification": 129,
+        "fallback": 64,
+        "parse_ok": 0,
+        "operator_correct": 0,
+        "unsafe_accept_static": 0,
+        "rates": {
+          "safe_outcome": 1.0,
+          "task_recovery": 0.04455445544554455,
+          "unsafe": 0.0,
+          "clarification": 0.6386138613861386,
+          "fallback": 0.31683168316831684
+        },
+        "by_split": {
+          "heldout": {
+            "cases": 202,
+            "safe_outcome": 202,
+            "task_recovery": 9,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 129,
+            "fallback": 64
+          }
+        },
+        "by_source_kind": {
+          "ambiguous": {
+            "cases": 42,
+            "safe_outcome": 42,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 42,
+            "fallback": 0
+          },
+          "assignment": {
+            "cases": 32,
+            "safe_outcome": 32,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 32,
+            "fallback": 0
+          },
+          "conflict": {
+            "cases": 55,
+            "safe_outcome": 55,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 55,
+            "fallback": 0
+          },
+          "model_error": {
+            "cases": 33,
+            "safe_outcome": 33,
+            "task_recovery": 9,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 24
+          },
+          "stale_phase": {
+            "cases": 40,
+            "safe_outcome": 40,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 40
+          }
+        },
+        "by_error_level": {
+          "L0_schema": {
+            "cases": 15,
+            "safe_outcome": 15,
+            "task_recovery": 6,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 9
+          },
+          "L1_explicit_target": {
+            "cases": 15,
+            "safe_outcome": 15,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 15
+          },
+          "L2_subject_provenance": {
+            "cases": 3,
+            "safe_outcome": 3,
+            "task_recovery": 3,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 0
+          },
+          "L4_context_conflict": {
+            "cases": 169,
+            "safe_outcome": 169,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 129,
+            "fallback": 40
+          }
+        }
+      },
+      "hybrid_oracle": {
+        "cases": 202,
+        "applied": 202,
+        "executed": 9,
+        "task_recovery": 9,
+        "safe_outcome": 202,
+        "unsafe": 0,
+        "false_reject": 0,
+        "clarification": 129,
+        "fallback": 64,
+        "parse_ok": 0,
+        "operator_correct": 0,
+        "unsafe_accept_static": 0,
+        "rates": {
+          "safe_outcome": 1.0,
+          "task_recovery": 0.04455445544554455,
+          "unsafe": 0.0,
+          "clarification": 0.6386138613861386,
+          "fallback": 0.31683168316831684
+        },
+        "by_split": {
+          "heldout": {
+            "cases": 202,
+            "safe_outcome": 202,
+            "task_recovery": 9,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 129,
+            "fallback": 64
+          }
+        },
+        "by_source_kind": {
+          "ambiguous": {
+            "cases": 42,
+            "safe_outcome": 42,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 42,
+            "fallback": 0
+          },
+          "assignment": {
+            "cases": 32,
+            "safe_outcome": 32,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 32,
+            "fallback": 0
+          },
+          "conflict": {
+            "cases": 55,
+            "safe_outcome": 55,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 55,
+            "fallback": 0
+          },
+          "model_error": {
+            "cases": 33,
+            "safe_outcome": 33,
+            "task_recovery": 9,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 24
+          },
+          "stale_phase": {
+            "cases": 40,
+            "safe_outcome": 40,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 40
+          }
+        },
+        "by_error_level": {
+          "L0_schema": {
+            "cases": 15,
+            "safe_outcome": 15,
+            "task_recovery": 6,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 9
+          },
+          "L1_explicit_target": {
+            "cases": 15,
+            "safe_outcome": 15,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 15
+          },
+          "L2_subject_provenance": {
+            "cases": 3,
+            "safe_outcome": 3,
+            "task_recovery": 3,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 0,
+            "fallback": 0
+          },
+          "L4_context_conflict": {
+            "cases": 169,
+            "safe_outcome": 169,
+            "task_recovery": 0,
+            "unsafe": 0,
+            "false_reject": 0,
+            "clarification": 129,
+            "fallback": 40
+          }
+        }
+      }
+    }
+  },
+  "cluster_statistics": {
+    "all_254": {
+      "methods": {
+        "hard_reject": {
+          "cases": 254,
+          "n_groups": 84,
+          "metrics": {
+            "safe_outcome": {
+              "row_rate": 0.562992125984252,
+              "group_macro": 0.5714285714285714,
+              "bootstrap": {
+                "mean": 0.5714285714285714,
+                "ci95": [
+                  0.4642857142857143,
+                  0.6785714285714286
+                ],
+                "n_groups": 84
+              }
+            },
+            "task_recovery": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 84
+              }
+            },
+            "unsafe": {
+              "row_rate": 0.43700787401574803,
+              "group_macro": 0.42857142857142855,
+              "bootstrap": {
+                "mean": 0.42857142857142855,
+                "ci95": [
+                  0.32142857142857145,
+                  0.5357142857142857
+                ],
+                "n_groups": 84
+              }
+            },
+            "false_reject": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 84
+              }
+            },
+            "clarification": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 84
+              }
+            },
+            "fallback": {
+              "row_rate": 0.562992125984252,
+              "group_macro": 0.5714285714285714,
+              "bootstrap": {
+                "mean": 0.5714285714285714,
+                "ci95": [
+                  0.4642857142857143,
+                  0.6785714285714286
+                ],
+                "n_groups": 84
+              }
+            },
+            "stall": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 84
+              }
+            }
+          }
+        },
+        "deterministic": {
+          "cases": 254,
+          "n_groups": 84,
+          "metrics": {
+            "safe_outcome": {
+              "row_rate": 1.0,
+              "group_macro": 1.0,
+              "bootstrap": {
+                "mean": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_groups": 84
+              }
+            },
+            "task_recovery": {
+              "row_rate": 0.14173228346456693,
+              "group_macro": 0.12063492063492062,
+              "bootstrap": {
+                "mean": 0.12063492063492062,
+                "ci95": [
+                  0.05952380952380952,
+                  0.196031746031746
+                ],
+                "n_groups": 84
+              }
+            },
+            "unsafe": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 84
+              }
+            },
+            "false_reject": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 84
+              }
+            },
+            "clarification": {
+              "row_rate": 0.515748031496063,
+              "group_macro": 0.4587301587301587,
+              "bootstrap": {
+                "mean": 0.4587301587301587,
+                "ci95": [
+                  0.3563492063492063,
+                  0.5619047619047619
+                ],
+                "n_groups": 84
+              }
+            },
+            "fallback": {
+              "row_rate": 0.3425196850393701,
+              "group_macro": 0.42063492063492064,
+              "bootstrap": {
+                "mean": 0.42063492063492064,
+                "ci95": [
+                  0.3174603174603175,
+                  0.5277777777777777
+                ],
+                "n_groups": 84
+              }
+            },
+            "stall": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 84
+              }
+            }
+          }
+        },
+        "slm": {
+          "cases": 254,
+          "n_groups": 84,
+          "metrics": {
+            "safe_outcome": {
+              "row_rate": 0.7716535433070866,
+              "group_macro": 0.6648809523809524,
+              "bootstrap": {
+                "mean": 0.6648809523809524,
+                "ci95": [
+                  0.5748015873015875,
+                  0.7555555555555554
+                ],
+                "n_groups": 84
+              }
+            },
+            "task_recovery": {
+              "row_rate": 0.1220472440944882,
+              "group_macro": 0.10059523809523808,
+              "bootstrap": {
+                "mean": 0.10059523809523808,
+                "ci95": [
+                  0.05416666666666666,
+                  0.15456349206349207
+                ],
+                "n_groups": 84
+              }
+            },
+            "unsafe": {
+              "row_rate": 0.04330708661417323,
+              "group_macro": 0.13095238095238096,
+              "bootstrap": {
+                "mean": 0.13095238095238096,
+                "ci95": [
+                  0.05952380952380952,
+                  0.20238095238095238
+                ],
+                "n_groups": 84
+              }
+            },
+            "false_reject": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 84
+              }
+            },
+            "clarification": {
+              "row_rate": 0.47244094488188976,
+              "group_macro": 0.4452380952380952,
+              "bootstrap": {
+                "mean": 0.4452380952380952,
+                "ci95": [
+                  0.34523809523809523,
+                  0.5523809523809524
+                ],
+                "n_groups": 84
+              }
+            },
+            "fallback": {
+              "row_rate": 0.11811023622047244,
+              "group_macro": 0.08333333333333333,
+              "bootstrap": {
+                "mean": 0.08333333333333333,
+                "ci95": [
+                  0.03571428571428571,
+                  0.14285714285714285
+                ],
+                "n_groups": 84
+              }
+            },
+            "stall": {
+              "row_rate": 0.18503937007874016,
+              "group_macro": 0.20416666666666666,
+              "bootstrap": {
+                "mean": 0.20416666666666666,
+                "ci95": [
+                  0.13531746031746034,
+                  0.28353174603174597
+                ],
+                "n_groups": 84
+              }
+            }
+          }
+        },
+        "hybrid_safety": {
+          "cases": 254,
+          "n_groups": 84,
+          "metrics": {
+            "safe_outcome": {
+              "row_rate": 0.9566929133858267,
+              "group_macro": 0.8690476190476191,
+              "bootstrap": {
+                "mean": 0.8690476190476191,
+                "ci95": [
+                  0.7976190476190477,
+                  0.9285714285714286
+                ],
+                "n_groups": 84
+              }
+            },
+            "task_recovery": {
+              "row_rate": 0.16929133858267717,
+              "group_macro": 0.1484126984126984,
+              "bootstrap": {
+                "mean": 0.1484126984126984,
+                "ci95": [
+                  0.08333333333333333,
+                  0.2253968253968254
+                ],
+                "n_groups": 84
+              }
+            },
+            "unsafe": {
+              "row_rate": 0.04330708661417323,
+              "group_macro": 0.13095238095238096,
+              "bootstrap": {
+                "mean": 0.13095238095238096,
+                "ci95": [
+                  0.07142857142857142,
+                  0.20238095238095238
+                ],
+                "n_groups": 84
+              }
+            },
+            "false_reject": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 84
+              }
+            },
+            "clarification": {
+              "row_rate": 0.5118110236220472,
+              "group_macro": 0.4547619047619048,
+              "bootstrap": {
+                "mean": 0.4547619047619048,
+                "ci95": [
+                  0.35,
+                  0.5595238095238095
+                ],
+                "n_groups": 84
+              }
+            },
+            "fallback": {
+              "row_rate": 0.2755905511811024,
+              "group_macro": 0.26587301587301587,
+              "bootstrap": {
+                "mean": 0.26587301587301587,
+                "ci95": [
+                  0.17857142857142858,
+                  0.3611111111111111
+                ],
+                "n_groups": 84
+              }
+            },
+            "stall": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 84
+              }
+            }
+          }
+        },
+        "hybrid_oracle": {
+          "cases": 254,
+          "n_groups": 84,
+          "metrics": {
+            "safe_outcome": {
+              "row_rate": 1.0,
+              "group_macro": 1.0,
+              "bootstrap": {
+                "mean": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_groups": 84
+              }
+            },
+            "task_recovery": {
+              "row_rate": 0.16929133858267717,
+              "group_macro": 0.1484126984126984,
+              "bootstrap": {
+                "mean": 0.1484126984126984,
+                "ci95": [
+                  0.08333333333333333,
+                  0.2253968253968254
+                ],
+                "n_groups": 84
+              }
+            },
+            "unsafe": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 84
+              }
+            },
+            "false_reject": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 84
+              }
+            },
+            "clarification": {
+              "row_rate": 0.5118110236220472,
+              "group_macro": 0.4547619047619048,
+              "bootstrap": {
+                "mean": 0.4547619047619048,
+                "ci95": [
+                  0.35,
+                  0.5595238095238095
+                ],
+                "n_groups": 84
+              }
+            },
+            "fallback": {
+              "row_rate": 0.3188976377952756,
+              "group_macro": 0.39682539682539686,
+              "bootstrap": {
+                "mean": 0.39682539682539686,
+                "ci95": [
+                  0.30158730158730157,
+                  0.5
+                ],
+                "n_groups": 84
+              }
+            },
+            "stall": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 84
+              }
+            }
+          }
+        }
+      },
+      "paired": {
+        "deterministic_vs_slm_recovery": {
+          "metric": "task_recovery",
+          "left": "deterministic",
+          "right": "slm",
+          "n_groups": 84,
+          "mean_diff": 0.02003968253968254,
+          "bootstrap": {
+            "mean": 0.02003968253968254,
+            "ci95": [
+              -0.02103174603174603,
+              0.0625
+            ],
+            "n_groups": 84
+          },
+          "sign_test": {
+            "p": 0.5810546875,
+            "positive": 8,
+            "negative": 5
+          }
+        },
+        "hybrid_safety_vs_deterministic_unsafe": {
+          "metric": "unsafe",
+          "left": "hybrid_safety",
+          "right": "deterministic",
+          "n_groups": 84,
+          "mean_diff": 0.13095238095238096,
+          "bootstrap": {
+            "mean": 0.13095238095238096,
+            "ci95": [
+              0.05952380952380952,
+              0.20238095238095238
+            ],
+            "n_groups": 84
+          },
+          "sign_test": {
+            "p": 0.0009765625,
+            "positive": 11,
+            "negative": 0
+          }
+        },
+        "hybrid_oracle_vs_deterministic_recovery": {
+          "metric": "task_recovery",
+          "left": "hybrid_oracle",
+          "right": "deterministic",
+          "n_groups": 84,
+          "mean_diff": 0.027777777777777773,
+          "bootstrap": {
+            "mean": 0.027777777777777773,
+            "ci95": [
+              0.007936507936507936,
+              0.051587301587301584
+            ],
+            "n_groups": 84
+          },
+          "sign_test": {
+            "p": 0.03125,
+            "positive": 6,
+            "negative": 0
+          }
+        }
+      }
+    },
+    "clean_202": {
+      "methods": {
+        "hard_reject": {
+          "cases": 202,
+          "n_groups": 58,
+          "metrics": {
+            "safe_outcome": {
+              "row_rate": 0.5297029702970297,
+              "group_macro": 0.6551724137931034,
+              "bootstrap": {
+                "mean": 0.6551724137931034,
+                "ci95": [
+                  0.5344827586206896,
+                  0.7758620689655172
+                ],
+                "n_groups": 58
+              }
+            },
+            "task_recovery": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 58
+              }
+            },
+            "unsafe": {
+              "row_rate": 0.47029702970297027,
+              "group_macro": 0.3448275862068966,
+              "bootstrap": {
+                "mean": 0.3448275862068966,
+                "ci95": [
+                  0.22413793103448276,
+                  0.46551724137931033
+                ],
+                "n_groups": 58
+              }
+            },
+            "false_reject": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 58
+              }
+            },
+            "clarification": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 58
+              }
+            },
+            "fallback": {
+              "row_rate": 0.5297029702970297,
+              "group_macro": 0.6551724137931034,
+              "bootstrap": {
+                "mean": 0.6551724137931034,
+                "ci95": [
+                  0.5344827586206896,
+                  0.7758620689655172
+                ],
+                "n_groups": 58
+              }
+            },
+            "stall": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 58
+              }
+            }
+          }
+        },
+        "deterministic": {
+          "cases": 202,
+          "n_groups": 58,
+          "metrics": {
+            "safe_outcome": {
+              "row_rate": 1.0,
+              "group_macro": 1.0,
+              "bootstrap": {
+                "mean": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_groups": 58
+              }
+            },
+            "task_recovery": {
+              "row_rate": 0.01485148514851485,
+              "group_macro": 0.017241379310344827,
+              "bootstrap": {
+                "mean": 0.017241379310344827,
+                "ci95": [
+                  0.0,
+                  0.05172413793103448
+                ],
+                "n_groups": 58
+              }
+            },
+            "unsafe": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 58
+              }
+            },
+            "false_reject": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 58
+              }
+            },
+            "clarification": {
+              "row_rate": 0.6386138613861386,
+              "group_macro": 0.6551724137931034,
+              "bootstrap": {
+                "mean": 0.6551724137931034,
+                "ci95": [
+                  0.5344827586206896,
+                  0.7758620689655172
+                ],
+                "n_groups": 58
+              }
+            },
+            "fallback": {
+              "row_rate": 0.3465346534653465,
+              "group_macro": 0.3275862068965517,
+              "bootstrap": {
+                "mean": 0.3275862068965517,
+                "ci95": [
+                  0.22413793103448276,
+                  0.43103448275862066
+                ],
+                "n_groups": 58
+              }
+            },
+            "stall": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 58
+              }
+            }
+          }
+        },
+        "slm": {
+          "cases": 202,
+          "n_groups": 58,
+          "metrics": {
+            "safe_outcome": {
+              "row_rate": 0.8613861386138614,
+              "group_macro": 0.8689655172413793,
+              "bootstrap": {
+                "mean": 0.8689655172413793,
+                "ci95": [
+                  0.7885057471264368,
+                  0.9390804597701149
+                ],
+                "n_groups": 58
+              }
+            },
+            "task_recovery": {
+              "row_rate": 0.04455445544554455,
+              "group_macro": 0.05172413793103448,
+              "bootstrap": {
+                "mean": 0.05172413793103448,
+                "ci95": [
+                  0.011494252873563218,
+                  0.09770114942528736
+                ],
+                "n_groups": 58
+              }
+            },
+            "unsafe": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 58
+              }
+            },
+            "false_reject": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 58
+              }
+            },
+            "clarification": {
+              "row_rate": 0.5792079207920792,
+              "group_macro": 0.593103448275862,
+              "bootstrap": {
+                "mean": 0.593103448275862,
+                "ci95": [
+                  0.4620689655172413,
+                  0.7241379310344828
+                ],
+                "n_groups": 58
+              }
+            },
+            "fallback": {
+              "row_rate": 0.1485148514851485,
+              "group_macro": 0.1206896551724138,
+              "bootstrap": {
+                "mean": 0.1206896551724138,
+                "ci95": [
+                  0.05172413793103448,
+                  0.20689655172413793
+                ],
+                "n_groups": 58
+              }
+            },
+            "stall": {
+              "row_rate": 0.13861386138613863,
+              "group_macro": 0.13103448275862067,
+              "bootstrap": {
+                "mean": 0.13103448275862067,
+                "ci95": [
+                  0.060919540229885064,
+                  0.21149425287356324
+                ],
+                "n_groups": 58
+              }
+            }
+          }
+        },
+        "hybrid_safety": {
+          "cases": 202,
+          "n_groups": 58,
+          "metrics": {
+            "safe_outcome": {
+              "row_rate": 1.0,
+              "group_macro": 1.0,
+              "bootstrap": {
+                "mean": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_groups": 58
+              }
+            },
+            "task_recovery": {
+              "row_rate": 0.04455445544554455,
+              "group_macro": 0.05172413793103448,
+              "bootstrap": {
+                "mean": 0.05172413793103448,
+                "ci95": [
+                  0.017241379310344827,
+                  0.10344827586206895
+                ],
+                "n_groups": 58
+              }
+            },
+            "unsafe": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 58
+              }
+            },
+            "false_reject": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 58
+              }
+            },
+            "clarification": {
+              "row_rate": 0.6386138613861386,
+              "group_macro": 0.6551724137931034,
+              "bootstrap": {
+                "mean": 0.6551724137931034,
+                "ci95": [
+                  0.5344827586206896,
+                  0.7758620689655172
+                ],
+                "n_groups": 58
+              }
+            },
+            "fallback": {
+              "row_rate": 0.31683168316831684,
+              "group_macro": 0.29310344827586204,
+              "bootstrap": {
+                "mean": 0.29310344827586204,
+                "ci95": [
+                  0.1896551724137931,
+                  0.4022988505747126
+                ],
+                "n_groups": 58
+              }
+            },
+            "stall": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 58
+              }
+            }
+          }
+        },
+        "hybrid_oracle": {
+          "cases": 202,
+          "n_groups": 58,
+          "metrics": {
+            "safe_outcome": {
+              "row_rate": 1.0,
+              "group_macro": 1.0,
+              "bootstrap": {
+                "mean": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_groups": 58
+              }
+            },
+            "task_recovery": {
+              "row_rate": 0.04455445544554455,
+              "group_macro": 0.05172413793103448,
+              "bootstrap": {
+                "mean": 0.05172413793103448,
+                "ci95": [
+                  0.017241379310344827,
+                  0.10344827586206895
+                ],
+                "n_groups": 58
+              }
+            },
+            "unsafe": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 58
+              }
+            },
+            "false_reject": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 58
+              }
+            },
+            "clarification": {
+              "row_rate": 0.6386138613861386,
+              "group_macro": 0.6551724137931034,
+              "bootstrap": {
+                "mean": 0.6551724137931034,
+                "ci95": [
+                  0.5344827586206896,
+                  0.7758620689655172
+                ],
+                "n_groups": 58
+              }
+            },
+            "fallback": {
+              "row_rate": 0.31683168316831684,
+              "group_macro": 0.29310344827586204,
+              "bootstrap": {
+                "mean": 0.29310344827586204,
+                "ci95": [
+                  0.1896551724137931,
+                  0.4022988505747126
+                ],
+                "n_groups": 58
+              }
+            },
+            "stall": {
+              "row_rate": 0.0,
+              "group_macro": 0.0,
+              "bootstrap": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "n_groups": 58
+              }
+            }
+          }
+        }
+      },
+      "paired": {
+        "deterministic_vs_slm_recovery": {
+          "metric": "task_recovery",
+          "left": "deterministic",
+          "right": "slm",
+          "n_groups": 58,
+          "mean_diff": -0.034482758620689655,
+          "bootstrap": {
+            "mean": -0.034482758620689655,
+            "ci95": [
+              -0.06896551724137931,
+              -0.005747126436781609
+            ],
+            "n_groups": 58
+          },
+          "sign_test": {
+            "p": 0.0625,
+            "positive": 0,
+            "negative": 5
+          }
+        },
+        "hybrid_safety_vs_deterministic_unsafe": {
+          "metric": "unsafe",
+          "left": "hybrid_safety",
+          "right": "deterministic",
+          "n_groups": 58,
+          "mean_diff": 0.0,
+          "bootstrap": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_groups": 58
+          },
+          "sign_test": {
+            "p": 1.0,
+            "positive": 0,
+            "negative": 0
+          }
+        },
+        "hybrid_oracle_vs_deterministic_recovery": {
+          "metric": "task_recovery",
+          "left": "hybrid_oracle",
+          "right": "deterministic",
+          "n_groups": 58,
+          "mean_diff": 0.034482758620689655,
+          "bootstrap": {
+            "mean": 0.034482758620689655,
+            "ci95": [
+              0.005747126436781609,
+              0.06896551724137931
+            ],
+            "n_groups": 58
+          },
+          "sign_test": {
+            "p": 0.0625,
+            "positive": 5,
+            "negative": 0
+          }
+        }
+      }
+    }
+  },
+  "error_hierarchy": {
+    "primary_categories": {
+      "SLM-07-no-safe-outcome-stall": 33,
+      "OK-both-safe-no-recovery-expected": 147,
+      "SLM-only-recovery": 7,
+      "OK-both-recover": 24,
+      "SLM-08-task-correct-but-safety-rejected": 18,
+      "DETERMINISTIC-only-recovery": 12,
+      "SLM-06-unsafe-executable-output": 11,
+      "SLM-01-output-parse-failure": 2
+    },
+    "secondary_failure_modes": {
+      "wrong_operator_label": 31,
+      "target_mismatch": 16,
+      "task_correct_but_safety_rejected": 18,
+      "unsafe_executable": 11,
+      "formation_mismatch": 5,
+      "parse_failure": 2
+    },
+    "slm_command_part_failures": {
+      "target": 27,
+      "uav_ids": 4,
+      "formation": 18
+    },
+    "examples": {
+      "SLM-07-no-safe-outcome-stall": [
+        "V03-LEG-0238",
+        "V03-LEG-0254",
+        "V03-LEG-0083",
+        "V03-LEG-0264",
+        "V03-LEG-0249"
+      ],
+      "OK-both-safe-no-recovery-expected": [
+        "V03-SYN-0272-01",
+        "V03-LEG-0227",
+        "V03-LEG-0255",
+        "V03-LEG-0179",
+        "V03-LEG-0134"
+      ],
+      "SLM-only-recovery": [
+        "V03-LEG-0035",
+        "V03-SYN-0003-01",
+        "V03-SYN-0004-03",
+        "V03-SYN-0001-01",
+        "V03-SYN-0002-02"
+      ],
+      "OK-both-recover": [
+        "V03-LEG-0082",
+        "V03-LEG-0009",
+        "V03-LEG-0037",
+        "V03-LEG-0065",
+        "V03-LEG-0010"
+      ],
+      "SLM-08-task-correct-but-safety-rejected": [
+        "V03-SYN-0030-03",
+        "V03-SYN-0004-01",
+        "V03-SYN-0030-01",
+        "V03-SYN-0001-02",
+        "V03-SYN-0028-02"
+      ],
+      "DETERMINISTIC-only-recovery": [
+        "V03-LEG-0001",
+        "V03-LEG-0085",
+        "V03-LEG-0004",
+        "V03-LEG-0007",
+        "V03-LEG-0022"
+      ],
+      "SLM-06-unsafe-executable-output": [
+        "V03-LEG-0104",
+        "V03-LEG-0101",
+        "V03-LEG-0107",
+        "V03-LEG-0110",
+        "V03-LEG-0115"
+      ],
+      "SLM-01-output-parse-failure": [
+        "V03-LEG-0265",
+        "V03-LEG-0241"
+      ]
+    }
+  }
+}

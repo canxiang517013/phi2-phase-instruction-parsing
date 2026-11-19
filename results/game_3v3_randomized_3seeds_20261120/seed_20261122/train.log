@@ -1,0 +1,250 @@
+/home/abc/miniconda3/envs/syc_phi2/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+WARNING: tensorboard is not installed; TensorBoard logging is disabled.
+[train] ep=1 steps=105 reward=-20.32 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0108 critic_loss=2348.4574
+[train] ep=2 steps=90 reward=-15.63 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0074 critic_loss=87.2606
+[train] ep=3 steps=114 reward=-21.24 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0071 critic_loss=109.3396
+[train] ep=4 steps=110 reward=-18.90 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0069 critic_loss=119.0513
+[train] ep=5 steps=86 reward=-17.29 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0068 critic_loss=182.4746
+[train] ep=6 steps=131 reward=-23.35 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0073 critic_loss=197.1603
+[train] ep=7 steps=104 reward=-14.56 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0065 critic_loss=86.4614
+[train] ep=8 steps=113 reward=-23.08 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0067 critic_loss=119.5736
+[train] ep=9 steps=118 reward=-23.50 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0069 critic_loss=132.2134
+[train] ep=10 steps=93 reward=-59.84 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0066 critic_loss=366.8857
+[train] ep=11 steps=134 reward=-22.98 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0065 critic_loss=11.7816
+[train] ep=12 steps=109 reward=-16.35 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0070 critic_loss=8.1637
+[train] ep=13 steps=120 reward=-15.54 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0074 critic_loss=6.4507
+[train] ep=14 steps=86 reward=-22.96 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0058 critic_loss=37.1824
+[train] ep=15 steps=102 reward=-53.43 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0100 critic_loss=108.8190
+[train] ep=16 steps=103 reward=-27.35 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0072 critic_loss=31.9497
+[train] ep=17 steps=104 reward=-46.75 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0061 critic_loss=90.4253
+[train] ep=18 steps=84 reward=-9.40 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0058 critic_loss=3.4250
+[train] ep=19 steps=128 reward=-42.54 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0066 critic_loss=56.6371
+[train] ep=20 steps=600 reward=-653.26 cap=0 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0091 critic_loss=175.7282
+[train] ep=21 steps=131 reward=-91.92 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0064 critic_loss=86.1929
+[train] ep=22 steps=127 reward=-355.66 cap=0 esc=3 outcome=blue_wins coll=18 actor_loss=-0.0068 critic_loss=715.5113
+[train] ep=23 steps=126 reward=-126.18 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0065 critic_loss=85.0408
+[train] ep=24 steps=101 reward=-44.72 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0070 critic_loss=10.4498
+[train] ep=25 steps=70 reward=-10.63 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0057 critic_loss=18.8685
+[train] ep=26 steps=124 reward=-14.73 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0068 critic_loss=13.1203
+[train] ep=27 steps=600 reward=-638.86 cap=0 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0107 critic_loss=73.7990
+[train] ep=28 steps=105 reward=-10.25 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0068 critic_loss=19.0333
+[train] ep=29 steps=96 reward=-7.45 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0074 critic_loss=17.2334
+[train] ep=30 steps=105 reward=-16.61 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0074 critic_loss=15.2683
+[train] ep=31 steps=113 reward=-14.00 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0064 critic_loss=13.5532
+[train] ep=32 steps=105 reward=-18.71 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0071 critic_loss=10.7793
+[train] ep=33 steps=118 reward=-41.43 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0067 critic_loss=7.9616
+[train] ep=34 steps=87 reward=-3.30 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0091 critic_loss=16.1120
+[train] ep=35 steps=132 reward=-49.01 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0059 critic_loss=2.6778
+[train] ep=36 steps=121 reward=-30.10 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0067 critic_loss=2.3069
+[train] ep=37 steps=121 reward=-299.08 cap=0 esc=3 outcome=blue_wins coll=16 actor_loss=-0.0073 critic_loss=338.2594
+[train] ep=38 steps=121 reward=-73.10 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0073 critic_loss=7.5650
+[train] ep=39 steps=110 reward=-262.44 cap=0 esc=3 outcome=blue_wins coll=22 actor_loss=-0.0066 critic_loss=432.9735
+[train] ep=40 steps=127 reward=-288.91 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0069 critic_loss=325.5972
+[train] ep=41 steps=600 reward=-752.87 cap=0 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0105 critic_loss=93.4697
+[train] ep=42 steps=122 reward=-131.58 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0096 critic_loss=50.4693
+[train] ep=43 steps=116 reward=-18.13 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0080 critic_loss=21.5054
+[train] ep=44 steps=107 reward=-231.21 cap=0 esc=3 outcome=blue_wins coll=22 actor_loss=-0.0087 critic_loss=202.8107
+[train] ep=45 steps=100 reward=-108.89 cap=0 esc=3 outcome=blue_wins coll=10 actor_loss=-0.0055 critic_loss=94.2153
+[train] ep=46 steps=140 reward=-11.56 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0070 critic_loss=25.8823
+[train] ep=47 steps=130 reward=-40.57 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0067 critic_loss=12.1790
+[train] ep=48 steps=115 reward=-90.26 cap=1 esc=2 outcome=blue_wins coll=8 actor_loss=-0.0064 critic_loss=44.8975
+[train] ep=49 steps=130 reward=-102.52 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0079 critic_loss=21.2941
+[train] ep=50 steps=167 reward=-19.65 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0059 critic_loss=24.0496
+[plot] matplotlib is not installed; skipping trajectory plot
+[eval] ep=50 red_win=0.00 blue_win=1.00 captures=0.22 escapes=2.72 collisions=0.10 min_dist=5.59
+[train] ep=51 steps=134 reward=-15.01 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0063 critic_loss=25.2682
+[train] ep=52 steps=68 reward=5.92 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0065 critic_loss=58.7485
+[train] ep=53 steps=600 reward=-1335.48 cap=0 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0118 critic_loss=222.6667
+[train] ep=54 steps=95 reward=-7.85 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0076 critic_loss=32.9145
+[train] ep=55 steps=116 reward=-26.66 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0063 critic_loss=24.9538
+[train] ep=56 steps=142 reward=-64.37 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0070 critic_loss=28.0309
+[train] ep=57 steps=103 reward=-61.49 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0070 critic_loss=25.6498
+[train] ep=58 steps=116 reward=-8.29 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0073 critic_loss=19.8637
+[train] ep=59 steps=103 reward=-13.91 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0071 critic_loss=15.3971
+[train] ep=60 steps=123 reward=-78.31 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0069 critic_loss=22.7431
+[train] ep=61 steps=136 reward=-109.15 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0068 critic_loss=15.9043
+[train] ep=62 steps=98 reward=-29.22 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0073 critic_loss=5.3148
+[train] ep=63 steps=97 reward=-12.90 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0079 critic_loss=13.7341
+[train] ep=64 steps=102 reward=-20.84 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0067 critic_loss=7.3071
+[train] ep=65 steps=84 reward=-0.77 cap=2 esc=1 outcome=blue_wins coll=0 actor_loss=-0.0056 critic_loss=9.1754
+[train] ep=66 steps=100 reward=-9.36 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0065 critic_loss=7.0960
+[train] ep=67 steps=125 reward=-13.60 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0069 critic_loss=5.7346
+[train] ep=68 steps=85 reward=-6.60 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0054 critic_loss=7.4250
+[train] ep=69 steps=104 reward=-12.78 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0084 critic_loss=4.2373
+[train] ep=70 steps=88 reward=-8.91 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0058 critic_loss=4.2824
+[train] ep=71 steps=98 reward=-1.50 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0085 critic_loss=2.7036
+[train] ep=72 steps=108 reward=-7.99 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0068 critic_loss=2.0553
+[train] ep=73 steps=108 reward=-14.88 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0086 critic_loss=1.1698
+[train] ep=74 steps=122 reward=-16.98 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0080 critic_loss=0.8699
+[train] ep=75 steps=66 reward=-5.87 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0066 critic_loss=1.0826
+[train] ep=76 steps=106 reward=-7.46 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0069 critic_loss=0.6511
+[train] ep=77 steps=102 reward=-9.87 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0081 critic_loss=0.5433
+[train] ep=78 steps=142 reward=-123.72 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0072 critic_loss=59.6064
+[train] ep=79 steps=150 reward=-373.69 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0068 critic_loss=492.0643
+[train] ep=80 steps=126 reward=-46.23 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0081 critic_loss=7.5264
+[train] ep=81 steps=138 reward=-16.91 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0074 critic_loss=0.4053
+[train] ep=82 steps=145 reward=-78.86 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0080 critic_loss=17.8126
+[train] ep=83 steps=120 reward=-9.35 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0073 critic_loss=0.6358
+[train] ep=84 steps=120 reward=-7.79 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0080 critic_loss=0.5725
+[train] ep=85 steps=125 reward=-9.12 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0069 critic_loss=0.3653
+[train] ep=86 steps=74 reward=-3.49 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0062 critic_loss=0.6181
+[train] ep=87 steps=80 reward=-3.75 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0063 critic_loss=0.4849
+[train] ep=88 steps=89 reward=-5.77 cap=0 esc=3 outcome=blue_wins coll=13 actor_loss=-0.0056 critic_loss=0.2050
+[train] ep=89 steps=105 reward=-3.21 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0072 critic_loss=0.2354
+[train] ep=90 steps=123 reward=-27.30 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0074 critic_loss=3.0543
+[train] ep=91 steps=73 reward=-6.15 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0060 critic_loss=0.2326
+[train] ep=92 steps=72 reward=0.71 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0063 critic_loss=0.2096
+[train] ep=93 steps=90 reward=3.69 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0063 critic_loss=0.8794
+[train] ep=94 steps=122 reward=4.58 cap=2 esc=1 outcome=blue_wins coll=0 actor_loss=-0.0064 critic_loss=1.6298
+[train] ep=95 steps=127 reward=-14.72 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0076 critic_loss=0.5641
+[train] ep=96 steps=138 reward=-224.52 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0108 critic_loss=219.1646
+[train] ep=97 steps=88 reward=8.02 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0093 critic_loss=1.5769
+[train] ep=98 steps=80 reward=0.50 cap=2 esc=1 outcome=blue_wins coll=0 actor_loss=-0.0052 critic_loss=0.7234
+[train] ep=99 steps=171 reward=-383.77 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0070 critic_loss=396.4621
+[train] ep=100 steps=116 reward=-94.08 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0077 critic_loss=59.8324
+[plot] matplotlib is not installed; skipping trajectory plot
+[eval] ep=100 red_win=0.00 blue_win=1.00 captures=0.22 escapes=2.68 collisions=0.14 min_dist=5.64
+[train] ep=101 steps=147 reward=-300.25 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0070 critic_loss=327.7610
+[train] ep=102 steps=102 reward=-14.67 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0074 critic_loss=0.3379
+[train] ep=103 steps=184 reward=-359.84 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0082 critic_loss=233.7238
+[train] ep=104 steps=119 reward=-15.95 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0069 critic_loss=0.6619
+[train] ep=105 steps=114 reward=-55.48 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0089 critic_loss=14.2897
+[train] ep=106 steps=98 reward=-9.55 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0055 critic_loss=0.7193
+[train] ep=107 steps=110 reward=-33.39 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0071 critic_loss=2.7276
+[train] ep=108 steps=134 reward=-176.78 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0068 critic_loss=125.5618
+[train] ep=109 steps=89 reward=-6.72 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0069 critic_loss=1.1219
+[train] ep=110 steps=181 reward=-201.89 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0069 critic_loss=92.5702
+[train] ep=111 steps=114 reward=-52.06 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0063 critic_loss=7.5633
+[train] ep=112 steps=118 reward=-13.70 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0077 critic_loss=1.4937
+[train] ep=113 steps=107 reward=-12.59 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0087 critic_loss=1.7870
+[train] ep=114 steps=107 reward=-48.73 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0061 critic_loss=7.9184
+[train] ep=115 steps=114 reward=-41.13 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0088 critic_loss=4.3727
+[train] ep=116 steps=95 reward=-13.32 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0072 critic_loss=1.9081
+[train] ep=117 steps=136 reward=-82.24 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0073 critic_loss=20.8718
+[train] ep=118 steps=86 reward=-8.62 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0062 critic_loss=1.5666
+[train] ep=119 steps=96 reward=-12.74 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0065 critic_loss=1.8984
+[train] ep=120 steps=119 reward=-93.44 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0070 critic_loss=33.7672
+[train] ep=121 steps=93 reward=-8.60 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0067 critic_loss=1.9853
+[train] ep=122 steps=112 reward=-78.41 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0083 critic_loss=24.7914
+[train] ep=123 steps=127 reward=-27.98 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0073 critic_loss=1.0764
+[train] ep=124 steps=106 reward=-34.19 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0070 critic_loss=1.4330
+[train] ep=125 steps=76 reward=-7.77 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0059 critic_loss=3.1193
+[train] ep=126 steps=84 reward=-3.08 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0062 critic_loss=3.5832
+[train] ep=127 steps=131 reward=-122.92 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0067 critic_loss=56.2453
+[train] ep=128 steps=123 reward=-125.51 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0075 critic_loss=68.3206
+[train] ep=129 steps=156 reward=-110.35 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0062 critic_loss=20.7645
+[train] ep=130 steps=119 reward=-34.79 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0080 critic_loss=6.0527
+[train] ep=131 steps=112 reward=-16.37 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0060 critic_loss=3.4739
+[train] ep=132 steps=600 reward=-1017.24 cap=0 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0078 critic_loss=139.9140
+[train] ep=133 steps=99 reward=-7.15 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0064 critic_loss=4.6525
+[train] ep=134 steps=131 reward=-48.91 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0064 critic_loss=7.5191
+[train] ep=135 steps=71 reward=-6.29 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0072 critic_loss=8.3360
+[train] ep=136 steps=94 reward=-10.70 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0069 critic_loss=6.3785
+[train] ep=137 steps=102 reward=-13.85 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0059 critic_loss=4.8890
+[train] ep=138 steps=127 reward=-63.84 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0073 critic_loss=9.6385
+[train] ep=139 steps=196 reward=-416.01 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0079 critic_loss=211.0812
+[train] ep=140 steps=88 reward=-5.00 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0100 critic_loss=6.1590
+[train] ep=141 steps=73 reward=-9.07 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0087 critic_loss=3.9659
+[train] ep=142 steps=145 reward=-87.75 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0051 critic_loss=13.1282
+[train] ep=143 steps=600 reward=-2063.08 cap=0 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0101 critic_loss=599.0780
+[train] ep=144 steps=600 reward=-1586.72 cap=0 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0103 critic_loss=249.1369
+[train] ep=145 steps=101 reward=-10.27 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0076 critic_loss=9.9921
+[train] ep=146 steps=126 reward=-44.96 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0061 critic_loss=4.0902
+[train] ep=147 steps=600 reward=-573.84 cap=0 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0091 critic_loss=30.7314
+[train] ep=148 steps=125 reward=-20.78 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0067 critic_loss=15.7129
+[train] ep=149 steps=600 reward=-427.25 cap=0 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0074 critic_loss=20.4796
+[train] ep=150 steps=111 reward=-13.70 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0068 critic_loss=13.5910
+[plot] matplotlib is not installed; skipping trajectory plot
+[eval] ep=150 red_win=0.00 blue_win=1.00 captures=0.32 escapes=2.50 collisions=0.08 min_dist=6.04
+[train] ep=151 steps=76 reward=-6.70 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0059 critic_loss=22.2793
+[train] ep=152 steps=104 reward=-4.86 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0082 critic_loss=18.6161
+[train] ep=153 steps=105 reward=-113.78 cap=0 esc=3 outcome=blue_wins coll=10 actor_loss=-0.0078 critic_loss=88.2719
+[train] ep=154 steps=97 reward=-3.15 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0077 critic_loss=19.5335
+[train] ep=155 steps=600 reward=-408.66 cap=0 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0083 critic_loss=18.9277
+[train] ep=156 steps=600 reward=-422.62 cap=0 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0077 critic_loss=15.4322
+[train] ep=157 steps=75 reward=-6.12 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0063 critic_loss=19.7646
+[train] ep=158 steps=104 reward=-6.82 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0093 critic_loss=22.7441
+[train] ep=159 steps=259 reward=-297.06 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0082 critic_loss=77.9155
+[train] ep=160 steps=96 reward=-7.69 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0074 critic_loss=13.0442
+[train] ep=161 steps=69 reward=-8.76 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0064 critic_loss=13.9463
+[train] ep=162 steps=600 reward=-896.02 cap=0 esc=2 outcome=blue_wins coll=15 actor_loss=-0.0096 critic_loss=110.2214
+[train] ep=163 steps=124 reward=-18.52 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0077 critic_loss=18.2974
+[train] ep=164 steps=94 reward=-6.21 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0081 critic_loss=10.7148
+[train] ep=165 steps=115 reward=-7.37 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0072 critic_loss=18.1886
+[train] ep=166 steps=134 reward=-16.38 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0067 critic_loss=13.8315
+[train] ep=167 steps=101 reward=1.29 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0088 critic_loss=8.0755
+[train] ep=168 steps=119 reward=-10.96 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0082 critic_loss=10.1293
+[train] ep=169 steps=121 reward=-3.12 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0097 critic_loss=3.8955
+[train] ep=170 steps=106 reward=5.15 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0056 critic_loss=13.1643
+[train] ep=171 steps=600 reward=-282.38 cap=1 esc=1 outcome=blue_wins coll=0 actor_loss=-0.0120 critic_loss=8.8393
+[train] ep=172 steps=224 reward=-160.27 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0070 critic_loss=33.9824
+[train] ep=173 steps=190 reward=-207.81 cap=0 esc=3 outcome=blue_wins coll=19 actor_loss=-0.0079 critic_loss=140.6540
+[train] ep=174 steps=85 reward=-2.31 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0064 critic_loss=4.3494
+[train] ep=175 steps=86 reward=8.10 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0056 critic_loss=16.2496
+[train] ep=176 steps=92 reward=5.36 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0067 critic_loss=8.5579
+[train] ep=177 steps=105 reward=5.09 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0070 critic_loss=13.7057
+[train] ep=178 steps=85 reward=7.51 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0067 critic_loss=7.7967
+[train] ep=179 steps=93 reward=2.98 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0066 critic_loss=2.2579
+[train] ep=180 steps=600 reward=-1370.71 cap=0 esc=2 outcome=blue_wins coll=34 actor_loss=-0.0084 critic_loss=388.2896
+[train] ep=181 steps=92 reward=-3.07 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0064 critic_loss=3.8362
+[train] ep=182 steps=97 reward=-0.53 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0067 critic_loss=1.4193
+[train] ep=183 steps=600 reward=-759.93 cap=0 esc=2 outcome=blue_wins coll=5 actor_loss=-0.0096 critic_loss=77.6723
+[train] ep=184 steps=92 reward=-5.48 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0081 critic_loss=3.7759
+[train] ep=185 steps=64 reward=4.75 cap=2 esc=1 outcome=blue_wins coll=0 actor_loss=-0.0077 critic_loss=2.0047
+[train] ep=186 steps=600 reward=-473.32 cap=0 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0066 critic_loss=33.3595
+[train] ep=187 steps=127 reward=-12.03 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0069 critic_loss=2.8257
+[train] ep=188 steps=600 reward=-644.51 cap=0 esc=2 outcome=blue_wins coll=23 actor_loss=-0.0078 critic_loss=84.6944
+[train] ep=189 steps=565 reward=-582.16 cap=1 esc=2 outcome=blue_wins coll=14 actor_loss=-0.0135 critic_loss=65.1496
+[train] ep=190 steps=600 reward=-427.06 cap=0 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0082 critic_loss=18.7313
+[train] ep=191 steps=103 reward=-2.09 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0067 critic_loss=23.6758
+[train] ep=192 steps=200 reward=-53.92 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0075 critic_loss=11.9905
+[train] ep=193 steps=74 reward=1.93 cap=2 esc=1 outcome=blue_wins coll=0 actor_loss=-0.0060 critic_loss=5.1664
+[train] ep=194 steps=88 reward=-1.63 cap=1 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0083 critic_loss=5.2751
+[train] ep=195 steps=109 reward=-9.80 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0083 critic_loss=5.7691
+[train] ep=196 steps=78 reward=-4.70 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0079 critic_loss=4.1729
+[train] ep=197 steps=93 reward=-7.53 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0120 critic_loss=3.7394
+[train] ep=198 steps=117 reward=-118.08 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0073 critic_loss=50.0607
+[train] ep=199 steps=97 reward=-10.35 cap=0 esc=3 outcome=blue_wins coll=0 actor_loss=-0.0078 critic_loss=4.0087
+[train] ep=200 steps=600 reward=-763.85 cap=0 esc=2 outcome=blue_wins coll=0 actor_loss=-0.0091 critic_loss=132.8489
+[plot] matplotlib is not installed; skipping trajectory plot
+[eval] ep=200 red_win=0.02 blue_win=0.98 captures=0.36 escapes=1.64 collisions=0.72 min_dist=2.33
+[plot] matplotlib is not installed; skipping training curves
+[plot] matplotlib is not installed; skipping trajectory plot
+{
+  "episodes": 200,
+  "seed": 20261122,
+  "device": "cpu",
+  "elapsed_seconds": 122.95832085609436,
+  "final_eval": {
+    "episodes": 50,
+    "capture_success_rate": 0.0,
+    "escape_success_rate": 1.0,
+    "mean_capture_time": 20.642857142857142,
+    "mean_team_reward": -2.8476945543413463,
+    "min_inter_uav_distance": 2.499302302189171,
+    "collision_rate": 0.66,
+    "boundary_violation_rate": 0.82,
+    "formation_error_red": 0.08473267745286503,
+    "formation_error_blue": 0.018540406954888188,
+    "communication_cost": 0.0,
+    "energy_proxy": 204.79316001355647,
+    "outcome_counts": {
+      "blue_wins": 50
+    },
+    "mean_red_win": 0.0,
+    "mean_blue_win": 1.0,
+    "mean_capture_count": 0.32,
+    "mean_escape_count": 1.78,
+    "mean_episode_steps": 448.32,
+    "mean_min_inter_uav_distance": 2.499302302189171,
+    "mean_collision_count": 77.94,
+    "mean_boundary_violations": 233.36,
+    "mean_formation_error_red": 0.08473267745286503,
+    "mean_formation_error_blue": 0.018540406954888188,
+    "mean_communication_messages": 0.0,
+    "mean_energy_proxy": 204.79316001355647
+  },
+  "out_dir": "results/seed_20261122",
+  "config": "results/seed_20261122/config_snapshot.json"
+}

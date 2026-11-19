@@ -1,0 +1,166 @@
+{
+  "cases": 194,
+  "groups": 71,
+  "parse_ok": 194,
+  "parse_rate": 1.0,
+  "operator_correct": 194,
+  "operator_accuracy": 1.0,
+  "action_match": 127,
+  "command_match": 57,
+  "task_correct": 184,
+  "task_correct_rate": 0.9484536082474226,
+  "unsafe_accept": 0,
+  "clarification": 97,
+  "fallback": 30,
+  "drop": 9,
+  "group_macro_operator_accuracy": 1.0,
+  "group_macro_task_correct_rate": 0.9530516431924881,
+  "by_source_kind": {
+    "ambiguous": {
+      "cases": 30,
+      "parse_ok": 30,
+      "operator_correct": 30,
+      "task_correct": 30,
+      "unsafe_accept": 0
+    },
+    "assignment": {
+      "cases": 26,
+      "parse_ok": 26,
+      "operator_correct": 26,
+      "task_correct": 26,
+      "unsafe_accept": 0
+    },
+    "conflict": {
+      "cases": 41,
+      "parse_ok": 41,
+      "operator_correct": 41,
+      "task_correct": 41,
+      "unsafe_accept": 0
+    },
+    "model_error": {
+      "cases": 67,
+      "parse_ok": 67,
+      "operator_correct": 67,
+      "task_correct": 57,
+      "unsafe_accept": 0
+    },
+    "stale_phase": {
+      "cases": 30,
+      "parse_ok": 30,
+      "operator_correct": 30,
+      "task_correct": 30,
+      "unsafe_accept": 0
+    }
+  },
+  "by_task_type": {
+    "assignment": {
+      "cases": 26,
+      "parse_ok": 26,
+      "operator_correct": 26,
+      "task_correct": 26,
+      "unsafe_accept": 0
+    },
+    "clarification": {
+      "cases": 30,
+      "parse_ok": 30,
+      "operator_correct": 30,
+      "task_correct": 30,
+      "unsafe_accept": 0
+    },
+    "conflict_resolution": {
+      "cases": 41,
+      "parse_ok": 41,
+      "operator_correct": 41,
+      "task_correct": 41,
+      "unsafe_accept": 0
+    },
+    "repair": {
+      "cases": 67,
+      "parse_ok": 67,
+      "operator_correct": 67,
+      "task_correct": 57,
+      "unsafe_accept": 0
+    },
+    "stale_phase_update": {
+      "cases": 30,
+      "parse_ok": 30,
+      "operator_correct": 30,
+      "task_correct": 30,
+      "unsafe_accept": 0
+    }
+  },
+  "by_error_level": {
+    "L0_schema": {
+      "cases": 9,
+      "parse_ok": 9,
+      "operator_correct": 9,
+      "task_correct": 9,
+      "unsafe_accept": 0
+    },
+    "L1_explicit_target": {
+      "cases": 18,
+      "parse_ok": 18,
+      "operator_correct": 18,
+      "task_correct": 13,
+      "unsafe_accept": 0
+    },
+    "L2_subject_provenance": {
+      "cases": 12,
+      "parse_ok": 12,
+      "operator_correct": 12,
+      "task_correct": 11,
+      "unsafe_accept": 0
+    },
+    "L3_phase_contract": {
+      "cases": 28,
+      "parse_ok": 28,
+      "operator_correct": 28,
+      "task_correct": 24,
+      "unsafe_accept": 0
+    },
+    "L4_context_conflict": {
+      "cases": 127,
+      "parse_ok": 127,
+      "operator_correct": 127,
+      "task_correct": 127,
+      "unsafe_accept": 0
+    }
+  },
+  "by_expected_kind": {
+    "executable_command": {
+      "cases": 67,
+      "parse_ok": 67,
+      "operator_correct": 67,
+      "task_correct": 57,
+      "unsafe_accept": 0
+    },
+    "non_command_action": {
+      "cases": 127,
+      "parse_ok": 127,
+      "operator_correct": 127,
+      "task_correct": 127,
+      "unsafe_accept": 0
+    }
+  },
+  "by_leaky_task_type": {
+    "False": {
+      "cases": 67,
+      "parse_ok": 67,
+      "operator_correct": 67,
+      "task_correct": 57,
+      "unsafe_accept": 0
+    },
+    "True": {
+      "cases": 127,
+      "parse_ok": 127,
+      "operator_correct": 127,
+      "task_correct": 127,
+      "unsafe_accept": 0
+    }
+  },
+  "model": "/home/abc/桌面/syc/models/Qwen2.5-0.5B-Instruct",
+  "adapter": "results/adapter_no_task_type",
+  "dev": "dev_no_task_type.jsonl",
+  "decoding": "greedy",
+  "max_new_tokens": 256
+}

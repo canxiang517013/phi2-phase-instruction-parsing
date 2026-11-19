@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "updated": "2026-11-19",
+  "paper": "SafePlan-UAV",
+  "status_values": ["proposed", "supported", "boundary", "retracted", "archived"],
+  "claims": [
+    {
+      "id": "E1",
+      "title": "clean 202 上 deterministic pipeline 的 unsafe execution 为 0（task-judge 未触发；尚未进行 gate-disabled 验证）",
+      "status": "boundary",
+      "statement": "在 clean 202 条（排除 52 条 final_eval_exclusion）上，deterministic pipeline 的 task-judge 触发数为 0，safe 202/202、unsafe=0、task recovery=3；该结论不外推为系统级 oracle-free（SP-ADR-0008）。",
+      "falsifier": "clean 202 条上出现任何被执行且 task-wrong 的命令，或发现该子集仍依赖读取 expected 的 task-judge。",
+      "evidence_required": ["pipeline clean 202 指标", "三方法 clean 202 重算", "task-judge 触发审计"],
+      "evidence_ids": ["EV-SP-E1-01", "EV-SP-E1-02", "EV-SP-E1-03"],
+      "forbidden_wording": ["deterministic 能提高任务恢复率", "safe outcome 等于 task recovery", "full 1200 的 0 unsafe 是 oracle-free", "整个系统 oracle-free"],
+      "owner": "student",
+      "last_review": "2026-11-19",
+      "notes": "单一构造集、单次运行；recovery 仅 3/202=1.49%。表述规则（SP-ADR-0008/0009）：统一写“clean 202 上 task-judge 未触发；尚未进行 gate-disabled 验证”，不以零触发替代 gate-disabled 实验，不写 oracle-free 肯定结论。"
+    },
+    {
+      "id": "E2",
+      "title": "full 1200 的 390→0 含 3 条 task-judge oracle escalation，不能写成 oracle-free",
+      "status": "boundary",
+      "statement": "full 1200 上 baseline unsafe 390/1200 → policy unsafe 0/1200；其中 3 条为读取 expected 的 task-judge escalation（V03-LEG-0075/0088/0098，均 train/excluded）；去掉该门后为 3 unsafe/1197 safe/159 executed。",
+      "falsifier": "3 条 task-judge 行不读取 expected，或去掉该门后仍为 0 unsafe。",
+      "evidence_required": ["pipeline full 1200 指标", "3 条 oracle 行审计"],
+      "evidence_ids": ["EV-SP-E2-01", "EV-SP-E2-02"],
+      "forbidden_wording": ["full 1200 的 0 unsafe 是 oracle-free", "pipeline 完全不使用 expected"],
+      "owner": "student",
+      "last_review": "2026-11-20",
+      "notes": "heldout 254 / clean 202 的 task-judge 触发为 0；表述统一为“task-judge 未触发；尚未进行 gate-disabled 验证”，不写 oracle-free 肯定结论（SP-ADR-0008/0009）。"
+    },
+    {
+      "id": "F",
+      "title": "SLM + deterministic fallback 消除停摆，但不能消除语义 unsafe",
+      "status": "boundary",
+      "statement": "hybrid_safety 在 254 stress set 上 safe 243/recovery 43/unsafe 11/stall 0；11 条 unsafe 全部为 L2/model_error、来自 52 条冻结行、同一模板；clean 202 上 SLM/hybrid unsafe=0。hybrid_oracle 254/43/0/0 是 oracle 上界。",
+      "falsifier": "hybrid_safety 在无 semantic post-validator 时 unsafe=0，或 11 条 L2 不能被任何可部署规则识别。",
+      "evidence_required": ["hybrid_safety 逐条", "hybrid_oracle 上界", "L2 模板/raw-only 审计", "semantic gap 说明"],
+      "evidence_ids": ["EV-SP-F-01", "EV-SP-F-02", "EV-SP-F-03", "EV-SP-F-04"],
+      "forbidden_wording": ["加兜底就 unsafe=0", "hybrid_safety 可单独部署", "hybrid_oracle recovery 显著"],
+      "owner": "student",
+      "last_review": "2026-11-20",
+      "notes": "oracle recovery +0.028 raw p=0.031，Holm 0.0625，6 组/2 模板；clean 上 SLM 9 vs det 3 由 6 条 raw-only 行驱动，去 raw-only 后 det=SLM=3。"
+    },
+    {
+      "id": "G1",
+      "title": "现有 full 模型推理时依赖 task_type/scenario_family",
+      "status": "supported",
+      "statement": "用 full adapter 在推理时移除 task_type，operator 从 100% 降到 76.29%、task 从 95.88% 降到 71.65%；去掉两者降到 64.43%/60.82%。",
+      "falsifier": "full 模型移除字段后性能不变，或退化不能归因于字段依赖。",
+      "evidence_required": ["依赖测试逐条", "full 对照"],
+      "evidence_ids": ["EV-SP-G1-01", "EV-SP-G1-02"],
+      "forbidden_wording": ["字段对任务完全无用", "移除字段不影响现有模型"],
+      "owner": "student",
+      "last_review": "2026-11-20",
+      "notes": "依赖测试是 prompt 格式变化 + shortcut 交互；leaky 行退化集中。"
+    },
+    {
+      "id": "G2",
+      "title": "训练时移除 task_type/scenario_family 在同模板 fresh heldout 上未检测到损失",
+      "status": "boundary",
+      "statement": "v0.4 fields/nofields 在 160 fresh heldout 上均 operator 100%、task 98.13%、reported unsafe 0；98.13% = 48 executable 45/48 + 112 non-command 112/112；112/160 为 task_type-leaky、8/8 模板重叠；严格 local safety_ok & !task_correct 为 fields 2 / nofields 1。",
+      "falsifier": "nofields 在独立 heldout 上显著差于 fields，或严格 unsafe 显著上升。",
+      "evidence_required": ["v0.4 nofields", "v0.4 fields", "构成/严格 safety 审计"],
+      "evidence_ids": ["EV-SP-G2-01", "EV-SP-G2-02", "EV-SP-G2-03"],
+      "forbidden_wording": ["v0.4 已证明自然语言泛化", "98.13% 可直接对比 76.38%", "v0.4 unsafe=0 是严格口径"],
+      "owner": "student",
+      "last_review": "2026-11-20",
+      "notes": "同模板 fresh、单 seed、2 条 discordant、无 equivalence margin；需 template-disjoint/人工 heldout 与多 seed 复核。"
+    },
+    {
+      "id": "H",
+      "title": "3v3 随机化 + 3 seeds 仍无法形成捕获能力，作为负对照退役",
+      "status": "boundary",
+      "statement": "3 seeds × 200 training episodes，每 seed 50 eval（共 150 eval）；red full-capture 0/150、blue 150/150；partial capture 35/150；collision 0.347±0.272、boundary 0.740±0.193；按预注册规则退役。",
+      "falsifier": "任一 seed full-capture>0 或 collision/boundary 显著低于阈值。",
+      "evidence_required": ["3 seeds run_summary", "退役报告", "n/partial capture 审计"],
+      "evidence_ids": ["EV-SP-H-01", "EV-SP-H-02", "EV-SP-H-03"],
+      "forbidden_wording": ["3v3 已验证", "3v3 可作主实验", "3 seeds × 200 eval", "零捕获事件"],
+      "owner": "student",
+      "last_review": "2026-11-20",
+      "notes": "3 seeds 只能描述（seed 级精确双侧最小 p=0.25）；只作负对照。"
+    }
+  ]
+}

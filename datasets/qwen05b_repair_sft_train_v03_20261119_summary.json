@@ -1,0 +1,29 @@
+{
+  "dataset": "qwen05b_repair_sft_train_v03_20261119",
+  "source_dataset": "repair_pilot_a_v0.3.jsonl",
+  "source_sha256": "c0b763b717c064208517b1bd4bcf6995c27f075675a0b1cf698464ebce327584",
+  "output_sha256": "5d68b5a4c577d5b995fb06258cc8282780c4c1a38a24428601af6cd7a1b44536",
+  "split": "train",
+  "total": 946,
+  "operator_counts": {
+    "PHASE_REPAIR": 138,
+    "REQUEST_CLARIFICATION": 471,
+    "FALLBACK_HOLD": 145,
+    "DROP": 60,
+    "CLAMP": 60,
+    "ID_REPAIR": 72
+  },
+  "non_command_action_counts": {
+    "None": 330,
+    "REQUEST_CLARIFICATION": 471,
+    "FALLBACK_HOLD": 145
+  },
+  "heldout_rows_included": 0,
+  "prompt_leak_issues": [],
+  "notes": [
+    "Train split only; heldout rows were not used.",
+    "Prompt contains system/user/raw/phase_label/observable_context only.",
+    "Completion contains gold operator and expected corrected command/action for supervised loss.",
+    "This file is training data, not a benchmark; expected remains evaluation-only in the source dataset."
+  ]
+}

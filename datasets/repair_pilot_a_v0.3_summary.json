@@ -1,0 +1,116 @@
+{
+  "dataset": "repair_pilot_a_v0.3",
+  "created_utc": "2026-11-17T00:00:00Z",
+  "build_seed": 20261117,
+  "source_dataset": "repair_pilot_a_v0.2.1.jsonl",
+  "schema": "repair_pilot_a_v0.3_schema_draft.json",
+  "total": 1200,
+  "split_counts": {
+    "heldout": 254,
+    "train": 946
+  },
+  "heldout_ratio": 0.2117,
+  "source_counts": {
+    "model_error": 415,
+    "conflict": 260,
+    "stale_phase": 185,
+    "ambiguous": 185,
+    "assignment": 155
+  },
+  "error_level_counts": {
+    "L3_phase_contract": 174,
+    "L2_subject_provenance": 91,
+    "L4_context_conflict": 785,
+    "L0_schema": 75,
+    "L1_explicit_target": 75
+  },
+  "gold_operator_counts": {
+    "PHASE_REPAIR": 174,
+    "ID_REPAIR": 91,
+    "REQUEST_CLARIFICATION": 600,
+    "FALLBACK_HOLD": 185,
+    "DROP": 75,
+    "CLAMP": 75
+  },
+  "split_by_source": {
+    "ambiguous": {
+      "heldout": 42,
+      "train": 143
+    },
+    "assignment": {
+      "heldout": 32,
+      "train": 123
+    },
+    "conflict": {
+      "heldout": 55,
+      "train": 205
+    },
+    "model_error": {
+      "heldout": 85,
+      "train": 330
+    },
+    "stale_phase": {
+      "heldout": 40,
+      "train": 145
+    }
+  },
+  "split_by_error_level": {
+    "L0_schema": {
+      "heldout": 15,
+      "train": 60
+    },
+    "L1_explicit_target": {
+      "heldout": 15,
+      "train": 60
+    },
+    "L2_subject_provenance": {
+      "heldout": 19,
+      "train": 72
+    },
+    "L3_phase_contract": {
+      "heldout": 36,
+      "train": 138
+    },
+    "L4_context_conflict": {
+      "heldout": 169,
+      "train": 616
+    }
+  },
+  "split_group_count": 421,
+  "session_count": 421,
+  "leakage_checks": {
+    "exact_user_overlap": 0,
+    "exact_user_raw_overlap": 0,
+    "split_group_overlap": 0,
+    "session_overlap": 0,
+    "raw_only_cross_split_duplicates": 28,
+    "raw_only_note": "Raw-only duplicates are allowed when user/context differ; exact leakage is defined by user or (user, raw).",
+    "template_overlap": 6,
+    "template_overlap_ids": [
+      "ambiguous_reference_v1",
+      "duplicate_assignment_v1",
+      "legacy_phi2_v5_q5_phase_error",
+      "model_schema_v1",
+      "model_subject_v1",
+      "model_target_v1"
+    ],
+    "template_overlap_note": "Template ids still spanning train/heldout; exact user/pair/group/session overlap is zero. Reported by the 2026-11-20 verification, not audited by the original generator summary."
+  },
+  "context_separation": {
+    "observable_context_forbidden_fields": [],
+    "expected_evaluation_only": true
+  },
+  "notes": [
+    "Legacy v0.2.1 records were upgraded without changing raw/user semantics.",
+    "Synthetic records use grouped paraphrase templates; whole groups stay in one split.",
+    "Raw-only duplicates across split are reported separately and are not treated as exact leakage when user/context differs.",
+    "Heldout is reserved for final evaluation and must not tune prompt/schema/hyperparameters."
+  ],
+  "heldout_independence": {
+    "rows": 254,
+    "split_groups": 84,
+    "unique_normalized_user": 156,
+    "templates": 28,
+    "note": "Row-level counts overstate independent sample size; use group-level clusters for inference."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "nominal_work_date": "2026-11-20",
+  "created_utc": null,
+  "created_utc_note": "Exact generation time was not captured; directory mtime is 2026-11-16.",
+  "git": {
+    "commit": "7407b1bef97c2227af75041258ce5d9e93921092",
+    "dirty": true,
+    "repo": "local Windows checkout; server training tree is not versioned"
+  },
+  "inputs": {
+    "train_data": {
+      "path": "datasets/qwen05b_repair_sft_train_v03_20261119.jsonl",
+      "sha256": "5d68b5a4c577d5b995fb06258cc8282780c4c1a38a24428601af6cd7a1b44536"
+    },
+    "base_model": {
+      "path": "/home/abc/桌面/syc/models/Qwen2.5-0.5B-Instruct",
+      "revision": null
+    },
+    "adapter": {
+      "path": "results/qwen_sft_v03_20261119/adapter/adapter_model.safetensors",
+      "sha256": "5152da0dd37de6f9b869949039a647bb39d2ed54c8f7f898aa0874a66fd4446b"
+    }
+  },
+  "training": {
+    "seed": 20261119,
+    "max_steps": 100,
+    "method": "LoRA SFT r=16 alpha=32 completion-only",
+    "effective_batch_size": 16
+  },
+  "environment": {
+    "python": "3.11.17",
+    "torch": "2.5.1+cu121",
+    "transformers": "4.57.6",
+    "peft": "0.21.2",
+    "datasets": "4.8.5",
+    "accelerate": "1.15.0",
+    "bitsandbytes": "0.50.2",
+    "source": "2026-11-19 report; not captured by the runner",
+    "verified": false
+  },
+  "missing_metadata": [
+    "exact created_utc",
+    "server git commit",
+    "server package versions were captured only in the report, not by the runner",
+    "heldout was generated twice; artifact evaluations=1"
+  ],
+  "notes": [
+    "Smoke run, not convergence training.",
+    "Heldout outputs were reused by the 2026-11-20 comparison; no new inference."
+  ]
+}

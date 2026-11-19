@@ -1,0 +1,37 @@
+{
+  "episodes": 200,
+  "seed": 20261121,
+  "device": "cpu",
+  "elapsed_seconds": 141.258043050766,
+  "final_eval": {
+    "episodes": 50,
+    "capture_success_rate": 0.0,
+    "escape_success_rate": 1.0,
+    "mean_capture_time": 1.0,
+    "mean_team_reward": -0.8001996480180894,
+    "min_inter_uav_distance": 5.119070169478655,
+    "collision_rate": 0.18,
+    "boundary_violation_rate": 0.52,
+    "formation_error_red": 0.04615837520036721,
+    "formation_error_blue": 0.02865495703110729,
+    "communication_cost": 0.0,
+    "energy_proxy": 74.83496555142105,
+    "outcome_counts": {
+      "blue_wins": 50
+    },
+    "mean_red_win": 0.0,
+    "mean_blue_win": 1.0,
+    "mean_capture_count": 0.26,
+    "mean_escape_count": 2.66,
+    "mean_episode_steps": 145.0,
+    "mean_min_inter_uav_distance": 5.119070169478655,
+    "mean_collision_count": 5.2,
+    "mean_boundary_violations": 64.96,
+    "mean_formation_error_red": 0.04615837520036721,
+    "mean_formation_error_blue": 0.02865495703110729,
+    "mean_communication_messages": 0.0,
+    "mean_energy_proxy": 74.83496555142105
+  },
+  "out_dir": "results/seed_20261121",
+  "config": "results/seed_20261121/config_snapshot.json"
+}

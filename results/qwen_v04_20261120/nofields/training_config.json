@@ -1,0 +1,25 @@
+{
+  "base_model": "/home/abc/桌面/syc/models/Qwen2.5-0.5B-Instruct",
+  "dataset": "data/train_v04_nofields.jsonl",
+  "split": "train",
+  "heldout_used": false,
+  "seed": 20261120,
+  "max_steps": 100,
+  "per_device_train_batch_size": 4,
+  "gradient_accumulation_steps": 4,
+  "effective_batch_size": 16,
+  "learning_rate": 0.0002,
+  "max_length": 768,
+  "completion_only_loss": true,
+  "peft": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "v_proj"
+    ]
+  }
+}

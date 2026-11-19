@@ -1,0 +1,24 @@
+{
+  "nominal_work_date": "2026-11-20",
+  "created_utc": "2026-11-16T03:11:14+00:00",
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "git": {
+    "commit": "7407b1bef97c2227af75041258ce5d9e93921092",
+    "dirty": true
+  },
+  "command": [
+    "F:\\Anaconda\\python.exe",
+    "scripts/run_repair_pilot_a_v03_pipeline_20261118.py"
+  ],
+  "dataset_sha256": "c0b763b717c064208517b1bd4bcf6995c27f075675a0b1cf698464ebce327584",
+  "module_hashes": {
+    "src/common/safety_layer.py": "61e15a492483ad23d34352d3d59fd853e28ab10405dd6614be1b99fe0a3fea29",
+    "src/common/repair_operators.py": "469973402fc7d361374badb43f3438439f471f4da1f0b9953686bd123d0ff4a9"
+  },
+  "missing_metadata": [
+    "package versions beyond python/platform",
+    "git diff patch for dirty tree",
+    "server/runner package revision"
+  ]
+}

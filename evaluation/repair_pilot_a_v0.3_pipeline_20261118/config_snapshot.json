@@ -1,0 +1,27 @@
+{
+  "reconstructed": true,
+  "reconstruction_note": "The recorded command used no CLI arguments; this snapshot is reconstructed from run_meta.json plus the script's argparse defaults. It is not a captured runtime config.",
+  "created_utc": "2026-11-16T06:20:24.056621+00:00",
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "git": {
+    "commit": "7407b1bef97c2227af75041258ce5d9e93921092",
+    "dirty": true
+  },
+  "command": [
+    "F:\\Anaconda\\python.exe",
+    "scripts/run_repair_pilot_a_v03_pipeline_20261118.py"
+  ],
+  "script": {
+    "path": "scripts/run_repair_pilot_a_v03_pipeline_20261118.py",
+    "sha256": "89910a171f80e141650b28fc9b04d7f347579885a4a0c1b31a17617973c1c0db"
+  },
+  "arguments": {
+    "dataset": "datasets/repair_pilot_a_v0.3.jsonl",
+    "schema": "datasets/repair_pilot_a_v0.3_schema_draft.json",
+    "out": "evaluation/repair_pilot_a_v0.3_pipeline_20261118",
+    "repeat_latency": 3
+  },
+  "dataset_sha256": "c0b763b717c064208517b1bd4bcf6995c27f075675a0b1cf698464ebce327584",
+  "schema_sha256": "b842a2a4b80e142346c5afaa75f07b3387a93b0401a4294484490e9f03216f10"
+}

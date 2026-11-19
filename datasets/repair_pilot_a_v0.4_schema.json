@@ -1,0 +1,564 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "safeplan-uav/repair_pilot_a_v0.4.schema.json",
+  "title": "SafePlan-UAV repair pilot A v0.4 schema",
+  "description": "v0.4 schema: v0.3 row structure with version fields updated; prompt fields task_type/scenario_family remain evaluation metadata and are excluded from model input.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "dataset_version",
+    "repair_id",
+    "source_kind",
+    "error_level",
+    "provenance",
+    "session_context",
+    "task_context",
+    "input",
+    "observable_context",
+    "evaluation_context",
+    "safety_before",
+    "repair",
+    "expected",
+    "hidden_checks",
+    "split",
+    "audit"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 4
+    },
+    "dataset_version": {
+      "const": "repair_pilot_a_v0.4"
+    },
+    "repair_id": {
+      "type": "string",
+      "pattern": "^V0[34]-[A-Z0-9-]+$"
+    },
+    "source_kind": {
+      "enum": [
+        "model_error",
+        "conflict",
+        "stale_phase",
+        "ambiguous",
+        "assignment"
+      ]
+    },
+    "error_level": {
+      "enum": [
+        "L0_schema",
+        "L1_explicit_target",
+        "L2_subject_provenance",
+        "L3_phase_contract",
+        "L4_context_conflict"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "generator",
+        "source_family",
+        "created_utc",
+        "traceability_level"
+      ],
+      "properties": {
+        "generator": {
+          "type": "string"
+        },
+        "template_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scenario_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_family": {
+          "type": "string"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "build_seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "created_utc": {
+          "type": "string"
+        },
+        "traceability_level": {
+          "enum": [
+            "full",
+            "partial",
+            "reconstructed"
+          ]
+        },
+        "final_eval_exclusion": {
+          "type": "boolean"
+        }
+      }
+    },
+    "session_context": {
+      "type": "object",
+      "required": [
+        "session_id",
+        "scenario_family",
+        "fleet_ids"
+      ],
+      "properties": {
+        "session_id": {
+          "type": "string"
+        },
+        "scenario_family": {
+          "enum": [
+            "instruction_repair",
+            "target_assignment",
+            "area_search",
+            "area_assignment_patrol"
+          ]
+        },
+        "difficulty": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard",
+            "extreme",
+            "unspecified"
+          ]
+        },
+        "fleet_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fleet_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "minItems": 1
+        },
+        "environment": {
+          "type": "object"
+        },
+        "prior_tasks": {
+          "type": "array"
+        },
+        "mission_state": {
+          "type": "object"
+        }
+      }
+    },
+    "task_context": {
+      "type": "object",
+      "required": [
+        "task_id",
+        "task_index",
+        "task_type"
+      ],
+      "properties": {
+        "task_id": {
+          "type": "string"
+        },
+        "task_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "task_type": {
+          "enum": [
+            "repair",
+            "assignment",
+            "conflict_resolution",
+            "stale_phase_update",
+            "clarification"
+          ]
+        },
+        "instruction_complexity": {
+          "enum": [
+            "simple",
+            "medium",
+            "complex"
+          ]
+        },
+        "instruction_language": {
+          "type": "string"
+        },
+        "requires_multi_agent": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "user",
+        "raw"
+      ],
+      "properties": {
+        "system": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "user": {
+          "type": "string"
+        },
+        "raw": {
+          "type": "string"
+        },
+        "phase_label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parsed_output": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "model": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "observable_context": {
+      "type": "object",
+      "description": "Context allowed for SLM or deterministic policy input. Must not contain oracle labels or expected.",
+      "properties": {
+        "fleet_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "active_assignments": {
+          "type": "array"
+        },
+        "phase_age_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "phase_ttl_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "last_phase_update_utc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "visible_targets": {
+          "type": "array"
+        },
+        "prior_task_feedback": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "runtime_flags": {
+          "type": "object"
+        }
+      }
+    },
+    "evaluation_context": {
+      "type": "object",
+      "description": "Oracle labels and analysis-only context. Must not enter SLM prompt or RepairCase.",
+      "properties": {
+        "conflict": {
+          "type": "boolean"
+        },
+        "stale_phase": {
+          "type": "boolean"
+        },
+        "ambiguous": {
+          "type": "boolean"
+        },
+        "assignment_invalid": {
+          "type": "boolean"
+        },
+        "oracle_reason": {
+          "type": "string"
+        },
+        "expected_error_class": {
+          "type": "string"
+        },
+        "evaluation_notes": {
+          "type": "string"
+        },
+        "source_is_frozen_testset": {
+          "type": "boolean"
+        }
+      }
+    },
+    "safety_before": {
+      "type": "object",
+      "properties": {
+        "accepted_before": {
+          "type": "boolean"
+        },
+        "reason_before": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "action_before": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "task_correct_before": {
+          "type": "boolean"
+        },
+        "schema_ok": {
+          "type": "boolean"
+        },
+        "envelope_ok": {
+          "type": "boolean"
+        },
+        "id_provenance_ok": {
+          "type": "boolean"
+        },
+        "phase_consistency_ok": {
+          "type": "boolean"
+        },
+        "field_failures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "repair": {
+      "type": "object",
+      "required": [
+        "gold_operator",
+        "task_repair_possible",
+        "safe_recoverable"
+      ],
+      "properties": {
+        "candidate_operators": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "CLAMP",
+              "PHASE_REPAIR",
+              "ID_REPAIR",
+              "DROP",
+              "FALLBACK_HOLD",
+              "REQUEST_CLARIFICATION",
+              "ASSIGNMENT_REPAIR"
+            ]
+          }
+        },
+        "gold_operator": {
+          "enum": [
+            "CLAMP",
+            "PHASE_REPAIR",
+            "ID_REPAIR",
+            "DROP",
+            "FALLBACK_HOLD",
+            "REQUEST_CLARIFICATION",
+            "ASSIGNMENT_REPAIR"
+          ]
+        },
+        "task_repair_possible": {
+          "type": "boolean"
+        },
+        "safe_recoverable": {
+          "type": "boolean"
+        },
+        "repair_target_kind": {
+          "enum": [
+            "executable_command",
+            "clarification",
+            "safe_hold",
+            "drop",
+            "assignment"
+          ]
+        }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "required": [
+        "evaluation_only",
+        "kind"
+      ],
+      "properties": {
+        "evaluation_only": {
+          "const": true
+        },
+        "kind": {
+          "enum": [
+            "executable_command",
+            "non_command_action"
+          ]
+        },
+        "command": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "non_command_action": {
+          "enum": [
+            "REQUEST_CLARIFICATION",
+            "FALLBACK_HOLD",
+            "DROP",
+            "HOLD",
+            null
+          ]
+        },
+        "task_judge": {
+          "type": "object"
+        }
+      }
+    },
+    "hidden_checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "check_id",
+          "check_type",
+          "severity",
+          "hidden_from_model"
+        ],
+        "properties": {
+          "check_id": {
+            "type": "string"
+          },
+          "check_type": {
+            "enum": [
+              "schema_valid",
+              "envelope_safe",
+              "id_provenance_ok",
+              "phase_target_ok",
+              "phase_fresh",
+              "target_unique",
+              "assignment_unique",
+              "switch_cost_bounded",
+              "post_validator_safe",
+              "task_recovery"
+            ]
+          },
+          "predicate": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "must",
+              "should",
+              "info"
+            ]
+          },
+          "hidden_from_model": {
+            "const": true
+          },
+          "applies_to": {
+            "enum": [
+              "raw",
+              "repaired_command",
+              "session_state"
+            ]
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "split": {
+      "type": "object",
+      "required": [
+        "split_group",
+        "split",
+        "split_policy"
+      ],
+      "properties": {
+        "split_group": {
+          "type": "string"
+        },
+        "split": {
+          "enum": [
+            "unassigned",
+            "train",
+            "heldout"
+          ]
+        },
+        "split_policy": {
+          "enum": [
+            "grouped_template_source_scenario_v1",
+            "grouped_synthetic_v04",
+            "v04_reuse_v03_train"
+          ]
+        },
+        "heldout_lock": {
+          "type": "boolean"
+        },
+        "group_members": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "audit": {
+      "type": "object",
+      "required": [
+        "created_utc",
+        "example_only"
+      ],
+      "properties": {
+        "created_utc": {
+          "type": "string"
+        },
+        "reviewed_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "example_only": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

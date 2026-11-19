@@ -1,0 +1,16 @@
+claim_id,paper_id,title,year,venue,doi,role,why
+E1,SP01,MultiUAV-Plat: An LLM-Oriented Platform Benchmark and Framework for Multi-UAV Collaborative Task Planning,2026,arXiv,10.48550/arXiv.2606.31073,direct-competitor,executable multi-UAV benchmark with task-level hidden validation and partial observability
+E1,SP02,MUTP-LLM: multi-UAV task planning with ambiguous instructions and two-stage safety validation,2025,IJCS,10.1142/S2737480725500347,direct-competitor,ambiguous instruction to symbolic task with logic/physical safety validation before dispatch
+E1,SP05,alpha3-Bench: a unified benchmark of safety robustness and efficiency for LLM-based UAV agents,2026,IEEE OJITS,10.1109/OJITS.2026.3713296,direct-competitor,UAV agent safety/robustness/efficiency benchmark
+E2,SP01,MultiUAV-Plat: An LLM-Oriented Platform Benchmark and Framework for Multi-UAV Collaborative Task Planning,2026,arXiv,10.48550/arXiv.2606.31073,direct-competitor,API status not scored; task pass requires hidden checks
+E2,SP02,MUTP-LLM: multi-UAV task planning with ambiguous instructions and two-stage safety validation,2025,IJCS,10.1142/S2737480725500347,direct-competitor,separates logical validation from physical safety validation
+F,SP01,MultiUAV-Plat: An LLM-Oriented Platform Benchmark and Framework for Multi-UAV Collaborative Task Planning,2026,arXiv,10.48550/arXiv.2606.31073,direct-competitor,task-level verification is pass/fail; final-condition failures remain
+F,SP02,MUTP-LLM: multi-UAV task planning with ambiguous instructions and two-stage safety validation,2025,IJCS,10.1142/S2737480725500347,direct-competitor,semantic validation before execution is the closest architectural neighbor
+F,SP03,Ro-SLM: on-device small language models for UAV task planning and action code generation,2026,Findings of ACL,10.18653/v1/2026.findings-acl.1720,method-neighbor,on-device SLM planner; failure modes at execution/semantic boundary
+F,SP05,alpha3-Bench: a unified benchmark of safety robustness and efficiency for LLM-based UAV agents,2026,IEEE OJITS,10.1109/OJITS.2026.3713296,direct-competitor,safety/robustness metrics for LLM UAV agents
+G1,SP03,Ro-SLM: on-device small language models for UAV task planning and action code generation,2026,Findings of ACL,10.18653/v1/2026.findings-acl.1720,method-neighbor,on-device SLM input field design and failure modes
+G2,SP03,Ro-SLM: on-device small language models for UAV task planning and action code generation,2026,Findings of ACL,10.18653/v1/2026.findings-acl.1720,method-neighbor,field-level supervision for on-device SLM
+H,SP01,MultiUAV-Plat: An LLM-Oriented Platform Benchmark and Framework for Multi-UAV Collaborative Task Planning,2026,arXiv,10.48550/arXiv.2606.31073,direct-competitor,multi-UAV benchmark context for negative control
+H,SP05,alpha3-Bench: a unified benchmark of safety robustness and efficiency for LLM-based UAV agents,2026,IEEE OJITS,10.1109/OJITS.2026.3713296,direct-competitor,UAV agent benchmark context for negative control
+E1,SP07,SafeAgentBench: A Benchmark for Safe Task Planning of Embodied LLM Agents,2024,arXiv,2412.13178,direct-competitor,unsafe task planning benchmark; execution and semantic evaluation
+F,SP07,SafeAgentBench: A Benchmark for Safe Task Planning of Embodied LLM Agents,2024,arXiv,2412.13178,direct-competitor,safety evaluation separates explicit/implicit hazards from task success
