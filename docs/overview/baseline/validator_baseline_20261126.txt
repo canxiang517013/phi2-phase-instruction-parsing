@@ -1,0 +1,53 @@
+# validator baseline on the snapshot (2026-11-26); interpreter: main checkout .venv, python 3.12.0
+
+## --root research_safeplan --manifest-mode repository
+root=research_safeplan | claims: 6 | evidence: 22 | experiments: 6 | agents: 6
+MANIFEST: evaluation/repair_pilot_a_v0.3_pipeline_20261118/MANIFEST.sha256 [repository] base=dir entries=6 matched=6 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: results/qwen_sft_v03_20261119/MANIFEST.sha256 [repository] base=dir entries=17 matched=6 external_missing=11 missing=0 mismatch=0 untracked_present=0
+MANIFEST: evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/MANIFEST.sha256 [repository] base=dir entries=9 matched=9 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: results/qwen_v04_20261120/MANIFEST.sha256 [repository] base=dir entries=35 matched=13 external_missing=22 missing=0 mismatch=0 untracked_present=0
+MANIFEST: results/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256 [repository] base=dir entries=56 matched=23 external_missing=33 missing=0 mismatch=0 untracked_present=0
+MANIFEST: results/game_3v3_randomized_3seeds_20261120/MANIFEST.sha256 [repository] base=dir entries=28 matched=22 external_missing=6 missing=0 mismatch=0 untracked_present=0
+MANIFEST: datasets/repair_pilot_a_v0.3_manifest.sha256 [repository] base=repo entries=4 matched=4 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: datasets/repair_pilot_a_v0.4_manifest.sha256 [repository] base=repo entries=4 matched=4 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: datasets/qwen05b_v04_sft_20261120/MANIFEST.sha256 [repository] base=repo entries=5 matched=5 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: datasets/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256 [repository] base=repo entries=7 matched=7 external_missing=0 missing=0 mismatch=0 untracked_present=0
+WARN: EXTERNAL_MISSING results/qwen_sft_v03_20261119/MANIFEST.sha256: 11 declared external asset(s) absent from this checkout (patterns: adapter/*)
+WARN: EXTERNAL_MISSING results/qwen_v04_20261120/MANIFEST.sha256: 22 declared external asset(s) absent from this checkout (patterns: */adapter/*)
+WARN: EXTERNAL_MISSING results/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256: 33 declared external asset(s) absent from this checkout (patterns: */adapter/*)
+WARN: EXTERNAL_MISSING results/game_3v3_randomized_3seeds_20261120/MANIFEST.sha256: 6 declared external asset(s) absent from this checkout (patterns: seed_*/actor_final.pth, seed_*/critic_final.pth)
+WARN: results\qwen_sft_v03_20261119\run_meta.json: dirty tree without diff patch in missing_metadata
+WARN: results\qwen_sft_v03_20261119\run_meta.json: environment versions unverified (provenance limitation)
+WARN: results\qwen_v04_20261120\run_meta.json: dirty tree without diff patch in missing_metadata
+WARN: results\qwen_v04_20261120\run_meta.json: environment versions unverified (provenance limitation)
+WARN: results\qwen_ablation_prompt_fields_20261120\run_meta.json: dirty tree without diff patch in missing_metadata
+WARN: results\qwen_ablation_prompt_fields_20261120\run_meta.json: environment versions unverified (provenance limitation)
+WARN: results\game_3v3_randomized_3seeds_20261120\run_meta.json: environment versions unverified (provenance limitation)
+WARN: research_safeplan\manuscript\methods_safeplan_20261120.md: forbidden phrase in limiting context (allowed): 'oracle-free'
+WARN: research_safeplan\manuscript\experiments_safeplan_20261120.md: forbidden phrase in limiting context (allowed): 'oracle-free'
+WARN: research_safeplan\manuscript\experiments_safeplan_20261120.md: forbidden phrase in limiting context (allowed): '字段对任务必要'
+WARN: research_safeplan\manuscript\experiments_safeplan_20261120.md: forbidden phrase in limiting context (allowed): '字段对任务必要'
+OK: 15 warning(s)
+exit=0
+
+## --root research --manifest-mode repository
+root=research | claims: 4 | evidence: 21 | experiments: 18 | agents: 6
+MANIFEST: results/quant_3seeds_server_20261027/MANIFEST.sha256 [repository] base=dir entries=122 matched=120 external_missing=2 missing=0 mismatch=0 untracked_present=0
+MANIFEST: results/p04_sim_A/MANIFEST.sha256 [repository] base=dir entries=182 matched=182 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: results/3d_paper_10seeds/MANIFEST.sha256 [repository] base=dir entries=201 matched=201 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: results/3d_fix_arms_20261024/MANIFEST.sha256 [repository] base=dir entries=111 matched=111 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: results/3d_round2_20261024/MANIFEST.sha256 [repository] base=dir entries=88 matched=88 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: results/3d_round3_20261027/MANIFEST.sha256 [repository] base=dir entries=75 matched=75 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: results/3d_f10seeds_20261027/MANIFEST.sha256 [repository] base=dir entries=94 matched=94 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: results/3d_round2_20261024/MANIFEST.sha256 [repository] base=dir entries=88 matched=88 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: results/game_3v3_randomized_3seeds_20261120/MANIFEST.sha256 [repository] base=dir entries=28 matched=22 external_missing=6 missing=0 mismatch=0 untracked_present=0
+WARN: missing MANIFEST: phase-aware-repro/results/MANIFEST.sha256
+WARN: EXTERNAL_MISSING results/quant_3seeds_server_20261027/MANIFEST.sha256: 2 declared external asset(s) absent from this checkout (patterns: */.mimosa/*/*)
+WARN: missing MANIFEST: evaluation/results_v2/MANIFEST.sha256
+WARN: missing MANIFEST: evaluation/P1_comm/MANIFEST.sha256
+WARN: missing MANIFEST: results/3d_optimized_20261022/MANIFEST.sha256
+WARN: EXTERNAL_MISSING results/game_3v3_randomized_3seeds_20261120/MANIFEST.sha256: 6 declared external asset(s) absent from this checkout (patterns: seed_*/actor_final.pth, seed_*/critic_final.pth)
+WARN: missing MANIFEST: adapters/dmpc_v6_3/MANIFEST.sha256
+WARN: missing MANIFEST: evaluation/results_ollama/MANIFEST.sha256
+OK: 8 warning(s)
+exit=0
