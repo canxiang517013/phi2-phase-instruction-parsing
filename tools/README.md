@@ -50,21 +50,26 @@ python tools/check_doc_links.py --baseline docs/overview/baseline/dangling_refs_
 ## path_map.py
 
 ```bash
-python tools/path_map.py plan    --spec moves.json --out map.json
-python tools/path_map.py apply   map.json [--dry-run]
-python tools/path_map.py rewrite map.json [--dry-run] [--also <额外要改写的文件>]
-python tools/path_map.py verify  map.json --baseline <移动前的提交> [--allowlist allow.json]
-python tools/path_map.py resolve map.json <旧路径>
+python tools/path_map.py plan        --spec moves.json --out map.json
+python tools/path_map.py attrs-save  map.json --out attrs.json        # 移动之前
+python tools/path_map.py apply       map.json [--dry-run]
+python tools/path_map.py rewrite     map.json [--dry-run] [--also <额外要改写的文件>]
+python tools/path_map.py verify      map.json --baseline <移动前的提交> [--allowlist allow.json]
+python tools/path_map.py attrs-check map.json --baseline attrs.json [--write-attributes]
+python tools/path_map.py resolve     map.json <旧路径>
 ```
 
-`moves.json` 是 `[{"from": …, "to": …, "include": […]}, …]`，`include` 是可选的通配符，用于只移走一个目录里的部分内容。
+`moves.json` 是 `[{"from": …, "to": …, "include": […]}, …]`，`include` 是可选的通配符，匹配 `from` 目录下**直接子项**的名字，用于只移走一个目录里的部分内容。
 
-四条保证：
+六条保证：
 
 1. `verify` 逐个核对每个被移动文件的 blob 与移动前完全相同，只放过 `--allowlist` 里列出的、确实需要改路径的登记类文件。
-2. `rewrite` 只改可变文件（文档、台账、配置），不碰任何被清单锁定的文件、`run_meta.json`、`config_snapshot.json`、日志、归档、基线与迁移记录。
-3. 每次改写都做反向替换校验：把新路径换回旧路径必须得到原文，否则该文件不动。
-4. 被锁定的文件里出现的旧路径不改，用 `resolve` 查它现在在哪。
-5. 原来直接位于仓库根的文件或目录（交付包、一次性脚本）名前没有目录，**不改写**。带日期的记录里引用它们，说的是当时运行或上传的东西，保持原文。
+2. 换行属性不在文件内容里，而在 `.gitattributes` 里，所以路径一变它就可能变，而校验 blob 发现不了。`attrs-save` 在移动前记下每个文件的实际属性，`attrs-check` 在移动后比对，能把漂移的补回去。
+3. `rewrite` 默认只改 Markdown 文档。结果汇总、数据集摘要、各种登记表和运行记录里也有路径，但它们是证据或配置，不是文档；确实要跟着改的，用 `--also` 逐个点名。
+4. 任何被清单锁定的文件、`run_meta.json`、`config_snapshot.json`、日志、归档、基线与迁移记录都不改。
+5. 每次改写都做反向替换校验：把新路径换回旧路径必须得到原文，否则该文件不动。
+6. 原来直接位于仓库根的文件或目录（交付包、一次性脚本）名前没有目录，**不改写**。带日期的记录里引用它们，说的是当时运行或上传的东西，保持原文。
+
+被锁定的文件里出现的旧路径不改，用 `resolve` 查它现在在哪。
 
 规范见 [`docs/platform/03_数据与结果存储规范.md`](../docs/platform/03_数据与结果存储规范.md) 与 [`docs/platform/04_文档体系规范.md`](../docs/platform/04_文档体系规范.md)。

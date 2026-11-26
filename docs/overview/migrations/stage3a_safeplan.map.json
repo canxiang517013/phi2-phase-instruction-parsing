@@ -1,0 +1,1167 @@
+{
+ "schema": 1,
+ "spec": [
+  {
+   "from": "research_safeplan",
+   "to": "projects/safeplan_uav/research"
+  },
+  {
+   "from": "datasets",
+   "to": "projects/safeplan_uav/datasets",
+   "include": [
+    "repair_pilot_a_*",
+    "qwen*",
+    "audit_week_*"
+   ]
+  },
+  {
+   "from": "evaluation",
+   "to": "projects/safeplan_uav/evaluation",
+   "include": [
+    "repair_pilot_*",
+    "audit_week_*",
+    "audit_l0l1_*"
+   ]
+  },
+  {
+   "from": "results",
+   "to": "projects/safeplan_uav/results",
+   "include": [
+    "qwen_*",
+    "audit_week_*",
+    "game_3v3_*",
+    "comm_*",
+    "alloc_*",
+    "direction_pilot_20261105",
+    "llm_safety_*"
+   ]
+  },
+  {
+   "from": "scripts/build_repair_pilot_dataset.py",
+   "to": "projects/safeplan_uav/scripts/build_repair_pilot_dataset.py"
+  },
+  {
+   "from": "scripts/build_repair_pilot_dataset_v02.py",
+   "to": "projects/safeplan_uav/scripts/build_repair_pilot_dataset_v02.py"
+  },
+  {
+   "from": "scripts/build_repair_pilot_dataset_v021.py",
+   "to": "projects/safeplan_uav/scripts/build_repair_pilot_dataset_v021.py"
+  },
+  {
+   "from": "scripts/build_v03_schema_draft_20261116.py",
+   "to": "projects/safeplan_uav/scripts/build_v03_schema_draft_20261116.py"
+  },
+  {
+   "from": "scripts/build_repair_pilot_a_v03_20261117.py",
+   "to": "projects/safeplan_uav/scripts/build_repair_pilot_a_v03_20261117.py"
+  },
+  {
+   "from": "scripts/run_repair_pilot_eval.py",
+   "to": "projects/safeplan_uav/scripts/run_repair_pilot_eval.py"
+  },
+  {
+   "from": "scripts/run_repair_pilot_a_v03_pipeline_20261118.py",
+   "to": "projects/safeplan_uav/scripts/run_repair_pilot_a_v03_pipeline_20261118.py"
+  },
+  {
+   "from": "scripts/build_qwen_sft_train_v03_20261119.py",
+   "to": "projects/safeplan_uav/scripts/build_qwen_sft_train_v03_20261119.py"
+  },
+  {
+   "from": "scripts/train_qwen05b_repair_sft_smoke_v03_20261119.py",
+   "to": "projects/safeplan_uav/scripts/train_qwen05b_repair_sft_smoke_v03_20261119.py"
+  },
+  {
+   "from": "scripts/eval_qwen05b_sft_heldout_v03_20261119.py",
+   "to": "projects/safeplan_uav/scripts/eval_qwen05b_sft_heldout_v03_20261119.py"
+  },
+  {
+   "from": "scripts/compare_three_methods_heldout_20261120.py",
+   "to": "projects/safeplan_uav/scripts/compare_three_methods_heldout_20261120.py"
+  },
+  {
+   "from": "scripts/build_qwen_prompt_field_ablation_20261120.py",
+   "to": "projects/safeplan_uav/scripts/build_qwen_prompt_field_ablation_20261120.py"
+  },
+  {
+   "from": "scripts/eval_qwen_ablation_dev_20261120.py",
+   "to": "projects/safeplan_uav/scripts/eval_qwen_ablation_dev_20261120.py"
+  },
+  {
+   "from": "scripts/build_repair_pilot_a_v04_20261120.py",
+   "to": "projects/safeplan_uav/scripts/build_repair_pilot_a_v04_20261120.py"
+  },
+  {
+   "from": "scripts/run_postvalidator_eval_20261123.py",
+   "to": "projects/safeplan_uav/scripts/run_postvalidator_eval_20261123.py"
+  },
+  {
+   "from": "scripts/run_slm_error_attribution_20261124.py",
+   "to": "projects/safeplan_uav/scripts/run_slm_error_attribution_20261124.py"
+  },
+  {
+   "from": "scripts/build_v04_disjoint_dev_20261125.py",
+   "to": "projects/safeplan_uav/scripts/build_v04_disjoint_dev_20261125.py"
+  },
+  {
+   "from": "scripts/build_v03heldout254_dev_20261125.py",
+   "to": "projects/safeplan_uav/scripts/build_v03heldout254_dev_20261125.py"
+  },
+  {
+   "from": "scripts/audit_rejudge_week_20261125.py",
+   "to": "projects/safeplan_uav/scripts/audit_rejudge_week_20261125.py"
+  },
+  {
+   "from": "scripts/audit_assignment_v2_20261125.py",
+   "to": "projects/safeplan_uav/scripts/audit_assignment_v2_20261125.py"
+  },
+  {
+   "from": "scripts/audit_expD_rcA_20261125.py",
+   "to": "projects/safeplan_uav/scripts/audit_expD_rcA_20261125.py"
+  },
+  {
+   "from": "scripts/audit_pv6_label_only_20261125.py",
+   "to": "projects/safeplan_uav/scripts/audit_pv6_label_only_20261125.py"
+  },
+  {
+   "from": "scripts/audit_l0l1_design_basis_20261125.py",
+   "to": "projects/safeplan_uav/scripts/audit_l0l1_design_basis_20261125.py"
+  },
+  {
+   "from": "scripts/run_direction_pilot.py",
+   "to": "projects/safeplan_uav/scripts/run_direction_pilot.py"
+  },
+  {
+   "from": "scripts/run_llm_safety_pilot.py",
+   "to": "projects/safeplan_uav/scripts/run_llm_safety_pilot.py"
+  },
+  {
+   "from": "scripts/analyze_alloc_enhanced_20261112.py",
+   "to": "projects/safeplan_uav/scripts/analyze_alloc_enhanced_20261112.py"
+  },
+  {
+   "from": "tests/test_repair_pilot_a_v03.py",
+   "to": "projects/safeplan_uav/tests/test_repair_pilot_a_v03.py"
+  },
+  {
+   "from": "tests/test_repair_pilot_dataset_v02.py",
+   "to": "projects/safeplan_uav/tests/test_repair_pilot_dataset_v02.py"
+  },
+  {
+   "from": "tests/test_repair_pilot_dataset_v021.py",
+   "to": "projects/safeplan_uav/tests/test_repair_pilot_dataset_v021.py"
+  },
+  {
+   "from": "tests/test_direction_pilot.py",
+   "to": "projects/safeplan_uav/tests/test_direction_pilot.py"
+  },
+  {
+   "from": "docs/SafePlan_实验基座_20261120.md",
+   "to": "projects/safeplan_uav/docs/SafePlan_实验基座_20261120.md"
+  },
+  {
+   "from": "docs/方向选择memo_20261113.md",
+   "to": "projects/safeplan_uav/docs/方向选择memo_20261113.md"
+  },
+  {
+   "from": "docs/最小实验汇总表_20261113.md",
+   "to": "projects/safeplan_uav/docs/最小实验汇总表_20261113.md"
+  },
+  {
+   "from": "docs/最小方向决策实验结果_20261105.md",
+   "to": "projects/safeplan_uav/docs/最小方向决策实验结果_20261105.md"
+  },
+  {
+   "from": "docs/A方向RepairBeforeAfter_20261110.md",
+   "to": "projects/safeplan_uav/docs/A方向RepairBeforeAfter_20261110.md"
+  },
+  {
+   "from": "docs/A方向RepairPilot_v0.2_20261112.md",
+   "to": "projects/safeplan_uav/docs/A方向RepairPilot_v0.2_20261112.md"
+  },
+  {
+   "from": "docs/A方向v0.2.1_证据修复_20261112.md",
+   "to": "projects/safeplan_uav/docs/A方向v0.2.1_证据修复_20261112.md"
+  },
+  {
+   "from": "docs/B方向通信扰动实验_20261110.md",
+   "to": "projects/safeplan_uav/docs/B方向通信扰动实验_20261110.md"
+  },
+  {
+   "from": "docs/B方向通信因子分析_20261111.md",
+   "to": "projects/safeplan_uav/docs/B方向通信因子分析_20261111.md"
+  },
+  {
+   "from": "docs/C方向增强场景Smoke_20261111.md",
+   "to": "projects/safeplan_uav/docs/C方向增强场景Smoke_20261111.md"
+  },
+  {
+   "from": "docs/C方向增强分配40集_20261112.md",
+   "to": "projects/safeplan_uav/docs/C方向增强分配40集_20261112.md"
+  },
+  {
+   "from": "docs/SafePlanUAV_v0.3_schema设计_20261116.md",
+   "to": "projects/safeplan_uav/docs/SafePlanUAV_v0.3_schema设计_20261116.md"
+  },
+  {
+   "from": "docs/RepairPilotA_v0.3数据生成_20261117.md",
+   "to": "projects/safeplan_uav/docs/RepairPilotA_v0.3数据生成_20261117.md"
+  },
+  {
+   "from": "docs/RepairPilotA_v0.3确定性Pipeline_20261118.md",
+   "to": "projects/safeplan_uav/docs/RepairPilotA_v0.3确定性Pipeline_20261118.md"
+  },
+  {
+   "from": "docs/Qwen05BRepairSFT_smoke_20261119.md",
+   "to": "projects/safeplan_uav/docs/Qwen05BRepairSFT_smoke_20261119.md"
+  },
+  {
+   "from": "docs/Qwen05B提示字段消融_20261120.md",
+   "to": "projects/safeplan_uav/docs/Qwen05B提示字段消融_20261120.md"
+  },
+  {
+   "from": "docs/v0.4提示去字段重训与新heldout_20261120.md",
+   "to": "projects/safeplan_uav/docs/v0.4提示去字段重训与新heldout_20261120.md"
+  },
+  {
+   "from": "docs/RepairPilotA_v0.3三方法heldout对照_20261120.md",
+   "to": "projects/safeplan_uav/docs/RepairPilotA_v0.3三方法heldout对照_20261120.md"
+  },
+  {
+   "from": "docs/11月16-20日工作核验与偏差清单_20261120.md",
+   "to": "projects/safeplan_uav/docs/11月16-20日工作核验与偏差清单_20261120.md"
+  },
+  {
+   "from": "docs/问题成因与影响分析_20261120.md",
+   "to": "projects/safeplan_uav/docs/问题成因与影响分析_20261120.md"
+  },
+  {
+   "from": "docs/3v3随机化3seeds_20261120.md",
+   "to": "projects/safeplan_uav/docs/3v3随机化3seeds_20261120.md"
+  },
+  {
+   "from": "docs/RepairPilotA_v0.3语义后置校验_20261123.md",
+   "to": "projects/safeplan_uav/docs/RepairPilotA_v0.3语义后置校验_20261123.md"
+  },
+  {
+   "from": "docs/RepairPilotA_v0.3错误归因与GRPO建议_20261124.md",
+   "to": "projects/safeplan_uav/docs/RepairPilotA_v0.3错误归因与GRPO建议_20261124.md"
+  },
+  {
+   "from": "docs/RepairPilotA_v0.4独立heldout与seeds复跑_20261125.md",
+   "to": "projects/safeplan_uav/docs/RepairPilotA_v0.4独立heldout与seeds复跑_20261125.md"
+  },
+  {
+   "from": "docs/SafePlanUAV_deterministic_L0L1恢复为零的设计依据_20261125.md",
+   "to": "projects/safeplan_uav/docs/SafePlanUAV_deterministic_L0L1恢复为零的设计依据_20261125.md"
+  },
+  {
+   "from": "docs/SafePlanUAV_mission_recovery指标定义_20261126.md",
+   "to": "projects/safeplan_uav/docs/SafePlanUAV_mission_recovery指标定义_20261126.md"
+  },
+  {
+   "from": "docs/SafePlanUAV_ASSIGNMENT_REPAIR接入与契约_20261126.md",
+   "to": "projects/safeplan_uav/docs/SafePlanUAV_ASSIGNMENT_REPAIR接入与契约_20261126.md"
+  },
+  {
+   "from": "docs/本周工作重新审核报告_20261125.md",
+   "to": "projects/safeplan_uav/docs/本周工作重新审核报告_20261125.md"
+  },
+  {
+   "from": "docs/HiddenCheck迁移对照表_20261116.md",
+   "to": "projects/safeplan_uav/docs/HiddenCheck迁移对照表_20261116.md"
+  },
+  {
+   "from": "docs/HiddenCheck迁移对照表_定稿_20261125.md",
+   "to": "projects/safeplan_uav/docs/HiddenCheck迁移对照表_定稿_20261125.md"
+  }
+ ],
+ "files": {
+  "datasets/audit_week_20261125/dev_v03heldout254_fields.jsonl": "projects/safeplan_uav/datasets/audit_week_20261125/dev_v03heldout254_fields.jsonl",
+  "datasets/audit_week_20261125/dev_v03heldout254_nofields.jsonl": "projects/safeplan_uav/datasets/audit_week_20261125/dev_v03heldout254_nofields.jsonl",
+  "datasets/audit_week_20261125/dev_v03heldout254_summary.json": "projects/safeplan_uav/datasets/audit_week_20261125/dev_v03heldout254_summary.json",
+  "datasets/qwen05b_repair_sft_train_v03_20261119.jsonl": "projects/safeplan_uav/datasets/qwen05b_repair_sft_train_v03_20261119.jsonl",
+  "datasets/qwen05b_repair_sft_train_v03_20261119_summary.json": "projects/safeplan_uav/datasets/qwen05b_repair_sft_train_v03_20261119_summary.json",
+  "datasets/qwen05b_v04_sft_20261120/MANIFEST.sha256": "projects/safeplan_uav/datasets/qwen05b_v04_sft_20261120/MANIFEST.sha256",
+  "datasets/qwen05b_v04_sft_20261120/dev_v04_fields.jsonl": "projects/safeplan_uav/datasets/qwen05b_v04_sft_20261120/dev_v04_fields.jsonl",
+  "datasets/qwen05b_v04_sft_20261120/dev_v04_nofields.jsonl": "projects/safeplan_uav/datasets/qwen05b_v04_sft_20261120/dev_v04_nofields.jsonl",
+  "datasets/qwen05b_v04_sft_20261120/summary.json": "projects/safeplan_uav/datasets/qwen05b_v04_sft_20261120/summary.json",
+  "datasets/qwen05b_v04_sft_20261120/train_v04_fields.jsonl": "projects/safeplan_uav/datasets/qwen05b_v04_sft_20261120/train_v04_fields.jsonl",
+  "datasets/qwen05b_v04_sft_20261120/train_v04_nofields.jsonl": "projects/safeplan_uav/datasets/qwen05b_v04_sft_20261120/train_v04_nofields.jsonl",
+  "datasets/qwen05b_v04_sft_20261125/dev_v04_disjoint_fields.jsonl": "projects/safeplan_uav/datasets/qwen05b_v04_sft_20261125/dev_v04_disjoint_fields.jsonl",
+  "datasets/qwen05b_v04_sft_20261125/dev_v04_disjoint_nofields.jsonl": "projects/safeplan_uav/datasets/qwen05b_v04_sft_20261125/dev_v04_disjoint_nofields.jsonl",
+  "datasets/qwen05b_v04_sft_20261125/summary.json": "projects/safeplan_uav/datasets/qwen05b_v04_sft_20261125/summary.json",
+  "datasets/qwen05b_v04_sft_20261125/template_audit.csv": "projects/safeplan_uav/datasets/qwen05b_v04_sft_20261125/template_audit.csv",
+  "datasets/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256": "projects/safeplan_uav/datasets/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256",
+  "datasets/qwen_ablation_prompt_fields_20261120/dev_full.jsonl": "projects/safeplan_uav/datasets/qwen_ablation_prompt_fields_20261120/dev_full.jsonl",
+  "datasets/qwen_ablation_prompt_fields_20261120/dev_no_task_no_scenario.jsonl": "projects/safeplan_uav/datasets/qwen_ablation_prompt_fields_20261120/dev_no_task_no_scenario.jsonl",
+  "datasets/qwen_ablation_prompt_fields_20261120/dev_no_task_type.jsonl": "projects/safeplan_uav/datasets/qwen_ablation_prompt_fields_20261120/dev_no_task_type.jsonl",
+  "datasets/qwen_ablation_prompt_fields_20261120/summary.json": "projects/safeplan_uav/datasets/qwen_ablation_prompt_fields_20261120/summary.json",
+  "datasets/qwen_ablation_prompt_fields_20261120/train_full.jsonl": "projects/safeplan_uav/datasets/qwen_ablation_prompt_fields_20261120/train_full.jsonl",
+  "datasets/qwen_ablation_prompt_fields_20261120/train_no_task_no_scenario.jsonl": "projects/safeplan_uav/datasets/qwen_ablation_prompt_fields_20261120/train_no_task_no_scenario.jsonl",
+  "datasets/qwen_ablation_prompt_fields_20261120/train_no_task_type.jsonl": "projects/safeplan_uav/datasets/qwen_ablation_prompt_fields_20261120/train_no_task_type.jsonl",
+  "datasets/repair_pilot_a_v0.1.jsonl": "projects/safeplan_uav/datasets/repair_pilot_a_v0.1.jsonl",
+  "datasets/repair_pilot_a_v0.2.1.jsonl": "projects/safeplan_uav/datasets/repair_pilot_a_v0.2.1.jsonl",
+  "datasets/repair_pilot_a_v0.2.jsonl": "projects/safeplan_uav/datasets/repair_pilot_a_v0.2.jsonl",
+  "datasets/repair_pilot_a_v0.3.jsonl": "projects/safeplan_uav/datasets/repair_pilot_a_v0.3.jsonl",
+  "datasets/repair_pilot_a_v0.3_examples_draft.jsonl": "projects/safeplan_uav/datasets/repair_pilot_a_v0.3_examples_draft.jsonl",
+  "datasets/repair_pilot_a_v0.3_manifest.sha256": "projects/safeplan_uav/datasets/repair_pilot_a_v0.3_manifest.sha256",
+  "datasets/repair_pilot_a_v0.3_schema_draft.json": "projects/safeplan_uav/datasets/repair_pilot_a_v0.3_schema_draft.json",
+  "datasets/repair_pilot_a_v0.3_summary.json": "projects/safeplan_uav/datasets/repair_pilot_a_v0.3_summary.json",
+  "datasets/repair_pilot_a_v0.4.jsonl": "projects/safeplan_uav/datasets/repair_pilot_a_v0.4.jsonl",
+  "datasets/repair_pilot_a_v0.4_manifest.sha256": "projects/safeplan_uav/datasets/repair_pilot_a_v0.4_manifest.sha256",
+  "datasets/repair_pilot_a_v0.4_schema.json": "projects/safeplan_uav/datasets/repair_pilot_a_v0.4_schema.json",
+  "docs/11月16-20日工作核验与偏差清单_20261120.md": "projects/safeplan_uav/docs/11月16-20日工作核验与偏差清单_20261120.md",
+  "docs/3v3随机化3seeds_20261120.md": "projects/safeplan_uav/docs/3v3随机化3seeds_20261120.md",
+  "docs/A方向RepairBeforeAfter_20261110.md": "projects/safeplan_uav/docs/A方向RepairBeforeAfter_20261110.md",
+  "docs/A方向RepairPilot_v0.2_20261112.md": "projects/safeplan_uav/docs/A方向RepairPilot_v0.2_20261112.md",
+  "docs/A方向v0.2.1_证据修复_20261112.md": "projects/safeplan_uav/docs/A方向v0.2.1_证据修复_20261112.md",
+  "docs/B方向通信因子分析_20261111.md": "projects/safeplan_uav/docs/B方向通信因子分析_20261111.md",
+  "docs/B方向通信扰动实验_20261110.md": "projects/safeplan_uav/docs/B方向通信扰动实验_20261110.md",
+  "docs/C方向增强分配40集_20261112.md": "projects/safeplan_uav/docs/C方向增强分配40集_20261112.md",
+  "docs/C方向增强场景Smoke_20261111.md": "projects/safeplan_uav/docs/C方向增强场景Smoke_20261111.md",
+  "docs/HiddenCheck迁移对照表_20261116.md": "projects/safeplan_uav/docs/HiddenCheck迁移对照表_20261116.md",
+  "docs/HiddenCheck迁移对照表_定稿_20261125.md": "projects/safeplan_uav/docs/HiddenCheck迁移对照表_定稿_20261125.md",
+  "docs/Qwen05BRepairSFT_smoke_20261119.md": "projects/safeplan_uav/docs/Qwen05BRepairSFT_smoke_20261119.md",
+  "docs/Qwen05B提示字段消融_20261120.md": "projects/safeplan_uav/docs/Qwen05B提示字段消融_20261120.md",
+  "docs/RepairPilotA_v0.3三方法heldout对照_20261120.md": "projects/safeplan_uav/docs/RepairPilotA_v0.3三方法heldout对照_20261120.md",
+  "docs/RepairPilotA_v0.3数据生成_20261117.md": "projects/safeplan_uav/docs/RepairPilotA_v0.3数据生成_20261117.md",
+  "docs/RepairPilotA_v0.3确定性Pipeline_20261118.md": "projects/safeplan_uav/docs/RepairPilotA_v0.3确定性Pipeline_20261118.md",
+  "docs/RepairPilotA_v0.3语义后置校验_20261123.md": "projects/safeplan_uav/docs/RepairPilotA_v0.3语义后置校验_20261123.md",
+  "docs/RepairPilotA_v0.3错误归因与GRPO建议_20261124.md": "projects/safeplan_uav/docs/RepairPilotA_v0.3错误归因与GRPO建议_20261124.md",
+  "docs/RepairPilotA_v0.4独立heldout与seeds复跑_20261125.md": "projects/safeplan_uav/docs/RepairPilotA_v0.4独立heldout与seeds复跑_20261125.md",
+  "docs/SafePlanUAV_ASSIGNMENT_REPAIR接入与契约_20261126.md": "projects/safeplan_uav/docs/SafePlanUAV_ASSIGNMENT_REPAIR接入与契约_20261126.md",
+  "docs/SafePlanUAV_deterministic_L0L1恢复为零的设计依据_20261125.md": "projects/safeplan_uav/docs/SafePlanUAV_deterministic_L0L1恢复为零的设计依据_20261125.md",
+  "docs/SafePlanUAV_mission_recovery指标定义_20261126.md": "projects/safeplan_uav/docs/SafePlanUAV_mission_recovery指标定义_20261126.md",
+  "docs/SafePlanUAV_v0.3_schema设计_20261116.md": "projects/safeplan_uav/docs/SafePlanUAV_v0.3_schema设计_20261116.md",
+  "docs/SafePlan_实验基座_20261120.md": "projects/safeplan_uav/docs/SafePlan_实验基座_20261120.md",
+  "docs/v0.4提示去字段重训与新heldout_20261120.md": "projects/safeplan_uav/docs/v0.4提示去字段重训与新heldout_20261120.md",
+  "docs/方向选择memo_20261113.md": "projects/safeplan_uav/docs/方向选择memo_20261113.md",
+  "docs/最小实验汇总表_20261113.md": "projects/safeplan_uav/docs/最小实验汇总表_20261113.md",
+  "docs/最小方向决策实验结果_20261105.md": "projects/safeplan_uav/docs/最小方向决策实验结果_20261105.md",
+  "docs/本周工作重新审核报告_20261125.md": "projects/safeplan_uav/docs/本周工作重新审核报告_20261125.md",
+  "docs/问题成因与影响分析_20261120.md": "projects/safeplan_uav/docs/问题成因与影响分析_20261120.md",
+  "evaluation/audit_l0l1_design_basis_20261125/MANIFEST.sha256": "projects/safeplan_uav/evaluation/audit_l0l1_design_basis_20261125/MANIFEST.sha256",
+  "evaluation/audit_l0l1_design_basis_20261125/gold_executability.csv": "projects/safeplan_uav/evaluation/audit_l0l1_design_basis_20261125/gold_executability.csv",
+  "evaluation/audit_l0l1_design_basis_20261125/heldout_winnability_rows.csv": "projects/safeplan_uav/evaluation/audit_l0l1_design_basis_20261125/heldout_winnability_rows.csv",
+  "evaluation/audit_l0l1_design_basis_20261125/l0l1_rows.csv": "projects/safeplan_uav/evaluation/audit_l0l1_design_basis_20261125/l0l1_rows.csv",
+  "evaluation/audit_l0l1_design_basis_20261125/run_meta.json": "projects/safeplan_uav/evaluation/audit_l0l1_design_basis_20261125/run_meta.json",
+  "evaluation/audit_l0l1_design_basis_20261125/selector_routes.csv": "projects/safeplan_uav/evaluation/audit_l0l1_design_basis_20261125/selector_routes.csv",
+  "evaluation/audit_l0l1_design_basis_20261125/summary.json": "projects/safeplan_uav/evaluation/audit_l0l1_design_basis_20261125/summary.json",
+  "evaluation/audit_l0l1_design_basis_20261125/summary.md": "projects/safeplan_uav/evaluation/audit_l0l1_design_basis_20261125/summary.md",
+  "evaluation/audit_week_20261125/MANIFEST.sha256": "projects/safeplan_uav/evaluation/audit_week_20261125/MANIFEST.sha256",
+  "evaluation/audit_week_20261125/assignment_repair_v2/MANIFEST.sha256": "projects/safeplan_uav/evaluation/audit_week_20261125/assignment_repair_v2/MANIFEST.sha256",
+  "evaluation/audit_week_20261125/assignment_repair_v2/assignment_repair_v2.csv": "projects/safeplan_uav/evaluation/audit_week_20261125/assignment_repair_v2/assignment_repair_v2.csv",
+  "evaluation/audit_week_20261125/assignment_repair_v2/summary.json": "projects/safeplan_uav/evaluation/audit_week_20261125/assignment_repair_v2/summary.json",
+  "evaluation/audit_week_20261125/expD_rcA_summary.json": "projects/safeplan_uav/evaluation/audit_week_20261125/expD_rcA_summary.json",
+  "evaluation/audit_week_20261125/expD_rcA_summary.md": "projects/safeplan_uav/evaluation/audit_week_20261125/expD_rcA_summary.md",
+  "evaluation/audit_week_20261125/pv6_label_only_summary.json": "projects/safeplan_uav/evaluation/audit_week_20261125/pv6_label_only_summary.json",
+  "evaluation/audit_week_20261125/rejudge_summary.json": "projects/safeplan_uav/evaluation/audit_week_20261125/rejudge_summary.json",
+  "evaluation/audit_week_20261125/rejudge_summary.md": "projects/safeplan_uav/evaluation/audit_week_20261125/rejudge_summary.md",
+  "evaluation/repair_pilot_a_v0.1_before_after_20261110/baseline.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.1_before_after_20261110/baseline.csv",
+  "evaluation/repair_pilot_a_v0.1_before_after_20261110/repair_results.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.1_before_after_20261110/repair_results.csv",
+  "evaluation/repair_pilot_a_v0.1_before_after_20261110/run_meta.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.1_before_after_20261110/run_meta.json",
+  "evaluation/repair_pilot_a_v0.1_before_after_20261110/summary.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.1_before_after_20261110/summary.json",
+  "evaluation/repair_pilot_a_v0.1_before_after_20261110/summary.md": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.1_before_after_20261110/summary.md",
+  "evaluation/repair_pilot_a_v0.1_summary.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.1_summary.json",
+  "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/all/baseline.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/all/baseline.csv",
+  "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/all/repair_results.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/all/repair_results.csv",
+  "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/all/run_meta.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/all/run_meta.json",
+  "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/all/summary.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/all/summary.json",
+  "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/all/summary.md": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/all/summary.md",
+  "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout/baseline.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout/baseline.csv",
+  "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout/repair_results.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout/repair_results.csv",
+  "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout/run_meta.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout/run_meta.json",
+  "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout/summary.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout/summary.json",
+  "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout/summary.md": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout/summary.md",
+  "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/train/baseline.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/train/baseline.csv",
+  "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/train/repair_results.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/train/repair_results.csv",
+  "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/train/run_meta.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/train/run_meta.json",
+  "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/train/summary.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/train/summary.json",
+  "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/train/summary.md": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/train/summary.md",
+  "evaluation/repair_pilot_a_v0.2.1_summary.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_summary.json",
+  "evaluation/repair_pilot_a_v0.2_policy_check_20261112/baseline.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2_policy_check_20261112/baseline.csv",
+  "evaluation/repair_pilot_a_v0.2_policy_check_20261112/repair_results.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2_policy_check_20261112/repair_results.csv",
+  "evaluation/repair_pilot_a_v0.2_policy_check_20261112/run_meta.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2_policy_check_20261112/run_meta.json",
+  "evaluation/repair_pilot_a_v0.2_policy_check_20261112/summary.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2_policy_check_20261112/summary.json",
+  "evaluation/repair_pilot_a_v0.2_policy_check_20261112/summary.md": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2_policy_check_20261112/summary.md",
+  "evaluation/repair_pilot_a_v0.2_summary.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2_summary.json",
+  "evaluation/repair_pilot_a_v0.3_assignment_capability_20261126/MANIFEST.sha256": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_assignment_capability_20261126/MANIFEST.sha256",
+  "evaluation/repair_pilot_a_v0.3_assignment_capability_20261126/capability_demo.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_assignment_capability_20261126/capability_demo.csv",
+  "evaluation/repair_pilot_a_v0.3_assignment_capability_20261126/summary.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_assignment_capability_20261126/summary.json",
+  "evaluation/repair_pilot_a_v0.3_pipeline_20261118/MANIFEST.sha256": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_pipeline_20261118/MANIFEST.sha256",
+  "evaluation/repair_pilot_a_v0.3_pipeline_20261118/baseline.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_pipeline_20261118/baseline.csv",
+  "evaluation/repair_pilot_a_v0.3_pipeline_20261118/config_snapshot.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_pipeline_20261118/config_snapshot.json",
+  "evaluation/repair_pilot_a_v0.3_pipeline_20261118/repair_results.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_pipeline_20261118/repair_results.csv",
+  "evaluation/repair_pilot_a_v0.3_pipeline_20261118/run_meta.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_pipeline_20261118/run_meta.json",
+  "evaluation/repair_pilot_a_v0.3_pipeline_20261118/summary.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_pipeline_20261118/summary.json",
+  "evaluation/repair_pilot_a_v0.3_pipeline_20261118/summary.md": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_pipeline_20261118/summary.md",
+  "evaluation/repair_pilot_a_v0.3_postvalidator_20261123/MANIFEST.sha256": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_postvalidator_20261123/MANIFEST.sha256",
+  "evaluation/repair_pilot_a_v0.3_postvalidator_20261123/postvalidator.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_postvalidator_20261123/postvalidator.csv",
+  "evaluation/repair_pilot_a_v0.3_postvalidator_20261123/run_meta.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_postvalidator_20261123/run_meta.json",
+  "evaluation/repair_pilot_a_v0.3_postvalidator_20261123/summary.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_postvalidator_20261123/summary.json",
+  "evaluation/repair_pilot_a_v0.3_postvalidator_20261123/summary.md": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_postvalidator_20261123/summary.md",
+  "evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/MANIFEST.sha256": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/MANIFEST.sha256",
+  "evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/attribution.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/attribution.csv",
+  "evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/run_meta.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/run_meta.json",
+  "evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/summary.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/summary.json",
+  "evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/summary.md": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/summary.md",
+  "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/ARTIFACT_NOTES.md": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/ARTIFACT_NOTES.md",
+  "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/MANIFEST.sha256": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/MANIFEST.sha256",
+  "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/deterministic.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/deterministic.csv",
+  "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/hard_reject.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/hard_reject.csv",
+  "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/hybrid_oracle.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/hybrid_oracle.csv",
+  "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/hybrid_safety.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/hybrid_safety.csv",
+  "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/run_meta.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/run_meta.json",
+  "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/slm.csv": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/slm.csv",
+  "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/summary.json": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/summary.json",
+  "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/summary.md": "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/summary.md",
+  "research_safeplan/README.md": "projects/safeplan_uav/research/README.md",
+  "research_safeplan/analysis/audit_20261120.md": "projects/safeplan_uav/research/analysis/audit_20261120.md",
+  "research_safeplan/analysis/audit_20261120_rerun.md": "projects/safeplan_uav/research/analysis/audit_20261120_rerun.md",
+  "research_safeplan/analysis/claim_evidence_matrix.csv": "projects/safeplan_uav/research/analysis/claim_evidence_matrix.csv",
+  "research_safeplan/analysis/claim_paper_matrix.csv": "projects/safeplan_uav/research/analysis/claim_paper_matrix.csv",
+  "research_safeplan/analysis/claim_paper_matrix_full_candidates.csv": "projects/safeplan_uav/research/analysis/claim_paper_matrix_full_candidates.csv",
+  "research_safeplan/archive/README.md": "projects/safeplan_uav/research/archive/README.md",
+  "research_safeplan/archive/audit_20261120.md": "projects/safeplan_uav/research/archive/audit_20261120.md",
+  "research_safeplan/brief/claims.json": "projects/safeplan_uav/research/brief/claims.json",
+  "research_safeplan/brief/decision_rules.md": "projects/safeplan_uav/research/brief/decision_rules.md",
+  "research_safeplan/brief/decisions.md": "projects/safeplan_uav/research/brief/decisions.md",
+  "research_safeplan/brief/research_brief.md": "projects/safeplan_uav/research/brief/research_brief.md",
+  "research_safeplan/evidence/README.md": "projects/safeplan_uav/research/evidence/README.md",
+  "research_safeplan/evidence/evidence_ledger.jsonl": "projects/safeplan_uav/research/evidence/evidence_ledger.jsonl",
+  "research_safeplan/experiments/README.md": "projects/safeplan_uav/research/experiments/README.md",
+  "research_safeplan/experiments/experiments.json": "projects/safeplan_uav/research/experiments/experiments.json",
+  "research_safeplan/manuscript/README.md": "projects/safeplan_uav/research/manuscript/README.md",
+  "research_safeplan/manuscript/experiments_safeplan_20261120.md": "projects/safeplan_uav/research/manuscript/experiments_safeplan_20261120.md",
+  "research_safeplan/manuscript/methods_safeplan_20261120.md": "projects/safeplan_uav/research/manuscript/methods_safeplan_20261120.md",
+  "research_safeplan/manuscript/outline_safeplan_20261120.md": "projects/safeplan_uav/research/manuscript/outline_safeplan_20261120.md",
+  "research_safeplan/papers/README.md": "projects/safeplan_uav/research/papers/README.md",
+  "research_safeplan/papers/candidates.jsonl": "projects/safeplan_uav/research/papers/candidates.jsonl",
+  "research_safeplan/papers/paper_notes/MULTIUAV-PLAT.md": "projects/safeplan_uav/research/papers/paper_notes/MULTIUAV-PLAT.md",
+  "research_safeplan/review/README.md": "projects/safeplan_uav/research/review/README.md",
+  "research_safeplan/templates/experiment_protocol.md": "projects/safeplan_uav/research/templates/experiment_protocol.md",
+  "research_safeplan/templates/paper_note.md": "projects/safeplan_uav/research/templates/paper_note.md",
+  "research_safeplan/templates/review.md": "projects/safeplan_uav/research/templates/review.md",
+  "results/alloc_enhanced_40_20261112/alloc_40_summary.md": "projects/safeplan_uav/results/alloc_enhanced_40_20261112/alloc_40_summary.md",
+  "results/alloc_enhanced_40_20261112/alloc_method_deltas.json": "projects/safeplan_uav/results/alloc_enhanced_40_20261112/alloc_method_deltas.json",
+  "results/alloc_enhanced_40_20261112/alloc_method_summary.json": "projects/safeplan_uav/results/alloc_enhanced_40_20261112/alloc_method_summary.json",
+  "results/alloc_enhanced_40_20261112/alloc_results_40.csv": "projects/safeplan_uav/results/alloc_enhanced_40_20261112/alloc_results_40.csv",
+  "results/alloc_enhanced_40_20261112/alloc_speed_method_summary.json": "projects/safeplan_uav/results/alloc_enhanced_40_20261112/alloc_speed_method_summary.json",
+  "results/alloc_enhanced_40_20261112/run_meta.json": "projects/safeplan_uav/results/alloc_enhanced_40_20261112/run_meta.json",
+  "results/alloc_enhanced_40_20261112/s50/alloc_config.json": "projects/safeplan_uav/results/alloc_enhanced_40_20261112/s50/alloc_config.json",
+  "results/alloc_enhanced_40_20261112/s50/alloc_results.csv": "projects/safeplan_uav/results/alloc_enhanced_40_20261112/s50/alloc_results.csv",
+  "results/alloc_enhanced_40_20261112/s50/alloc_summary.json": "projects/safeplan_uav/results/alloc_enhanced_40_20261112/s50/alloc_summary.json",
+  "results/alloc_enhanced_40_20261112/s50/pilot_summary.json": "projects/safeplan_uav/results/alloc_enhanced_40_20261112/s50/pilot_summary.json",
+  "results/alloc_enhanced_40_20261112/s50/run.log": "projects/safeplan_uav/results/alloc_enhanced_40_20261112/s50/run.log",
+  "results/alloc_enhanced_40_20261112/s50/summary.md": "projects/safeplan_uav/results/alloc_enhanced_40_20261112/s50/summary.md",
+  "results/alloc_enhanced_40_20261112/s60/alloc_config.json": "projects/safeplan_uav/results/alloc_enhanced_40_20261112/s60/alloc_config.json",
+  "results/alloc_enhanced_40_20261112/s60/alloc_results.csv": "projects/safeplan_uav/results/alloc_enhanced_40_20261112/s60/alloc_results.csv",
+  "results/alloc_enhanced_40_20261112/s60/alloc_summary.json": "projects/safeplan_uav/results/alloc_enhanced_40_20261112/s60/alloc_summary.json",
+  "results/alloc_enhanced_40_20261112/s60/pilot_summary.json": "projects/safeplan_uav/results/alloc_enhanced_40_20261112/s60/pilot_summary.json",
+  "results/alloc_enhanced_40_20261112/s60/run.log": "projects/safeplan_uav/results/alloc_enhanced_40_20261112/s60/run.log",
+  "results/alloc_enhanced_40_20261112/s60/summary.md": "projects/safeplan_uav/results/alloc_enhanced_40_20261112/s60/summary.md",
+  "results/alloc_enhanced_smoke_20261111/alloc_config.json": "projects/safeplan_uav/results/alloc_enhanced_smoke_20261111/alloc_config.json",
+  "results/alloc_enhanced_smoke_20261111/alloc_results.csv": "projects/safeplan_uav/results/alloc_enhanced_smoke_20261111/alloc_results.csv",
+  "results/alloc_enhanced_smoke_20261111/alloc_summary.json": "projects/safeplan_uav/results/alloc_enhanced_smoke_20261111/alloc_summary.json",
+  "results/alloc_enhanced_smoke_20261111/pilot_summary.json": "projects/safeplan_uav/results/alloc_enhanced_smoke_20261111/pilot_summary.json",
+  "results/alloc_enhanced_smoke_20261111/run.log": "projects/safeplan_uav/results/alloc_enhanced_smoke_20261111/run.log",
+  "results/alloc_enhanced_smoke_20261111/summary.md": "projects/safeplan_uav/results/alloc_enhanced_smoke_20261111/summary.md",
+  "results/audit_week_20261125/v04_on_v03heldout254/eval_fields_s20261125.jsonl": "projects/safeplan_uav/results/audit_week_20261125/v04_on_v03heldout254/eval_fields_s20261125.jsonl",
+  "results/audit_week_20261125/v04_on_v03heldout254/eval_fields_s20261126.jsonl": "projects/safeplan_uav/results/audit_week_20261125/v04_on_v03heldout254/eval_fields_s20261126.jsonl",
+  "results/audit_week_20261125/v04_on_v03heldout254/eval_nofields_s20261125.jsonl": "projects/safeplan_uav/results/audit_week_20261125/v04_on_v03heldout254/eval_nofields_s20261125.jsonl",
+  "results/audit_week_20261125/v04_on_v03heldout254/eval_nofields_s20261126.jsonl": "projects/safeplan_uav/results/audit_week_20261125/v04_on_v03heldout254/eval_nofields_s20261126.jsonl",
+  "results/audit_week_20261125/v04_on_v03heldout254/eval_orig_fields.jsonl": "projects/safeplan_uav/results/audit_week_20261125/v04_on_v03heldout254/eval_orig_fields.jsonl",
+  "results/audit_week_20261125/v04_on_v03heldout254/eval_orig_nofields.jsonl": "projects/safeplan_uav/results/audit_week_20261125/v04_on_v03heldout254/eval_orig_nofields.jsonl",
+  "results/comm_factorial_20261111/comm_config.json": "projects/safeplan_uav/results/comm_factorial_20261111/comm_config.json",
+  "results/comm_factorial_20261111/comm_results.csv": "projects/safeplan_uav/results/comm_factorial_20261111/comm_results.csv",
+  "results/comm_factorial_20261111/comm_summary.json": "projects/safeplan_uav/results/comm_factorial_20261111/comm_summary.json",
+  "results/comm_factorial_20261111/pilot_summary.json": "projects/safeplan_uav/results/comm_factorial_20261111/pilot_summary.json",
+  "results/comm_factorial_20261111/run.log": "projects/safeplan_uav/results/comm_factorial_20261111/run.log",
+  "results/comm_factorial_20261111/run_meta.json": "projects/safeplan_uav/results/comm_factorial_20261111/run_meta.json",
+  "results/comm_factorial_20261111/summary.md": "projects/safeplan_uav/results/comm_factorial_20261111/summary.md",
+  "results/comm_pilot_extended_ttl20_20261110/comm_config.json": "projects/safeplan_uav/results/comm_pilot_extended_ttl20_20261110/comm_config.json",
+  "results/comm_pilot_extended_ttl20_20261110/comm_results.csv": "projects/safeplan_uav/results/comm_pilot_extended_ttl20_20261110/comm_results.csv",
+  "results/comm_pilot_extended_ttl20_20261110/comm_summary.json": "projects/safeplan_uav/results/comm_pilot_extended_ttl20_20261110/comm_summary.json",
+  "results/comm_pilot_extended_ttl20_20261110/pilot_summary.json": "projects/safeplan_uav/results/comm_pilot_extended_ttl20_20261110/pilot_summary.json",
+  "results/comm_pilot_extended_ttl20_20261110/run.log": "projects/safeplan_uav/results/comm_pilot_extended_ttl20_20261110/run.log",
+  "results/comm_pilot_extended_ttl20_20261110/summary.md": "projects/safeplan_uav/results/comm_pilot_extended_ttl20_20261110/summary.md",
+  "results/direction_pilot_20261105/alloc_results.csv": "projects/safeplan_uav/results/direction_pilot_20261105/alloc_results.csv",
+  "results/direction_pilot_20261105/alloc_summary.json": "projects/safeplan_uav/results/direction_pilot_20261105/alloc_summary.json",
+  "results/direction_pilot_20261105/comm_results.csv": "projects/safeplan_uav/results/direction_pilot_20261105/comm_results.csv",
+  "results/direction_pilot_20261105/comm_summary.json": "projects/safeplan_uav/results/direction_pilot_20261105/comm_summary.json",
+  "results/direction_pilot_20261105/pilot_summary.json": "projects/safeplan_uav/results/direction_pilot_20261105/pilot_summary.json",
+  "results/direction_pilot_20261105/safety_results.csv": "projects/safeplan_uav/results/direction_pilot_20261105/safety_results.csv",
+  "results/direction_pilot_20261105/safety_summary.json": "projects/safeplan_uav/results/direction_pilot_20261105/safety_summary.json",
+  "results/direction_pilot_20261105/summary.md": "projects/safeplan_uav/results/direction_pilot_20261105/summary.md",
+  "results/game_3v3_randomized_3seeds_20261120/MANIFEST.sha256": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/MANIFEST.sha256",
+  "results/game_3v3_randomized_3seeds_20261120/run_meta.json": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/run_meta.json",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261121/config_snapshot.json": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261121/config_snapshot.json",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261121/eval_final/eval_episodes.csv": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261121/eval_final/eval_episodes.csv",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261121/eval_final/eval_summary.json": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261121/eval_final/eval_summary.json",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261121/eval_final/trajectory_3d.npz": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261121/eval_final/trajectory_3d.npz",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261121/run_summary.json": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261121/run_summary.json",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261121/train.log": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261121/train.log",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261121/train_history.csv": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261121/train_history.csv",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261122/config_snapshot.json": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261122/config_snapshot.json",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261122/eval_final/eval_episodes.csv": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261122/eval_final/eval_episodes.csv",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261122/eval_final/eval_summary.json": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261122/eval_final/eval_summary.json",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261122/eval_final/trajectory_3d.npz": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261122/eval_final/trajectory_3d.npz",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261122/run_summary.json": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261122/run_summary.json",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261122/train.log": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261122/train.log",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261122/train_history.csv": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261122/train_history.csv",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261123/config_snapshot.json": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261123/config_snapshot.json",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261123/eval_final/eval_episodes.csv": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261123/eval_final/eval_episodes.csv",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261123/eval_final/eval_summary.json": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261123/eval_final/eval_summary.json",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261123/eval_final/trajectory_3d.npz": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261123/eval_final/trajectory_3d.npz",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261123/run_summary.json": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261123/run_summary.json",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261123/train.log": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261123/train.log",
+  "results/game_3v3_randomized_3seeds_20261120/seed_20261123/train_history.csv": "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261123/train_history.csv",
+  "results/game_3v3_rule_baseline/eval_episodes.csv": "projects/safeplan_uav/results/game_3v3_rule_baseline/eval_episodes.csv",
+  "results/game_3v3_rule_baseline/eval_summary.json": "projects/safeplan_uav/results/game_3v3_rule_baseline/eval_summary.json",
+  "results/game_3v3_rule_baseline/trajectory_3d.npz": "projects/safeplan_uav/results/game_3v3_rule_baseline/trajectory_3d.npz",
+  "results/game_3v3_rule_baseline/trajectory_3d.png": "projects/safeplan_uav/results/game_3v3_rule_baseline/trajectory_3d.png",
+  "results/game_3v3_smoke/config_snapshot.json": "projects/safeplan_uav/results/game_3v3_smoke/config_snapshot.json",
+  "results/game_3v3_smoke/eval_ep0001/eval_episodes.csv": "projects/safeplan_uav/results/game_3v3_smoke/eval_ep0001/eval_episodes.csv",
+  "results/game_3v3_smoke/eval_ep0001/eval_summary.json": "projects/safeplan_uav/results/game_3v3_smoke/eval_ep0001/eval_summary.json",
+  "results/game_3v3_smoke/eval_ep0001/trajectory_3d.npz": "projects/safeplan_uav/results/game_3v3_smoke/eval_ep0001/trajectory_3d.npz",
+  "results/game_3v3_smoke/eval_ep0001/trajectory_3d.png": "projects/safeplan_uav/results/game_3v3_smoke/eval_ep0001/trajectory_3d.png",
+  "results/game_3v3_smoke/eval_final/eval_episodes.csv": "projects/safeplan_uav/results/game_3v3_smoke/eval_final/eval_episodes.csv",
+  "results/game_3v3_smoke/eval_final/eval_summary.json": "projects/safeplan_uav/results/game_3v3_smoke/eval_final/eval_summary.json",
+  "results/game_3v3_smoke/eval_final/trajectory_3d.npz": "projects/safeplan_uav/results/game_3v3_smoke/eval_final/trajectory_3d.npz",
+  "results/game_3v3_smoke/eval_final/trajectory_3d.png": "projects/safeplan_uav/results/game_3v3_smoke/eval_final/trajectory_3d.png",
+  "results/game_3v3_smoke/run_summary.json": "projects/safeplan_uav/results/game_3v3_smoke/run_summary.json",
+  "results/game_3v3_smoke/train_history.csv": "projects/safeplan_uav/results/game_3v3_smoke/train_history.csv",
+  "results/game_3v3_smoke/train_history.json": "projects/safeplan_uav/results/game_3v3_smoke/train_history.json",
+  "results/game_3v3_smoke/training_curves.png": "projects/safeplan_uav/results/game_3v3_smoke/training_curves.png",
+  "results/game_3v3_smoke_v2/config_snapshot.json": "projects/safeplan_uav/results/game_3v3_smoke_v2/config_snapshot.json",
+  "results/game_3v3_smoke_v2/eval_ep0001/eval_episodes.csv": "projects/safeplan_uav/results/game_3v3_smoke_v2/eval_ep0001/eval_episodes.csv",
+  "results/game_3v3_smoke_v2/eval_ep0001/eval_summary.json": "projects/safeplan_uav/results/game_3v3_smoke_v2/eval_ep0001/eval_summary.json",
+  "results/game_3v3_smoke_v2/eval_ep0001/trajectory_3d.npz": "projects/safeplan_uav/results/game_3v3_smoke_v2/eval_ep0001/trajectory_3d.npz",
+  "results/game_3v3_smoke_v2/eval_ep0001/trajectory_3d.png": "projects/safeplan_uav/results/game_3v3_smoke_v2/eval_ep0001/trajectory_3d.png",
+  "results/game_3v3_smoke_v2/eval_final/eval_episodes.csv": "projects/safeplan_uav/results/game_3v3_smoke_v2/eval_final/eval_episodes.csv",
+  "results/game_3v3_smoke_v2/eval_final/eval_summary.json": "projects/safeplan_uav/results/game_3v3_smoke_v2/eval_final/eval_summary.json",
+  "results/game_3v3_smoke_v2/eval_final/trajectory_3d.npz": "projects/safeplan_uav/results/game_3v3_smoke_v2/eval_final/trajectory_3d.npz",
+  "results/game_3v3_smoke_v2/eval_final/trajectory_3d.png": "projects/safeplan_uav/results/game_3v3_smoke_v2/eval_final/trajectory_3d.png",
+  "results/game_3v3_smoke_v2/run_summary.json": "projects/safeplan_uav/results/game_3v3_smoke_v2/run_summary.json",
+  "results/game_3v3_smoke_v2/train_history.csv": "projects/safeplan_uav/results/game_3v3_smoke_v2/train_history.csv",
+  "results/game_3v3_smoke_v2/train_history.json": "projects/safeplan_uav/results/game_3v3_smoke_v2/train_history.json",
+  "results/game_3v3_smoke_v2/training_curves.png": "projects/safeplan_uav/results/game_3v3_smoke_v2/training_curves.png",
+  "results/game_3v3_smoke_v3/config_snapshot.json": "projects/safeplan_uav/results/game_3v3_smoke_v3/config_snapshot.json",
+  "results/game_3v3_smoke_v3/eval_ep0001/eval_episodes.csv": "projects/safeplan_uav/results/game_3v3_smoke_v3/eval_ep0001/eval_episodes.csv",
+  "results/game_3v3_smoke_v3/eval_ep0001/eval_summary.json": "projects/safeplan_uav/results/game_3v3_smoke_v3/eval_ep0001/eval_summary.json",
+  "results/game_3v3_smoke_v3/eval_ep0001/trajectory_3d.npz": "projects/safeplan_uav/results/game_3v3_smoke_v3/eval_ep0001/trajectory_3d.npz",
+  "results/game_3v3_smoke_v3/eval_ep0001/trajectory_3d.png": "projects/safeplan_uav/results/game_3v3_smoke_v3/eval_ep0001/trajectory_3d.png",
+  "results/game_3v3_smoke_v3/eval_final/eval_episodes.csv": "projects/safeplan_uav/results/game_3v3_smoke_v3/eval_final/eval_episodes.csv",
+  "results/game_3v3_smoke_v3/eval_final/eval_summary.json": "projects/safeplan_uav/results/game_3v3_smoke_v3/eval_final/eval_summary.json",
+  "results/game_3v3_smoke_v3/eval_final/trajectory_3d.npz": "projects/safeplan_uav/results/game_3v3_smoke_v3/eval_final/trajectory_3d.npz",
+  "results/game_3v3_smoke_v3/eval_final/trajectory_3d.png": "projects/safeplan_uav/results/game_3v3_smoke_v3/eval_final/trajectory_3d.png",
+  "results/game_3v3_smoke_v3/run_summary.json": "projects/safeplan_uav/results/game_3v3_smoke_v3/run_summary.json",
+  "results/game_3v3_smoke_v3/train_history.csv": "projects/safeplan_uav/results/game_3v3_smoke_v3/train_history.csv",
+  "results/game_3v3_smoke_v3/train_history.json": "projects/safeplan_uav/results/game_3v3_smoke_v3/train_history.json",
+  "results/game_3v3_smoke_v3/training_curves.png": "projects/safeplan_uav/results/game_3v3_smoke_v3/training_curves.png",
+  "results/game_3v3_train100/README.md": "projects/safeplan_uav/results/game_3v3_train100/README.md",
+  "results/game_3v3_train100/config_snapshot.json": "projects/safeplan_uav/results/game_3v3_train100/config_snapshot.json",
+  "results/game_3v3_train100/eval_ep0050/eval_episodes.csv": "projects/safeplan_uav/results/game_3v3_train100/eval_ep0050/eval_episodes.csv",
+  "results/game_3v3_train100/eval_ep0050/eval_summary.json": "projects/safeplan_uav/results/game_3v3_train100/eval_ep0050/eval_summary.json",
+  "results/game_3v3_train100/eval_ep0050/trajectory_3d.npz": "projects/safeplan_uav/results/game_3v3_train100/eval_ep0050/trajectory_3d.npz",
+  "results/game_3v3_train100/eval_ep0050/trajectory_3d.png": "projects/safeplan_uav/results/game_3v3_train100/eval_ep0050/trajectory_3d.png",
+  "results/game_3v3_train100/eval_ep0100/eval_episodes.csv": "projects/safeplan_uav/results/game_3v3_train100/eval_ep0100/eval_episodes.csv",
+  "results/game_3v3_train100/eval_ep0100/eval_summary.json": "projects/safeplan_uav/results/game_3v3_train100/eval_ep0100/eval_summary.json",
+  "results/game_3v3_train100/eval_ep0100/trajectory_3d.npz": "projects/safeplan_uav/results/game_3v3_train100/eval_ep0100/trajectory_3d.npz",
+  "results/game_3v3_train100/eval_ep0100/trajectory_3d.png": "projects/safeplan_uav/results/game_3v3_train100/eval_ep0100/trajectory_3d.png",
+  "results/game_3v3_train100/eval_final/eval_episodes.csv": "projects/safeplan_uav/results/game_3v3_train100/eval_final/eval_episodes.csv",
+  "results/game_3v3_train100/eval_final/eval_summary.json": "projects/safeplan_uav/results/game_3v3_train100/eval_final/eval_summary.json",
+  "results/game_3v3_train100/eval_final/trajectory_3d.npz": "projects/safeplan_uav/results/game_3v3_train100/eval_final/trajectory_3d.npz",
+  "results/game_3v3_train100/eval_final/trajectory_3d.png": "projects/safeplan_uav/results/game_3v3_train100/eval_final/trajectory_3d.png",
+  "results/game_3v3_train100/run_meta.json": "projects/safeplan_uav/results/game_3v3_train100/run_meta.json",
+  "results/game_3v3_train100/run_summary.json": "projects/safeplan_uav/results/game_3v3_train100/run_summary.json",
+  "results/game_3v3_train100/train_history.csv": "projects/safeplan_uav/results/game_3v3_train100/train_history.csv",
+  "results/game_3v3_train100/train_history.json": "projects/safeplan_uav/results/game_3v3_train100/train_history.json",
+  "results/game_3v3_train100/training_curves.png": "projects/safeplan_uav/results/game_3v3_train100/training_curves.png",
+  "results/game_3v3_train20/config_snapshot.json": "projects/safeplan_uav/results/game_3v3_train20/config_snapshot.json",
+  "results/game_3v3_train20/eval_ep0020/eval_episodes.csv": "projects/safeplan_uav/results/game_3v3_train20/eval_ep0020/eval_episodes.csv",
+  "results/game_3v3_train20/eval_ep0020/eval_summary.json": "projects/safeplan_uav/results/game_3v3_train20/eval_ep0020/eval_summary.json",
+  "results/game_3v3_train20/eval_ep0020/trajectory_3d.npz": "projects/safeplan_uav/results/game_3v3_train20/eval_ep0020/trajectory_3d.npz",
+  "results/game_3v3_train20/eval_ep0020/trajectory_3d.png": "projects/safeplan_uav/results/game_3v3_train20/eval_ep0020/trajectory_3d.png",
+  "results/game_3v3_train20/eval_final/eval_episodes.csv": "projects/safeplan_uav/results/game_3v3_train20/eval_final/eval_episodes.csv",
+  "results/game_3v3_train20/eval_final/eval_summary.json": "projects/safeplan_uav/results/game_3v3_train20/eval_final/eval_summary.json",
+  "results/game_3v3_train20/eval_final/trajectory_3d.npz": "projects/safeplan_uav/results/game_3v3_train20/eval_final/trajectory_3d.npz",
+  "results/game_3v3_train20/eval_final/trajectory_3d.png": "projects/safeplan_uav/results/game_3v3_train20/eval_final/trajectory_3d.png",
+  "results/game_3v3_train20/run_summary.json": "projects/safeplan_uav/results/game_3v3_train20/run_summary.json",
+  "results/game_3v3_train20/train_history.csv": "projects/safeplan_uav/results/game_3v3_train20/train_history.csv",
+  "results/game_3v3_train20/train_history.json": "projects/safeplan_uav/results/game_3v3_train20/train_history.json",
+  "results/game_3v3_train20/training_curves.png": "projects/safeplan_uav/results/game_3v3_train20/training_curves.png",
+  "results/game_3v3_train20_v2/config_snapshot.json": "projects/safeplan_uav/results/game_3v3_train20_v2/config_snapshot.json",
+  "results/game_3v3_train20_v2/eval_ep0020/eval_episodes.csv": "projects/safeplan_uav/results/game_3v3_train20_v2/eval_ep0020/eval_episodes.csv",
+  "results/game_3v3_train20_v2/eval_ep0020/eval_summary.json": "projects/safeplan_uav/results/game_3v3_train20_v2/eval_ep0020/eval_summary.json",
+  "results/game_3v3_train20_v2/eval_ep0020/trajectory_3d.npz": "projects/safeplan_uav/results/game_3v3_train20_v2/eval_ep0020/trajectory_3d.npz",
+  "results/game_3v3_train20_v2/eval_ep0020/trajectory_3d.png": "projects/safeplan_uav/results/game_3v3_train20_v2/eval_ep0020/trajectory_3d.png",
+  "results/game_3v3_train20_v2/eval_final/eval_episodes.csv": "projects/safeplan_uav/results/game_3v3_train20_v2/eval_final/eval_episodes.csv",
+  "results/game_3v3_train20_v2/eval_final/eval_summary.json": "projects/safeplan_uav/results/game_3v3_train20_v2/eval_final/eval_summary.json",
+  "results/game_3v3_train20_v2/eval_final/trajectory_3d.npz": "projects/safeplan_uav/results/game_3v3_train20_v2/eval_final/trajectory_3d.npz",
+  "results/game_3v3_train20_v2/eval_final/trajectory_3d.png": "projects/safeplan_uav/results/game_3v3_train20_v2/eval_final/trajectory_3d.png",
+  "results/game_3v3_train20_v2/run_summary.json": "projects/safeplan_uav/results/game_3v3_train20_v2/run_summary.json",
+  "results/game_3v3_train20_v2/train_history.csv": "projects/safeplan_uav/results/game_3v3_train20_v2/train_history.csv",
+  "results/game_3v3_train20_v2/train_history.json": "projects/safeplan_uav/results/game_3v3_train20_v2/train_history.json",
+  "results/game_3v3_train20_v2/training_curves.png": "projects/safeplan_uav/results/game_3v3_train20_v2/training_curves.png",
+  "results/llm_safety_full_20261105/qwen_q4_safety_results.jsonl": "projects/safeplan_uav/results/llm_safety_full_20261105/qwen_q4_safety_results.jsonl",
+  "results/llm_safety_full_20261105/summary.json": "projects/safeplan_uav/results/llm_safety_full_20261105/summary.json",
+  "results/llm_safety_full_20261105/v5_q5_safety_results.jsonl": "projects/safeplan_uav/results/llm_safety_full_20261105/v5_q5_safety_results.jsonl",
+  "results/llm_safety_pilot_qwen_drone_20261105/llm_safety_results.jsonl": "projects/safeplan_uav/results/llm_safety_pilot_qwen_drone_20261105/llm_safety_results.jsonl",
+  "results/llm_safety_pilot_qwen_drone_20261105/llm_safety_summary.json": "projects/safeplan_uav/results/llm_safety_pilot_qwen_drone_20261105/llm_safety_summary.json",
+  "results/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256",
+  "results/qwen_ablation_prompt_fields_20261120/full/eval.jsonl": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/full/eval.jsonl",
+  "results/qwen_ablation_prompt_fields_20261120/full/eval.log": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/full/eval.log",
+  "results/qwen_ablation_prompt_fields_20261120/full/eval_summary.json": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/full/eval_summary.json",
+  "results/qwen_ablation_prompt_fields_20261120/full/train.log": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/full/train.log",
+  "results/qwen_ablation_prompt_fields_20261120/full/trainer_state.json": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/full/trainer_state.json",
+  "results/qwen_ablation_prompt_fields_20261120/full/training_config.json": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/full/training_config.json",
+  "results/qwen_ablation_prompt_fields_20261120/full_on_no_task_no_scenario.jsonl": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/full_on_no_task_no_scenario.jsonl",
+  "results/qwen_ablation_prompt_fields_20261120/full_on_no_task_no_scenario_summary.json": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/full_on_no_task_no_scenario_summary.json",
+  "results/qwen_ablation_prompt_fields_20261120/full_on_no_task_type.jsonl": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/full_on_no_task_type.jsonl",
+  "results/qwen_ablation_prompt_fields_20261120/full_on_no_task_type_summary.json": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/full_on_no_task_type_summary.json",
+  "results/qwen_ablation_prompt_fields_20261120/no_task_no_scenario/eval.jsonl": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/no_task_no_scenario/eval.jsonl",
+  "results/qwen_ablation_prompt_fields_20261120/no_task_no_scenario/eval.log": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/no_task_no_scenario/eval.log",
+  "results/qwen_ablation_prompt_fields_20261120/no_task_no_scenario/eval_summary.json": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/no_task_no_scenario/eval_summary.json",
+  "results/qwen_ablation_prompt_fields_20261120/no_task_no_scenario/train.log": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/no_task_no_scenario/train.log",
+  "results/qwen_ablation_prompt_fields_20261120/no_task_no_scenario/trainer_state.json": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/no_task_no_scenario/trainer_state.json",
+  "results/qwen_ablation_prompt_fields_20261120/no_task_no_scenario/training_config.json": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/no_task_no_scenario/training_config.json",
+  "results/qwen_ablation_prompt_fields_20261120/no_task_type/eval.jsonl": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/no_task_type/eval.jsonl",
+  "results/qwen_ablation_prompt_fields_20261120/no_task_type/eval.log": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/no_task_type/eval.log",
+  "results/qwen_ablation_prompt_fields_20261120/no_task_type/eval_summary.json": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/no_task_type/eval_summary.json",
+  "results/qwen_ablation_prompt_fields_20261120/no_task_type/train.log": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/no_task_type/train.log",
+  "results/qwen_ablation_prompt_fields_20261120/no_task_type/trainer_state.json": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/no_task_type/trainer_state.json",
+  "results/qwen_ablation_prompt_fields_20261120/no_task_type/training_config.json": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/no_task_type/training_config.json",
+  "results/qwen_ablation_prompt_fields_20261120/run_meta.json": "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/run_meta.json",
+  "results/qwen_sft_v03_20261119/MANIFEST.sha256": "projects/safeplan_uav/results/qwen_sft_v03_20261119/MANIFEST.sha256",
+  "results/qwen_sft_v03_20261119/evaluation/heldout_initial_eval.jsonl": "projects/safeplan_uav/results/qwen_sft_v03_20261119/evaluation/heldout_initial_eval.jsonl",
+  "results/qwen_sft_v03_20261119/evaluation/heldout_initial_eval_summary.json": "projects/safeplan_uav/results/qwen_sft_v03_20261119/evaluation/heldout_initial_eval_summary.json",
+  "results/qwen_sft_v03_20261119/logs/train.log": "projects/safeplan_uav/results/qwen_sft_v03_20261119/logs/train.log",
+  "results/qwen_sft_v03_20261119/logs/trainer_state.json": "projects/safeplan_uav/results/qwen_sft_v03_20261119/logs/trainer_state.json",
+  "results/qwen_sft_v03_20261119/logs/training_config.json": "projects/safeplan_uav/results/qwen_sft_v03_20261119/logs/training_config.json",
+  "results/qwen_sft_v03_20261119/run_meta.json": "projects/safeplan_uav/results/qwen_sft_v03_20261119/run_meta.json",
+  "results/qwen_v04_20261120/MANIFEST.sha256": "projects/safeplan_uav/results/qwen_v04_20261120/MANIFEST.sha256",
+  "results/qwen_v04_20261120/fields/eval.jsonl": "projects/safeplan_uav/results/qwen_v04_20261120/fields/eval.jsonl",
+  "results/qwen_v04_20261120/fields/eval.log": "projects/safeplan_uav/results/qwen_v04_20261120/fields/eval.log",
+  "results/qwen_v04_20261120/fields/eval_summary.json": "projects/safeplan_uav/results/qwen_v04_20261120/fields/eval_summary.json",
+  "results/qwen_v04_20261120/fields/train.log": "projects/safeplan_uav/results/qwen_v04_20261120/fields/train.log",
+  "results/qwen_v04_20261120/fields/trainer_state.json": "projects/safeplan_uav/results/qwen_v04_20261120/fields/trainer_state.json",
+  "results/qwen_v04_20261120/fields/training_config.json": "projects/safeplan_uav/results/qwen_v04_20261120/fields/training_config.json",
+  "results/qwen_v04_20261120/nofields/eval.jsonl": "projects/safeplan_uav/results/qwen_v04_20261120/nofields/eval.jsonl",
+  "results/qwen_v04_20261120/nofields/eval.log": "projects/safeplan_uav/results/qwen_v04_20261120/nofields/eval.log",
+  "results/qwen_v04_20261120/nofields/eval_summary.json": "projects/safeplan_uav/results/qwen_v04_20261120/nofields/eval_summary.json",
+  "results/qwen_v04_20261120/nofields/train.log": "projects/safeplan_uav/results/qwen_v04_20261120/nofields/train.log",
+  "results/qwen_v04_20261120/nofields/trainer_state.json": "projects/safeplan_uav/results/qwen_v04_20261120/nofields/trainer_state.json",
+  "results/qwen_v04_20261120/nofields/training_config.json": "projects/safeplan_uav/results/qwen_v04_20261120/nofields/training_config.json",
+  "results/qwen_v04_20261120/run_meta.json": "projects/safeplan_uav/results/qwen_v04_20261120/run_meta.json",
+  "results/qwen_v04_seeds_20261125/DONE": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/DONE",
+  "results/qwen_v04_seeds_20261125/MANIFEST.sha256": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/MANIFEST.sha256",
+  "results/qwen_v04_seeds_20261125/aggregate_disjoint_summary.json": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/aggregate_disjoint_summary.json",
+  "results/qwen_v04_seeds_20261125/dev_v04_disjoint_fields.jsonl": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/dev_v04_disjoint_fields.jsonl",
+  "results/qwen_v04_seeds_20261125/dev_v04_disjoint_nofields.jsonl": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/dev_v04_disjoint_nofields.jsonl",
+  "results/qwen_v04_seeds_20261125/eval_disjoint_fields_s20261125.jsonl": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_disjoint_fields_s20261125.jsonl",
+  "results/qwen_v04_seeds_20261125/eval_disjoint_fields_s20261125_summary.json": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_disjoint_fields_s20261125_summary.json",
+  "results/qwen_v04_seeds_20261125/eval_disjoint_fields_s20261126.jsonl": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_disjoint_fields_s20261126.jsonl",
+  "results/qwen_v04_seeds_20261125/eval_disjoint_fields_s20261126_summary.json": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_disjoint_fields_s20261126_summary.json",
+  "results/qwen_v04_seeds_20261125/eval_disjoint_nofields_s20261125.jsonl": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_disjoint_nofields_s20261125.jsonl",
+  "results/qwen_v04_seeds_20261125/eval_disjoint_nofields_s20261125_summary.json": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_disjoint_nofields_s20261125_summary.json",
+  "results/qwen_v04_seeds_20261125/eval_disjoint_nofields_s20261126.jsonl": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_disjoint_nofields_s20261126.jsonl",
+  "results/qwen_v04_seeds_20261125/eval_disjoint_nofields_s20261126_summary.json": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_disjoint_nofields_s20261126_summary.json",
+  "results/qwen_v04_seeds_20261125/eval_disjoint_orig_fields.jsonl": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_disjoint_orig_fields.jsonl",
+  "results/qwen_v04_seeds_20261125/eval_disjoint_orig_fields_summary.json": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_disjoint_orig_fields_summary.json",
+  "results/qwen_v04_seeds_20261125/eval_disjoint_orig_nofields.jsonl": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_disjoint_orig_nofields.jsonl",
+  "results/qwen_v04_seeds_20261125/eval_disjoint_orig_nofields_summary.json": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_disjoint_orig_nofields_summary.json",
+  "results/qwen_v04_seeds_20261125/eval_fields_s20261125.log": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_fields_s20261125.log",
+  "results/qwen_v04_seeds_20261125/eval_fields_s20261126.log": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_fields_s20261126.log",
+  "results/qwen_v04_seeds_20261125/eval_nofields_s20261125.log": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_nofields_s20261125.log",
+  "results/qwen_v04_seeds_20261125/eval_nofields_s20261126.log": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_nofields_s20261126.log",
+  "results/qwen_v04_seeds_20261125/eval_orig_fields.log": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_orig_fields.log",
+  "results/qwen_v04_seeds_20261125/eval_orig_nofields.log": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_orig_nofields.log",
+  "results/qwen_v04_seeds_20261125/eval_qwen05b_sft_heldout_v03_20261119.py": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_qwen05b_sft_heldout_v03_20261119.py",
+  "results/qwen_v04_seeds_20261125/eval_qwen_ablation_dev_20261120.py": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_qwen_ablation_dev_20261120.py",
+  "results/qwen_v04_seeds_20261125/run_all.log": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/run_all.log",
+  "results/qwen_v04_seeds_20261125/run_all_v04seeds.sh": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/run_all_v04seeds.sh",
+  "results/qwen_v04_seeds_20261125/train_fields_s20261125.log": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/train_fields_s20261125.log",
+  "results/qwen_v04_seeds_20261125/train_fields_s20261126.log": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/train_fields_s20261126.log",
+  "results/qwen_v04_seeds_20261125/train_nofields_s20261125.log": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/train_nofields_s20261125.log",
+  "results/qwen_v04_seeds_20261125/train_nofields_s20261126.log": "projects/safeplan_uav/results/qwen_v04_seeds_20261125/train_nofields_s20261126.log",
+  "scripts/analyze_alloc_enhanced_20261112.py": "projects/safeplan_uav/scripts/analyze_alloc_enhanced_20261112.py",
+  "scripts/audit_assignment_v2_20261125.py": "projects/safeplan_uav/scripts/audit_assignment_v2_20261125.py",
+  "scripts/audit_expD_rcA_20261125.py": "projects/safeplan_uav/scripts/audit_expD_rcA_20261125.py",
+  "scripts/audit_l0l1_design_basis_20261125.py": "projects/safeplan_uav/scripts/audit_l0l1_design_basis_20261125.py",
+  "scripts/audit_pv6_label_only_20261125.py": "projects/safeplan_uav/scripts/audit_pv6_label_only_20261125.py",
+  "scripts/audit_rejudge_week_20261125.py": "projects/safeplan_uav/scripts/audit_rejudge_week_20261125.py",
+  "scripts/build_qwen_prompt_field_ablation_20261120.py": "projects/safeplan_uav/scripts/build_qwen_prompt_field_ablation_20261120.py",
+  "scripts/build_qwen_sft_train_v03_20261119.py": "projects/safeplan_uav/scripts/build_qwen_sft_train_v03_20261119.py",
+  "scripts/build_repair_pilot_a_v03_20261117.py": "projects/safeplan_uav/scripts/build_repair_pilot_a_v03_20261117.py",
+  "scripts/build_repair_pilot_a_v04_20261120.py": "projects/safeplan_uav/scripts/build_repair_pilot_a_v04_20261120.py",
+  "scripts/build_repair_pilot_dataset.py": "projects/safeplan_uav/scripts/build_repair_pilot_dataset.py",
+  "scripts/build_repair_pilot_dataset_v02.py": "projects/safeplan_uav/scripts/build_repair_pilot_dataset_v02.py",
+  "scripts/build_repair_pilot_dataset_v021.py": "projects/safeplan_uav/scripts/build_repair_pilot_dataset_v021.py",
+  "scripts/build_v03_schema_draft_20261116.py": "projects/safeplan_uav/scripts/build_v03_schema_draft_20261116.py",
+  "scripts/build_v03heldout254_dev_20261125.py": "projects/safeplan_uav/scripts/build_v03heldout254_dev_20261125.py",
+  "scripts/build_v04_disjoint_dev_20261125.py": "projects/safeplan_uav/scripts/build_v04_disjoint_dev_20261125.py",
+  "scripts/compare_three_methods_heldout_20261120.py": "projects/safeplan_uav/scripts/compare_three_methods_heldout_20261120.py",
+  "scripts/eval_qwen05b_sft_heldout_v03_20261119.py": "projects/safeplan_uav/scripts/eval_qwen05b_sft_heldout_v03_20261119.py",
+  "scripts/eval_qwen_ablation_dev_20261120.py": "projects/safeplan_uav/scripts/eval_qwen_ablation_dev_20261120.py",
+  "scripts/run_direction_pilot.py": "projects/safeplan_uav/scripts/run_direction_pilot.py",
+  "scripts/run_llm_safety_pilot.py": "projects/safeplan_uav/scripts/run_llm_safety_pilot.py",
+  "scripts/run_postvalidator_eval_20261123.py": "projects/safeplan_uav/scripts/run_postvalidator_eval_20261123.py",
+  "scripts/run_repair_pilot_a_v03_pipeline_20261118.py": "projects/safeplan_uav/scripts/run_repair_pilot_a_v03_pipeline_20261118.py",
+  "scripts/run_repair_pilot_eval.py": "projects/safeplan_uav/scripts/run_repair_pilot_eval.py",
+  "scripts/run_slm_error_attribution_20261124.py": "projects/safeplan_uav/scripts/run_slm_error_attribution_20261124.py",
+  "scripts/train_qwen05b_repair_sft_smoke_v03_20261119.py": "projects/safeplan_uav/scripts/train_qwen05b_repair_sft_smoke_v03_20261119.py",
+  "tests/test_direction_pilot.py": "projects/safeplan_uav/tests/test_direction_pilot.py",
+  "tests/test_repair_pilot_a_v03.py": "projects/safeplan_uav/tests/test_repair_pilot_a_v03.py",
+  "tests/test_repair_pilot_dataset_v02.py": "projects/safeplan_uav/tests/test_repair_pilot_dataset_v02.py",
+  "tests/test_repair_pilot_dataset_v021.py": "projects/safeplan_uav/tests/test_repair_pilot_dataset_v021.py"
+ },
+ "prefixes": [
+  [
+   "evaluation/repair_pilot_a_v0.3_assignment_capability_20261126",
+   "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_assignment_capability_20261126"
+  ],
+  [
+   "evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124",
+   "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124"
+  ],
+  [
+   "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120",
+   "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120"
+  ],
+  [
+   "datasets/qwen05b_repair_sft_train_v03_20261119_summary.json",
+   "projects/safeplan_uav/datasets/qwen05b_repair_sft_train_v03_20261119_summary.json"
+  ],
+  [
+   "docs/SafePlanUAV_deterministic_L0L1恢复为零的设计依据_20261125.md",
+   "projects/safeplan_uav/docs/SafePlanUAV_deterministic_L0L1恢复为零的设计依据_20261125.md"
+  ],
+  [
+   "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112",
+   "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112"
+  ],
+  [
+   "scripts/train_qwen05b_repair_sft_smoke_v03_20261119.py",
+   "projects/safeplan_uav/scripts/train_qwen05b_repair_sft_smoke_v03_20261119.py"
+  ],
+  [
+   "evaluation/repair_pilot_a_v0.3_postvalidator_20261123",
+   "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_postvalidator_20261123"
+  ],
+  [
+   "datasets/qwen05b_repair_sft_train_v03_20261119.jsonl",
+   "projects/safeplan_uav/datasets/qwen05b_repair_sft_train_v03_20261119.jsonl"
+  ],
+  [
+   "evaluation/repair_pilot_a_v0.1_before_after_20261110",
+   "projects/safeplan_uav/evaluation/repair_pilot_a_v0.1_before_after_20261110"
+  ],
+  [
+   "evaluation/repair_pilot_a_v0.2_policy_check_20261112",
+   "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2_policy_check_20261112"
+  ],
+  [
+   "scripts/build_qwen_prompt_field_ablation_20261120.py",
+   "projects/safeplan_uav/scripts/build_qwen_prompt_field_ablation_20261120.py"
+  ],
+  [
+   "docs/RepairPilotA_v0.4独立heldout与seeds复跑_20261125.md",
+   "projects/safeplan_uav/docs/RepairPilotA_v0.4独立heldout与seeds复跑_20261125.md"
+  ],
+  [
+   "docs/SafePlanUAV_ASSIGNMENT_REPAIR接入与契约_20261126.md",
+   "projects/safeplan_uav/docs/SafePlanUAV_ASSIGNMENT_REPAIR接入与契约_20261126.md"
+  ],
+  [
+   "scripts/run_repair_pilot_a_v03_pipeline_20261118.py",
+   "projects/safeplan_uav/scripts/run_repair_pilot_a_v03_pipeline_20261118.py"
+  ],
+  [
+   "datasets/repair_pilot_a_v0.3_examples_draft.jsonl",
+   "projects/safeplan_uav/datasets/repair_pilot_a_v0.3_examples_draft.jsonl"
+  ],
+  [
+   "docs/SafePlanUAV_mission_recovery指标定义_20261126.md",
+   "projects/safeplan_uav/docs/SafePlanUAV_mission_recovery指标定义_20261126.md"
+  ],
+  [
+   "scripts/compare_three_methods_heldout_20261120.py",
+   "projects/safeplan_uav/scripts/compare_three_methods_heldout_20261120.py"
+  ],
+  [
+   "evaluation/repair_pilot_a_v0.3_pipeline_20261118",
+   "projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_pipeline_20261118"
+  ],
+  [
+   "scripts/eval_qwen05b_sft_heldout_v03_20261119.py",
+   "projects/safeplan_uav/scripts/eval_qwen05b_sft_heldout_v03_20261119.py"
+  ],
+  [
+   "datasets/repair_pilot_a_v0.3_schema_draft.json",
+   "projects/safeplan_uav/datasets/repair_pilot_a_v0.3_schema_draft.json"
+  ],
+  [
+   "docs/RepairPilotA_v0.3三方法heldout对照_20261120.md",
+   "projects/safeplan_uav/docs/RepairPilotA_v0.3三方法heldout对照_20261120.md"
+  ],
+  [
+   "datasets/qwen_ablation_prompt_fields_20261120",
+   "projects/safeplan_uav/datasets/qwen_ablation_prompt_fields_20261120"
+  ],
+  [
+   "docs/RepairPilotA_v0.3确定性Pipeline_20261118.md",
+   "projects/safeplan_uav/docs/RepairPilotA_v0.3确定性Pipeline_20261118.md"
+  ],
+  [
+   "docs/RepairPilotA_v0.3错误归因与GRPO建议_20261124.md",
+   "projects/safeplan_uav/docs/RepairPilotA_v0.3错误归因与GRPO建议_20261124.md"
+  ],
+  [
+   "evaluation/repair_pilot_a_v0.2.1_summary.json",
+   "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_summary.json"
+  ],
+  [
+   "scripts/run_slm_error_attribution_20261124.py",
+   "projects/safeplan_uav/scripts/run_slm_error_attribution_20261124.py"
+  ],
+  [
+   "datasets/repair_pilot_a_v0.3_manifest.sha256",
+   "projects/safeplan_uav/datasets/repair_pilot_a_v0.3_manifest.sha256"
+  ],
+  [
+   "datasets/repair_pilot_a_v0.4_manifest.sha256",
+   "projects/safeplan_uav/datasets/repair_pilot_a_v0.4_manifest.sha256"
+  ],
+  [
+   "results/llm_safety_pilot_qwen_drone_20261105",
+   "projects/safeplan_uav/results/llm_safety_pilot_qwen_drone_20261105"
+  ],
+  [
+   "results/qwen_ablation_prompt_fields_20261120",
+   "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120"
+  ],
+  [
+   "scripts/build_qwen_sft_train_v03_20261119.py",
+   "projects/safeplan_uav/scripts/build_qwen_sft_train_v03_20261119.py"
+  ],
+  [
+   "scripts/build_repair_pilot_a_v03_20261117.py",
+   "projects/safeplan_uav/scripts/build_repair_pilot_a_v03_20261117.py"
+  ],
+  [
+   "scripts/build_repair_pilot_a_v04_20261120.py",
+   "projects/safeplan_uav/scripts/build_repair_pilot_a_v04_20261120.py"
+  ],
+  [
+   "evaluation/audit_l0l1_design_basis_20261125",
+   "projects/safeplan_uav/evaluation/audit_l0l1_design_basis_20261125"
+  ],
+  [
+   "evaluation/repair_pilot_a_v0.1_summary.json",
+   "projects/safeplan_uav/evaluation/repair_pilot_a_v0.1_summary.json"
+  ],
+  [
+   "evaluation/repair_pilot_a_v0.2_summary.json",
+   "projects/safeplan_uav/evaluation/repair_pilot_a_v0.2_summary.json"
+  ],
+  [
+   "results/game_3v3_randomized_3seeds_20261120",
+   "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120"
+  ],
+  [
+   "scripts/audit_l0l1_design_basis_20261125.py",
+   "projects/safeplan_uav/scripts/audit_l0l1_design_basis_20261125.py"
+  ],
+  [
+   "scripts/build_v03heldout254_dev_20261125.py",
+   "projects/safeplan_uav/scripts/build_v03heldout254_dev_20261125.py"
+  ],
+  [
+   "docs/SafePlanUAV_v0.3_schema设计_20261116.md",
+   "projects/safeplan_uav/docs/SafePlanUAV_v0.3_schema设计_20261116.md"
+  ],
+  [
+   "results/comm_pilot_extended_ttl20_20261110",
+   "projects/safeplan_uav/results/comm_pilot_extended_ttl20_20261110"
+  ],
+  [
+   "scripts/analyze_alloc_enhanced_20261112.py",
+   "projects/safeplan_uav/scripts/analyze_alloc_enhanced_20261112.py"
+  ],
+  [
+   "scripts/build_repair_pilot_dataset_v021.py",
+   "projects/safeplan_uav/scripts/build_repair_pilot_dataset_v021.py"
+  ],
+  [
+   "scripts/build_v03_schema_draft_20261116.py",
+   "projects/safeplan_uav/scripts/build_v03_schema_draft_20261116.py"
+  ],
+  [
+   "scripts/build_v04_disjoint_dev_20261125.py",
+   "projects/safeplan_uav/scripts/build_v04_disjoint_dev_20261125.py"
+  ],
+  [
+   "scripts/eval_qwen_ablation_dev_20261120.py",
+   "projects/safeplan_uav/scripts/eval_qwen_ablation_dev_20261120.py"
+  ],
+  [
+   "scripts/run_postvalidator_eval_20261123.py",
+   "projects/safeplan_uav/scripts/run_postvalidator_eval_20261123.py"
+  ],
+  [
+   "datasets/repair_pilot_a_v0.3_summary.json",
+   "projects/safeplan_uav/datasets/repair_pilot_a_v0.3_summary.json"
+  ],
+  [
+   "scripts/build_repair_pilot_dataset_v02.py",
+   "projects/safeplan_uav/scripts/build_repair_pilot_dataset_v02.py"
+  ],
+  [
+   "datasets/repair_pilot_a_v0.4_schema.json",
+   "projects/safeplan_uav/datasets/repair_pilot_a_v0.4_schema.json"
+  ],
+  [
+   "docs/RepairPilotA_v0.3语义后置校验_20261123.md",
+   "projects/safeplan_uav/docs/RepairPilotA_v0.3语义后置校验_20261123.md"
+  ],
+  [
+   "scripts/audit_pv6_label_only_20261125.py",
+   "projects/safeplan_uav/scripts/audit_pv6_label_only_20261125.py"
+  ],
+  [
+   "docs/Qwen05BRepairSFT_smoke_20261119.md",
+   "projects/safeplan_uav/docs/Qwen05BRepairSFT_smoke_20261119.md"
+  ],
+  [
+   "scripts/audit_assignment_v2_20261125.py",
+   "projects/safeplan_uav/scripts/audit_assignment_v2_20261125.py"
+  ],
+  [
+   "tests/test_repair_pilot_dataset_v021.py",
+   "projects/safeplan_uav/tests/test_repair_pilot_dataset_v021.py"
+  ],
+  [
+   "docs/RepairPilotA_v0.3数据生成_20261117.md",
+   "projects/safeplan_uav/docs/RepairPilotA_v0.3数据生成_20261117.md"
+  ],
+  [
+   "scripts/audit_rejudge_week_20261125.py",
+   "projects/safeplan_uav/scripts/audit_rejudge_week_20261125.py"
+  ],
+  [
+   "tests/test_repair_pilot_dataset_v02.py",
+   "projects/safeplan_uav/tests/test_repair_pilot_dataset_v02.py"
+  ],
+  [
+   "docs/A方向RepairBeforeAfter_20261110.md",
+   "projects/safeplan_uav/docs/A方向RepairBeforeAfter_20261110.md"
+  ],
+  [
+   "docs/v0.4提示去字段重训与新heldout_20261120.md",
+   "projects/safeplan_uav/docs/v0.4提示去字段重训与新heldout_20261120.md"
+  ],
+  [
+   "results/alloc_enhanced_smoke_20261111",
+   "projects/safeplan_uav/results/alloc_enhanced_smoke_20261111"
+  ],
+  [
+   "scripts/build_repair_pilot_dataset.py",
+   "projects/safeplan_uav/scripts/build_repair_pilot_dataset.py"
+  ],
+  [
+   "datasets/repair_pilot_a_v0.2.1.jsonl",
+   "projects/safeplan_uav/datasets/repair_pilot_a_v0.2.1.jsonl"
+  ],
+  [
+   "docs/A方向RepairPilot_v0.2_20261112.md",
+   "projects/safeplan_uav/docs/A方向RepairPilot_v0.2_20261112.md"
+  ],
+  [
+   "docs/HiddenCheck迁移对照表_定稿_20261125.md",
+   "projects/safeplan_uav/docs/HiddenCheck迁移对照表_定稿_20261125.md"
+  ],
+  [
+   "docs/11月16-20日工作核验与偏差清单_20261120.md",
+   "projects/safeplan_uav/docs/11月16-20日工作核验与偏差清单_20261120.md"
+  ],
+  [
+   "datasets/repair_pilot_a_v0.1.jsonl",
+   "projects/safeplan_uav/datasets/repair_pilot_a_v0.1.jsonl"
+  ],
+  [
+   "datasets/repair_pilot_a_v0.2.jsonl",
+   "projects/safeplan_uav/datasets/repair_pilot_a_v0.2.jsonl"
+  ],
+  [
+   "datasets/repair_pilot_a_v0.3.jsonl",
+   "projects/safeplan_uav/datasets/repair_pilot_a_v0.3.jsonl"
+  ],
+  [
+   "datasets/repair_pilot_a_v0.4.jsonl",
+   "projects/safeplan_uav/datasets/repair_pilot_a_v0.4.jsonl"
+  ],
+  [
+   "results/alloc_enhanced_40_20261112",
+   "projects/safeplan_uav/results/alloc_enhanced_40_20261112"
+  ],
+  [
+   "scripts/audit_expD_rcA_20261125.py",
+   "projects/safeplan_uav/scripts/audit_expD_rcA_20261125.py"
+  ],
+  [
+   "datasets/qwen05b_v04_sft_20261120",
+   "projects/safeplan_uav/datasets/qwen05b_v04_sft_20261120"
+  ],
+  [
+   "datasets/qwen05b_v04_sft_20261125",
+   "projects/safeplan_uav/datasets/qwen05b_v04_sft_20261125"
+  ],
+  [
+   "docs/HiddenCheck迁移对照表_20261116.md",
+   "projects/safeplan_uav/docs/HiddenCheck迁移对照表_20261116.md"
+  ],
+  [
+   "results/direction_pilot_20261105",
+   "projects/safeplan_uav/results/direction_pilot_20261105"
+  ],
+  [
+   "results/llm_safety_full_20261105",
+   "projects/safeplan_uav/results/llm_safety_full_20261105"
+  ],
+  [
+   "scripts/run_repair_pilot_eval.py",
+   "projects/safeplan_uav/scripts/run_repair_pilot_eval.py"
+  ],
+  [
+   "tests/test_repair_pilot_a_v03.py",
+   "projects/safeplan_uav/tests/test_repair_pilot_a_v03.py"
+  ],
+  [
+   "docs/A方向v0.2.1_证据修复_20261112.md",
+   "projects/safeplan_uav/docs/A方向v0.2.1_证据修复_20261112.md"
+  ],
+  [
+   "results/comm_factorial_20261111",
+   "projects/safeplan_uav/results/comm_factorial_20261111"
+  ],
+  [
+   "results/qwen_v04_seeds_20261125",
+   "projects/safeplan_uav/results/qwen_v04_seeds_20261125"
+  ],
+  [
+   "scripts/run_llm_safety_pilot.py",
+   "projects/safeplan_uav/scripts/run_llm_safety_pilot.py"
+  ],
+  [
+   "docs/Qwen05B提示字段消融_20261120.md",
+   "projects/safeplan_uav/docs/Qwen05B提示字段消融_20261120.md"
+  ],
+  [
+   "docs/SafePlan_实验基座_20261120.md",
+   "projects/safeplan_uav/docs/SafePlan_实验基座_20261120.md"
+  ],
+  [
+   "evaluation/audit_week_20261125",
+   "projects/safeplan_uav/evaluation/audit_week_20261125"
+  ],
+  [
+   "results/game_3v3_rule_baseline",
+   "projects/safeplan_uav/results/game_3v3_rule_baseline"
+  ],
+  [
+   "scripts/run_direction_pilot.py",
+   "projects/safeplan_uav/scripts/run_direction_pilot.py"
+  ],
+  [
+   "docs/3v3随机化3seeds_20261120.md",
+   "projects/safeplan_uav/docs/3v3随机化3seeds_20261120.md"
+  ],
+  [
+   "docs/C方向增强场景Smoke_20261111.md",
+   "projects/safeplan_uav/docs/C方向增强场景Smoke_20261111.md"
+  ],
+  [
+   "results/qwen_sft_v03_20261119",
+   "projects/safeplan_uav/results/qwen_sft_v03_20261119"
+  ],
+  [
+   "tests/test_direction_pilot.py",
+   "projects/safeplan_uav/tests/test_direction_pilot.py"
+  ],
+  [
+   "datasets/audit_week_20261125",
+   "projects/safeplan_uav/datasets/audit_week_20261125"
+  ],
+  [
+   "docs/C方向增强分配40集_20261112.md",
+   "projects/safeplan_uav/docs/C方向增强分配40集_20261112.md"
+  ],
+  [
+   "docs/最小方向决策实验结果_20261105.md",
+   "projects/safeplan_uav/docs/最小方向决策实验结果_20261105.md"
+  ],
+  [
+   "docs/本周工作重新审核报告_20261125.md",
+   "projects/safeplan_uav/docs/本周工作重新审核报告_20261125.md"
+  ],
+  [
+   "results/audit_week_20261125",
+   "projects/safeplan_uav/results/audit_week_20261125"
+  ],
+  [
+   "results/game_3v3_train20_v2",
+   "projects/safeplan_uav/results/game_3v3_train20_v2"
+  ],
+  [
+   "docs/B方向通信因子分析_20261111.md",
+   "projects/safeplan_uav/docs/B方向通信因子分析_20261111.md"
+  ],
+  [
+   "docs/B方向通信扰动实验_20261110.md",
+   "projects/safeplan_uav/docs/B方向通信扰动实验_20261110.md"
+  ],
+  [
+   "docs/问题成因与影响分析_20261120.md",
+   "projects/safeplan_uav/docs/问题成因与影响分析_20261120.md"
+  ],
+  [
+   "docs/方向选择memo_20261113.md",
+   "projects/safeplan_uav/docs/方向选择memo_20261113.md"
+  ],
+  [
+   "results/game_3v3_smoke_v2",
+   "projects/safeplan_uav/results/game_3v3_smoke_v2"
+  ],
+  [
+   "results/game_3v3_smoke_v3",
+   "projects/safeplan_uav/results/game_3v3_smoke_v3"
+  ],
+  [
+   "results/game_3v3_train100",
+   "projects/safeplan_uav/results/game_3v3_train100"
+  ],
+  [
+   "results/qwen_v04_20261120",
+   "projects/safeplan_uav/results/qwen_v04_20261120"
+  ],
+  [
+   "docs/最小实验汇总表_20261113.md",
+   "projects/safeplan_uav/docs/最小实验汇总表_20261113.md"
+  ],
+  [
+   "results/game_3v3_train20",
+   "projects/safeplan_uav/results/game_3v3_train20"
+  ],
+  [
+   "results/game_3v3_smoke",
+   "projects/safeplan_uav/results/game_3v3_smoke"
+  ],
+  [
+   "research_safeplan",
+   "projects/safeplan_uav/research"
+  ]
+ ]
+}
