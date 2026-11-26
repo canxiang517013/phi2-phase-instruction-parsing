@@ -1,14 +1,14 @@
 <!-- 由 tools/inventory.py 生成，请勿手工编辑；重新生成：python tools/inventory.py -->
 
-# 文档清单（生成于 2026-11-26，基于提交 `d63e41a 2026-11-26`）
+# 文档清单（生成于 2026-11-26，基于提交 `0bf9b6e 2026-11-26`）
 
 ## 按类型汇总
 
 | 扩展名 与 类型 | 数量 |
 |---|---|
-| .md 手写文档 | 466 |
+| .md 手写文档 | 469 |
 | .md 结果汇总 | 156 |
-| .txt 手写文档 | 23 |
+| .txt 手写文档 | 25 |
 | .docx 手写文档 | 18 |
 | .md 模板 | 9 |
 | .pdf 手写文档 | 2 |
@@ -18,12 +18,12 @@
 
 | 文件 | 类型 | 大小 | 行数 | 文件名带日期 | 最后提交 | 标题/首行 |
 |---|---|---|---|---|---|---|
-| `.zcode/agents/archivist.md` | 手写文档 | 2.7 KB | 58 |  | 2026-11-19 | 先确定工作区 |
-| `.zcode/agents/experiment-auditor.md` | 手写文档 | 3.3 KB | 66 |  | 2026-11-19 | 先确定工作区 |
-| `.zcode/agents/lit-scout.md` | 手写文档 | 3.2 KB | 59 |  | 2026-11-19 | 先确定工作区 |
-| `.zcode/agents/paper-reader.md` | 手写文档 | 3.1 KB | 59 |  | 2026-11-19 | 先确定工作区 |
-| `.zcode/agents/research-orchestrator.md` | 手写文档 | 3.4 KB | 71 |  | 2026-11-19 | 先确定工作区 |
-| `.zcode/agents/writer-reviewer.md` | 手写文档 | 2.8 KB | 59 |  | 2026-11-19 | 先确定工作区 |
+| `.zcode/agents/archivist.md` | 手写文档 | 2.7 KB | 58 |  | 2026-11-26 | 先确定工作区 |
+| `.zcode/agents/experiment-auditor.md` | 手写文档 | 3.3 KB | 66 |  | 2026-11-26 | 先确定工作区 |
+| `.zcode/agents/lit-scout.md` | 手写文档 | 3.2 KB | 59 |  | 2026-11-26 | 先确定工作区 |
+| `.zcode/agents/paper-reader.md` | 手写文档 | 3.1 KB | 59 |  | 2026-11-26 | 先确定工作区 |
+| `.zcode/agents/research-orchestrator.md` | 手写文档 | 3.4 KB | 71 |  | 2026-11-26 | 先确定工作区 |
+| `.zcode/agents/writer-reviewer.md` | 手写文档 | 2.8 KB | 59 |  | 2026-11-26 | 先确定工作区 |
 | `AGENTS.md` | 手写文档 | 2.1 KB | 28 |  | 2026-10-22 | 实验室服务器使用规则（本项目强制遵守） |
 | `README.md` | 结果汇总 | 8.4 KB | 76 |  | 2026-11-26 | 端侧小模型驱动的多无人机：实验平台 |
 | `archive/2026-07_08/README.md` | 结果汇总 | 0.5 KB | 9 |  | 2026-11-26 | archive/2026-07_08/ |
@@ -33,28 +33,28 @@
 | `archive/2026-10-29_freeze/env_versions.txt` | 手写文档 | 0.8 KB | 18 |  | 2026-11-26 | == Windows == |
 | `archive/2026-10-29_freeze/git_state.txt` | 手写文档 | 6.6 KB | 93 |  | 2026-11-26 | == HEAD == |
 | `archive/README.md` | 结果汇总 | 2.0 KB | 31 |  | 2026-11-26 | archive/：历史与冻结区 |
-| `archive/bundles_20261027/README.md` | 结果汇总 | 1.8 KB | 25 |  |  | bundles_20261027：历史交付包 |
-| `archive/bundles_20261027/server_pkg_20261027/00_READ_ME_FIRST.md` | 手写文档 | 4.1 KB | 103 |  |  | 服务器运行包：Arm F / Arm G / 执行器降速 probe（2026-10-27） |
-| `archive/bundles_20261027/server_pkg_20261027/SHA256SUMS.txt` | 手写文档 | 2.1 KB | 20 |  |  | 679480b76f784c78dbab8952782b2f38ac827c8736538ff6c6cc7aa6c26a2f3f  00_READ_ME_FIRST.md |
-| `archive/bundles_20261027/server_pkg_F10seeds_20261027/00_READ_ME_FIRST.md` | 手写文档 | 2.6 KB | 66 |  |  | Arm F 扩到 10 seeds（2026-10-27） |
-| `archive/bundles_20261027/server_pkg_F10seeds_20261027/SHA256SUMS.txt` | 手写文档 | 6.7 KB | 49 |  |  | c56f891e044ff14b8ec6d09abc36f8b9115f0cba4b8a1a969fe56f69761d8c54  .mimosa/hook-state/sess_ |
-| `archive/bundles_20261027/server_pkg_quant3seeds_20261028/00_READ_ME_FIRST.md` | 手写文档 | 4.8 KB | 87 |  |  | 服务器训练包：量化 3-seed 矩阵（2026-10-28） |
-| `archive/bundles_20261027/server_pkg_quant3seeds_20261028/SHA256SUMS.txt` | 手写文档 | 1.1 KB | 11 |  |  | d91339e41c709415cce4ce882cee62af92e70754c5b842f289b53c4d50ef0fff  00_READ_ME_FIRST.md |
-| `archive/bundles_20261027/training_3d_bundle/README_训练指南.md` | 结果汇总 | 14.9 KB | 158 |  |  | 3D 多无人机编队 MAPPO 训练包（Linux 服务器版，2026-10-22 优化版） |
-| `archive/bundles_20261027/training_3d_bundle/SHA256SUMS.txt` | 手写文档 | 0.9 KB | 10 |  |  | 01958b36bd19ab458c9d3d15467acb3bdd66f438194a28d16f581e5a35351796  check_environment.py |
-| `archive/bundles_20261027/training_3d_fix_bundle_20261024/README_运行说明.md` | 结果汇总 | 5.2 KB | 112 |  |  | 3D 控制器修复 + 执行器滞后 · 3-seed 对照包（2026-10-24） |
-| `archive/bundles_20261027/training_3d_fix_bundle_20261024/SHA256SUMS.txt` | 手写文档 | 0.8 KB | 9 |  |  | d3a601dab1a5edb1e69d09f1b0c41c811e83ef00d832f15e7df048c3ffe3790b  README_运行说明.md |
-| `archive/bundles_20261027/training_3d_round2_bundle_20261024/README_运行说明.md` | 结果汇总 | 3.9 KB | 83 |  |  | 第二轮修复包：late 安全层阈值 + 参数边界（2026-10-24） |
-| `archive/bundles_20261027/training_3d_round2_bundle_20261024/SHA256SUMS.txt` | 手写文档 | 0.7 KB | 8 |  |  | 85509619402dc64ddde1c8b65445e6733c8a71069efd3cf3f114644de46a4ba0  README_运行说明.md |
-| `archive/bundles_20261027/training_3d_round3_bundle_20261024/README_运行说明.md` | 结果汇总 | 4.3 KB | 90 |  |  | 第三轮：归因对照（F/G）+ 执行器降速 probe（2026-10-24） |
-| `archive/bundles_20261027/training_3d_round3_bundle_20261024/SHA256SUMS.txt` | 手写文档 | 0.7 KB | 8 |  |  | d78389ae6fd88ce734b8daa8e3931cb9706a15c66dedb0f491583e4ffa144954  README_运行说明.md |
+| `archive/bundles_20261027/README.md` | 结果汇总 | 1.8 KB | 25 |  | 2026-11-26 | bundles_20261027：历史交付包 |
+| `archive/bundles_20261027/server_pkg_20261027/00_READ_ME_FIRST.md` | 手写文档 | 4.1 KB | 103 |  | 2026-11-26 | 服务器运行包：Arm F / Arm G / 执行器降速 probe（2026-10-27） |
+| `archive/bundles_20261027/server_pkg_20261027/SHA256SUMS.txt` | 手写文档 | 2.1 KB | 20 |  | 2026-11-26 | 679480b76f784c78dbab8952782b2f38ac827c8736538ff6c6cc7aa6c26a2f3f  00_READ_ME_FIRST.md |
+| `archive/bundles_20261027/server_pkg_F10seeds_20261027/00_READ_ME_FIRST.md` | 手写文档 | 2.6 KB | 66 |  | 2026-11-26 | Arm F 扩到 10 seeds（2026-10-27） |
+| `archive/bundles_20261027/server_pkg_F10seeds_20261027/SHA256SUMS.txt` | 手写文档 | 6.7 KB | 49 |  | 2026-11-26 | c56f891e044ff14b8ec6d09abc36f8b9115f0cba4b8a1a969fe56f69761d8c54  .mimosa/hook-state/sess_ |
+| `archive/bundles_20261027/server_pkg_quant3seeds_20261028/00_READ_ME_FIRST.md` | 手写文档 | 4.8 KB | 87 |  | 2026-11-26 | 服务器训练包：量化 3-seed 矩阵（2026-10-28） |
+| `archive/bundles_20261027/server_pkg_quant3seeds_20261028/SHA256SUMS.txt` | 手写文档 | 1.1 KB | 11 |  | 2026-11-26 | d91339e41c709415cce4ce882cee62af92e70754c5b842f289b53c4d50ef0fff  00_READ_ME_FIRST.md |
+| `archive/bundles_20261027/training_3d_bundle/README_训练指南.md` | 结果汇总 | 14.9 KB | 158 |  | 2026-11-26 | 3D 多无人机编队 MAPPO 训练包（Linux 服务器版，2026-10-22 优化版） |
+| `archive/bundles_20261027/training_3d_bundle/SHA256SUMS.txt` | 手写文档 | 0.9 KB | 10 |  | 2026-11-26 | 01958b36bd19ab458c9d3d15467acb3bdd66f438194a28d16f581e5a35351796  check_environment.py |
+| `archive/bundles_20261027/training_3d_fix_bundle_20261024/README_运行说明.md` | 结果汇总 | 5.2 KB | 112 |  | 2026-11-26 | 3D 控制器修复 + 执行器滞后 · 3-seed 对照包（2026-10-24） |
+| `archive/bundles_20261027/training_3d_fix_bundle_20261024/SHA256SUMS.txt` | 手写文档 | 0.8 KB | 9 |  | 2026-11-26 | d3a601dab1a5edb1e69d09f1b0c41c811e83ef00d832f15e7df048c3ffe3790b  README_运行说明.md |
+| `archive/bundles_20261027/training_3d_round2_bundle_20261024/README_运行说明.md` | 结果汇总 | 3.9 KB | 83 |  | 2026-11-26 | 第二轮修复包：late 安全层阈值 + 参数边界（2026-10-24） |
+| `archive/bundles_20261027/training_3d_round2_bundle_20261024/SHA256SUMS.txt` | 手写文档 | 0.7 KB | 8 |  | 2026-11-26 | 85509619402dc64ddde1c8b65445e6733c8a71069efd3cf3f114644de46a4ba0  README_运行说明.md |
+| `archive/bundles_20261027/training_3d_round3_bundle_20261024/README_运行说明.md` | 结果汇总 | 4.3 KB | 90 |  | 2026-11-26 | 第三轮：归因对照（F/G）+ 执行器降速 probe（2026-10-24） |
+| `archive/bundles_20261027/training_3d_round3_bundle_20261024/SHA256SUMS.txt` | 手写文档 | 0.7 KB | 8 |  | 2026-11-26 | d78389ae6fd88ce734b8daa8e3931cb9706a15c66dedb0f491583e4ffa144954  README_运行说明.md |
 | `archive/deprecation_list.md` | 手写文档 | 7.2 KB | 78 |  | 2026-11-26 | 归档与清理候选清单（2026-10-29） |
-| `archive/one_off_scripts_20261015/README.md` | 结果汇总 | 1.2 KB | 13 |  |  | one_off_scripts_20261015：2026-10-15 结构重构的遗留物 |
+| `archive/one_off_scripts_20261015/README.md` | 结果汇总 | 1.2 KB | 13 |  | 2026-11-26 | one_off_scripts_20261015：2026-10-15 结构重构的遗留物 |
 | `archive/packages/README.md` | 结果汇总 | 0.6 KB | 14 |  | 2026-11-26 | archive/packages/ |
 | `artifacts/README.md` | 结果汇总 | 0.8 KB | 16 |  | 2026-11-26 | artifacts/：大文件清单与重建说明 |
 | `artifacts/REBUILD.md` | 手写文档 | 1.9 KB | 42 |  | 2026-11-26 | artifacts/REBUILD.md：大文件重建命令 |
-| `configs/README.md` | 结果汇总 | 1.0 KB | 15 |  |  | configs/：平台级配置 |
-| `datasets/README.md` | 结果汇总 | 3.4 KB | 49 |  | 2026-10-22 | datasets/：数据集 |
+| `configs/README.md` | 结果汇总 | 1.0 KB | 15 |  | 2026-11-26 | configs/：平台级配置 |
+| `datasets/README.md` | 结果汇总 | 3.4 KB | 49 |  | 2026-11-26 | datasets/：数据集 |
 | `docs/00_投稿约束卡_20261027.md` | 手写文档 | 5.5 KB | 68 | 是 | 2026-11-26 | 投稿约束卡（2026-10-27） |
 | `docs/01_实验基座_20261027.md` | 手写文档 | 32.1 KB | 60 | 是 | 2026-11-26 | 实验基座（2026-10-27） |
 | `docs/02_期刊调研_20261027.md` | 手写文档 | 14.9 KB | 67 | 是 | 2026-11-26 | 期刊调研：Aerospace Science and Technology（2026-10-27） |
@@ -127,7 +127,7 @@
 | `docs/P0整改记录_20261112.md` | 手写文档 | 5.8 KB | 149 | 是 | 2026-11-12 | P0 整改记录（2026-11-12） |
 | `docs/Qwen05BRepairSFT_smoke_20261119.md` | 手写文档 | 9.7 KB | 238 | 是 | 2026-11-19 | Qwen0.5B Repair SFT Smoke 报告（2026-11-19） |
 | `docs/Qwen05B提示字段消融_20261120.md` | 手写文档 | 9.0 KB | 115 | 是 | 2026-11-19 | Qwen0.5B 提示字段消融：`task_type` / `scenario_family`（2026-11-20） |
-| `docs/README.md` | 结果汇总 | 12.4 KB | 43 |  |  | docs/：文档索引 |
+| `docs/README.md` | 结果汇总 | 12.4 KB | 43 |  | 2026-11-26 | docs/：文档索引 |
 | `docs/RECONFIGURE修复验证_20261105.md` | 手写文档 | 5.0 KB | 193 | 是 | 2026-11-26 | RECONFIGURE 契约修复与 WSL 部署验证（2026-11-05） |
 | `docs/RECONFIGURE重跑报告_20261106.md` | 手写文档 | 2.5 KB | 50 | 是 | 2026-11-26 | RECONFIGURE 契约修复重跑报告（2026-11-06） |
 | `docs/RUN_META.md` | 手写文档 | 2.9 KB | 69 |  | 2026-11-12 | RUN_META 规范（P0-1） |
@@ -147,30 +147,35 @@
 | `docs/engineering/03_目标架构_3v3对抗.md` | 手写文档 | 11.6 KB | 83 |  | 2026-10-15 | 03 · 目标架构设计（3v3 对抗） |
 | `docs/engineering/04_重构执行计划.md` | 手写文档 | 10.7 KB | 101 |  | 2026-10-15 | 04 · 重构执行计划（文件迁移/重命名清单） |
 | `docs/engineering/README.md` | 结果汇总 | 1.5 KB | 24 |  | 2026-10-15 | 工程治理文档（2026-10-15，训练服务器侧产出） |
-| `docs/overview/baseline/dangling_refs_baseline_20261126.txt` | 手写文档 | 3.0 KB | 95 | 是 |  | adapters/dmpc_v5_s1_smoke	1 |
+| `docs/overview/baseline/dangling_refs_baseline_20261126.txt` | 手写文档 | 3.0 KB | 95 | 是 | 2026-11-26 | adapters/dmpc_v5_s1_smoke	1 |
 | `docs/overview/baseline/ls-files-s_snapshot_20261126.txt` | 手写文档 | 351.6 KB | 69 | 是 | 2026-11-26 | 100644 d9b86c1aa5645c816b21ab7be6d118950d6c21a2 0	.gitattributes |
 | `docs/overview/baseline/main_vs_snapshot_20261126.md` | 手写文档 | 2.7 KB | 58 | 是 | 2026-11-26 | 主工作区相对 HEAD 的差异，及其被快照 `688f63c` 吸收的情况（2026-11-26） |
 | `docs/overview/baseline/manifest_audit_snapshot_20261126.txt` | 手写文档 | 4.2 KB | 40 | 是 | 2026-11-26 | archive/2026-10-29_freeze/MANIFEST.sha256 base=dir entries=1476 ok=0 mismatch=0 missing=14 |
+| `docs/overview/baseline/number_audit_20261126.md` | 手写文档 | 35.4 KB | 55 | 是 | 2026-11-26 | 关键数字的独立复核（2026-11-26） |
 | `docs/overview/baseline/pytest_baseline_20261126.txt` | 手写文档 | 1.4 KB | 21 | 是 | 2026-11-26 | pytest baseline on the snapshot (2026-11-26), run from the worktree root: python -B -m pyt |
 | `docs/overview/baseline/server_inventory_20261126.txt` | 手写文档 | 7.7 KB | 155 | 是 | 2026-11-26 | captured: read-only inventory of /home/abc/桌面/syc (generated by ZCode session, 2026-11-26) |
 | `docs/overview/baseline/validator_baseline_20261126.txt` | 手写文档 | 6.3 KB | 48 | 是 | 2026-11-26 | validator baseline on the snapshot (2026-11-26); interpreter: main checkout .venv, python  |
-| `docs/overview/baseline/verification_stage2_20261126.txt` | 手写文档 | 0.9 KB | 21 | 是 |  | 阶段 2 验证记录（2026-11-26，分支 restructure/platform-v1，提交前） |
-| `docs/overview/inventory/data_results.md` | 手写文档 | 6.2 KB | 68 |  |  | 数据与结果目录清单（生成于 2026-11-26，基于提交 `d63e41a 2026-11-26`） |
-| `docs/overview/inventory/documents.md` | 手写文档 | 105.4 KB | 58 |  |  | 文档清单（生成于 2026-11-26，基于提交 `d63e41a 2026-11-26`） |
-| `docs/overview/inventory/modules.md` | 手写文档 | 48.0 KB | 63 |  |  | 代码模块清单（生成于 2026-11-26，基于提交 `d63e41a 2026-11-26`） |
-| `docs/overview/inventory/tree.md` | 手写文档 | 1.5 KB | 30 |  |  | 目录结构（生成于 2026-11-26，基于提交 `d63e41a 2026-11-26`，跟踪文件 3193 个，共 309.65 MB） |
-| `docs/platform/01_目录与项目布局.md` | 手写文档 | 7.2 KB | 94 |  |  | 01 · 目录与项目布局 |
-| `docs/platform/02_命名规范.md` | 手写文档 | 4.5 KB | 83 |  |  | 02 · 命名规范 |
-| `docs/platform/03_数据与结果存储规范.md` | 手写文档 | 9.3 KB | 97 |  |  | 03 · 数据与结果存储规范 |
-| `docs/platform/04_文档体系规范.md` | 手写文档 | 4.8 KB | 88 |  |  | 04 · 文档体系规范 |
-| `docs/platform/05_证据链与科研工作区规范.md` | 手写文档 | 8.1 KB | 115 |  |  | 05 · 证据链与科研工作区规范 |
-| `docs/platform/06_环境与依赖.md` | 手写文档 | 3.9 KB | 70 |  |  | 06 · 环境与依赖 |
-| `docs/platform/07_新增项目流程.md` | 手写文档 | 2.8 KB | 55 |  |  | 07 · 新增项目流程 |
-| `docs/platform/08_同步runbook.md` | 手写文档 | 5.1 KB | 66 |  |  | 08 · 同步 runbook |
-| `docs/platform/README.md` | 结果汇总 | 2.3 KB | 21 |  |  | docs/platform/：平台规范 |
+| `docs/overview/baseline/verification_stage2_20261126.txt` | 手写文档 | 0.9 KB | 21 | 是 | 2026-11-26 | 阶段 2 验证记录（2026-11-26，分支 restructure/platform-v1，提交前） |
+| `docs/overview/inventory/data_results.md` | 手写文档 | 6.2 KB | 68 |  | 2026-11-26 | 数据与结果目录清单（生成于 2026-11-26，基于提交 `d63e41a 2026-11-26`） |
+| `docs/overview/inventory/documents.md` | 手写文档 | 105.6 KB | 58 |  | 2026-11-26 | 文档清单（生成于 2026-11-26，基于提交 `d63e41a 2026-11-26`） |
+| `docs/overview/inventory/modules.md` | 手写文档 | 48.0 KB | 63 |  | 2026-11-26 | 代码模块清单（生成于 2026-11-26，基于提交 `0bf9b6e 2026-11-26`） |
+| `docs/overview/inventory/tree.md` | 手写文档 | 1.5 KB | 30 |  | 2026-11-26 | 目录结构（生成于 2026-11-26，基于提交 `0bf9b6e 2026-11-26`，跟踪文件 3200 个，共 309.89 MB） |
+| `docs/overview/migrations/stage3a_safeplan.plan.md` | 手写文档 | 16.0 KB | 78 |  |  | 阶段 3a：SafePlan-UAV 线归位的路径映射（待审阅） |
+| `docs/overview/migrations/stage3a_safeplan.plan.txt` | 手写文档 | 12.9 KB | 46 |  | 2026-11-26 | mapped files=439 move units=111 destination clashes=0 |
+| `docs/overview/migrations/stage3a_safeplan.rewrite_dryrun.txt` | 手写文档 | 5.8 KB | 95 |  | 2026-11-26 | would rewrite README.md |
+| `docs/overview/项目说明.md` | 手写文档 | 70.0 KB | 73 |  | 2026-11-26 | 项目说明：端侧小模型驱动的多无人机 |
+| `docs/platform/01_目录与项目布局.md` | 手写文档 | 7.2 KB | 94 |  | 2026-11-26 | 01 · 目录与项目布局 |
+| `docs/platform/02_命名规范.md` | 手写文档 | 4.6 KB | 83 |  | 2026-11-26 | 02 · 命名规范 |
+| `docs/platform/03_数据与结果存储规范.md` | 手写文档 | 9.3 KB | 97 |  | 2026-11-26 | 03 · 数据与结果存储规范 |
+| `docs/platform/04_文档体系规范.md` | 手写文档 | 4.8 KB | 88 |  | 2026-11-26 | 04 · 文档体系规范 |
+| `docs/platform/05_证据链与科研工作区规范.md` | 手写文档 | 8.1 KB | 115 |  | 2026-11-26 | 05 · 证据链与科研工作区规范 |
+| `docs/platform/06_环境与依赖.md` | 手写文档 | 3.9 KB | 70 |  | 2026-11-26 | 06 · 环境与依赖 |
+| `docs/platform/07_新增项目流程.md` | 手写文档 | 2.8 KB | 55 |  | 2026-11-26 | 07 · 新增项目流程 |
+| `docs/platform/08_同步runbook.md` | 手写文档 | 5.1 KB | 66 |  | 2026-11-26 | 08 · 同步 runbook |
+| `docs/platform/README.md` | 结果汇总 | 2.3 KB | 21 |  | 2026-11-26 | docs/platform/：平台规范 |
 | `docs/px4_ws架构分析与Phi2集成记录.docx` | 手写文档 | 43.3 KB | — |  | 2026-10-12 |  |
-| `docs/repo/README.md` | 结果汇总 | 0.6 KB | 12 |  |  | docs/repo/：仓库级记录 |
-| `docs/reports/README.md` | 结果汇总 | 0.7 KB | 9 |  |  | docs/reports/：周报、工作记录、工作计划 |
+| `docs/repo/README.md` | 结果汇总 | 0.6 KB | 12 |  | 2026-11-26 | docs/repo/：仓库级记录 |
+| `docs/reports/README.md` | 结果汇总 | 0.7 KB | 9 |  | 2026-11-26 | docs/reports/：周报、工作记录、工作计划 |
 | `docs/training_runs/20261015_v6_3_4090/train_peak_vram.txt` | 手写文档 | 0.0 KB | 1 |  | 2026-10-22 | 5084.1 |
 | `docs/v0.4提示去字段重训与新heldout_20261120.md` | 手写文档 | 7.2 KB | 141 | 是 | 2026-11-19 | v0.4 提示去字段重训与新 heldout 报告（2026-11-20） |
 | `docs/v6.3_D4门禁报告_20261026.md` | 手写文档 | 4.4 KB | 69 | 是 | 2026-10-26 | v6.3 D4 门禁评测报告（2026-10-26） |
@@ -268,7 +273,7 @@
 | `evaluation/P0-2plus_v6修复实验记录.md` | 手写文档 | 7.4 KB | 82 |  | 2026-10-13 | v6 z 去指纹修复实验记录（P0-2 深度分析处方 #1 的实施与检验） |
 | `evaluation/P0-3_实验记录.md` | 手写文档 | 5.4 KB | 42 |  | 2026-11-26 | P0-3 Phase 因果消融 · 实验记录（G1-G7 七组对照） |
 | `evaluation/P1_comm/pilot_report.md` | 手写文档 | 1.0 KB | 15 |  | 2026-10-12 | P1 通信故障注入 · 离线 pilot 报告 |
-| `evaluation/README.md` | 结果汇总 | 3.3 KB | 50 |  |  | evaluation/：评测代码、冻结测试集与判定产物 |
+| `evaluation/README.md` | 结果汇总 | 3.3 KB | 50 |  | 2026-11-26 | evaluation/：评测代码、冻结测试集与判定产物 |
 | `evaluation/attestation_reviewer1_20261121.md` | 手写文档 | 1.7 KB | 32 | 是 | 2026-11-26 | Retrospective Attestation — 审查人 1（真实当前日期签署） |
 | `evaluation/attestation_reviewer2_20261121.md` | 手写文档 | 1.7 KB | 32 | 是 | 2026-11-26 | Retrospective Attestation — 审查人 2（真实当前日期签署） |
 | `evaluation/audit_e21_signoff_timeline_v2.md` | 手写文档 | 2.8 KB | 37 |  | 2026-11-26 | E21 双签时间线审计（修订版 v2，2026-11-21） |
@@ -519,34 +524,34 @@
 | `knowledge_base/content/learning/M4_experiment_design.md` | 手写文档 | 5.7 KB | 108 |  | 2026-11-26 | M4 实验设计：从冻结测试集到可复现结论 |
 | `knowledge_base/data/README.md` | 结果汇总 | 1.2 KB | 17 |  | 2026-11-26 | data/：知识库数据结构 |
 | `knowledge_base/notebooks/README.md` | 结果汇总 | 1.5 KB | 22 |  | 2026-11-26 | notebooks/：可运行复现 |
-| `launch/README.md` | 结果汇总 | 1.1 KB | 18 |  |  | launch/：仿真启动与 WSL 部署脚本 |
+| `launch/README.md` | 结果汇总 | 1.1 KB | 18 |  | 2026-11-26 | launch/：仿真启动与 WSL 部署脚本 |
 | `phase-aware-repro/README.md` | 结果汇总 | 3.7 KB | 59 |  | 2026-10-12 | Phase-Aware LLM Meta-Controller 复现（师兄仓库官方复现包） |
 | `phase-aware-repro/docs/MAPPO_baseline_代码论文对照表.md` | 手写文档 | 9.1 KB | 78 |  | 2026-10-12 | MAPPO Baseline 代码-论文对照表 |
 | `phase-aware-repro/docs/repro_vs_paper.md` | 手写文档 | 1.6 KB | 38 |  | 2026-10-12 | 复现 vs 仓库论文结果对比 |
 | `phase-aware-repro/docs/参考结果vs复现_逐项分析.md` | 手写文档 | 22.1 KB | 92 |  | 2026-10-12 | 参考结果 vs 本机原始记录：逐项对比分析 |
 | `phase-aware-repro/docs/复现报告.md` | 手写文档 | 11.5 KB | 75 |  | 2026-10-12 | Phase-Aware LLM Meta-Controller 复现报告 |
-| `projects/_template/README.md` | 结果汇总 | 1.1 KB | 36 |  |  | <项目名> |
-| `projects/_template/configs/README.md` | 结果汇总 | 0.2 KB | 7 |  |  | configs/：本项目专属的配置 |
-| `projects/_template/datasets/README.md` | 结果汇总 | 0.6 KB | 18 |  |  | datasets/：本项目的数据 |
-| `projects/_template/docs/README.md` | 结果汇总 | 0.5 KB | 11 |  |  | docs/：本项目专属的文档 |
-| `projects/_template/evaluation/README.md` | 结果汇总 | 0.4 KB | 9 |  |  | evaluation/：判定产物 |
-| `projects/_template/research/README.md` | 结果汇总 | 1.7 KB | 36 |  |  | <项目名> 科研工作区 |
-| `projects/_template/research/analysis/README.md` | 结果汇总 | 0.5 KB | 9 |  |  | analysis/：交叉分析与审计 |
-| `projects/_template/research/archive/README.md` | 结果汇总 | 0.2 KB | 3 |  |  | archive/：归档 |
-| `projects/_template/research/brief/decision_rules.md` | 手写文档 | 0.6 KB | 19 |  |  | 决策规则：<项目名> |
-| `projects/_template/research/brief/decisions.md` | 手写文档 | 0.4 KB | 13 |  |  | 决策日志（<项目名> ADR） |
-| `projects/_template/research/brief/research_brief.md` | 手写文档 | 1.0 KB | 38 |  |  | Research Brief：<项目名> |
-| `projects/_template/research/evidence/README.md` | 结果汇总 | 1.0 KB | 17 |  |  | evidence/：证据台账 |
-| `projects/_template/research/experiments/README.md` | 结果汇总 | 0.6 KB | 9 |  |  | experiments/：实验台账与协议 |
-| `projects/_template/research/manuscript/README.md` | 结果汇总 | 0.4 KB | 10 |  |  | manuscript/：稿件 |
-| `projects/_template/research/papers/README.md` | 结果汇总 | 0.5 KB | 8 |  |  | papers/：文献地形与取证笔记 |
-| `projects/_template/research/review/README.md` | 结果汇总 | 0.2 KB | 3 |  |  | review/：红队与审稿预演 |
-| `projects/_template/research/templates/experiment_protocol.md` | 模板 | 0.6 KB | 34 |  |  | 实验协议：<experiment_id> |
-| `projects/_template/research/templates/paper_note.md` | 模板 | 0.6 KB | 33 |  |  | <paper_id>：<标题> |
-| `projects/_template/research/templates/review.md` | 模板 | 0.5 KB | 30 |  |  | 红队评审：<date/范围> |
-| `projects/_template/results/README.md` | 结果汇总 | 0.5 KB | 11 |  |  | results/：训练与仿真运行产物 |
-| `projects/_template/scripts/README.md` | 结果汇总 | 0.5 KB | 13 |  |  | scripts/：本项目专属的实验脚本 |
-| `projects/_template/tests/README.md` | 结果汇总 | 0.3 KB | 11 |  |  | tests/：本项目专属的测试 |
+| `projects/_template/README.md` | 结果汇总 | 1.1 KB | 36 |  | 2026-11-26 | <项目名> |
+| `projects/_template/configs/README.md` | 结果汇总 | 0.2 KB | 7 |  | 2026-11-26 | configs/：本项目专属的配置 |
+| `projects/_template/datasets/README.md` | 结果汇总 | 0.6 KB | 18 |  | 2026-11-26 | datasets/：本项目的数据 |
+| `projects/_template/docs/README.md` | 结果汇总 | 0.5 KB | 11 |  | 2026-11-26 | docs/：本项目专属的文档 |
+| `projects/_template/evaluation/README.md` | 结果汇总 | 0.4 KB | 9 |  | 2026-11-26 | evaluation/：判定产物 |
+| `projects/_template/research/README.md` | 结果汇总 | 1.7 KB | 36 |  | 2026-11-26 | <项目名> 科研工作区 |
+| `projects/_template/research/analysis/README.md` | 结果汇总 | 0.5 KB | 9 |  | 2026-11-26 | analysis/：交叉分析与审计 |
+| `projects/_template/research/archive/README.md` | 结果汇总 | 0.2 KB | 3 |  | 2026-11-26 | archive/：归档 |
+| `projects/_template/research/brief/decision_rules.md` | 手写文档 | 0.6 KB | 19 |  | 2026-11-26 | 决策规则：<项目名> |
+| `projects/_template/research/brief/decisions.md` | 手写文档 | 0.4 KB | 13 |  | 2026-11-26 | 决策日志（<项目名> ADR） |
+| `projects/_template/research/brief/research_brief.md` | 手写文档 | 1.0 KB | 38 |  | 2026-11-26 | Research Brief：<项目名> |
+| `projects/_template/research/evidence/README.md` | 结果汇总 | 1.0 KB | 17 |  | 2026-11-26 | evidence/：证据台账 |
+| `projects/_template/research/experiments/README.md` | 结果汇总 | 0.6 KB | 9 |  | 2026-11-26 | experiments/：实验台账与协议 |
+| `projects/_template/research/manuscript/README.md` | 结果汇总 | 0.4 KB | 10 |  | 2026-11-26 | manuscript/：稿件 |
+| `projects/_template/research/papers/README.md` | 结果汇总 | 0.5 KB | 8 |  | 2026-11-26 | papers/：文献地形与取证笔记 |
+| `projects/_template/research/review/README.md` | 结果汇总 | 0.2 KB | 3 |  | 2026-11-26 | review/：红队与审稿预演 |
+| `projects/_template/research/templates/experiment_protocol.md` | 模板 | 0.6 KB | 34 |  | 2026-11-26 | 实验协议：<experiment_id> |
+| `projects/_template/research/templates/paper_note.md` | 模板 | 0.6 KB | 33 |  | 2026-11-26 | <paper_id>：<标题> |
+| `projects/_template/research/templates/review.md` | 模板 | 0.5 KB | 30 |  | 2026-11-26 | 红队评审：<date/范围> |
+| `projects/_template/results/README.md` | 结果汇总 | 0.5 KB | 11 |  | 2026-11-26 | results/：训练与仿真运行产物 |
+| `projects/_template/scripts/README.md` | 结果汇总 | 0.5 KB | 13 |  | 2026-11-26 | scripts/：本项目专属的实验脚本 |
+| `projects/_template/tests/README.md` | 结果汇总 | 0.3 KB | 11 |  | 2026-11-26 | tests/：本项目专属的测试 |
 | `research/README.md` | 结果汇总 | 3.9 KB | 69 |  | 2026-11-26 | research/：科研 agent 工作区 |
 | `research/agent_package.md` | 手写文档 | 2.4 KB | 43 |  | 2026-11-26 | 科研 agent 包 |
 | `research/archive/README.md` | 结果汇总 | 0.3 KB | 6 |  | 2026-11-26 | research/archive/ |
@@ -586,18 +591,18 @@
 | `research_safeplan/README.md` | 结果汇总 | 3.4 KB | 53 |  | 2026-11-19 | research_safeplan/：SafePlan-UAV 独立科研工作区 |
 | `research_safeplan/analysis/audit_20261120.md` | 手写文档 | 49.9 KB | 26 | 是 | 2026-11-19 | 审计 SafePlan-UAV claims E/F/G/H（2026-11-20 名义日） |
 | `research_safeplan/analysis/audit_20261120_rerun.md` | 手写文档 | 39.2 KB | 34 | 是 | 2026-11-19 | 审计 SafePlan-UAV E1/E2/F/G1/G2/H（rerun，2026-11-20 名义日） |
-| `research_safeplan/archive/README.md` | 结果汇总 | 0.3 KB | 6 |  | 2026-11-19 | archive/：归档 |
+| `research_safeplan/archive/README.md` | 结果汇总 | 0.3 KB | 6 |  | 2026-11-26 | archive/：归档 |
 | `research_safeplan/archive/audit_20261120.md` | 手写文档 | 29.8 KB | 69 | 是 | 2026-11-19 | 归档审计 2026-11-20 |
 | `research_safeplan/brief/decision_rules.md` | 手写文档 | 3.2 KB | 63 |  | 2026-11-19 | 决策规则（SafePlan-UAV，S0 frozen） |
 | `research_safeplan/brief/decisions.md` | 手写文档 | 10.2 KB | 73 |  | 2026-11-19 | 决策日志（SafePlan-UAV ADR） |
 | `research_safeplan/brief/research_brief.md` | 手写文档 | 7.0 KB | 81 |  | 2026-11-19 | Research Brief：SafePlan-UAV（独立论文；S0–S5 批准冻结 + 文档一致性修订，2026-11-19） |
-| `research_safeplan/evidence/README.md` | 结果汇总 | 1.8 KB | 39 |  | 2026-11-19 | evidence_ledger.jsonl：证据台账 |
-| `research_safeplan/experiments/README.md` | 结果汇总 | 0.7 KB | 8 |  | 2026-11-19 | experiments/：实验台账与协议 |
+| `research_safeplan/evidence/README.md` | 结果汇总 | 1.8 KB | 39 |  | 2026-11-26 | evidence_ledger.jsonl：证据台账 |
+| `research_safeplan/experiments/README.md` | 结果汇总 | 0.7 KB | 8 |  | 2026-11-26 | experiments/：实验台账与协议 |
 | `research_safeplan/manuscript/README.md` | 结果汇总 | 1.2 KB | 18 |  | 2026-11-19 | research_safeplan/manuscript/ |
 | `research_safeplan/manuscript/experiments_safeplan_20261120.md` | 手写文档 | 16.1 KB | 43 | 是 | 2026-11-19 | Experiments（SafePlan-UAV，2026-11-20） |
 | `research_safeplan/manuscript/methods_safeplan_20261120.md` | 手写文档 | 14.2 KB | 34 | 是 | 2026-11-19 | Methods（SafePlan-UAV，2026-11-20） |
 | `research_safeplan/manuscript/outline_safeplan_20261120.md` | 手写文档 | 22.7 KB | 58 | 是 | 2026-11-19 | SafePlan-UAV：Methods + Experiments 写作大纲（2026-11-20） |
-| `research_safeplan/papers/README.md` | 结果汇总 | 0.7 KB | 8 |  | 2026-11-19 | papers/：文献地形与取证笔记 |
+| `research_safeplan/papers/README.md` | 结果汇总 | 0.7 KB | 8 |  | 2026-11-26 | papers/：文献地形与取证笔记 |
 | `research_safeplan/papers/paper_notes/MULTIUAV-PLAT.md` | 手写文档 | 29.4 KB | 77 |  | 2026-11-19 | MULTIUAV-PLAT 证据笔记 |
 | `research_safeplan/review/README.md` | 结果汇总 | 0.4 KB | 7 |  | 2026-11-19 | research/review/ |
 | `research_safeplan/templates/experiment_protocol.md` | 模板 | 0.6 KB | 34 |  | 2026-11-19 | 实验协议：<experiment_id> |
@@ -629,7 +634,7 @@
 | `results/3d_round3_20261027/README.md` | 结果汇总 | 2.7 KB | 49 |  | 2026-10-26 | 3D 第三轮结果：Arm F / Arm G / 降速 probe（2026-10-27） |
 | `results/3d_round3_20261027/analysis_armF/analysis_summary.md` | 结果汇总 | 1.5 KB | 37 |  | 2026-10-26 | 3D protocol analysis |
 | `results/3d_round3_20261027/analysis_armG/analysis_summary.md` | 结果汇总 | 1.4 KB | 37 |  | 2026-10-26 | 3D protocol analysis |
-| `results/README.md` | 结果汇总 | 3.0 KB | 42 |  |  | results/：训练与仿真运行的原始产物 |
+| `results/README.md` | 结果汇总 | 3.0 KB | 42 |  | 2026-11-26 | results/：训练与仿真运行的原始产物 |
 | `results/alloc_enhanced_40_20261112/alloc_40_summary.md` | 手写文档 | 1.9 KB | 37 |  | 2026-11-26 | C 方向增强分配 40 集结果（2026-11-12） |
 | `results/alloc_enhanced_40_20261112/s50/summary.md` | 结果汇总 | 1.1 KB | 14 |  | 2026-11-26 | Minimal Direction Pilot Summary |
 | `results/alloc_enhanced_40_20261112/s60/summary.md` | 结果汇总 | 1.1 KB | 14 |  | 2026-11-26 | Minimal Direction Pilot Summary |
@@ -685,11 +690,11 @@
 | `results/quant_3seeds_server_20261027/results_v2/v5_s20261029-Q8_0_robust_summary.md` | 手写文档 | 4.9 KB | 73 | 是 | 2026-11-26 | v5_s20261029-Q8_0 · robust 评测汇总（v2 六指标） |
 | `results/sim_bridge_2d/README.md` | 结果汇总 | 0.5 KB | 7 |  | 2026-11-26 | results/sim_bridge_2d |
 | `results/sim_bridge_3d/README.md` | 结果汇总 | 0.4 KB | 7 |  | 2026-11-26 | results/sim_bridge_3d |
-| `scripts/README.md` | 结果汇总 | 6.0 KB | 86 |  |  | scripts/：平台工具与尚未归属到项目的脚本 |
-| `src/README.md` | 结果汇总 | 3.1 KB | 50 |  |  | src/：公共代码 |
-| `src/common/README.md` | 结果汇总 | 3.3 KB | 50 |  |  | src/common/：两条线共用的核心库 |
-| `src/evaluation/README.md` | 结果汇总 | 3.4 KB | 45 |  |  | src/evaluation/：Phi-2 评测体系（AST 线） |
-| `src/nodes/README.md` | 结果汇总 | 2.2 KB | 32 |  |  | src/nodes/：ROS 2 节点（部署层） |
-| `src/training/README.md` | 结果汇总 | 3.0 KB | 64 |  |  | src/training/：训练 |
-| `tests/README.md` | 结果汇总 | 1.6 KB | 38 |  |  | tests/：公共模块的测试 |
-| `tools/README.md` | 结果汇总 | 4.3 KB | 70 |  |  | tools/：仓库工具 |
+| `scripts/README.md` | 结果汇总 | 6.0 KB | 86 |  | 2026-11-26 | scripts/：平台工具与尚未归属到项目的脚本 |
+| `src/README.md` | 结果汇总 | 3.1 KB | 50 |  | 2026-11-26 | src/：公共代码 |
+| `src/common/README.md` | 结果汇总 | 3.3 KB | 50 |  | 2026-11-26 | src/common/：两条线共用的核心库 |
+| `src/evaluation/README.md` | 结果汇总 | 3.4 KB | 45 |  | 2026-11-26 | src/evaluation/：Phi-2 评测体系（AST 线） |
+| `src/nodes/README.md` | 结果汇总 | 2.2 KB | 32 |  | 2026-11-26 | src/nodes/：ROS 2 节点（部署层） |
+| `src/training/README.md` | 结果汇总 | 3.0 KB | 64 |  | 2026-11-26 | src/training/：训练 |
+| `tests/README.md` | 结果汇总 | 1.6 KB | 38 |  | 2026-11-26 | tests/：公共模块的测试 |
+| `tools/README.md` | 结果汇总 | 5.0 KB | 75 |  | 2026-11-26 | tools/：仓库工具 |
