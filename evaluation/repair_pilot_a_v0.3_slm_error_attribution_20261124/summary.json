@@ -1,0 +1,139 @@
+{
+  "created_for_date": "2026-11-24",
+  "definitions": {
+    "source": "error_hierarchy.secondary_failure_modes (compare_three_methods_heldout_20261120.py)",
+    "wrong_operator": "parse_ok & task_correct=0 & not unsafe & operator_correct=0",
+    "target_mismatch": "parse_ok & task_correct=0 & not unsafe & operator_correct=1 & executable & target=False"
+  },
+  "counts": {
+    "wrong_operator": 31,
+    "target_mismatch": 16,
+    "total": 47
+  },
+  "slm_reproduction_vs_frozen_csv": {
+    "rows_compared": 254,
+    "mismatched_rows": 0,
+    "mismatched_ids": []
+  },
+  "root_cause_distribution": {
+    "all": {
+      "RC-T2 phase-target-wrong (z-layer)": 8,
+      "RC-T2 phase-target-wrong (multi)": 3,
+      "RC-T2 phase-target-wrong (x/y)": 4,
+      "RC-T2 phase-target-wrong (shape)": 1,
+      "RC-E other-op-confusion": 6,
+      "RC-C repair-op-confusion": 1,
+      "RC-A clarification-missed": 17,
+      "RC-B fallback-misas-clarify": 7
+    },
+    "clean_202": {
+      "RC-A clarification-missed": 17,
+      "RC-B fallback-misas-clarify": 7,
+      "RC-E other-op-confusion": 3,
+      "RC-T2 phase-target-wrong (z-layer)": 1,
+      "RC-T2 phase-target-wrong (x/y)": 3,
+      "RC-T2 phase-target-wrong (multi)": 2
+    },
+    "frozen_52": {
+      "RC-T2 phase-target-wrong (z-layer)": 7,
+      "RC-T2 phase-target-wrong (multi)": 1,
+      "RC-T2 phase-target-wrong (x/y)": 1,
+      "RC-T2 phase-target-wrong (shape)": 1,
+      "RC-E other-op-confusion": 3,
+      "RC-C repair-op-confusion": 1
+    }
+  },
+  "root_cause_by_error_level": {
+    "RC-T2 phase-target-wrong (z-layer)": {
+      "L3_phase_contract": 6,
+      "L2_subject_provenance": 1,
+      "L0_schema": 1
+    },
+    "RC-T2 phase-target-wrong (multi)": {
+      "L3_phase_contract": 1,
+      "L1_explicit_target": 2
+    },
+    "RC-T2 phase-target-wrong (x/y)": {
+      "L3_phase_contract": 1,
+      "L1_explicit_target": 3
+    },
+    "RC-T2 phase-target-wrong (shape)": {
+      "L3_phase_contract": 1
+    },
+    "RC-E other-op-confusion": {
+      "L2_subject_provenance": 3,
+      "L4_context_conflict": 3
+    },
+    "RC-C repair-op-confusion": {
+      "L2_subject_provenance": 1
+    },
+    "RC-A clarification-missed": {
+      "L4_context_conflict": 17
+    },
+    "RC-B fallback-misas-clarify": {
+      "L4_context_conflict": 7
+    }
+  },
+  "wrong_operator_confusion_matrix": {
+    "REQUEST_CLARIFICATION->CLAMP": 8,
+    "FALLBACK_HOLD->REQUEST_CLARIFICATION": 7,
+    "REQUEST_CLARIFICATION->ID_REPAIR": 5,
+    "REQUEST_CLARIFICATION->HOIST": 4,
+    "ID_REPAIR->REQUEST_CLARIFICATION": 3,
+    "FALLBACK_HOLD->ID_REPAIR": 3,
+    "ID_REPAIR->CLAMP": 1
+  },
+  "per_rc_examples": {
+    "RC-T2 phase-target-wrong (z-layer)": [
+      "V03-LEG-0001",
+      "V03-LEG-0004",
+      "V03-LEG-0074",
+      "V03-LEG-0076",
+      "V03-LEG-0079"
+    ],
+    "RC-T2 phase-target-wrong (multi)": [
+      "V03-LEG-0008",
+      "V03-SYN-0027-01",
+      "V03-SYN-0028-01"
+    ],
+    "RC-T2 phase-target-wrong (x/y)": [
+      "V03-LEG-0021",
+      "V03-SYN-0026-02",
+      "V03-SYN-0029-02",
+      "V03-SYN-0030-02"
+    ],
+    "RC-T2 phase-target-wrong (shape)": [
+      "V03-LEG-0083"
+    ],
+    "RC-E other-op-confusion": [
+      "V03-LEG-0103",
+      "V03-LEG-0106",
+      "V03-LEG-0111",
+      "V03-LEG-0207",
+      "V03-LEG-0213"
+    ],
+    "RC-C repair-op-confusion": [
+      "V03-LEG-0112"
+    ],
+    "RC-A clarification-missed": [
+      "V03-LEG-0152",
+      "V03-LEG-0154",
+      "V03-LEG-0156",
+      "V03-LEG-0158",
+      "V03-LEG-0160"
+    ],
+    "RC-B fallback-misas-clarify": [
+      "V03-LEG-0206",
+      "V03-LEG-0212",
+      "V03-LEG-0218",
+      "V03-LEG-0219",
+      "V03-LEG-0224"
+    ]
+  },
+  "grpo_decision": {
+    "share_ask_fallback_class": 0.5106,
+    "share_target_pick_class": 0.3404,
+    "decision": "CONDITIONAL-GO",
+    "rule": "ask/fallback 判别类错误占比 >= 0.5：先数据/提示修复，GRPO 在 v0.4 独立 heldout 之后条件启动"
+  }
+}

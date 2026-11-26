@@ -1,0 +1,14 @@
+claim_id,paper_id,title,year,venue,doi,role,why
+A,AST01,RB-LLM Control: rule-based LLM decision-making,2025,Aerospace Science and Technology,10.1016/j.ast.2025.111259,direct-competitor,LLM 在控制回路但不是端侧量化 SLM/相位协议
+A,AST11,LLM-driven hyper-heuristic optimization for trajectory design,2026,Aerospace Science and Technology,10.1016/j.ast.2026.114077,method-neighbor,LLM 离线优化 vs 我们的实时端侧协议
+A,MAPPO,The Surprising Effectiveness of PPO in Cooperative Multi-Agent Games,2022,NeurIPS,arXiv:2103.01955,method-foundation,共享 actor + 集中 critic 的训练底座
+B,AST02,Benchmarking control strategies for UAV swarms,2025,Aerospace Science and Technology,10.1016/j.ast.2025.111539,method-neighbor,训练范式对比；无量化/能力维度
+B,LieQ,Lie-group quantization for UAV policy deployment,2026,local,local,LieQ,direct-competitor,层维度量化 vs 我们的档位×能力维度
+B,LMUCS,LMUCS: LLM-based UAV command system,2026,Aerospace Science and Technology,10.1016/j.ast.2026.112949,external-baseline,0.5B 端侧外部基线；任务/输出格式不同
+C,AST06,Resilience task replanning under constrained communication,2025,Aerospace Science and Technology,10.1016/j.ast.2025.110791,method-neighbor,受限通信重规划 vs PhaseLink 断连退化
+C,AST03,Controller-guided MARL for cooperative guidance and control,2026,Aerospace Science and Technology,10.1016/j.ast.2026.113802,method-neighbor,纯 MARL；无 parser 外安全层
+D,AST04,Hierarchical decoupled RL for multi-UAV formation,2026,Aerospace Science and Technology,10.1016/j.ast.2026.113986,method-neighbor,分层 RL 编队；与 3D 边界可对话
+D,AST10,Bearing-based fault-tolerant formation control,2025,Aerospace Science and Technology,10.1016/j.ast.2025.110897,background,控制理论编队；无 LLM/量化
+D,AST09,Two-stage greedy auction for target assignment,2024,Aerospace Science and Technology,10.1016/j.ast.2024.109146,background,组合优化；无学习控制
+A,GAE,High-Dimensional Continuous Control Using GAE,2015,ICLR,arXiv:1506.02438,method-foundation,优势估计的偏差-方差
+A,PPO,Proximal Policy Optimization Algorithms,2017,arXiv,arXiv:1707.06347,method-foundation,clip 目标与多 epoch

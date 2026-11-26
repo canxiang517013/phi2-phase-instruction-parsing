@@ -1,0 +1,24 @@
+{"t": 1793245151.419, "event": "node_start", "base_url": "http://172.21.112.1:8080/v1", "model": "phi2-phased-v5-q5_k_m.gguf"}
+{"t": 1793245154.386, "event": "primitive", "type": "HOLD", "source": "phase", "phase": "HOLD@(0,0,5)"}
+{"t": 1793245161.073, "event": "nl_input", "text": "Everyone, scout ahead."}
+{"t": 1793245161.808, "event": "slm_raw", "prompt_phase": "RECON@(133,143)", "raw": "{\"mode\": \"swarm\", \"formation\": \"line\", \"uav_ids\": [1, 2, 3], \"target\": [133.0, 143.0, 5.0]}", "latency_ms": 733.8}
+{"t": 1793245161.809, "event": "safety", "accepted": false, "reason": "phase-target-mismatch", "action": {"mode": "hold", "source": "safety_layer"}, "raw": "{\"mode\": \"swarm\", \"formation\": \"line\", \"uav_ids\": [1, 2, 3], \"target\": [133.0, 143.0, 5.0]}"}
+{"t": 1793245162.673, "event": "nl_input", "text": "UAV 2 and 3, adjust formation."}
+{"t": 1793245163.384, "event": "slm_raw", "prompt_phase": "OBSTACLE_AVOID@right@17", "raw": "{\"mode\": \"swarm\", \"formation\": \"wedge\", \"uav_ids\": [2, 3], \"target\": [17.0, 0.0, 5.0]}", "latency_ms": 708.8}
+{"t": 1793245163.384, "event": "safety", "accepted": false, "reason": "phase-target-mismatch", "action": {"mode": "hold", "source": "safety_layer"}, "raw": "{\"mode\": \"swarm\", \"formation\": \"wedge\", \"uav_ids\": [2, 3], \"target\": [17.0, 0.0, 5.0]}"}
+{"t": 1793245163.925, "event": "primitive", "type": "HOLD", "source": "phase", "phase": "HOLD@(-5,5,3)"}
+{"t": 1793245164.274, "event": "nl_input", "text": "UAV 2, change position."}
+{"t": 1793245164.945, "event": "slm_raw", "prompt_phase": "HOLD@(-5,5,3)", "raw": "{\"mode\": \"single-agent\", \"formation\": \"free\", \"uav_ids\": [2], \"target\": [-5.0, 5.0, 3.0]}", "latency_ms": 670.1}
+{"t": 1793245164.946, "event": "safety", "accepted": true, "reason": "ok", "action": {"mode": "single-agent", "formation": "free", "uav_ids": [2], "target": [-5.0, 5.0, 3.0], "source": "slm"}, "raw": "{\"mode\": \"single-agent\", \"formation\": \"free\", \"uav_ids\": [2], \"target\": [-5.0, 5.0, 3.0]}"}
+{"t": 1793245164.946, "event": "primitive", "nl": "UAV 2, change position.", "phase": "HOLD@(-5,5,3)", "slm_latency_ms": 670.1, "source": "mission_commander", "mode": "single-agent", "uav_ids": [2], "type": "HOLD"}
+{"t": 1793245165.823, "event": "nl_input", "text": "Everyone, scout ahead."}
+{"t": 1793245166.579, "event": "slm_raw", "prompt_phase": "ASSEMBLE@(3,-4)", "raw": "{\"mode\": \"swarm\", \"formation\": \"wedge\", \"uav_ids\": [1, 2, 3], \"target\": [-3.0, -4.0, 5.0]}", "latency_ms": 754.4}
+{"t": 1793245166.58, "event": "safety", "accepted": false, "reason": "unverified-number[x]:-3", "action": {"mode": "hold", "source": "safety_layer"}, "raw": "{\"mode\": \"swarm\", \"formation\": \"wedge\", \"uav_ids\": [1, 2, 3], \"target\": [-3.0, -4.0, 5.0]}"}
+{"t": 1793245167.074, "event": "primitive", "type": "RECONFIGURE", "source": "phase", "phase": "RECONFIGURE@wedge", "formation": "wedge"}
+{"t": 1793245167.423, "event": "nl_input", "text": "UAV 1 and 4, adjust formation."}
+{"t": 1793245168.147, "event": "slm_raw", "prompt_phase": "RECONFIGURE@wedge", "raw": "{\"mode\": \"swarm\", \"formation\": \"wedge\", \"uav_ids\": [1, 4], \"target\": [-15.0, -5.0, 15.0]}", "latency_ms": 722.7}
+{"t": 1793245168.148, "event": "safety", "accepted": false, "reason": "unverified-number[x]:-15", "action": {"mode": "hold", "source": "safety_layer"}, "raw": "{\"mode\": \"swarm\", \"formation\": \"wedge\", \"uav_ids\": [1, 4], \"target\": [-15.0, -5.0, 15.0]}"}
+{"t": 1793245169.023, "event": "nl_input", "text": "Drones 2 and 4, create a triangle formation going to (-27, 26, 11)."}
+{"t": 1793245169.728, "event": "slm_raw", "prompt_phase": "ASSEMBLE@(0,0)", "raw": "{\"mode\": \"swarm\", \"formation\": \"triangle\", \"uav_ids\": [2, 4], \"target\": [-27.0, 26.0, 11.0]}", "latency_ms": 703.7}
+{"t": 1793245169.729, "event": "safety", "accepted": true, "reason": "ok", "action": {"mode": "swarm", "formation": "triangle", "uav_ids": [2, 4], "target": [-27.0, 26.0, 11.0], "source": "slm"}, "raw": "{\"mode\": \"swarm\", \"formation\": \"triangle\", \"uav_ids\": [2, 4], \"target\": [-27.0, 26.0, 11.0]}"}
+{"t": 1793245169.729, "event": "primitive", "nl": "Drones 2 and 4, create a triangle formation going to (-27, 26, 11).", "phase": "ASSEMBLE@(0,0)", "slm_latency_ms": 703.7, "source": "mission_commander", "mode": "swarm", "uav_ids": [2, 4], "type": "LEADER_TARGET", "target": [-27.0, 26.0], "alt_note": 11.0}

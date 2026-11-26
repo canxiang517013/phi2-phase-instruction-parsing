@@ -1,0 +1,50 @@
+[
+ {
+  "train_seed": 20261027,
+  "suite": "phase",
+  "n": 200,
+  "correct": 186,
+  "rate": 93.0,
+  "minutes": 0.7
+ },
+ {
+  "train_seed": 20261027,
+  "suite": "basic",
+  "n": 240,
+  "correct": 240,
+  "rate": 100.0,
+  "minutes": 0.8
+ },
+ {
+  "train_seed": 20261028,
+  "suite": "phase",
+  "n": 200,
+  "correct": 170,
+  "rate": 85.0,
+  "minutes": 0.7
+ },
+ {
+  "train_seed": 20261028,
+  "suite": "basic",
+  "n": 240,
+  "correct": 240,
+  "rate": 100.0,
+  "minutes": 0.8
+ },
+ {
+  "train_seed": 20261029,
+  "suite": "phase",
+  "n": 200,
+  "correct": 131,
+  "rate": 65.5,
+  "minutes": 0.7
+ },
+ {
+  "train_seed": 20261029,
+  "suite": "basic",
+  "n": 240,
+  "correct": 240,
+  "rate": 100.0,
+  "minutes": 0.8
+ }
+]

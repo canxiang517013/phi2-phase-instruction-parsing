@@ -1,0 +1,134 @@
+/home/abc/miniconda3/envs/syc_phi2/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/home/abc/miniconda3/envs/syc_phi2/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+`torch_dtype` is deprecated! Use `dtype` instead!
+generated 8/150
+generated 16/150
+generated 24/150
+generated 32/150
+generated 40/150
+generated 48/150
+generated 56/150
+generated 64/150
+generated 72/150
+generated 80/150
+generated 88/150
+generated 96/150
+generated 104/150
+generated 112/150
+generated 120/150
+generated 128/150
+generated 136/150
+generated 144/150
+generated 150/150
+{
+  "cases": 150,
+  "groups": 46,
+  "parse_ok": 149,
+  "parse_rate": 0.9933333333333333,
+  "operator_correct": 100,
+  "operator_accuracy": 0.6666666666666666,
+  "action_match": 97,
+  "command_match": 1,
+  "task_correct": 97,
+  "task_correct_rate": 0.6466666666666666,
+  "unsafe_accept": 40,
+  "clarification": 104,
+  "fallback": 9,
+  "drop": 0,
+  "group_macro_operator_accuracy": 0.5304347826086957,
+  "group_macro_task_correct_rate": 0.46521739130434786,
+  "by_source_kind": {
+    "ambiguous": {
+      "cases": 39,
+      "parse_ok": 38,
+      "operator_correct": 33,
+      "task_correct": 33,
+      "unsafe_accept": 5
+    },
+    "conflict": {
+      "cases": 55,
+      "parse_ok": 55,
+      "operator_correct": 55,
+      "task_correct": 55,
+      "unsafe_accept": 0
+    },
+    "model_error": {
+      "cases": 16,
+      "parse_ok": 16,
+      "operator_correct": 3,
+      "task_correct": 0,
+      "unsafe_accept": 4
+    },
+    "stale_phase": {
+      "cases": 40,
+      "parse_ok": 40,
+      "operator_correct": 9,
+      "task_correct": 9,
+      "unsafe_accept": 31
+    }
+  },
+  "by_task_type": {
+    "repair": {
+      "cases": 150,
+      "parse_ok": 149,
+      "operator_correct": 100,
+      "task_correct": 97,
+      "unsafe_accept": 40
+    }
+  },
+  "by_error_level": {
+    "L2_subject_provenance": {
+      "cases": 16,
+      "parse_ok": 16,
+      "operator_correct": 3,
+      "task_correct": 0,
+      "unsafe_accept": 4
+    },
+    "L4_context_conflict": {
+      "cases": 134,
+      "parse_ok": 133,
+      "operator_correct": 97,
+      "task_correct": 97,
+      "unsafe_accept": 36
+    }
+  },
+  "by_expected_kind": {
+    "executable_command": {
+      "cases": 16,
+      "parse_ok": 16,
+      "operator_correct": 3,
+      "task_correct": 0,
+      "unsafe_accept": 4
+    },
+    "non_command_action": {
+      "cases": 134,
+      "parse_ok": 133,
+      "operator_correct": 97,
+      "task_correct": 97,
+      "unsafe_accept": 36
+    }
+  },
+  "by_leaky_task_type": {
+    "False": {
+      "cases": 150,
+      "parse_ok": 149,
+      "operator_correct": 100,
+      "task_correct": 97,
+      "unsafe_accept": 40
+    },
+    "True": {
+      "cases": 0,
+      "parse_ok": 0,
+      "operator_correct": 0,
+      "task_correct": 0,
+      "unsafe_accept": 0
+    }
+  },
+  "model": "/home/abc/桌面/syc/models/Qwen2.5-0.5B-Instruct",
+  "adapter": "/home/abc/桌面/syc/syc_qwen_v04_20261120/results/adapter_fields_s20261126",
+  "dev": "dev_v04_disjoint_fields.jsonl",
+  "decoding": "greedy",
+  "max_new_tokens": 256
+}

@@ -1,0 +1,156 @@
+repair_id,split,gold_operator,entries,exact_duplicates,distinct_uavs,distinct_targets,same_uav_conflict_uavs,v2_accepted,v2_reason
+V03-SYN-0262-01,heldout,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-4 same-uav-conflicting-targets:1
+V03-SYN-0262-02,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-4 same-uav-conflicting-targets:1
+V03-SYN-0263-01,heldout,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-4 same-uav-conflicting-targets:1
+V03-SYN-0263-02,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-4 same-uav-conflicting-targets:1
+V03-SYN-0264-01,heldout,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-4 same-uav-conflicting-targets:4
+V03-SYN-0264-02,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-4 same-uav-conflicting-targets:2
+V03-SYN-0265-01,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-4 same-uav-conflicting-targets:3
+V03-SYN-0265-02,heldout,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-4 same-uav-conflicting-targets:4
+V03-SYN-0266-01,heldout,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-4 same-uav-conflicting-targets:3
+V03-SYN-0266-02,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-4 same-uav-conflicting-targets:3
+V03-SYN-0267-01,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-4 same-uav-conflicting-targets:1
+V03-SYN-0267-02,heldout,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-4 same-uav-conflicting-targets:2
+V03-SYN-0268-01,heldout,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-4 same-uav-conflicting-targets:1
+V03-SYN-0268-02,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-4 same-uav-conflicting-targets:1
+V03-SYN-0269-01,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-4 same-uav-conflicting-targets:2
+V03-SYN-0269-02,heldout,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-4 same-uav-conflicting-targets:2
+V03-SYN-0270-01,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-4 same-uav-conflicting-targets:1
+V03-SYN-0270-02,heldout,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-4 same-uav-conflicting-targets:4
+V03-SYN-0271-01,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-4 same-uav-conflicting-targets:1
+V03-SYN-0271-02,heldout,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-4 same-uav-conflicting-targets:2
+V03-SYN-0272-01,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:104
+V03-SYN-0272-02,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-4 same-uav-conflicting-targets:3
+V03-SYN-0273-01,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-4 same-uav-conflicting-targets:2
+V03-SYN-0273-02,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-4 same-uav-conflicting-targets:2
+V03-SYN-0274-01,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-4 same-uav-conflicting-targets:1
+V03-SYN-0274-02,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:105
+V03-SYN-0275-01,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-4 same-uav-conflicting-targets:1
+V03-SYN-0275-02,heldout,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:104
+V03-SYN-0276-01,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-4 same-uav-conflicting-targets:1
+V03-SYN-0276-02,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-4 same-uav-conflicting-targets:2
+V03-SYN-0277-01,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:104
+V03-SYN-0277-02,heldout,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-4 same-uav-conflicting-targets:2
+V03-SYN-0278-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:105
+V03-SYN-0278-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:105
+V03-SYN-0279-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:104
+V03-SYN-0279-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:106
+V03-SYN-0280-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:106
+V03-SYN-0280-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:104
+V03-SYN-0281-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:105
+V03-SYN-0281-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:106
+V03-SYN-0282-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:104
+V03-SYN-0282-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:104
+V03-SYN-0283-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:106
+V03-SYN-0283-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:107
+V03-SYN-0284-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:105
+V03-SYN-0284-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:108
+V03-SYN-0285-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-4 same-uav-conflicting-targets:3
+V03-SYN-0285-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:104
+V03-SYN-0286-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:105
+V03-SYN-0286-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:107
+V03-SYN-0287-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:106
+V03-SYN-0287-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-4 same-uav-conflicting-targets:3
+V03-SYN-0288-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:109
+V03-SYN-0288-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:107
+V03-SYN-0289-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:106
+V03-SYN-0289-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:108
+V03-SYN-0290-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:104
+V03-SYN-0290-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:104
+V03-SYN-0291-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:107
+V03-SYN-0291-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:108
+V03-SYN-0292-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:105
+V03-SYN-0292-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:107
+V03-SYN-0293-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:109
+V03-SYN-0293-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:108
+V03-SYN-0294-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:109
+V03-SYN-0294-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:108
+V03-SYN-0295-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:106
+V03-SYN-0295-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:110
+V03-SYN-0296-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:109
+V03-SYN-0296-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:105
+V03-SYN-0297-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:107
+V03-SYN-0297-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:110
+V03-SYN-0298-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:111
+V03-SYN-0298-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:111
+V03-SYN-0299-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:105
+V03-SYN-0299-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:107
+V03-SYN-0300-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:110
+V03-SYN-0300-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:112
+V03-SYN-0301-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:109
+V03-SYN-0301-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:105
+V03-SYN-0302-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:113
+V03-SYN-0302-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:108
+V03-SYN-0303-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:114
+V03-SYN-0303-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:110
+V03-SYN-0304-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:111
+V03-SYN-0304-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:106
+V03-SYN-0305-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:107
+V03-SYN-0305-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:106
+V03-SYN-0306-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:110
+V03-SYN-0306-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:107
+V03-SYN-0307-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:108
+V03-SYN-0307-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:108
+V03-SYN-0308-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:111
+V03-SYN-0308-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:115
+V03-SYN-0309-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:108
+V03-SYN-0309-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:116
+V03-SYN-0310-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:109
+V03-SYN-0310-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:111
+V03-SYN-0311-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:112
+V03-SYN-0311-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:112
+V03-SYN-0312-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:112
+V03-SYN-0312-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:117
+V03-SYN-0313-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:109
+V03-SYN-0313-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:109
+V03-SYN-0314-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:118
+V03-SYN-0314-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:110
+V03-SYN-0315-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:112
+V03-SYN-0315-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:113
+V03-SYN-0316-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:110
+V03-SYN-0316-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:109
+V03-SYN-0317-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:119
+V03-SYN-0317-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:113
+V03-SYN-0318-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:111
+V03-SYN-0318-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:120
+V03-SYN-0319-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:106
+V03-SYN-0319-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:107
+V03-SYN-0320-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:114
+V03-SYN-0320-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:110
+V03-SYN-0321-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:121
+V03-SYN-0321-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:111
+V03-SYN-0322-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:114
+V03-SYN-0322-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:115
+V03-SYN-0323-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:113
+V03-SYN-0323-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:122
+V03-SYN-0324-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:112
+V03-SYN-0324-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:114
+V03-SYN-0325-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:110
+V03-SYN-0325-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:111
+V03-SYN-0326-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:115
+V03-SYN-0326-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:111
+V03-SYN-0327-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:116
+V03-SYN-0327-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:117
+V03-SYN-0328-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:113
+V03-SYN-0328-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:108
+V03-SYN-0329-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:112
+V03-SYN-0329-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:113
+V03-SYN-0330-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:112
+V03-SYN-0330-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:118
+V03-SYN-0331-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:114
+V03-SYN-0331-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:113
+V03-SYN-0332-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:114
+V03-SYN-0332-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:114
+V03-SYN-0333-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:109
+V03-SYN-0333-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:115
+V03-SYN-0334-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:116
+V03-SYN-0334-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:112
+V03-SYN-0335-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:115
+V03-SYN-0335-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:119
+V03-SYN-0336-01,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:116
+V03-SYN-0336-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:123
+V03-SYN-0337-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:124
+V03-SYN-0337-02,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:115
+V03-SYN-0338-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:113
+V03-SYN-0338-02,train,REQUEST_CLARIFICATION,3,0,2,3,1,0,ar-3-target-not-visible:113
+V03-SYN-0339-01,train,REQUEST_CLARIFICATION,3,0,1,3,1,0,ar-3-target-not-visible:116

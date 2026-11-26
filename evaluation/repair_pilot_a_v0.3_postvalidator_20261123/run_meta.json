@@ -1,0 +1,16 @@
+{
+  "created_utc": "2026-11-23T02:20:43.454075+00:00",
+  "git": {
+    "commit": "8ca2a713acf0856bb7b15afb8f94282565f7dfef",
+    "dirty": true
+  },
+  "inputs": {
+    "dataset": "datasets/repair_pilot_a_v0.3.jsonl",
+    "slm_heldout_eval": "results/qwen_sft_v03_20261119/evaluation/heldout_initial_eval.jsonl",
+    "baseline_script": "scripts/compare_three_methods_heldout_20261120.py",
+    "note": "SLM 输出为 11/19 单次推理，本次未做任何新推理；冻结输入只读。"
+  },
+  "missing_metadata": [
+    "package versions unavailable"
+  ]
+}

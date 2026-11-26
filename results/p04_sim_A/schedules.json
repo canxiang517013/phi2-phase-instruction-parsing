@@ -1,0 +1,2447 @@
+{
+ "seed": 20261029,
+ "episodes": [
+  {
+   "episode": 0,
+   "commands": [
+    {
+     "item_id": "P-106",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(-30,8)",
+     "user": "UAV 3 and 4, tighten up.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       3,
+       4
+      ],
+      "target": [
+       -30.0,
+       8.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-011",
+     "category": "RECON",
+     "phase": "RECON@(225,110)",
+     "user": "Squad, respond to the situation.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       225.0,
+       110.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-050",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@grid",
+     "user": "Team, get clear.",
+     "expected": {
+      "mode": "swarm",
+      "formation": "grid",
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-195",
+     "category": "HOLD",
+     "phase": "HOLD@(-4,-5,8)",
+     "user": "All units, advance.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       -4.0,
+       -5.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-070",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@right@12",
+     "user": "UAV 3, change position.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       3
+      ],
+      "target": [
+       12.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-090",
+     "category": "basic/single-agent",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "Unit 4, travel to (-28.2, -58.9, 10).",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       4
+      ],
+      "target": [
+       -28.2,
+       -58.9,
+       10.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "episode": 1,
+   "commands": [
+    {
+     "item_id": "P-100",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(7,9)",
+     "user": "UAV 1 and 2, tighten up.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2
+      ],
+      "target": [
+       7.0,
+       9.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-132",
+     "category": "HOLD",
+     "phase": "HOLD@(1,-4,8)",
+     "user": "UAV 3 and 4, adjust formation.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       3,
+       4
+      ],
+      "target": [
+       1.0,
+       -4.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-124",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@grid",
+     "user": "UAV 3 and 4, adjust formation.",
+     "expected": {
+      "mode": "swarm",
+      "formation": "grid",
+      "uav_ids": [
+       3,
+       4
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-147",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@left@50",
+     "user": "UAV 4, continue.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       4
+      ],
+      "target": [
+       -50.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-048",
+     "category": "RECON",
+     "phase": "RECON@(107,118)",
+     "user": "UAV 2 and 3, move.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       2,
+       3
+      ],
+      "target": [
+       107.0,
+       118.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-159",
+     "category": "basic/swarm-grid",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "Drones 2 and 5, create a grid formation going to (-15, -2, 14).",
+     "expected": {
+      "mode": "swarm",
+      "formation": "grid",
+      "uav_ids": [
+       2,
+       5
+      ],
+      "target": [
+       -15.0,
+       -2.0,
+       14.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "episode": 2,
+   "commands": [
+    {
+     "item_id": "P-044",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(0,-20)",
+     "user": "All units, form up.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       0.0,
+       -20.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-060",
+     "category": "RECON",
+     "phase": "RECON@(200,172)",
+     "user": "Everyone, scout ahead.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       200.0,
+       172.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-041",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@circle",
+     "user": "Squad, respond to the situation.",
+     "expected": {
+      "mode": "swarm",
+      "formation": "circle",
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-136",
+     "category": "HOLD",
+     "phase": "HOLD@(3,2,12)",
+     "user": "UAV 1 and 2, adjust formation.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2
+      ],
+      "target": [
+       3.0,
+       2.0,
+       12.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-040",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@left@12",
+     "user": "UAV 2 and 3, adjust formation.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       2,
+       3
+      ],
+      "target": [
+       -12.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-228",
+     "category": "basic/swarm-circle",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "Have UAV 1 and 5 form up in a circle and proceed to (-22.5, -28.8, 5.7).",
+     "expected": {
+      "mode": "swarm",
+      "formation": "circle",
+      "uav_ids": [
+       1,
+       5
+      ],
+      "target": [
+       -22.5,
+       -28.8,
+       5.7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "episode": 3,
+   "commands": [
+    {
+     "item_id": "P-085",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(-10,-10)",
+     "user": "Squad, stand by.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       -10.0,
+       -10.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-064",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@right@25",
+     "user": "UAV 2, change position.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       2
+      ],
+      "target": [
+       25.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-083",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@circle",
+     "user": "Squad, take cover.",
+     "expected": {
+      "mode": "swarm",
+      "formation": "circle",
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-091",
+     "category": "RECON",
+     "phase": "RECON@(30,60)",
+     "user": "UAV 3 and 4, tighten up.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       3,
+       4
+      ],
+      "target": [
+       30.0,
+       60.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-047",
+     "category": "HOLD",
+     "phase": "HOLD@(15,0,8)",
+     "user": "Team, push forward.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       15.0,
+       0.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-043",
+     "category": "basic/single-agent",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "UAV 4, proceed to (-13.3, 24.1, 22.2).",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       4
+      ],
+      "target": [
+       -13.3,
+       24.1,
+       22.2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "episode": 4,
+   "commands": [
+    {
+     "item_id": "P-109",
+     "category": "RECON",
+     "phase": "RECON@(250,260)",
+     "user": "Squad, stand by.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       250.0,
+       260.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-183",
+     "category": "HOLD",
+     "phase": "HOLD@(4,-8,9)",
+     "user": "UAV 1 and 4, adjust formation.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       4
+      ],
+      "target": [
+       4.0,
+       -8.0,
+       9.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-088",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(5,0)",
+     "user": "UAV 2 and 3, move.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       2,
+       3
+      ],
+      "target": [
+       5.0,
+       0.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-161",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@right@50",
+     "user": "Team, push forward.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       50.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-026",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@wedge",
+     "user": "All units, evade.",
+     "expected": {
+      "mode": "swarm",
+      "formation": "wedge",
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-118",
+     "category": "basic/swarm-line",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "UAV 1, 2 and 5, line formation, target (-13.4, -38.6, 7.3).",
+     "expected": {
+      "mode": "swarm",
+      "formation": "line",
+      "uav_ids": [
+       1,
+       2,
+       5
+      ],
+      "target": [
+       -13.4,
+       -38.6,
+       7.3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "episode": 5,
+   "commands": [
+    {
+     "item_id": "P-190",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@right@33",
+     "user": "UAV 3, change position.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       3
+      ],
+      "target": [
+       33.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-095",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@line",
+     "user": "UAV 1, proceed.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       1
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-004",
+     "category": "HOLD",
+     "phase": "HOLD@(2,-2,10)",
+     "user": "Team, reshuffle.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       2.0,
+       -2.0,
+       10.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-130",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(-4,-8)",
+     "user": "UAV 2, change position.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       2
+      ],
+      "target": [
+       -4.0,
+       -8.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-053",
+     "category": "RECON",
+     "phase": "RECON@(280,90)",
+     "user": "UAV 2, continue.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       2
+      ],
+      "target": [
+       280.0,
+       90.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-021",
+     "category": "basic/single-agent",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "Unit 5, move to (0.1, -12.7, 10.7).",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       5
+      ],
+      "target": [
+       0.1,
+       -12.7,
+       10.7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "episode": 6,
+   "commands": [
+    {
+     "item_id": "P-119",
+     "category": "RECON",
+     "phase": "RECON@(300,150)",
+     "user": "Everyone, scout ahead.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       300.0,
+       150.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-054",
+     "category": "HOLD",
+     "phase": "HOLD@(5,-4,7)",
+     "user": "All units, form up.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       5.0,
+       -4.0,
+       7.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-188",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@wedge",
+     "user": "Team, get clear.",
+     "expected": {
+      "mode": "swarm",
+      "formation": "wedge",
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-037",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@right@40",
+     "user": "UAV 1 and 2, tighten up.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2
+      ],
+      "target": [
+       40.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-056",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(-5,5)",
+     "user": "UAV 4, proceed.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       4
+      ],
+      "target": [
+       -5.0,
+       5.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-052",
+     "category": "basic/single-agent",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "Unit 1, head to (-22, 4, 19).",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       1
+      ],
+      "target": [
+       -22.0,
+       4.0,
+       19.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "episode": 7,
+   "commands": [
+    {
+     "item_id": "P-198",
+     "category": "RECON",
+     "phase": "RECON@(200,150)",
+     "user": "Team, get clear.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       200.0,
+       150.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-117",
+     "category": "HOLD",
+     "phase": "HOLD@(20,20,2)",
+     "user": "Everyone, scout ahead.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       20.0,
+       20.0,
+       2.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-051",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@wedge",
+     "user": "Squad, take cover.",
+     "expected": {
+      "mode": "swarm",
+      "formation": "wedge",
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-034",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(8,-2)",
+     "user": "UAV 1, continue.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       1
+      ],
+      "target": [
+       8.0,
+       -2.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-194",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@left@45",
+     "user": "Everyone, scout ahead.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       -45.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-144",
+     "category": "basic/swarm-triangle",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "Drones 2 and 3, create a triangle formation going to (-28.7, -25.9, 34.5).",
+     "expected": {
+      "mode": "swarm",
+      "formation": "triangle",
+      "uav_ids": [
+       2,
+       3
+      ],
+      "target": [
+       -28.7,
+       -25.9,
+       34.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "episode": 8,
+   "commands": [
+    {
+     "item_id": "P-169",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@left@22",
+     "user": "Team, get clear.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       -22.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-019",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(-12,15)",
+     "user": "UAV 1, continue.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       1
+      ],
+      "target": [
+       -12.0,
+       15.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-141",
+     "category": "RECON",
+     "phase": "RECON@(135,196)",
+     "user": "UAV 3, proceed.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       3
+      ],
+      "target": [
+       135.0,
+       196.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-102",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@circle",
+     "user": "UAV 1, change position.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       1
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-155",
+     "category": "HOLD",
+     "phase": "HOLD@(-5,5,3)",
+     "user": "UAV 1 and 2, follow through.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2
+      ],
+      "target": [
+       -5.0,
+       5.0,
+       3.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-162",
+     "category": "basic/swarm-grid",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "Drones 2 and 4, create a grid formation going to (17.8, 4.8, 23.9).",
+     "expected": {
+      "mode": "swarm",
+      "formation": "grid",
+      "uav_ids": [
+       2,
+       4
+      ],
+      "target": [
+       17.8,
+       4.8,
+       23.9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "episode": 9,
+   "commands": [
+    {
+     "item_id": "P-159",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(-10,-10)",
+     "user": "UAV 2, continue.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       2
+      ],
+      "target": [
+       -10.0,
+       -10.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-099",
+     "category": "RECON",
+     "phase": "RECON@(228,239)",
+     "user": "UAV 3, proceed.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       3
+      ],
+      "target": [
+       228.0,
+       239.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-098",
+     "category": "HOLD",
+     "phase": "HOLD@(-7,-3,9)",
+     "user": "Everyone, scout ahead.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       -7.0,
+       -3.0,
+       9.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-055",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@wedge",
+     "user": "UAV 3 and 4, tighten up.",
+     "expected": {
+      "mode": "swarm",
+      "formation": "wedge",
+      "uav_ids": [
+       3,
+       4
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-146",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@right@17",
+     "user": "UAV 3, proceed.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       3
+      ],
+      "target": [
+       17.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-239",
+     "category": "basic/swarm-circle",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "Have UAV 2, 4 and 5 form up in a circle and proceed to (-9, -59.2, 10).",
+     "expected": {
+      "mode": "swarm",
+      "formation": "circle",
+      "uav_ids": [
+       2,
+       4,
+       5
+      ],
+      "target": [
+       -9.0,
+       -59.2,
+       10.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "episode": 10,
+   "commands": [
+    {
+     "item_id": "P-128",
+     "category": "HOLD",
+     "phase": "HOLD@(1,-2,6)",
+     "user": "UAV 2 and 3, adjust formation.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       2,
+       3
+      ],
+      "target": [
+       1.0,
+       -2.0,
+       6.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-189",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@right@40",
+     "user": "UAV 2, continue.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       2
+      ],
+      "target": [
+       40.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-062",
+     "category": "RECON",
+     "phase": "RECON@(50,300)",
+     "user": "All units, evade.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       50.0,
+       300.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-086",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(5,5)",
+     "user": "Squad, take cover.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       5.0,
+       5.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-030",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@grid",
+     "user": "UAV 2, proceed.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       2
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-136",
+     "category": "basic/swarm-triangle",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "UAV 1, 4 and 5, assemble into a triangle and head to (16.2, 13.8, 18.8).",
+     "expected": {
+      "mode": "swarm",
+      "formation": "triangle",
+      "uav_ids": [
+       1,
+       4,
+       5
+      ],
+      "target": [
+       16.2,
+       13.8,
+       18.8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "episode": 11,
+   "commands": [
+    {
+     "item_id": "P-010",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(18,0)",
+     "user": "UAV 2, proceed.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       2
+      ],
+      "target": [
+       18.0,
+       0.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-014",
+     "category": "HOLD",
+     "phase": "HOLD@(-2,-6,9)",
+     "user": "Squad, respond to the situation.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       -2.0,
+       -6.0,
+       9.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-073",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@right@38",
+     "user": "Everyone, scout ahead.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       38.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-049",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@circle",
+     "user": "Squad, stand by.",
+     "expected": {
+      "mode": "swarm",
+      "formation": "circle",
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-180",
+     "category": "RECON",
+     "phase": "RECON@(30,60)",
+     "user": "All units, form up.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       30.0,
+       60.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-014",
+     "category": "basic/single-agent",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "UAV 4, navigate to (-9.4, -19.1, 16.9).",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       4
+      ],
+      "target": [
+       -9.4,
+       -19.1,
+       16.9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "episode": 12,
+   "commands": [
+    {
+     "item_id": "P-200",
+     "category": "RECON",
+     "phase": "RECON@(133,143)",
+     "user": "Everyone, scout ahead.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       133.0,
+       143.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-118",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@right@17",
+     "user": "UAV 2 and 3, adjust formation.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       2,
+       3
+      ],
+      "target": [
+       17.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-046",
+     "category": "HOLD",
+     "phase": "HOLD@(-5,5,3)",
+     "user": "UAV 2, change position.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       2
+      ],
+      "target": [
+       -5.0,
+       5.0,
+       3.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-116",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(3,-4)",
+     "user": "Everyone, scout ahead.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       3.0,
+       -4.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-152",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@wedge",
+     "user": "UAV 1 and 4, adjust formation.",
+     "expected": {
+      "mode": "swarm",
+      "formation": "wedge",
+      "uav_ids": [
+       1,
+       4
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-138",
+     "category": "basic/swarm-triangle",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "Drones 2 and 4, create a triangle formation going to (-27, 26, 11).",
+     "expected": {
+      "mode": "swarm",
+      "formation": "triangle",
+      "uav_ids": [
+       2,
+       4
+      ],
+      "target": [
+       -27.0,
+       26.0,
+       11.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "episode": 13,
+   "commands": [
+    {
+     "item_id": "P-061",
+     "category": "RECON",
+     "phase": "RECON@(180,120)",
+     "user": "Team, get clear.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       180.0,
+       120.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-097",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(5,0)",
+     "user": "Team, gather.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       5.0,
+       0.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-090",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@left@15",
+     "user": "UAV 3, change position.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       3
+      ],
+      "target": [
+       -15.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-005",
+     "category": "HOLD",
+     "phase": "HOLD@(-2,-6,9)",
+     "user": "UAV 2, proceed.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       2
+      ],
+      "target": [
+       -2.0,
+       -6.0,
+       9.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-191",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@wedge",
+     "user": "Team, push forward.",
+     "expected": {
+      "mode": "swarm",
+      "formation": "wedge",
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-094",
+     "category": "basic/swarm-line",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "UAV 2 and 3, assemble into a line and head to (11, -10, 8).",
+     "expected": {
+      "mode": "swarm",
+      "formation": "line",
+      "uav_ids": [
+       2,
+       3
+      ],
+      "target": [
+       11.0,
+       -10.0,
+       8.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "episode": 14,
+   "commands": [
+    {
+     "item_id": "P-140",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@right@12",
+     "user": "Team, gather.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       12.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-003",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(-30,8)",
+     "user": "All units, change formation.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       -30.0,
+       8.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-108",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@line",
+     "user": "UAV 1, change position.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       1
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-181",
+     "category": "RECON",
+     "phase": "RECON@(240,228)",
+     "user": "All units, change formation.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       240.0,
+       228.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-115",
+     "category": "HOLD",
+     "phase": "HOLD@(0,-15,15)",
+     "user": "All units, form up.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       0.0,
+       -15.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-198",
+     "category": "basic/swarm-wedge",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "UAV 1 and 3, form a wedge formation and move to target coordinates (3, -13, 13).",
+     "expected": {
+      "mode": "swarm",
+      "formation": "wedge",
+      "uav_ids": [
+       1,
+       3
+      ],
+      "target": [
+       3.0,
+       -13.0,
+       13.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "episode": 15,
+   "commands": [
+    {
+     "item_id": "P-127",
+     "category": "HOLD",
+     "phase": "HOLD@(2,2,7)",
+     "user": "Team, push forward.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       2.0,
+       2.0,
+       7.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-027",
+     "category": "RECON",
+     "phase": "RECON@(168,195)",
+     "user": "UAV 2 and 3, adjust formation.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       2,
+       3
+      ],
+      "target": [
+       168.0,
+       195.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-067",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@right@60",
+     "user": "All units, form up.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       60.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-185",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@line",
+     "user": "UAV 2 and 3, adjust formation.",
+     "expected": {
+      "mode": "swarm",
+      "formation": "line",
+      "uav_ids": [
+       2,
+       3
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-122",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(-4,1)",
+     "user": "Squad, take cover.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       -4.0,
+       1.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-225",
+     "category": "basic/swarm-circle",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "UAV 1 and 4, circle formation, target (23, 9, 5).",
+     "expected": {
+      "mode": "swarm",
+      "formation": "circle",
+      "uav_ids": [
+       1,
+       4
+      ],
+      "target": [
+       23.0,
+       9.0,
+       5.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "episode": 16,
+   "commands": [
+    {
+     "item_id": "P-094",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@left@40",
+     "user": "UAV 2, change position.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       2
+      ],
+      "target": [
+       -40.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-033",
+     "category": "RECON",
+     "phase": "RECON@(280,90)",
+     "user": "UAV 2 and 3, adjust formation.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       2,
+       3
+      ],
+      "target": [
+       280.0,
+       90.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-145",
+     "category": "HOLD",
+     "phase": "HOLD@(20,20,2)",
+     "user": "Squad, stand by.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       20.0,
+       20.0,
+       2.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-079",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@grid",
+     "user": "All units, form up.",
+     "expected": {
+      "mode": "swarm",
+      "formation": "grid",
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-096",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(-2,9)",
+     "user": "UAV 1, continue.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       1
+      ],
+      "target": [
+       -2.0,
+       9.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-093",
+     "category": "basic/swarm-line",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "UAV 1 and 4, line formation, target (-9, -23, 1).",
+     "expected": {
+      "mode": "swarm",
+      "formation": "line",
+      "uav_ids": [
+       1,
+       4
+      ],
+      "target": [
+       -9.0,
+       -23.0,
+       1.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "episode": 17,
+   "commands": [
+    {
+     "item_id": "P-199",
+     "category": "HOLD",
+     "phase": "HOLD@(2,2,7)",
+     "user": "UAV 3 and 4, tighten up.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       3,
+       4
+      ],
+      "target": [
+       2.0,
+       2.0,
+       7.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-110",
+     "category": "RECON",
+     "phase": "RECON@(30,60)",
+     "user": "All units, advance.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       30.0,
+       60.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-008",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@right@20",
+     "user": "UAV 3 and 4, adjust formation.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       3,
+       4
+      ],
+      "target": [
+       20.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-006",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(12,-9)",
+     "user": "UAV 1, continue.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       1
+      ],
+      "target": [
+       12.0,
+       -9.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-120",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@line",
+     "user": "UAV 1, change position.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       1
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-089",
+     "category": "basic/single-agent",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "UAV 2, proceed to (-36.8, -11.7, 1.5).",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       2
+      ],
+      "target": [
+       -36.8,
+       -11.7,
+       1.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "episode": 18,
+   "commands": [
+    {
+     "item_id": "P-082",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@wedge",
+     "user": "UAV 2, proceed.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       2
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-153",
+     "category": "RECON",
+     "phase": "RECON@(163,165)",
+     "user": "UAV 1 and 4, move.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       4
+      ],
+      "target": [
+       163.0,
+       165.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-163",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(-2,9)",
+     "user": "All units, form up.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       -2.0,
+       9.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-144",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@left@45",
+     "user": "UAV 2 and 3, move.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       2,
+       3
+      ],
+      "target": [
+       -45.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-012",
+     "category": "HOLD",
+     "phase": "HOLD@(3,-2,8)",
+     "user": "All units, execute.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       3.0,
+       -2.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-051",
+     "category": "basic/single-agent",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "UAV 5, proceed to (-11.3, -29.8, 24.8).",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       5
+      ],
+      "target": [
+       -11.3,
+       -29.8,
+       24.8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "episode": 19,
+   "commands": [
+    {
+     "item_id": "P-148",
+     "category": "ASSEMBLE",
+     "phase": "ASSEMBLE@(18,0)",
+     "user": "All units, change formation.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       18.0,
+       0.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-129",
+     "category": "RECONFIGURE",
+     "phase": "RECONFIGURE@circle",
+     "user": "UAV 1 and 2, adjust formation.",
+     "expected": {
+      "mode": "swarm",
+      "formation": "circle",
+      "uav_ids": [
+       1,
+       2
+      ],
+      "target": [
+       15.0,
+       15.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-162",
+     "category": "OBSTACLE_AVOID",
+     "phase": "OBSTACLE_AVOID@right@17",
+     "user": "All units, evade.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "target": [
+       17.0,
+       0.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-131",
+     "category": "RECON",
+     "phase": "RECON@(156,167)",
+     "user": "UAV 1 and 2, follow through.",
+     "expected": {
+      "mode": "swarm",
+      "formation": null,
+      "uav_ids": [
+       1,
+       2
+      ],
+      "target": [
+       156.0,
+       167.0,
+       15.0
+      ]
+     }
+    },
+    {
+     "item_id": "P-165",
+     "category": "HOLD",
+     "phase": "HOLD@(15,0,8)",
+     "user": "UAV 3, proceed.",
+     "expected": {
+      "mode": "single-agent",
+      "formation": "free",
+      "uav_ids": [
+       3
+      ],
+      "target": [
+       15.0,
+       0.0,
+       8.0
+      ]
+     }
+    },
+    {
+     "item_id": "B-176",
+     "category": "basic/swarm-grid",
+     "phase": "ASSEMBLE@(0,0)",
+     "user": "Drones 1 and 5, create a grid formation going to (-13.7, -9.8, 37.7).",
+     "expected": {
+      "mode": "swarm",
+      "formation": "grid",
+      "uav_ids": [
+       1,
+       5
+      ],
+      "target": [
+       -13.7,
+       -9.8,
+       37.7
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

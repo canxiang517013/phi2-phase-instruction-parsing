@@ -1,0 +1,21 @@
+D:\2026-2027\Phi-2 QLoRA\.venv\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+WARNING: only 1 seed(s) requested. The primary paper protocol requires at least ten.
+Device: cuda | episodes/run: 400 | seeds: [21] | curriculum=True | reward_norm=True | velocity_weight=0.08 | ppo_epochs=4 | minibatch=256
+
+=== Running Baseline MAPPO | seed=21 ===
+WARNING: tensorboard is not installed; TensorBoard logging is disabled.
+[baseline                ] seed=   21 ep=   1 phase=early error= 143.97m follow= 143.97m pair= 130.54m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep= 100 phase=early error= 295.38m follow= 295.38m pair= 113.71m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep= 200 phase=early error= 302.62m follow= 302.62m pair=  68.14m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep= 300 phase=early error= 296.48m follow= 296.48m pair=  44.67m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep= 400 phase=early error= 310.24m follow= 310.24m pair=  30.98m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+
+Paper statistics: mean ± sample std over 1 seeds
+Method                                   First full success   Stable breakthrough  Follow err (m)     Final pair err (m)    Full-task SR (%)   Events        
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+Baseline MAPPO                           401.0 ± 0.0        401.0 ± 0.0          302.9 ± 0.0        41.4 ± 0.0            0.0 ± 0.0          0.0 ± 0.0     
+  NOTE: First/Stable events reached = 0/1 and 0/1. Unreached events are represented as max_episode + 1 rather than dropped.
+
+Total wall-clock time: 0.22 hours
+Results written to: D:\2026-2027\Phi-2 QLoRA\results\3d_feedforward_20261103\probe400

@@ -115,9 +115,13 @@ def build_rollout(
 
 
 def plot_training_history(history: List[Dict[str, Any]], out_dir: Path) -> None:
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except ModuleNotFoundError:
+        print("[plot] matplotlib is not installed; skipping training curves")
+        return
 
     if not history:
         return

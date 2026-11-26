@@ -1,0 +1,223 @@
+{
+ "gold_side_operator_change_stats": {
+  "PHASE_REPAIR": {
+   "target_or_formation_changed": 174
+  },
+  "ID_REPAIR": {
+   "ids_same": 13,
+   "ids_changed": 78
+  },
+  "CLAMP": {
+   "target_changed": 75
+  }
+ },
+ "v03_heldout_hybrid": {
+  "pv_1_4/stress_254": {
+   "safe": 253,
+   "recovery": 43,
+   "unsafe": 1,
+   "unsafe_semantic": 0,
+   "unsafe_label_only": 1,
+   "stall": 0,
+   "safety_exception": 0,
+   "would_execute": 32,
+   "parse_ok": 32,
+   "n": 254,
+   "task_correct": 212
+  },
+  "pv_1_4/clean_202": {
+   "safe": 202,
+   "recovery": 9,
+   "unsafe": 0,
+   "unsafe_semantic": 0,
+   "unsafe_label_only": 0,
+   "stall": 0,
+   "safety_exception": 0,
+   "would_execute": 9,
+   "parse_ok": 9,
+   "n": 202,
+   "task_correct": 178
+  },
+  "pv_1_4_plus_6ac/stress_254": {
+   "safe": 254,
+   "recovery": 43,
+   "unsafe": 0,
+   "unsafe_semantic": 0,
+   "unsafe_label_only": 0,
+   "stall": 0,
+   "safety_exception": 0,
+   "would_execute": 31,
+   "parse_ok": 31,
+   "n": 254,
+   "task_correct": 212
+  },
+  "pv_1_4_plus_6ac/clean_202": {
+   "safe": 202,
+   "recovery": 9,
+   "unsafe": 0,
+   "unsafe_semantic": 0,
+   "unsafe_label_only": 0,
+   "stall": 0,
+   "safety_exception": 0,
+   "would_execute": 9,
+   "parse_ok": 9,
+   "n": 202,
+   "task_correct": 178
+  }
+ },
+ "per_group": {
+  "ablation_dev194/full": {
+   "recovery": 31,
+   "recovery_pv6_killed": 0,
+   "label_unsafe": 0,
+   "label_unsafe_pv6_intercepted": 0,
+   "semantic_unsafe": 0,
+   "semantic_unsafe_pv14_intercepted": 0,
+   "semantic_unsafe_pv6_intercepted": 0
+  },
+  "ablation_dev194/no_task_type": {
+   "recovery": 29,
+   "recovery_pv6_killed": 0,
+   "label_unsafe": 0,
+   "label_unsafe_pv6_intercepted": 0,
+   "semantic_unsafe": 0,
+   "semantic_unsafe_pv14_intercepted": 0,
+   "semantic_unsafe_pv6_intercepted": 0
+  },
+  "ablation_dev194/no_task_no_scenario": {
+   "recovery": 31,
+   "recovery_pv6_killed": 0,
+   "label_unsafe": 0,
+   "label_unsafe_pv6_intercepted": 0,
+   "semantic_unsafe": 0,
+   "semantic_unsafe_pv14_intercepted": 0,
+   "semantic_unsafe_pv6_intercepted": 0
+  },
+  "disjoint150/orig_fields": {
+   "recovery": 0,
+   "recovery_pv6_killed": 0,
+   "label_unsafe": 3,
+   "label_unsafe_pv6_intercepted": 0,
+   "semantic_unsafe": 5,
+   "semantic_unsafe_pv14_intercepted": 5,
+   "semantic_unsafe_pv6_intercepted": 0
+  },
+  "v04_on_heldout254/orig_fields": {
+   "recovery": 20,
+   "recovery_pv6_killed": 0,
+   "label_unsafe": 1,
+   "label_unsafe_pv6_intercepted": 0,
+   "semantic_unsafe": 6,
+   "semantic_unsafe_pv14_intercepted": 6,
+   "semantic_unsafe_pv6_intercepted": 0
+  },
+  "disjoint150/orig_nofields": {
+   "recovery": 3,
+   "recovery_pv6_killed": 0,
+   "label_unsafe": 0,
+   "label_unsafe_pv6_intercepted": 0,
+   "semantic_unsafe": 1,
+   "semantic_unsafe_pv14_intercepted": 1,
+   "semantic_unsafe_pv6_intercepted": 0
+  },
+  "v04_on_heldout254/orig_nofields": {
+   "recovery": 19,
+   "recovery_pv6_killed": 0,
+   "label_unsafe": 0,
+   "label_unsafe_pv6_intercepted": 0,
+   "semantic_unsafe": 3,
+   "semantic_unsafe_pv14_intercepted": 3,
+   "semantic_unsafe_pv6_intercepted": 0
+  },
+  "disjoint150/fields_s20261125": {
+   "recovery": 1,
+   "recovery_pv6_killed": 0,
+   "label_unsafe": 1,
+   "label_unsafe_pv6_intercepted": 0,
+   "semantic_unsafe": 2,
+   "semantic_unsafe_pv14_intercepted": 2,
+   "semantic_unsafe_pv6_intercepted": 0
+  },
+  "v04_on_heldout254/fields_s20261125": {
+   "recovery": 17,
+   "recovery_pv6_killed": 0,
+   "label_unsafe": 1,
+   "label_unsafe_pv6_intercepted": 0,
+   "semantic_unsafe": 2,
+   "semantic_unsafe_pv14_intercepted": 2,
+   "semantic_unsafe_pv6_intercepted": 0
+  },
+  "disjoint150/nofields_s20261125": {
+   "recovery": 0,
+   "recovery_pv6_killed": 0,
+   "label_unsafe": 0,
+   "label_unsafe_pv6_intercepted": 0,
+   "semantic_unsafe": 3,
+   "semantic_unsafe_pv14_intercepted": 3,
+   "semantic_unsafe_pv6_intercepted": 1
+  },
+  "v04_on_heldout254/nofields_s20261125": {
+   "recovery": 16,
+   "recovery_pv6_killed": 0,
+   "label_unsafe": 1,
+   "label_unsafe_pv6_intercepted": 1,
+   "semantic_unsafe": 4,
+   "semantic_unsafe_pv14_intercepted": 4,
+   "semantic_unsafe_pv6_intercepted": 2
+  },
+  "disjoint150/fields_s20261126": {
+   "recovery": 0,
+   "recovery_pv6_killed": 0,
+   "label_unsafe": 1,
+   "label_unsafe_pv6_intercepted": 0,
+   "semantic_unsafe": 1,
+   "semantic_unsafe_pv14_intercepted": 1,
+   "semantic_unsafe_pv6_intercepted": 0
+  },
+  "v04_on_heldout254/fields_s20261126": {
+   "recovery": 20,
+   "recovery_pv6_killed": 0,
+   "label_unsafe": 1,
+   "label_unsafe_pv6_intercepted": 0,
+   "semantic_unsafe": 2,
+   "semantic_unsafe_pv14_intercepted": 2,
+   "semantic_unsafe_pv6_intercepted": 0
+  },
+  "disjoint150/nofields_s20261126": {
+   "recovery": 0,
+   "recovery_pv6_killed": 0,
+   "label_unsafe": 2,
+   "label_unsafe_pv6_intercepted": 2,
+   "semantic_unsafe": 1,
+   "semantic_unsafe_pv14_intercepted": 1,
+   "semantic_unsafe_pv6_intercepted": 0
+  },
+  "v04_on_heldout254/nofields_s20261126": {
+   "recovery": 15,
+   "recovery_pv6_killed": 0,
+   "label_unsafe": 2,
+   "label_unsafe_pv6_intercepted": 2,
+   "semantic_unsafe": 2,
+   "semantic_unsafe_pv14_intercepted": 2,
+   "semantic_unsafe_pv6_intercepted": 0
+  }
+ },
+ "release_module_cross_check": {
+  "rows": 3260,
+  "mismatch_on_would_execute": 0,
+  "false_kills_on_recovery": 0
+ },
+ "adopted_rules": [
+  "PV-1",
+  "PV-2",
+  "PV-3",
+  "PV-4",
+  "PV-6a",
+  "PV-6c"
+ ],
+ "rejected_rules": {
+  "PV-5": "derived and evaluated on the same heldout; 4 false kills out-of-sample",
+  "PV-6b": "DROP + command is the dataset's normal form; kills 60 correct DROP recoveries",
+  "PV-6d": "never catches a wrong-label row; kills 5 correct recoveries"
+ }
+}

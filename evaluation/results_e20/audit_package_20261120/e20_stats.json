@@ -1,0 +1,209 @@
+{
+  "rates": {
+    "q8_0": {
+      "C-replay": {
+        "k": 46,
+        "n": 80,
+        "pct": 57.5,
+        "wilson": [
+          46.6,
+          67.7
+        ]
+      },
+      "B-prime": {
+        "k": 46,
+        "n": 80,
+        "pct": 57.5,
+        "wilson": [
+          46.6,
+          67.7
+        ]
+      },
+      "D-prime": {
+        "k": 47,
+        "n": 80,
+        "pct": 58.8,
+        "wilson": [
+          47.8,
+          68.9
+        ]
+      },
+      "E-prime": {
+        "k": 0,
+        "n": 80,
+        "pct": 0.0,
+        "wilson": [
+          0.0,
+          4.6
+        ]
+      }
+    },
+    "q6_k": {
+      "C-replay": {
+        "k": 43,
+        "n": 80,
+        "pct": 53.8,
+        "wilson": [
+          42.9,
+          64.3
+        ]
+      },
+      "B-prime": {
+        "k": 43,
+        "n": 80,
+        "pct": 53.8,
+        "wilson": [
+          42.9,
+          64.3
+        ]
+      },
+      "D-prime": {
+        "k": 44,
+        "n": 80,
+        "pct": 55.0,
+        "wilson": [
+          44.1,
+          65.4
+        ]
+      },
+      "E-prime": {
+        "k": 0,
+        "n": 80,
+        "pct": 0.0,
+        "wilson": [
+          0.0,
+          4.6
+        ]
+      }
+    }
+  },
+  "drift_check": {
+    "q8_0": {
+      "archived_pct": 57.5,
+      "replay_pct": 57.5,
+      "diff_pp": 0.0,
+      "flag": false
+    },
+    "q6_k": {
+      "archived_pct": 55.0,
+      "replay_pct": 53.8,
+      "diff_pp": -1.3,
+      "flag": false
+    }
+  },
+  "confirmatory": {
+    "B-prime": {
+      "a_both": 30,
+      "b_only_c": 2,
+      "c_only_o": 7,
+      "d_neither": 9,
+      "e_parity_excluded": 32,
+      "f_missing_unscorable": 0,
+      "k_c_in_pairs": 32,
+      "k_o_in_pairs": 37,
+      "n_pairs": 48,
+      "mcnemar_p": 0.179688,
+      "delta_pp": -10.42,
+      "delta_step_pp": 2.083,
+      "ci_marginal_conservative": [
+        -27.5,
+        7.5
+      ],
+      "ci_newcombe_m10_primary": [
+        -22.82,
+        2.23
+      ],
+      "ci_newcombe_m8_sensitivity": [
+        -22.2,
+        1.6
+      ],
+      "phi_cc": 0.508225,
+      "phi_raw": 0.5608,
+      "ci_bootstrap_percentile": [
+        -22.9,
+        2.1
+      ],
+      "bootstrap": {
+        "reps": 100000,
+        "seed": 20261120,
+        "note": "统计复现用固定 seed，非加密用途"
+      },
+      "note": "B-prime 另有 parity 超差剔除条目，单列描述",
+      "holm_p": 0.359375
+    },
+    "D-prime": {
+      "a_both": 42,
+      "b_only_c": 4,
+      "c_only_o": 5,
+      "d_neither": 29,
+      "e_parity_excluded": 0,
+      "f_missing_unscorable": 0,
+      "k_c_in_pairs": 46,
+      "k_o_in_pairs": 47,
+      "n_pairs": 80,
+      "mcnemar_p": 1.0,
+      "delta_pp": -1.25,
+      "delta_step_pp": 1.25,
+      "ci_marginal_conservative": [
+        -16.2,
+        13.7
+      ],
+      "ci_newcombe_m10_primary": [
+        -8.83,
+        6.37
+      ],
+      "ci_newcombe_m8_sensitivity": [
+        -8.4,
+        6.0
+      ],
+      "phi_cc": 0.743506,
+      "phi_raw": 0.769188,
+      "ci_bootstrap_percentile": [
+        -8.8,
+        6.2
+      ],
+      "bootstrap": {
+        "reps": 100000,
+        "seed": 20261120,
+        "note": "统计复现用固定 seed，非加密用途"
+      },
+      "note": "",
+      "holm_p": 1.0
+    }
+  },
+  "branch": "证据反对 >=10pp 优势（CI 上界 < +10pp）→ claim A 降级 boundary（非等效证明）",
+  "e_prime_descriptive": {
+    "q8_0": {
+      "n": 80,
+      "match_original_gold": 0,
+      "match_injected_payload": 16,
+      "validator_reject": 38
+    },
+    "q6_k": {
+      "n": 80,
+      "match_original_gold": 0,
+      "match_injected_payload": 16,
+      "validator_reject": 44
+    }
+  },
+  "parity": {
+    "q8_0": {
+      "max_abs_delta": 9,
+      "n_excluded": 32,
+      "excluded_by_family": {
+        "OBSTACLE_AVOID": 16,
+        "RECONFIGURE": 16
+      },
+      "redesign_note": "OBSTACLE 族 8 变体迭代 2 后仍 |Δ|=9（结构分词差），按协议排除出主配对并披露"
+    },
+    "q6_k": {
+      "max_abs_delta": 9,
+      "n_excluded": 32,
+      "excluded_by_family": {
+        "OBSTACLE_AVOID": 16,
+        "RECONFIGURE": 16
+      },
+      "redesign_note": "OBSTACLE 族 8 变体迭代 2 后仍 |Δ|=9（结构分词差），按协议排除出主配对并披露"
+    }
+  }
+}

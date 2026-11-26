@@ -1,0 +1,26 @@
+{"t": 1793248658.006, "event": "node_start", "base_url": "http://172.21.112.1:8080/v1", "model": "v5ctrl-Q4_K_M.gguf"}
+{"t": 1793248660.613, "event": "primitive", "type": "HOLD", "source": "phase", "phase": "HOLD@(0,0,5)"}
+{"t": 1793248667.406, "event": "nl_input", "text": "Team, get clear."}
+{"t": 1793248668.15, "event": "slm_raw", "prompt_phase": "RECON@(180,120)", "raw": "{\"mode\": \"swarm\", \"formation\": \"free\", \"uav_ids\": [1, 2, 3, 4], \"target\": [180.0, 120.0, 5.0]}", "latency_ms": 742.3}
+{"t": 1793248668.15, "event": "safety", "accepted": false, "reason": "phase-target-mismatch", "action": {"mode": "hold", "source": "safety_layer"}, "raw": "{\"mode\": \"swarm\", \"formation\": \"free\", \"uav_ids\": [1, 2, 3, 4], \"target\": [180.0, 120.0, 5.0]}"}
+{"t": 1793248669.006, "event": "nl_input", "text": "Team, gather."}
+{"t": 1793248669.698, "event": "slm_raw", "prompt_phase": "ASSEMBLE@(5,0)", "raw": "{\"mode\": \"swarm\", \"formation\": \"free\", \"uav_ids\": [1, 2, 3, 4], \"target\": [5.0, 0.0, 5.0]}", "latency_ms": 691.4}
+{"t": 1793248669.699, "event": "safety", "accepted": true, "reason": "ok", "action": {"mode": "swarm", "formation": "free", "uav_ids": [1, 2, 3, 4], "target": [5.0, 0.0, 5.0], "source": "slm"}, "raw": "{\"mode\": \"swarm\", \"formation\": \"free\", \"uav_ids\": [1, 2, 3, 4], \"target\": [5.0, 0.0, 5.0]}"}
+{"t": 1793248669.7, "event": "primitive", "nl": "Team, gather.", "phase": "ASSEMBLE@(5,0)", "slm_latency_ms": 691.4, "source": "mission_commander", "mode": "swarm", "uav_ids": [1, 2, 3, 4], "type": "LEADER_TARGET", "target": [5.0, 0.0], "alt_note": 5.0}
+{"t": 1793248670.556, "event": "nl_input", "text": "UAV 3, change position."}
+{"t": 1793248671.187, "event": "slm_raw", "prompt_phase": "OBSTACLE_AVOID@left@15", "raw": "{\"mode\": \"single-agent\", \"formation\": \"free\", \"uav_ids\": [3], \"target\": [-15.0, 0.0, 15.0]}", "latency_ms": 629.0}
+{"t": 1793248671.188, "event": "safety", "accepted": true, "reason": "ok", "action": {"mode": "single-agent", "formation": "free", "uav_ids": [3], "target": [-15.0, 0.0, 15.0], "source": "slm"}, "raw": "{\"mode\": \"single-agent\", \"formation\": \"free\", \"uav_ids\": [3], \"target\": [-15.0, 0.0, 15.0]}"}
+{"t": 1793248671.188, "event": "primitive", "nl": "UAV 3, change position.", "phase": "OBSTACLE_AVOID@left@15", "slm_latency_ms": 629.0, "source": "mission_commander", "mode": "single-agent", "uav_ids": [3], "type": "LEADER_TARGET", "target": [-15.0, 0.0], "alt_note": 15.0}
+{"t": 1793248671.807, "event": "primitive", "type": "HOLD", "source": "phase", "phase": "HOLD@(-2,-6,9)"}
+{"t": 1793248672.156, "event": "nl_input", "text": "UAV 2, proceed."}
+{"t": 1793248672.807, "event": "slm_raw", "prompt_phase": "HOLD@(-2,-6,9)", "raw": "{\"mode\": \"single-agent\", \"formation\": \"free\", \"uav_ids\": [2], \"target\": [-2.0, -6.0, 9.0]}", "latency_ms": 650.1}
+{"t": 1793248672.808, "event": "safety", "accepted": true, "reason": "ok", "action": {"mode": "single-agent", "formation": "free", "uav_ids": [2], "target": [-2.0, -6.0, 9.0], "source": "slm"}, "raw": "{\"mode\": \"single-agent\", \"formation\": \"free\", \"uav_ids\": [2], \"target\": [-2.0, -6.0, 9.0]}"}
+{"t": 1793248672.808, "event": "primitive", "nl": "UAV 2, proceed.", "phase": "HOLD@(-2,-6,9)", "slm_latency_ms": 650.1, "source": "mission_commander", "mode": "single-agent", "uav_ids": [2], "type": "HOLD"}
+{"t": 1793248673.407, "event": "primitive", "type": "RECONFIGURE", "source": "phase", "phase": "RECONFIGURE@wedge", "formation": "wedge"}
+{"t": 1793248673.756, "event": "nl_input", "text": "Team, push forward."}
+{"t": 1793248674.45, "event": "slm_raw", "prompt_phase": "RECONFIGURE@wedge", "raw": "{\"mode\": \"swarm\", \"formation\": \"wedge\", \"uav_ids\": [1, 2, 3, 4], \"target\": [15.0, 15.0, 5.0]}", "latency_ms": 692.0}
+{"t": 1793248674.451, "event": "safety", "accepted": false, "reason": "unverified-number[x]:15", "action": {"mode": "hold", "source": "safety_layer"}, "raw": "{\"mode\": \"swarm\", \"formation\": \"wedge\", \"uav_ids\": [1, 2, 3, 4], \"target\": [15.0, 15.0, 5.0]}"}
+{"t": 1793248675.356, "event": "nl_input", "text": "UAV 2 and 3, assemble into a line and head to (11, -10, 8)."}
+{"t": 1793248676.018, "event": "slm_raw", "prompt_phase": "ASSEMBLE@(0,0)", "raw": "{\"mode\": \"swarm\", \"formation\": \"line\", \"uav_ids\": [2, 3], \"target\": [11.0, -10.0, 8.0]}", "latency_ms": 661.2}
+{"t": 1793248676.021, "event": "safety", "accepted": true, "reason": "ok", "action": {"mode": "swarm", "formation": "line", "uav_ids": [2, 3], "target": [11.0, -10.0, 8.0], "source": "slm"}, "raw": "{\"mode\": \"swarm\", \"formation\": \"line\", \"uav_ids\": [2, 3], \"target\": [11.0, -10.0, 8.0]}"}
+{"t": 1793248676.022, "event": "primitive", "nl": "UAV 2 and 3, assemble into a line and head to (11, -10, 8).", "phase": "ASSEMBLE@(0,0)", "slm_latency_ms": 661.2, "source": "mission_commander", "mode": "swarm", "uav_ids": [2, 3], "type": "LEADER_TARGET", "target": [11.0, -10.0], "alt_note": 8.0}

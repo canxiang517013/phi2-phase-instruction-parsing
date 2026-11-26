@@ -1,0 +1,18 @@
+WARNING: only 1 seed(s) requested. The primary paper protocol requires at least ten.
+Device: cuda | episodes/run: 400 | seeds: [21] | curriculum=True | reward_norm=True | velocity_weight=0.08 | ppo_epochs=4 | minibatch=256 | ff=1.0 | action_tau=0.2 | max_action_delta=0.5
+
+=== Running Baseline MAPPO | seed=21 ===
+[baseline                ] seed=   21 ep=   1 phase=early error= 143.97m follow= 143.97m pair= 130.54m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep= 100 phase=early error= 380.61m follow= 380.61m pair= 411.75m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep= 200 phase=early error= 355.86m follow= 355.86m pair= 311.19m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep= 300 phase=early error= 214.63m follow= 214.63m pair= 153.24m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep= 400 phase=early error= 223.35m follow= 223.35m pair=  60.49m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+
+Paper statistics: mean ± sample std over 1 seeds
+Method                                   First full success   Stable breakthrough  Follow err (m)     Final pair err (m)    Full-task SR (%)   Events        
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+Baseline MAPPO                           401.0 ± 0.0        401.0 ± 0.0          291.3 ± 0.0        199.8 ± 0.0           0.0 ± 0.0          0.0 ± 0.0     
+  NOTE: First/Stable events reached = 0/1 and 0/1. Unreached events are represented as max_episode + 1 rather than dropped.
+
+Total wall-clock time: 0.04 hours
+Results written to: /home/abc/桌面/syc/3d_feedforward_20261103/results/3d_feedforward_fix_20261103/armC_error_ff_smooth

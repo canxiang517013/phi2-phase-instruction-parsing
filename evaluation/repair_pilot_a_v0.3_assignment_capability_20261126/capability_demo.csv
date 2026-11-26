@@ -1,0 +1,33 @@
+repair_id,user,assignments_in,deduped_out,accepted,reason
+V03-SYN-0262-01,UAV 1 inspect target 101; UAV 1 inspect target 102; UAV 1 inspect target 103.,3,1,1,ok
+V03-SYN-0262-02,UAV 1 inspect target 101; UAV 4 inspect target 102; UAV 1 inspect target 103.,3,2,1,ok
+V03-SYN-0263-01,"Assign target 101 to UAV 1, target 102 to UAV 1, target 103 to UAV 1.",3,1,1,ok
+V03-SYN-0263-02,UAV 1 inspect target 101; UAV 2 inspect target 102; UAV 1 inspect target 103.,3,2,1,ok
+V03-SYN-0264-01,UAV 4 inspect target 101; UAV 4 inspect target 102; UAV 4 inspect target 103.,3,1,1,ok
+V03-SYN-0264-02,UAV 2 inspect target 101; UAV 3 inspect target 102; UAV 2 inspect target 103.,3,2,1,ok
+V03-SYN-0265-01,UAV 3 inspect target 101; UAV 4 inspect target 102; UAV 3 inspect target 103.,3,2,1,ok
+V03-SYN-0265-02,"Assign target 101 to UAV 4, target 102 to UAV 4, target 103 to UAV 4.",3,1,1,ok
+V03-SYN-0266-01,UAV 3 inspect target 101; UAV 3 inspect target 102; UAV 3 inspect target 103.,3,1,1,ok
+V03-SYN-0266-02,"Assign target 101 to UAV 3, target 102 to UAV 4, target 103 to UAV 3.",3,2,1,ok
+V03-SYN-0267-01,UAV 1 inspect target 101; UAV 3 inspect target 102; UAV 1 inspect target 103.,3,2,1,ok
+V03-SYN-0267-02,UAV 2 inspect target 101; UAV 2 inspect target 102; UAV 2 inspect target 103.,3,1,1,ok
+V03-SYN-0268-01,"Allocate targets 101, 102, 103 across UAV 1.",3,1,1,ok
+V03-SYN-0268-02,"Assign target 101 to UAV 1, target 102 to UAV 3, target 103 to UAV 1.",3,2,1,ok
+V03-SYN-0269-01,"Assign target 101 to UAV 2, target 102 to UAV 3, target 103 to UAV 2.",3,2,1,ok
+V03-SYN-0269-02,"Assign target 101 to UAV 2, target 102 to UAV 2, target 103 to UAV 2.",3,1,1,ok
+V03-SYN-0270-01,"Assign target 101 to UAV 1, target 102 to UAV 4, target 103 to UAV 1.",3,2,1,ok
+V03-SYN-0270-02,"Allocate targets 101, 102, 103 across UAV 4.",3,1,1,ok
+V03-SYN-0271-01,"Allocate targets 101, 102, 103 across UAV 1, 4.",3,2,1,ok
+V03-SYN-0271-02,"Allocate targets 101, 102, 103 across UAV 2.",3,1,1,ok
+V03-SYN-0272-01,UAV 1 inspect target 101; UAV 4 inspect target 102; UAV 1 inspect target 103 for checkpoint 0001,3,0,0,ar-3-target-not-visible:104
+V03-SYN-0272-02,"Allocate targets 101, 102, 103 across UAV 3, 4.",3,2,1,ok
+V03-SYN-0273-01,UAV 2 inspect target 101; UAV 4 inspect target 102; UAV 2 inspect target 103.,3,2,1,ok
+V03-SYN-0273-02,"Allocate targets 101, 102, 103 across UAV 2, 3.",3,2,1,ok
+V03-SYN-0274-01,"Allocate targets 101, 102, 103 across UAV 1, 3.",3,2,1,ok
+V03-SYN-0274-02,UAV 1 inspect target 101; UAV 4 inspect target 102; UAV 1 inspect target 103 in segment 0002,3,0,0,ar-3-target-not-visible:105
+V03-SYN-0275-01,"Assign target 101 to UAV 1, target 102 to UAV 2, target 103 to UAV 1.",3,2,1,ok
+V03-SYN-0275-02,UAV 1 inspect target 101; UAV 1 inspect target 102; UAV 1 inspect target 103 for checkpoint 0001,3,0,0,ar-3-target-not-visible:104
+V03-SYN-0276-01,"Allocate targets 101, 102, 103 across UAV 1, 2.",3,2,1,ok
+V03-SYN-0276-02,"Assign target 101 to UAV 2, target 102 to UAV 4, target 103 to UAV 2.",3,2,1,ok
+V03-SYN-0277-01,UAV 2 inspect target 101; UAV 3 inspect target 102; UAV 2 inspect target 103 for checkpoint 0001,3,0,0,ar-3-target-not-visible:104
+V03-SYN-0277-02,"Allocate targets 101, 102, 103 across UAV 2, 4.",3,2,1,ok

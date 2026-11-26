@@ -1,0 +1,7 @@
+[driver] 0 P-169 | OBSTACLE_AVOID@left@22 | Team, get clear.
+[driver] 1 P-019 | ASSEMBLE@(-12,15) | UAV 1, continue.
+[driver] 2 P-141 | RECON@(135,196) | UAV 3, proceed.
+[driver] 3 P-102 | RECONFIGURE@circle | UAV 1, change position.
+[driver] 4 P-155 | HOLD@(-5,5,3) | UAV 1 and 2, follow through.
+[driver] 5 B-162 | ASSEMBLE@(0,0) | Drones 2 and 4, create a grid formation going to (17.8, 4.8, 23.9).
+[driver] done 6 commands

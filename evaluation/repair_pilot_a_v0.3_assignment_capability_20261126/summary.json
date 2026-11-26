@@ -1,0 +1,10 @@
+{
+ "rows": 32,
+ "accepted": 28,
+ "reason_breakdown": {
+  "ok-accepted": 28,
+  "ar-3-target-not-visible:104": 3,
+  "ar-3-target-not-visible:105": 1
+ },
+ "boundary": "能力验证只做 SafetyLayer-同口径检查；冻结 v0.3 judge 的 gold 仍为 REQUEST_CLARIFICATION，未重判分"
+}

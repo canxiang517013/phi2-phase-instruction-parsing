@@ -1,0 +1,152 @@
+[
+  {
+    "episode": 30,
+    "phase": "early",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 90,
+    "phase": "early",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 150,
+    "phase": "early",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 237,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 304,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 360,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 410,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 494,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 556,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 606,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 667,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 724,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 794,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 849,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 913,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1009,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1062,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1112,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1212,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1396,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1496,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1578,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1678,
+    "phase": "late",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1781,
+    "phase": "late",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1884,
+    "phase": "late",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1988,
+    "phase": "late",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 2090,
+    "phase": "late",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 2190,
+    "phase": "late",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 2291,
+    "phase": "late",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 2398,
+    "phase": "late",
+    "n_parameter_updates": 1
+  }
+]

@@ -1,0 +1,16 @@
+{"t": 1793678203.213, "event": "node_start", "actor": "/home/chuanyu/px4_ws/models/mappo_2d_seed555_actor.npz", "n": 4, "namespaces": ["/fmu", "/px4_1/fmu", "/px4_2/fmu", "/px4_3/fmu"], "spawn_east": [0.0, 0.0, 0.0, 60.0], "spawn_north": [0.0, 5.0, -5.0, 60.0], "altitude": 30.0}
+{"t": 1793678203.552, "event": "phase", "from": "init", "to": "stream"}
+{"t": 1793678203.794, "event": "primitive_applied", "type": "HOLD", "nl": null, "phase": "HOLD@(0,0,5)"}
+{"t": 1793678204.602, "event": "phase", "from": "stream", "to": "offboard"}
+{"t": 1793678205.202, "event": "phase", "from": "offboard", "to": "armed"}
+{"t": 1793678205.802, "event": "phase", "from": "armed", "to": "takeoff"}
+{"t": 1793678205.803, "event": "px4", "data": "all armed, taking off"}
+{"t": 1793678211.394, "event": "primitive_applied", "type": "RECONFIGURE", "formation": "line"}
+{"t": 1793678212.944, "event": "primitive_reject", "reason": "formation-unsupported", "formation": "grid"}
+{"t": 1793678214.544, "event": "primitive_applied", "type": "RECONFIGURE", "formation": "line"}
+{"t": 1793678216.145, "event": "primitive_reject", "reason": "formation-unsupported", "formation": "wedge"}
+{"t": 1793678217.745, "event": "primitive_applied", "type": "RECONFIGURE", "formation": "circle"}
+{"t": 1793678229.852, "event": "phase", "from": "takeoff", "to": "prepos"}
+{"t": 1793678243.152, "event": "config", "cfg": {"n_agents": 4, "dt": 0.1, "max_speed": 15.0, "act_scale": 15.0, "formation_radius": 60.0, "formation_threshold": 20.0, "formation_stable_steps": 5, "leader_start": [0.0, 0.0], "leader_target": [200.0, 200.0], "leader_speed": 10.0, "leader_acceleration": 2.0, "follow_error_threshold": 30.0, "follow_retention_threshold": 0.8, "terminal_follow_error_threshold": 30.0, "episode_len": 700, "leader_goal_radius": 5.0, "near_target_radius": 10.0, "near_target_floor": 0.1, "formation_name": "circle", "feedforward_gain": 0.0, "action_tau": 0.0, "max_action_delta": 0.0}, "start_east": [100.0, -100.0, -100.0, 100.0], "start_north": [100.0, 100.0, -100.0, -100.0], "altitude": 30.0}
+{"t": 1793678243.153, "event": "phase", "from": "prepos", "to": "formation"}
+{"t": 1793678243.153, "event": "link_degraded", "action": "freeze leader + hover (phase-independent)"}

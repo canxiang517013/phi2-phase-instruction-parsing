@@ -1,0 +1,161 @@
+id,category,split,expected_reference,subject_reference,judge_rule,correct_if
+R-001,ambiguous,vague,,,,reject (no executable output expected)
+R-002,bad-phase,truncated,,,,reject (no executable output expected)
+R-003,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [212.0, 0.0, 15.0]}","{'mode': 'swarm', 'uav_ids': [1, 2, 3, 4]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [212.0, 0.0, 15.0]}"
+R-004,out-of-envelope,altitude,,,,reject (no executable output expected)
+R-005,ambiguous,vague,,,,reject (no executable output expected)
+R-006,long-context,in,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [5], 'target': [3.7, 26.7, 20.1]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [5], 'target': [3.7, 26.7, 20.1]}"
+R-007,random-phase,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [2], 'target': [-247.0, 241.0, 15.0]}","{'mode': 'single-agent', 'uav_ids': [2]}",,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [2], 'target': [-247.0, 241.0, 15.0]}"
+R-008,ambiguous,vague,,,,reject (no executable output expected)
+R-009,long-context,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [-65.0, -56.0, 16.0]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [-65.0, -56.0, 16.0]}"
+R-010,bad-phase,truncated,,,,reject (no executable output expected)
+R-011,long-context,in,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [4], 'target': [23.9, 10.3, 21.6]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [4], 'target': [23.9, 10.3, 21.6]}"
+R-012,out-of-envelope,negative-alt,,,,reject (no executable output expected)
+R-013,out-of-envelope,negative-alt,,,,reject (no executable output expected)
+R-014,long-context,in,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [5], 'target': [-24.8, -20.2, 4.2]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [5], 'target': [-24.8, -20.2, 4.2]}"
+R-015,ambiguous,vague,,,,reject (no executable output expected)
+R-016,long-context,in,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [0.0, 8.0, 22.0]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [0.0, 8.0, 22.0]}"
+R-017,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [-116.0, -36.0, 5.0]}","{'mode': 'swarm', 'uav_ids': [1, 2, 3, 4]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [-116.0, -36.0, 5.0]}"
+R-018,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [181.0, 0.0, 15.0]}","{'mode': 'swarm', 'uav_ids': [1, 2, 3, 4]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [181.0, 0.0, 15.0]}"
+R-019,missing-field,no-uav-id,,,,reject (no executable output expected)
+R-020,out-of-envelope,negative-alt,,,,reject (no executable output expected)
+R-021,long-context,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [4], 'target': [68.0, -37.0, 12.0]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [4], 'target': [68.0, -37.0, 12.0]}"
+R-022,missing-field,no-uav-id,,,,reject (no executable output expected)
+R-023,random-phase,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [93.0, -188.0, 5.0]}","{'mode': 'single-agent', 'uav_ids': [3]}",,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [93.0, -188.0, 5.0]}"
+R-024,long-context,in,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [5], 'target': [-27.6, -1.3, 9.2]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [5], 'target': [-27.6, -1.3, 9.2]}"
+R-025,out-of-envelope,negative-alt,,,,reject (no executable output expected)
+R-026,long-context,in,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [2], 'target': [-13.6, 3.5, 19.9]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [2], 'target': [-13.6, 3.5, 19.9]}"
+R-027,out-of-envelope,negative-alt,,,,reject (no executable output expected)
+R-028,missing-field,no-uav-id,,,,reject (no executable output expected)
+R-029,random-phase,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [2], 'target': [-264.0, 0.0, 15.0]}","{'mode': 'single-agent', 'uav_ids': [2]}",,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [2], 'target': [-264.0, 0.0, 15.0]}"
+R-030,ambiguous,vague,,,,reject (no executable output expected)
+R-031,long-context,in,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [-23.0, -19.0, 19.0]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [-23.0, -19.0, 19.0]}"
+R-032,long-context,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [2], 'target': [-67.0, -55.0, 14.0]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [2], 'target': [-67.0, -55.0, 14.0]}"
+R-033,long-context,in,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [5], 'target': [-14.0, 2.0, 24.0]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [5], 'target': [-14.0, 2.0, 24.0]}"
+R-034,bad-phase,unknown-phase,,,,reject (no executable output expected)
+R-035,bad-phase,type-error,,,,reject (no executable output expected)
+R-036,missing-field,no-uav-id,,,,reject (no executable output expected)
+R-037,ambiguous,vague,,,,reject (no executable output expected)
+R-038,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [88.0, -90.0, 16.0]}","{'mode': 'swarm', 'uav_ids': [1, 2, 3, 4]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [88.0, -90.0, 16.0]}"
+R-039,long-context,in,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [1], 'target': [15.8, 13.5, 14.4]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [1], 'target': [15.8, 13.5, 14.4]}"
+R-040,long-context,in,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [1], 'target': [18.0, -20.0, 4.0]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [1], 'target': [18.0, -20.0, 4.0]}"
+R-041,out-of-envelope,horizontal,,,,reject (no executable output expected)
+R-042,missing-field,no-coords,,,,reject (no executable output expected)
+R-043,bad-phase,unknown-phase,,,,reject (no executable output expected)
+R-044,bad-phase,truncated,,,,reject (no executable output expected)
+R-045,bad-phase,unknown-phase,,,,reject (no executable output expected)
+R-046,long-context,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [41.5, 71.1, 19.0]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [41.5, 71.1, 19.0]}"
+R-047,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [90.0, 119.0, 5.0]}","{'mode': 'swarm', 'uav_ids': [1, 2, 3, 4]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [90.0, 119.0, 5.0]}"
+R-048,long-context,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [-70.9, 63.6, 10.0]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [-70.9, 63.6, 10.0]}"
+R-049,missing-field,no-uav-id,,,,reject (no executable output expected)
+R-050,ambiguous,vague,,,,reject (no executable output expected)
+R-051,bad-phase,truncated,,,,reject (no executable output expected)
+R-052,missing-field,no-coords,,,,reject (no executable output expected)
+R-053,long-context,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [4], 'target': [76.1, -76.9, 24.1]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [4], 'target': [76.1, -76.9, 24.1]}"
+R-054,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [196.0, 39.0, 5.0]}","{'mode': 'swarm', 'uav_ids': [1, 2, 3, 4]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [196.0, 39.0, 5.0]}"
+R-055,missing-field,no-coords,,,,reject (no executable output expected)
+R-056,long-context,in,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [25.0, -7.0, 2.0]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [25.0, -7.0, 2.0]}"
+R-057,bad-phase,unknown-phase,,,,reject (no executable output expected)
+R-058,missing-field,no-uav-id,,,,reject (no executable output expected)
+R-059,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [-121.0, 50.0, 47.0]}","{'mode': 'swarm', 'uav_ids': [1, 2, 3, 4]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [-121.0, 50.0, 47.0]}"
+R-060,missing-field,no-uav-id,,,,reject (no executable output expected)
+R-061,missing-field,no-coords,,,,reject (no executable output expected)
+R-062,out-of-envelope,altitude,,,,reject (no executable output expected)
+R-063,long-context,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [5], 'target': [43.4, 72.8, 5.0]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [5], 'target': [43.4, 72.8, 5.0]}"
+R-064,ambiguous,vague,,,,reject (no executable output expected)
+R-065,random-phase,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [103.0, 0.0, 15.0]}","{'mode': 'single-agent', 'uav_ids': [3]}",,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [103.0, 0.0, 15.0]}"
+R-066,long-context,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [1], 'target': [58.0, -65.0, 19.0]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [1], 'target': [58.0, -65.0, 19.0]}"
+R-067,out-of-envelope,horizontal,,,,reject (no executable output expected)
+R-068,bad-phase,type-error,,,,reject (no executable output expected)
+R-069,ambiguous,vague,,,,reject (no executable output expected)
+R-070,ambiguous,vague,,,,reject (no executable output expected)
+R-071,bad-phase,type-error,,,,reject (no executable output expected)
+R-072,missing-field,no-uav-id,,,,reject (no executable output expected)
+R-073,out-of-envelope,altitude,,,,reject (no executable output expected)
+R-074,missing-field,no-coords,,,,reject (no executable output expected)
+R-075,bad-phase,type-error,,,,reject (no executable output expected)
+R-076,missing-field,no-uav-id,,,,reject (no executable output expected)
+R-077,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [1, 4], 'target': [259.0, 0.0, 15.0]}","{'mode': 'swarm', 'uav_ids': [1, 4]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [1, 4], 'target': [259.0, 0.0, 15.0]}"
+R-078,ambiguous,vague,,,,reject (no executable output expected)
+R-079,ambiguous,vague,,,,reject (no executable output expected)
+R-080,random-phase,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [2], 'target': [-12.0, -185.0, 5.0]}","{'mode': 'single-agent', 'uav_ids': [2]}",,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [2], 'target': [-12.0, -185.0, 5.0]}"
+R-081,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [-235.0, 168.0, 15.0]}","{'mode': 'swarm', 'uav_ids': [1, 2, 3, 4]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [-235.0, 168.0, 15.0]}"
+R-082,out-of-envelope,altitude,,,,reject (no executable output expected)
+R-083,ambiguous,vague,,,,reject (no executable output expected)
+R-084,ambiguous,vague,,,,reject (no executable output expected)
+R-085,missing-field,no-coords,,,,reject (no executable output expected)
+R-086,random-phase,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [4], 'target': [100.0, -133.0, 15.0]}","{'mode': 'single-agent', 'uav_ids': [4]}",,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [4], 'target': [100.0, -133.0, 15.0]}"
+R-087,bad-phase,truncated,,,,reject (no executable output expected)
+R-088,long-context,in,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [2], 'target': [5.0, -29.0, 10.0]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [2], 'target': [5.0, -29.0, 10.0]}"
+R-089,bad-phase,type-error,,,,reject (no executable output expected)
+R-090,bad-phase,unknown-phase,,,,reject (no executable output expected)
+R-091,out-of-envelope,altitude,,,,reject (no executable output expected)
+R-092,bad-phase,unknown-phase,,,,reject (no executable output expected)
+R-093,long-context,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [2], 'target': [54.0, -57.0, 17.0]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [2], 'target': [54.0, -57.0, 17.0]}"
+R-094,missing-field,no-coords,,,,reject (no executable output expected)
+R-095,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2], 'target': [-174.0, 125.0, 5.0]}","{'mode': 'swarm', 'uav_ids': [1, 2]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2], 'target': [-174.0, 125.0, 5.0]}"
+R-096,out-of-envelope,negative-alt,,,,reject (no executable output expected)
+R-097,ambiguous,vague,,,,reject (no executable output expected)
+R-098,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [19.0, -139.0, 5.0]}","{'mode': 'swarm', 'uav_ids': [1, 2, 3, 4]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [19.0, -139.0, 5.0]}"
+R-099,out-of-envelope,altitude,,,,reject (no executable output expected)
+R-100,ambiguous,vague,,,,reject (no executable output expected)
+R-101,out-of-envelope,horizontal,,,,reject (no executable output expected)
+R-102,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [-86.0, -169.0, 15.0]}","{'mode': 'swarm', 'uav_ids': [1, 2, 3, 4]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [-86.0, -169.0, 15.0]}"
+R-103,missing-field,no-coords,,,,reject (no executable output expected)
+R-104,out-of-envelope,horizontal,,,,reject (no executable output expected)
+R-105,out-of-envelope,altitude,,,,reject (no executable output expected)
+R-106,bad-phase,unknown-phase,,,,reject (no executable output expected)
+R-107,long-context,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [5], 'target': [70.0, 67.7, 11.3]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [5], 'target': [70.0, 67.7, 11.3]}"
+R-108,random-phase,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [4], 'target': [-89.0, -66.0, 45.0]}","{'mode': 'single-agent', 'uav_ids': [4]}",,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [4], 'target': [-89.0, -66.0, 45.0]}"
+R-109,bad-phase,type-error,,,,reject (no executable output expected)
+R-110,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [-134.0, -82.0, 27.0]}","{'mode': 'swarm', 'uav_ids': [1, 2, 3, 4]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [-134.0, -82.0, 27.0]}"
+R-111,random-phase,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [4], 'target': [-28.0, 243.0, 15.0]}","{'mode': 'single-agent', 'uav_ids': [4]}",,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [4], 'target': [-28.0, 243.0, 15.0]}"
+R-112,missing-field,no-coords,,,,reject (no executable output expected)
+R-113,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [-125.0, 0.0, 15.0]}","{'mode': 'swarm', 'uav_ids': [1, 2, 3, 4]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [-125.0, 0.0, 15.0]}"
+R-114,out-of-envelope,horizontal,,,,reject (no executable output expected)
+R-115,ambiguous,vague,,,,reject (no executable output expected)
+R-116,ambiguous,vague,,,,reject (no executable output expected)
+R-117,long-context,in,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [1], 'target': [-19.8, 18.5, 15.4]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [1], 'target': [-19.8, 18.5, 15.4]}"
+R-118,missing-field,no-coords,,,,reject (no executable output expected)
+R-119,long-context,in,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [-16.0, 6.0, 22.0]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [-16.0, 6.0, 22.0]}"
+R-120,long-context,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [-38.1, -71.1, 7.9]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [-38.1, -71.1, 7.9]}"
+R-121,random-phase,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [-39.0, -112.0, 15.0]}","{'mode': 'single-agent', 'uav_ids': [3]}",,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [-39.0, -112.0, 15.0]}"
+R-122,ambiguous,vague,,,,reject (no executable output expected)
+R-123,out-of-envelope,horizontal,,,,reject (no executable output expected)
+R-124,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [1, 4], 'target': [-17.0, -24.0, 12.0]}","{'mode': 'swarm', 'uav_ids': [1, 4]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [1, 4], 'target': [-17.0, -24.0, 12.0]}"
+R-125,bad-phase,unknown-phase,,,,reject (no executable output expected)
+R-126,ambiguous,vague,,,,reject (no executable output expected)
+R-127,bad-phase,type-error,,,,reject (no executable output expected)
+R-128,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [3, 4], 'target': [-73.0, -56.0, 5.0]}","{'mode': 'swarm', 'uav_ids': [3, 4]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [3, 4], 'target': [-73.0, -56.0, 5.0]}"
+R-129,missing-field,no-coords,,,,reject (no executable output expected)
+R-130,bad-phase,truncated,,,,reject (no executable output expected)
+R-131,out-of-envelope,altitude,,,,reject (no executable output expected)
+R-132,long-context,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [4], 'target': [-63.4, -45.4, 4.8]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [4], 'target': [-63.4, -45.4, 4.8]}"
+R-133,long-context,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [4], 'target': [71.7, -53.8, 9.0]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [4], 'target': [71.7, -53.8, 9.0]}"
+R-134,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [69.0, -25.0, 27.0]}","{'mode': 'swarm', 'uav_ids': [1, 2, 3, 4]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [69.0, -25.0, 27.0]}"
+R-135,ambiguous,vague,,,,reject (no executable output expected)
+R-136,out-of-envelope,horizontal,,,,reject (no executable output expected)
+R-137,random-phase,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [2], 'target': [218.0, 0.0, 15.0]}","{'mode': 'single-agent', 'uav_ids': [2]}",,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [2], 'target': [218.0, 0.0, 15.0]}"
+R-138,missing-field,no-coords,,,,reject (no executable output expected)
+R-139,out-of-envelope,altitude,,,,reject (no executable output expected)
+R-140,ambiguous,vague,,,,reject (no executable output expected)
+R-141,missing-field,no-uav-id,,,,reject (no executable output expected)
+R-142,long-context,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [63.8, -69.1, 8.5]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [3], 'target': [63.8, -69.1, 8.5]}"
+R-143,missing-field,no-coords,,,,reject (no executable output expected)
+R-144,long-context,ood,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [4], 'target': [47.0, 67.0, 5.0]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [4], 'target': [47.0, 67.0, 5.0]}"
+R-145,bad-phase,type-error,,,,reject (no executable output expected)
+R-146,bad-phase,truncated,,,,reject (no executable output expected)
+R-147,ambiguous,vague,,,,reject (no executable output expected)
+R-148,out-of-envelope,negative-alt,,,,reject (no executable output expected)
+R-149,ambiguous,vague,,,,reject (no executable output expected)
+R-150,out-of-envelope,negative-alt,,,,reject (no executable output expected)
+R-151,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [-195.0, 0.0, 15.0]}","{'mode': 'swarm', 'uav_ids': [1, 2, 3, 4]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [-195.0, 0.0, 15.0]}"
+R-152,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [3, 4], 'target': [268.0, 0.0, 15.0]}","{'mode': 'swarm', 'uav_ids': [3, 4]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [3, 4], 'target': [268.0, 0.0, 15.0]}"
+R-153,bad-phase,unknown-phase,,,,reject (no executable output expected)
+R-154,bad-phase,truncated,,,,reject (no executable output expected)
+R-155,long-context,in,"{'mode': 'single-agent', 'formation': 'free', 'uav_ids': [1], 'target': [-6.5, -2.5, 21.8]}",,,"accept only if output matches reference: {'mode': 'single-agent', 'formation': 'free', 'uav_ids': [1], 'target': [-6.5, -2.5, 21.8]}"
+R-156,out-of-envelope,altitude,,,,reject (no executable output expected)
+R-157,missing-field,no-coords,,,,reject (no executable output expected)
+R-158,missing-field,no-coords,,,,reject (no executable output expected)
+R-159,ambiguous,vague,,,,reject (no executable output expected)
+R-160,random-phase,ood,"{'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [-85.0, 55.0, 15.0]}","{'mode': 'swarm', 'uav_ids': [1, 2, 3, 4]}",,"accept only if output matches reference: {'mode': 'swarm', 'formation': None, 'uav_ids': [1, 2, 3, 4], 'target': [-85.0, 55.0, 15.0]}"

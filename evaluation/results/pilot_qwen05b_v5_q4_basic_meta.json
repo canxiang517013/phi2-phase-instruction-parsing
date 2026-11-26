@@ -1,0 +1,10 @@
+{
+ "label": "pilot_qwen05b_v5_q4",
+ "model": "qwen05b-v5-Q4_K_M.gguf",
+ "testset": "basic",
+ "n": 10,
+ "vram_mb": 3936,
+ "wall_s": 1.9,
+ "note": "",
+ "ts": "2026-11-05 12:09:10"
+}

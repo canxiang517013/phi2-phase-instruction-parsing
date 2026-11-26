@@ -1,0 +1,7 @@
+[driver] 0 P-200 | RECON@(133,143) | Everyone, scout ahead.
+[driver] 1 P-118 | OBSTACLE_AVOID@right@17 | UAV 2 and 3, adjust formation.
+[driver] 2 P-046 | HOLD@(-5,5,3) | UAV 2, change position.
+[driver] 3 P-116 | ASSEMBLE@(3,-4) | Everyone, scout ahead.
+[driver] 4 P-152 | RECONFIGURE@wedge | UAV 1 and 4, adjust formation.
+[driver] 5 B-138 | ASSEMBLE@(0,0) | Drones 2 and 4, create a triangle formation going to (-27, 26, 11).
+[driver] done 6 commands

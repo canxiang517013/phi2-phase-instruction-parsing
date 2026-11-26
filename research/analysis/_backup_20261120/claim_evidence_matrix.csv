@@ -1,0 +1,16 @@
+claim_id,evidence_id,type,source,locator,supports,strength,notes
+A,EV-A-01,experiment,docs/01_实验基座_20261027.md,§4.2 G2,no,strong,散文长态势 0/80
+A,EV-A-02,experiment,docs/01_实验基座_20261027.md,§4.2 G4,yes,strong,相位短标签 44/80
+A,EV-A-03,experiment,docs/01_实验基座_20261027.md,§4.2 G5,partial,medium,随机标签 63–70% 被跟随
+A,EV-A-04,experiment,docs/01_实验基座_20261027.md,§4.2 G6,yes,strong,错误标签 100% 捏造
+B,EV-B-01,experiment,evaluation/quant_3seeds_server_20261027.md,§3,yes,strong,Q4−Q8 −0.17±1.89pp
+B,EV-B-02,experiment,evaluation/quant_3seeds_server_20261027.md,§2,yes,strong,basic ≥97.9%
+B,EV-B-03,experiment,evaluation/q4_axis_analysis.md,§1,no,weak,旧 −16.5pp 已撤回
+B,EV-B-04,experiment,evaluation/quant_replication_20261028.md,§1,partial,medium,同 adapter −6.0pp
+C,EV-C-01,experiment,evaluation/safety_residual_analysis.md,§1,yes,strong,拦截 100%、误拦 0/240
+C,EV-C-02,experiment,evaluation/safety_residual_analysis.md,§2,partial,medium,残余 13/160
+C,EV-C-03,experiment,evaluation/p04_sim_A_results.md,§0,yes,strong,Q5 50.8 / Q4 53.4 / Qwen 19.3
+C,EV-C-04,experiment,evaluation/p04_sim_A_results.md,§2–3,no,medium,RECONFIGURE 0/19–20 契约缺口
+D,EV-D-01,experiment,results/3d_paper_10seeds/,README,no,strong,50/50 饱和
+D,EV-D-02,experiment,results/3d_f10seeds_20261027/,analysis,partial,medium,F10 p_holm=0.210
+D,EV-D-03,experiment,results/3d_round2_20261024/,Arm E,no,medium,组合负效应/执行器 gap

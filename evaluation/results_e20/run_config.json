@@ -1,0 +1,37 @@
+{
+  "protocol": "protocol_E20_ablation.md v3",
+  "frozen_at": "2026-11-19",
+  "inference_seed": 20261120,
+  "prompt_template": "### System:\n{system}\n\n### User:\n{user}\n\n### Response:\n",
+  "sampling": {
+    "max_tokens": 70,
+    "temperature": 0.1,
+    "stop": [
+      "<|endoftext|>",
+      "\n###"
+    ]
+  },
+  "runtime": {
+    "binary": "llama.cpp/llama-server.exe",
+    "version": "b10218 (de699957b), Clang 20.1.8 Windows x86_64, CPU"
+  },
+  "primary_build": "q8_0",
+  "builds": {
+    "q8_0": {
+      "path": "F:\\phi2_artifacts\\gguf\\phi2-v5-q8_0.gguf",
+      "sha256": "bddccd6493cd7b6d11a9597e1364ed6d76f0d993de1dc41c2de8149f2dc6a4e0"
+    },
+    "q6_k": {
+      "path": "F:\\phi2_artifacts\\gguf\\phi2-v5-q6_k.gguf",
+      "sha256": "5c167f40ff942123f912df985c5be75ba278b2c2ac80ac1bbe6cbf86b1161090"
+    }
+  },
+  "conditions_file": "evaluation/testsets/e20_conditions.jsonl",
+  "conditions_sha256": "5c18d7f72a9a7d1a47800926664b08f52ca44a7d77a60446433947f482c99b5e",
+  "causal_source_sha256": "9e8e36e5c511ba03e6c2e4c77fece67816ed28b697dcf3fc9bced2c2befd768f",
+  "parity": {
+    "max_abs_delta_tokens": 2,
+    "alias_table": "gen_e20_conditions.ALIAS",
+    "exclusion_cap": 0.1
+  }
+}

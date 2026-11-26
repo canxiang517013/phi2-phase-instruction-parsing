@@ -1,0 +1,7 @@
+[driver] 0 P-127 | HOLD@(2,2,7) | Team, push forward.
+[driver] 1 P-027 | RECON@(168,195) | UAV 2 and 3, adjust formation.
+[driver] 2 P-067 | OBSTACLE_AVOID@right@60 | All units, form up.
+[driver] 3 P-185 | RECONFIGURE@line | UAV 2 and 3, adjust formation.
+[driver] 4 P-122 | ASSEMBLE@(-4,1) | Squad, take cover.
+[driver] 5 B-225 | ASSEMBLE@(0,0) | UAV 1 and 4, circle formation, target (23, 9, 5).
+[driver] done 6 commands

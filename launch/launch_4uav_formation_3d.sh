@@ -46,8 +46,9 @@ if [ "$TOTAL" -lt 20 ]; then
 fi
 
 # ---- 4. 3D 策略节点 ----
-# altitude=10 对应训练初始位置 z=10m；leader 起点在 (0,0,40)，
-# 槽位 z = 40 ± 34.6（5.4~74.6m，环境包络 2~100m 内）
+# altitude=10 对应训练初始位置 z=10m；leader 起点在 (0,0,40)。
+# 时间预算：leader 路径约 283 m，10 m/s + 2 m/s² 加速约需 308 tick；
+# episode=600 且 force=150 留出 450 tick，避免 forced 触发时到不了目标。
 echo "3D 编队节点启动（日志 $LOG_JSONL）..."
 ros2 run uav_adversarial mappo_formation --ros-args \
     -p actor_npz:=/home/chuanyu/px4_ws/models/mappo_3d_seed21_actor_best.npz \
@@ -59,8 +60,8 @@ ros2 run uav_adversarial mappo_formation --ros-args \
     -p 'start_east:=[100.0,-100.0,-100.0,100.0]' \
     -p 'start_north:=[100.0,100.0,-100.0,-100.0]' \
     -p altitude:=10.0 \
-    -p episode_ticks:=900 \
-    -p leader_force_move_step:=850 \
+    -p episode_ticks:=600 \
+    -p leader_force_move_step:=150 \
     -p log_file:=$LOG_JSONL \
     2>&1 | tee /tmp/mappo_3d_stdout.log
 

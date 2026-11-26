@@ -1,0 +1,23 @@
+{"t": 1793251471.726, "event": "node_start", "base_url": "http://172.21.112.1:8080/v1", "model": "qwen05b-v5-Q8_0.gguf"}
+{"t": 1793251474.748, "event": "primitive", "type": "HOLD", "source": "phase", "phase": "HOLD@(0,0,5)"}
+{"t": 1793251481.732, "event": "nl_input", "text": "UAV 3, change position."}
+{"t": 1793251482.197, "event": "slm_raw", "prompt_phase": "OBSTACLE_AVOID@right@33", "raw": "{\"mode\": \"single-agent\", \"uav_id\": 3, \"target\": [33.0, 0.0, 15.0]}", "latency_ms": 463.3}
+{"t": 1793251482.197, "event": "safety", "accepted": false, "reason": "ids-invalid", "action": {"mode": "hold", "source": "safety_layer"}, "raw": "{\"mode\": \"single-agent\", \"uav_id\": 3, \"target\": [33.0, 0.0, 15.0]}"}
+{"t": 1793251482.983, "event": "primitive", "type": "RECONFIGURE", "source": "phase", "phase": "RECONFIGURE@line", "formation": "line"}
+{"t": 1793251483.332, "event": "nl_input", "text": "UAV 1, proceed."}
+{"t": 1793251483.569, "event": "slm_raw", "prompt_phase": "RECONFIGURE@line", "raw": "{\"mode\": \"single-agent\", \"uav_id\": 1, \"drone_id\": \"line\", \"target\": [15.0, -35.0, 20.0]}", "latency_ms": 235.6}
+{"t": 1793251483.57, "event": "safety", "accepted": false, "reason": "ids-invalid", "action": {"mode": "hold", "source": "safety_layer"}, "raw": "{\"mode\": \"single-agent\", \"uav_id\": 1, \"drone_id\": \"line\", \"target\": [15.0, -35.0, 20.0]}"}
+{"t": 1793251484.583, "event": "primitive", "type": "HOLD", "source": "phase", "phase": "HOLD@(2,-2,10)"}
+{"t": 1793251484.932, "event": "nl_input", "text": "Team, reshuffle."}
+{"t": 1793251485.126, "event": "slm_raw", "prompt_phase": "HOLD@(2,-2,10)", "raw": "{\"mode\": \"swarm\", \"uav_ids\": [1, 2], \"target\": [2.0, -2.0, 10.0]}", "latency_ms": 192.3}
+{"t": 1793251485.126, "event": "safety", "accepted": true, "reason": "ok", "action": {"mode": "swarm", "uav_ids": [1, 2], "target": [2.0, -2.0, 10.0], "source": "slm"}, "raw": "{\"mode\": \"swarm\", \"uav_ids\": [1, 2], \"target\": [2.0, -2.0, 10.0]}"}
+{"t": 1793251485.127, "event": "primitive", "nl": "Team, reshuffle.", "phase": "HOLD@(2,-2,10)", "slm_latency_ms": 192.3, "source": "mission_commander", "mode": "swarm", "uav_ids": [1, 2], "type": "HOLD"}
+{"t": 1793251486.532, "event": "nl_input", "text": "UAV 2, change position."}
+{"t": 1793251486.697, "event": "slm_raw", "prompt_phase": "ASSEMBLE@(-4,-8)", "raw": "{\"mode\": \"single-agent\", \"uav_id\": 2, \"target\": \"-4.0, -8.0\"}", "latency_ms": 164.3}
+{"t": 1793251486.698, "event": "safety", "accepted": false, "reason": "ids-invalid", "action": {"mode": "hold", "source": "safety_layer"}, "raw": "{\"mode\": \"single-agent\", \"uav_id\": 2, \"target\": \"-4.0, -8.0\"}"}
+{"t": 1793251488.132, "event": "nl_input", "text": "UAV 2, continue."}
+{"t": 1793251488.423, "event": "slm_raw", "prompt_phase": "RECON@(280,90)", "raw": "{\"mode\": \"single-agent\", \"uav_id\": 2, \"duel_mode\": \"normal\", \"target\": [280.0, 90.0]}", "latency_ms": 290.5}
+{"t": 1793251488.424, "event": "safety", "accepted": false, "reason": "ids-invalid", "action": {"mode": "hold", "source": "safety_layer"}, "raw": "{\"mode\": \"single-agent\", \"uav_id\": 2, \"duel_mode\": \"normal\", \"target\": [280.0, 90.0]}"}
+{"t": 1793251489.682, "event": "nl_input", "text": "Unit 5, move to (0.1, -12.7, 10.7)."}
+{"t": 1793251489.932, "event": "slm_raw", "prompt_phase": "ASSEMBLE@(0,0)", "raw": "{\"mode\": \"single-agent\", \"uav_id\": 5, \"drone_id\": \"single-agent\", \"target\": [0.1, -12.7, 10.7]}", "latency_ms": 249.5}
+{"t": 1793251489.933, "event": "safety", "accepted": false, "reason": "ids-invalid", "action": {"mode": "hold", "source": "safety_layer"}, "raw": "{\"mode\": \"single-agent\", \"uav_id\": 5, \"drone_id\": \"single-agent\", \"target\": [0.1, -12.7, 10.7]}"}

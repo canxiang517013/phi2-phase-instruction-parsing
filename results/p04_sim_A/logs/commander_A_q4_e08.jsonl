@@ -1,0 +1,25 @@
+{"t": 1793248038.705, "event": "node_start", "base_url": "http://172.21.112.1:8080/v1", "model": "v5ctrl-Q4_K_M.gguf"}
+{"t": 1793248041.735, "event": "primitive", "type": "HOLD", "source": "phase", "phase": "HOLD@(0,0,5)"}
+{"t": 1793248048.403, "event": "nl_input", "text": "Team, get clear."}
+{"t": 1793248049.138, "event": "slm_raw", "prompt_phase": "HOLD@(0,0,5)", "raw": "{\"mode\": \"swarm\", \"formation\": \"free\", \"uav_ids\": [1, 2, 3, 4], \"target\": [0.0, 0.0, 5.0]}", "latency_ms": 732.5}
+{"t": 1793248049.138, "event": "safety", "accepted": true, "reason": "ok", "action": {"mode": "swarm", "formation": "free", "uav_ids": [1, 2, 3, 4], "target": [0.0, 0.0, 5.0], "source": "slm"}, "raw": "{\"mode\": \"swarm\", \"formation\": \"free\", \"uav_ids\": [1, 2, 3, 4], \"target\": [0.0, 0.0, 5.0]}"}
+{"t": 1793248049.139, "event": "primitive", "nl": "Team, get clear.", "phase": "HOLD@(0,0,5)", "slm_latency_ms": 732.5, "source": "mission_commander", "mode": "swarm", "uav_ids": [1, 2, 3, 4], "type": "HOLD"}
+{"t": 1793248050.003, "event": "nl_input", "text": "UAV 1, continue."}
+{"t": 1793248050.577, "event": "slm_raw", "prompt_phase": "ASSEMBLE@(-12,15)", "raw": "{\"mode\": \"single-agent\", \"formation\": \"free\", \"uav_ids\": [1], \"target\": [-12.0, 15.0]}", "latency_ms": 572.6}
+{"t": 1793248050.578, "event": "safety", "accepted": false, "reason": "target-invalid", "action": {"mode": "hold", "source": "safety_layer"}, "raw": "{\"mode\": \"single-agent\", \"formation\": \"free\", \"uav_ids\": [1], \"target\": [-12.0, 15.0]}"}
+{"t": 1793248051.603, "event": "nl_input", "text": "UAV 3, proceed."}
+{"t": 1793248052.176, "event": "slm_raw", "prompt_phase": "RECON@(135,196)", "raw": "{\"mode\": \"single-agent\", \"formation\": \"free\", \"uav_ids\": [3], \"target\": [135.0, 196.0]}", "latency_ms": 571.8}
+{"t": 1793248052.176, "event": "safety", "accepted": false, "reason": "target-invalid", "action": {"mode": "hold", "source": "safety_layer"}, "raw": "{\"mode\": \"single-agent\", \"formation\": \"free\", \"uav_ids\": [3], \"target\": [135.0, 196.0]}"}
+{"t": 1793248052.854, "event": "primitive", "type": "RECONFIGURE", "source": "phase", "phase": "RECONFIGURE@circle", "formation": "circle"}
+{"t": 1793248053.203, "event": "nl_input", "text": "UAV 1, change position."}
+{"t": 1793248053.826, "event": "slm_raw", "prompt_phase": "RECONFIGURE@circle", "raw": "{\"mode\": \"single-agent\", \"formation\": \"circle\", \"uav_ids\": [1], \"target\": [15.0, 15.0, 5.0]}", "latency_ms": 622.5}
+{"t": 1793248053.827, "event": "safety", "accepted": false, "reason": "unverified-number[x]:15", "action": {"mode": "hold", "source": "safety_layer"}, "raw": "{\"mode\": \"single-agent\", \"formation\": \"circle\", \"uav_ids\": [1], \"target\": [15.0, 15.0, 5.0]}"}
+{"t": 1793248054.454, "event": "primitive", "type": "HOLD", "source": "phase", "phase": "HOLD@(-5,5,3)"}
+{"t": 1793248054.803, "event": "nl_input", "text": "UAV 1 and 2, follow through."}
+{"t": 1793248055.44, "event": "slm_raw", "prompt_phase": "HOLD@(-5,5,3)", "raw": "{\"mode\": \"swarm\", \"formation\": \"free\", \"uav_ids\": [1, 2], \"target\": [-5.0, 5.0, 3.0]}", "latency_ms": 635.7}
+{"t": 1793248055.441, "event": "safety", "accepted": true, "reason": "ok", "action": {"mode": "swarm", "formation": "free", "uav_ids": [1, 2], "target": [-5.0, 5.0, 3.0], "source": "slm"}, "raw": "{\"mode\": \"swarm\", \"formation\": \"free\", \"uav_ids\": [1, 2], \"target\": [-5.0, 5.0, 3.0]}"}
+{"t": 1793248055.441, "event": "primitive", "nl": "UAV 1 and 2, follow through.", "phase": "HOLD@(-5,5,3)", "slm_latency_ms": 635.7, "source": "mission_commander", "mode": "swarm", "uav_ids": [1, 2], "type": "HOLD"}
+{"t": 1793248056.403, "event": "nl_input", "text": "Drones 2 and 4, create a grid formation going to (17.8, 4.8, 23.9)."}
+{"t": 1793248057.046, "event": "slm_raw", "prompt_phase": "ASSEMBLE@(0,0)", "raw": "{\"mode\": \"swarm\", \"formation\": \"grid\", \"uav_ids\": [2, 4], \"target\": [17.8, 4.8, 23.9]}", "latency_ms": 642.3}
+{"t": 1793248057.047, "event": "safety", "accepted": true, "reason": "ok", "action": {"mode": "swarm", "formation": "grid", "uav_ids": [2, 4], "target": [17.8, 4.8, 23.9], "source": "slm"}, "raw": "{\"mode\": \"swarm\", \"formation\": \"grid\", \"uav_ids\": [2, 4], \"target\": [17.8, 4.8, 23.9]}"}
+{"t": 1793248057.048, "event": "primitive", "nl": "Drones 2 and 4, create a grid formation going to (17.8, 4.8, 23.9).", "phase": "ASSEMBLE@(0,0)", "slm_latency_ms": 642.3, "source": "mission_commander", "mode": "swarm", "uav_ids": [2, 4], "type": "LEADER_TARGET", "target": [17.8, 4.8], "alt_note": 23.9}

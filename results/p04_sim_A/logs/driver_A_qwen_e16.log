@@ -1,0 +1,7 @@
+[driver] 0 P-094 | OBSTACLE_AVOID@left@40 | UAV 2, change position.
+[driver] 1 P-033 | RECON@(280,90) | UAV 2 and 3, adjust formation.
+[driver] 2 P-145 | HOLD@(20,20,2) | Squad, stand by.
+[driver] 3 P-079 | RECONFIGURE@grid | All units, form up.
+[driver] 4 P-096 | ASSEMBLE@(-2,9) | UAV 1, continue.
+[driver] 5 B-093 | ASSEMBLE@(0,0) | UAV 1 and 4, line formation, target (-9, -23, 1).
+[driver] done 6 commands

@@ -1,0 +1,30 @@
+{
+  "label": "lmucs_adapted",
+  "model": "qwen2.5_0.5b_drone_q4:latest",
+  "model_digest": "5e2a4abb07e352be685887672d3cfba4f6c9bd59dab9f4aeb6f0a2f46efbc739",
+  "modelfile": "external\\LMUCS\\model\\qwen2_5-0_5b_drone_q4\\Modelfile_q4",
+  "template_hash": "127dbf0ede0979fa67d425bbf5eda04ec4699dd2f38c78f27d78981259f77e92",
+  "url": "http://127.0.0.1:11434",
+  "testsets": [
+    "basic",
+    "phase"
+  ],
+  "primary_testsets": [
+    "basic",
+    "phase"
+  ],
+  "n_items": 20,
+  "shots": 0,
+  "shot_records": [],
+  "seed": 20261103,
+  "temperature": 0.0,
+  "num_predict": 96,
+  "top_p": 0.9,
+  "parser_policy": "strict: plain JSON or prose containing exactly one JSON object; reject markdown fences, multiple JSON objects, relative commands, empty output",
+  "schema_hint": "Return exactly one JSON object with keys mode, formation, uav_ids, target. mode must be 'single-agent' or 'swarm'. formation must be one of free, triangle, line, grid, wedge, circle, column, or null. uav_ids must be a list of integers 1-5. target must be [x, y, z] in meters. Do not output drone commands or explanations.",
+  "created_at": "2026-11-02T14:37:28",
+  "git": {
+    "commit": "70703f8ad387056030391818278bf013ea8dcab6",
+    "dirty": true
+  }
+}

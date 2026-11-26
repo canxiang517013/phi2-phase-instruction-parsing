@@ -1,0 +1,22 @@
+{
+  "profile": "extended_ttl20",
+  "episode_len": 180,
+  "update_interval": 25,
+  "assignment_ttl_ticks": 20,
+  "arms": [
+    "delay10_s30",
+    "delay20_s40",
+    "fresh_s30",
+    "loss10_s40",
+    "loss20_s50_safe"
+  ],
+  "episodes_per_arm": 10,
+  "seed": 20261110,
+  "blue_rule_speed_factors": {
+    "fresh_s30": 0.3,
+    "delay10_s30": 0.3,
+    "delay20_s40": 0.4,
+    "loss10_s40": 0.4,
+    "loss20_s50_safe": 0.5
+  }
+}

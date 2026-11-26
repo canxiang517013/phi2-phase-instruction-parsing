@@ -1,0 +1,122 @@
+[
+  {
+    "episode": 30,
+    "phase": "early",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 150,
+    "phase": "early",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 180,
+    "phase": "early",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 295,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 353,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 403,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 494,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 611,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 665,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 720,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 772,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 825,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 876,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 933,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 983,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1033,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1083,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1133,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1203,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1255,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1314,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1390,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1463,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1514,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  }
+]

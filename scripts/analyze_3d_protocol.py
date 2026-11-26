@@ -18,6 +18,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy import stats
 
 
 METHODS = ["baseline", "random_matched", "uniform_matched", "rule_based", "phase_aware"]
@@ -168,6 +169,11 @@ def main() -> None:
         default=None,
         help="Comma-separated metric subset for paired tests (default: all)",
     )
+    parser.add_argument(
+        "--methods",
+        default=None,
+        help="Comma-separated method subset to keep (default: all)",
+    )
     args = parser.parse_args()
 
     root = Path(args.results_dir)
@@ -187,6 +193,12 @@ def main() -> None:
                 print(f"WARNING: {key} exists in both dirs, keeping {runs[key]}")
                 continue
             runs[key] = path
+    if args.methods:
+        keep = {m.strip() for m in args.methods.split(",") if m.strip()}
+        unknown = keep - set(METHODS)
+        if unknown:
+            raise SystemExit(f"Unknown methods: {sorted(unknown)}")
+        runs = {key: path for key, path in runs.items() if key[0] in keep}
     print(f"Found {len(runs)} runs")
 
     rows = []
@@ -224,7 +236,25 @@ def main() -> None:
                 continue
             delta = float((pair[a] - pair[b]).mean())
             p = permutation_p(pair[a].to_numpy(), pair[b].to_numpy(), args.n_perm, rng)
-            tests.append({"metric": metric, "a": a, "b": b, "n": len(pair), "delta": delta, "p_raw": p})
+            a_vals = pair[a].to_numpy()
+            b_vals = pair[b].to_numpy()
+            t_res = stats.ttest_rel(a_vals, b_vals)
+            diff = a_vals - b_vals
+            sd = float(diff.std(ddof=1))
+            dz = float(diff.mean() / sd) if sd > 0 else float("nan")
+            tests.append(
+                {
+                    "metric": metric,
+                    "a": a,
+                    "b": b,
+                    "n": len(pair),
+                    "delta": delta,
+                    "t_stat": float(t_res.statistic),
+                    "t_p": float(t_res.pvalue),
+                    "cohen_dz": dz,
+                    "p_raw": p,
+                }
+            )
     tests_df = pd.DataFrame(tests)
     if len(tests_df):
         tests_df["p_holm"] = holm(tests_df.p_raw.tolist())

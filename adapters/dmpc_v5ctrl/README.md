@@ -1,209 +1,43 @@
----
-base_model: /home/abc/桌面/syc/phi2-training/models/phi-2
-library_name: peft
-pipeline_tag: text-generation
-tags:
-- base_model:adapter:/home/abc/桌面/syc/phi2-training/models/phi-2
-- lora
-- sft
-- transformers
-- trl
----
+# dmpc_v5ctrl — dmpc_v5 的复量化控制副本
 
-# Model Card for Model ID
+> 这不是一次新的训练，而是 `adapters/dmpc_v5/` 的**逐字节副本**，用于“同一 adapter 重新量化”的对照实验。
 
-<!-- Provide a quick summary of what the model is/does. -->
+## 1. 为什么存在
 
+`merge_and_quantize.py` 通过 `PHI2_VER` 决定 adapter 目录和输出名。把 `dmpc_v5` 复制成 `dmpc_v5ctrl` 后，设 `PHI2_VER=v5ctrl` 就能生成 `phi2-v5ctrl-merged/`、`v5ctrl-fp16.gguf`、`v5ctrl-Q8_0.gguf`、`v5ctrl-Q4_K_M.gguf`，**不会覆盖**原始的 `dmpc_v5` 及其 GGUF。
 
+## 2. 来源
 
-## Model Details
+| 项 | 值 |
+|---|---|
+| 源 adapter | `adapters/dmpc_v5/`（2026-10-15 本机复训的 v5 权重） |
+| 创建时间 | 2026-10-26 |
+| 基座 | `models/phi-2`（Phi-2 2.7B） |
+| LoRA | r=8, alpha=16, dropout=0.05, targets=`q_proj,k_proj,v_proj,dense` |
+| 用途 | Q4 悬崖复现：同一 adapter、同一工具链重新合并/量化 |
 
-### Model Description
+## 3. 结果（phase_200，v2 评测器）
 
-<!-- Provide a longer summary of what this model is. -->
+| 模型 | phase 主指标 |
+|---|---|
+| v5ctrl-Q8_0 | 58.5%（117/200） |
+| v5ctrl-Q4_K_M | 52.5%（105/200） |
+| Δ(Q4−Q8) | **−6.0pp**（McNemar p=0.043） |
 
+- 旧 `phi2-v5-q4_k_m.gguf`（2026-09-06 产物）重跑仍是 41.5%，Q8 58.0%；因此 16.5pp 的“悬崖”不能从同一 adapter 复现，差异被隔离在旧量化产物本身。
+- 详细对照见 `evaluation/quant_replication_20261028.md`。
 
+## 4. 重建命令
 
-- **Developed by:** [More Information Needed]
-- **Funded by [optional]:** [More Information Needed]
-- **Shared by [optional]:** [More Information Needed]
-- **Model type:** [More Information Needed]
-- **Language(s) (NLP):** [More Information Needed]
-- **License:** [More Information Needed]
-- **Finetuned from model [optional]:** [More Information Needed]
+```bash
+cp -r adapters/dmpc_v5 adapters/dmpc_v5ctrl
+PHI2_VER=v5ctrl python src/training/merge_and_quantize.py
+python llama.cpp/convert_hf_to_gguf.py phi2-v5ctrl-merged \
+  --outtype f16 --outfile v5ctrl-fp16.gguf
+./llama.cpp/build/bin/llama-quantize.exe v5ctrl-fp16.gguf v5ctrl-Q8_0.gguf Q8_0
+./llama.cpp/build/bin/llama-quantize.exe v5ctrl-fp16.gguf v5ctrl-Q4_K_M.gguf Q4_K_M
+python src/evaluation/eval_run.py --model v5ctrl-Q8_0.gguf --label v5ctrl-Q8_0 --testset phase
+python src/evaluation/eval_run.py --model v5ctrl-Q4_K_M.gguf --label v5ctrl-Q4_K_M --testset phase
+```
 
-### Model Sources [optional]
-
-<!-- Provide the basic links for the model. -->
-
-- **Repository:** [More Information Needed]
-- **Paper [optional]:** [More Information Needed]
-- **Demo [optional]:** [More Information Needed]
-
-## Uses
-
-<!-- Address questions around how the model is intended to be used, including the foreseeable users of the model and those affected by the model. -->
-
-### Direct Use
-
-<!-- This section is for the model use without fine-tuning or plugging into a larger ecosystem/app. -->
-
-[More Information Needed]
-
-### Downstream Use [optional]
-
-<!-- This section is for the model use when fine-tuned for a task, or when plugged into a larger ecosystem/app -->
-
-[More Information Needed]
-
-### Out-of-Scope Use
-
-<!-- This section addresses misuse, malicious use, and uses that the model will not work well for. -->
-
-[More Information Needed]
-
-## Bias, Risks, and Limitations
-
-<!-- This section is meant to convey both technical and sociotechnical limitations. -->
-
-[More Information Needed]
-
-### Recommendations
-
-<!-- This section is meant to convey recommendations with respect to the bias, risk, and technical limitations. -->
-
-Users (both direct and downstream) should be made aware of the risks, biases and limitations of the model. More information needed for further recommendations.
-
-## How to Get Started with the Model
-
-Use the code below to get started with the model.
-
-[More Information Needed]
-
-## Training Details
-
-### Training Data
-
-<!-- This should link to a Dataset Card, perhaps with a short stub of information on what the training data is all about as well as documentation related to data pre-processing or additional filtering. -->
-
-[More Information Needed]
-
-### Training Procedure
-
-<!-- This relates heavily to the Technical Specifications. Content here should link to that section when it is relevant to the training procedure. -->
-
-#### Preprocessing [optional]
-
-[More Information Needed]
-
-
-#### Training Hyperparameters
-
-- **Training regime:** [More Information Needed] <!--fp32, fp16 mixed precision, bf16 mixed precision, bf16 non-mixed precision, fp16 non-mixed precision, fp8 mixed precision -->
-
-#### Speeds, Sizes, Times [optional]
-
-<!-- This section provides information about throughput, start/end time, checkpoint size if relevant, etc. -->
-
-[More Information Needed]
-
-## Evaluation
-
-<!-- This section describes the evaluation protocols and provides the results. -->
-
-### Testing Data, Factors & Metrics
-
-#### Testing Data
-
-<!-- This should link to a Dataset Card if possible. -->
-
-[More Information Needed]
-
-#### Factors
-
-<!-- These are the things the evaluation is disaggregating by, e.g., subpopulations or domains. -->
-
-[More Information Needed]
-
-#### Metrics
-
-<!-- These are the evaluation metrics being used, ideally with a description of why. -->
-
-[More Information Needed]
-
-### Results
-
-[More Information Needed]
-
-#### Summary
-
-
-
-## Model Examination [optional]
-
-<!-- Relevant interpretability work for the model goes here -->
-
-[More Information Needed]
-
-## Environmental Impact
-
-<!-- Total emissions (in grams of CO2eq) and additional considerations, such as electricity usage, go here. Edit the suggested text below accordingly -->
-
-Carbon emissions can be estimated using the [Machine Learning Impact calculator](https://mlco2.github.io/impact#compute) presented in [Lacoste et al. (2019)](https://arxiv.org/abs/1910.09700).
-
-- **Hardware Type:** [More Information Needed]
-- **Hours used:** [More Information Needed]
-- **Cloud Provider:** [More Information Needed]
-- **Compute Region:** [More Information Needed]
-- **Carbon Emitted:** [More Information Needed]
-
-## Technical Specifications [optional]
-
-### Model Architecture and Objective
-
-[More Information Needed]
-
-### Compute Infrastructure
-
-[More Information Needed]
-
-#### Hardware
-
-[More Information Needed]
-
-#### Software
-
-[More Information Needed]
-
-## Citation [optional]
-
-<!-- If there is a paper or blog post introducing the model, the APA and Bibtex information for that should go in this section. -->
-
-**BibTeX:**
-
-[More Information Needed]
-
-**APA:**
-
-[More Information Needed]
-
-## Glossary [optional]
-
-<!-- If relevant, include terms and calculations in this section that can help readers understand the model or model card. -->
-
-[More Information Needed]
-
-## More Information [optional]
-
-[More Information Needed]
-
-## Model Card Authors [optional]
-
-[More Information Needed]
-
-## Model Card Contact
-
-[More Information Needed]
-### Framework versions
-
-- PEFT 0.21.2
+> 权重当前未入库（untracked）。clone 后若缺少 `adapter_model.safetensors`，直接从 `adapters/dmpc_v5/` 复制即可（两者应完全一致）。

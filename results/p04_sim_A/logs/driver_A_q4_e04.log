@@ -1,0 +1,7 @@
+[driver] 0 P-109 | RECON@(250,260) | Squad, stand by.
+[driver] 1 P-183 | HOLD@(4,-8,9) | UAV 1 and 4, adjust formation.
+[driver] 2 P-088 | ASSEMBLE@(5,0) | UAV 2 and 3, move.
+[driver] 3 P-161 | OBSTACLE_AVOID@right@50 | Team, push forward.
+[driver] 4 P-026 | RECONFIGURE@wedge | All units, evade.
+[driver] 5 B-118 | ASSEMBLE@(0,0) | UAV 1, 2 and 5, line formation, target (-13.4, -38.6, 7.3).
+[driver] done 6 commands

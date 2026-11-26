@@ -1,0 +1,69 @@
+# E21 S4 整改回件包（2026-11-21）
+
+响应 S4 统计与证据复核四项意见（S4-E21-01/02/03/04）与原始证据清单。
+全部统计由 `stats_e21.py` 从冻结产物单一来源重算；三项自检全绿：
+- V1 唯一性：540 行 (train_seed,id) 无重复、无缺失；
+- V2 重判一致性：540 条 raw 以冻结 judge 离线复算，与冻结 primary_ok 一致 540/540；
+- V3 对账：族级合计 123 = 三 seed Phase 合计 123。
+
+## S4 四项整改关闭方式
+
+- **S4-E21-01（族级分母）**：全表改按 18/族（6 案例/seed × 3 seed）、36/类别、180 总分母；族级数值与复核方给出表格逐格一致（F01 2/18 … F10 15/18，合计 123/180=68.3%）；
+- **S4-E21-02（配对方向）**：三 seed Δ(C−B′) 均为 +2.78pp 方向一致；不一致对仅 1/1/3 个，p=1.0×3，表述改为「受限探索性样本中未观察到相位标签优势，估计精度不足」；
+- **S4-E21-03（Basic 措辞）**：删除「exact-match 合同不可泛化」因果归因，改为联合 OOD 口径 + 字段级诊断（mode 失配 single-agent→swarm 47 例，集体名词表面特征；formation 输出 wedge/line 92 例而非契约 free；uav_ids 仅 1 例）；
+- **S4-E21-04（ASSEMBLE）**：先诊断后归因——36 例全分母联合表闭合（correct 3 + target 结构失配 5 + target-z 28，两处口径互斥穷尽，36=3+5+28）；target-z 中 23 例 z=15.0（与 RECON 高度常量一致）。「RECON 高度泄漏」仅为机制假设，论文只报告系统性高度偏差，因果解释留待 Discussion。
+
+## 复审轮追加关闭（2026-11-21）
+
+- **联合分母闭合**：见 stats_e21_summary.md §6a 联合表；
+- **Basic 分母与重叠**：首错字段口径（mode→formation→uav_ids→target 判定顺序）互斥穷尽 143；mode 首错 50（single-agent→swarm 47 + 反向 3）中 33 例 formation 亦失配；合并口径 125/143（87.4%）涉及 formation，92 为首错下界；
+- **敏感性措辞**：更名「预览案例排除敏感性分析」，68.333%→68.362%（+0.028pp），删除规则=剔除 F07-P01 在三 train_seed 下的 3 条记录；
+- **E21-DEV-01 双签时间线偏离**：审计确认 v1.2.1 审查表签注行为空白模板（无签名无日期、git 无历史），双签从未发生；正式运行（2026-11-20）前门禁未关闭，登记为执行偏离（decisions.md，登记日期 2026-11-21，不追溯）；详见 audit_e21_signoff_timeline.md；申请事后有效性审查。
+
+## 附加核验
+
+- **判分确定性**：540 条 raw 以冻结 judge 离线复判，与冻结判分一致 540/540（运行中途曾以两种 gold 构造复判 basic 180 行亦逐条一致）；
+- **模型 SHA256**：见 run_config.json（三再生成 Q8_0，全 64 位哈希）。
+
+## 文件清单（SHA256 前 16 位）
+
+| 文件 | SHA256-16 | 字节 |
+|---|---|---|
+| e21_results_540.jsonl | e006ca585e160d60 | 220025 |
+| e21_formal_run.log | ecbf81675a908344 | 1112 |
+| run_config.json | 66582e39eb1a57fb | 3549 |
+| e21_conditions_v2_1.jsonl | 055fcfa21268325b | 117286 |
+| stats_e21.py | 7a395f7ebe7f3065 | 27585 |
+| stats_e21_summary.md | 6376414b2e504e75 | 10720 |
+| stats_e21_summary.json | a85b877354995d2b | 8611 |
+| e21_gold_contract_check.md | 32d3b26c938630b0 | 748 |
+| e21_gold_contract_detail.csv | 393e144e9c5077ce | 8298 |
+| pd01_parity_table_v2_1_final.csv | f5c28f4e509ffd3d | 3626 |
+| pd01_parity_table_v2_1_final.md | 1710584a265624ff | 3971 |
+| indomain_baseline_summary.json | f6f57feed97501ca | 701 |
+| audit_e21_signoff_timeline.md | 56e0e9cdaf03afc5 | 2355 |
+| frozen_source/eval_run.py | 8d6f27523ee13cf2 | 13226 |
+| frozen_source/gen_testset.py | 7946589f60410901 | 17694 |
+| frozen_source/check_e21_gold_contract.py | edc5f9e4f8b95f0c | 8010 |
+| verify_package.py | 32af5ca4a4762b07 | 8201 |
+| e21_neardup_audit.md | 523346647926a393 | 31663 |
+| e21_family_registry.json | e5c0308bb0c7b920 | 5773 |
+
+包内共 21 个普通文件（上表 20 项列于 MANIFEST.sha256，MANIFEST 自身不在自哈希清单中）+ 1 个目录项（frozen_source/）。
+
+## S4 原件复核轮整改映射（2026-11-21，响应 S4-STAT-RECALC PASS 后的 HOLD 项）
+
+- **官方 judge 源码缺口**：frozen_source/ 内含 eval_run.py、gen_testset.py、check_e21_gold_contract.py 冻结副本（与本仓库对应文件逐字节一致，哈希见上表）；verify_package.py 仅依赖包内文件，在包目录执行 `python verify_package.py` 即用官方 judge 复现 V1/V2/V3 与全部报告表格（本轮已在包内实跑通过）；
+- **68.300 文本错误**：根因是源码修复后未重生成 md 即打包——本包 stats_e21_summary.md 由冻结脚本原地重生成（§5 现为 68.333%），MANIFEST 同步；
+- **主判据标注**：§1 增判据标注 + §1b primary+subject 联合达标（42/42/19，合计 103/180；primary-only 7/7/6=20/180），声明不得称「完整命令 exact-match」、不与 in-domain primary 基线直接算 drop；
+- **合并口径限定**：§4 声明合并表仅描述性、Wilson CI 不作推断区间，补充逐 seed×族 36 对 C/B′ 成功明细（§3，与复核方独立重算逐格一致）；
+- **v1.2.1 人工复核资料**：e21_neardup_audit.md（30 组，签注行待两位真实审查人签署）+ e21_family_registry.json 随包提交；PD-04 正式独立裁决与 DEV-01 事后判定请求审查方签发（本方不代签、不追溯日期）。
+
+
+## 待审查方裁决
+
+1. 本包原件核验：stats_e21.py 能否从 540 条原始输出独立复现全部分母、字段错误、类别汇总及敏感性结果；
+2. 四项复审问题（联合分母/Basic 重叠/敏感性措辞/DEV-01 时间线）是否关闭；
+3. E21-DEV-01 事后有效性审查安排；
+4. 关闭并签发 S4-E21-RESULT 后按计划：正式 540 结果写入 docs/01 §11 + ledger EV-A-08+ → S8 §5.1 按 boundary 口径改写（本执行方不自行改 claim/正文）。
+

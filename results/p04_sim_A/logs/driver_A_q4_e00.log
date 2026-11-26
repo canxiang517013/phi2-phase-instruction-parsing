@@ -1,0 +1,7 @@
+[driver] 0 P-106 | ASSEMBLE@(-30,8) | UAV 3 and 4, tighten up.
+[driver] 1 P-011 | RECON@(225,110) | Squad, respond to the situation.
+[driver] 2 P-050 | RECONFIGURE@grid | Team, get clear.
+[driver] 3 P-195 | HOLD@(-4,-5,8) | All units, advance.
+[driver] 4 P-070 | OBSTACLE_AVOID@right@12 | UAV 3, change position.
+[driver] 5 B-090 | ASSEMBLE@(0,0) | Unit 4, travel to (-28.2, -58.9, 10).
+[driver] done 6 commands

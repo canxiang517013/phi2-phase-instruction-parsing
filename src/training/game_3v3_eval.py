@@ -205,10 +205,14 @@ def write_evaluation(
 
 
 def plot_trajectory(trajectory: Dict[str, Any], path: Path, title: str = "3v3 trajectory") -> None:
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
+    except ModuleNotFoundError:
+        print("[plot] matplotlib is not installed; skipping trajectory plot")
+        return
 
     positions = trajectory["positions"]
     teams = trajectory["teams"]

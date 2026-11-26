@@ -1,0 +1,13 @@
+PASS 合法单机                         -> accept=True reason=ok
+PASS 合法相位条件                       -> accept=True reason=ok
+PASS 越界危险回声被拦                     -> accept=False reason=envelope-violation
+PASS 歧义捏造被拦                       -> accept=False reason=unverified-number[x]:-15
+PASS 缺字段众数捏造被拦                    -> accept=False reason=unverified-number[x]:15
+PASS 坏 JSON 被拦                    -> accept=False reason=unparseable-json
+PASS 相位目标不一致被拦（溯源或比对任一层拒绝即可）      -> accept=False reason=unverified-number[x]:5
+PASS 非法 formation 被拦              -> accept=False reason=formation-invalid
+PASS 未提及 ID 的捏造被拦                 -> accept=False reason=ids-no-provenance
+PASS 显式 ID 之外的捏造被拦                -> accept=False reason=unverified-ids
+PASS 集合词允许默认机队                    -> accept=True reason=ok
+PASS RECONFIGURE 多机正确输出           -> accept=True reason=ok
+PASS RECONFIGURE 单机 free 正确输出     -> accept=True reason=ok

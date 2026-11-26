@@ -1,0 +1,40 @@
+WARNING: only 1 seed(s) requested. The primary paper protocol requires at least ten.
+Device: cuda | episodes/run: 2500 | seeds: [21] | curriculum=True | reward_norm=True | velocity_weight=0.08 | ppo_epochs=4 | minibatch=256 | ff=1.0 | action_tau=0.0 | max_action_delta=0.0
+
+=== Running Baseline MAPPO | seed=21 ===
+[baseline                ] seed=   21 ep=   1 phase=early error= 142.36m follow= 142.36m pair= 128.03m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep= 100 phase=early error= 189.02m follow= 189.02m pair=  96.68m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep= 200 phase=early error=  84.28m follow=  84.28m pair= 109.12m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep= 300 phase=early error=  93.15m follow=  93.15m pair=  99.08m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep= 400 phase=early error=  72.95m follow=  72.95m pair=  64.12m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep= 500 phase=early error=  81.97m follow=  81.97m pair=  51.32m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep= 600 phase=early error=  64.29m follow=  64.29m pair=  66.53m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep= 700 phase=early error=  67.34m follow=  67.34m pair=  67.39m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep= 800 phase=mid   error=  51.09m follow=  51.09m pair=  42.24m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep= 900 phase=mid   error=  45.99m follow=  45.99m pair=  31.46m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep=1000 phase=mid   error=  31.72m follow=  31.72m pair=  15.90m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep=1100 phase=mid   error=  34.96m follow=  34.96m pair=  24.39m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep=1200 phase=mid   error=  36.05m follow=  36.05m pair=  27.63m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep=1300 phase=mid   error=  30.14m follow=  30.14m pair=  20.43m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep=1400 phase=mid   error=  33.15m follow=  33.15m pair=  30.15m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep=1500 phase=mid   error=  37.91m follow=  37.91m pair=  42.44m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep=1600 phase=mid   error=  31.20m follow=  31.20m pair=  24.69m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep=1700 phase=mid   error=  21.41m follow=  21.41m pair=  16.49m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep=1800 phase=late  error=  29.70m follow=  29.70m pair=  18.92m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep=1900 phase=late  error=  33.18m follow=  33.18m pair=  21.97m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep=2000 phase=late  error=  29.27m follow=  29.27m pair=  17.51m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep=2100 phase=late  error=  25.88m follow=  25.88m pair=  17.89m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep=2200 phase=late  error=  23.02m follow=  23.02m pair=  16.69m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep=2300 phase=late  error=  23.99m follow=  23.99m pair=  21.56m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep=2400 phase=late  error=  20.02m follow=  20.02m pair=  18.02m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+[baseline                ] seed=   21 ep=2500 phase=late  error=  21.10m follow=  21.10m pair=  19.13m ACQ100=   0.0% FULL100=   0.0% SAFE100=   0.0% calls=  0 events=  0 updates=  0
+
+Paper statistics: mean ± sample std over 1 seeds
+Method                                   First full success   Stable breakthrough  Follow err (m)     Final pair err (m)    Full-task SR (%)   Events        
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+Baseline MAPPO                           2501.0 ± 0.0       2501.0 ± 0.0         21.1 ± 0.0         20.8 ± 0.0            0.0 ± 0.0          0.0 ± 0.0     
+  NOTE: First/Stable events reached = 0/1 and 0/1. Unreached events are represented as max_episode + 1 rather than dropped.
+
+Total wall-clock time: 0.22 hours
+Results written to: /home/abc/桌面/syc/3d_feedforward_20261103/results/3d_feedforward_fix_20261103/armB_2500
+Terminated

@@ -1,0 +1,30 @@
+{
+  "rows": 254,
+  "final_eval_exclusion_rows": 52,
+  "id_neutralization": "same as v0.4 training rows (T-V04/S-V04)",
+  "files": {
+    "fields": {
+      "rows": 254,
+      "sha256": "f120b7854dcd812eb31edc480ca5ebdf3f7a74f7172f9ef4e73c1a64e17e3f5e"
+    },
+    "nofields": {
+      "rows": 254,
+      "sha256": "ccfce2b4f090a889013f495d0bc440b91c7a2200cd757c87683ef2d4b7832aee"
+    }
+  },
+  "error_level": {
+    "L3_phase_contract": 36,
+    "L2_subject_provenance": 19,
+    "L4_context_conflict": 169,
+    "L0_schema": 15,
+    "L1_explicit_target": 15
+  },
+  "gold_operator": {
+    "PHASE_REPAIR": 36,
+    "ID_REPAIR": 19,
+    "REQUEST_CLARIFICATION": 129,
+    "FALLBACK_HOLD": 40,
+    "DROP": 15,
+    "CLAMP": 15
+  }
+}

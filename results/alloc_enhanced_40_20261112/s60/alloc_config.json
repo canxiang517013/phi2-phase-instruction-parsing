@@ -1,0 +1,18 @@
+{
+  "profile": "enhanced_dynamic",
+  "methods": [
+    "greedy",
+    "nearest_dynamic",
+    "optimal",
+    "random"
+  ],
+  "episodes_per_method": 5,
+  "total_episodes": 20,
+  "episode_len": 180,
+  "update_interval": 25,
+  "dynamic_nearest": true,
+  "red_rule_speed_factor": 0.95,
+  "blue_rule_speed_factor": 0.6,
+  "red_blue_speed_ratio": 1.583,
+  "seed": 20261112
+}

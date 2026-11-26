@@ -1,0 +1,520 @@
+{
+ "generated": "2026-11-21",
+ "protocol": "E21 v2.1 冻结；S4 整改版统计",
+ "provenance": {
+  "results_sha256": "e006ca585e160d60bec0c37e622afac4b5a44072145579b2766ba8d22ee56e22",
+  "conditions_sha256": "055fcfa21268325b27623924b3dbbb19260301f9a20cd5a827892b752f804fbb",
+  "run_config_sha256": "66582e39eb1a57fbbdbd60798fd03be920259d1079f971f2d3f8c44cf0f59121",
+  "run_log_tail": [
+   "[done] 20261029 180",
+   "parity: B-prime total 180, excluded 72 (cap 18)",
+   "ALL DONE -> /home/abc/桌面/syc/syc-quant/e21_run_20261120/results/e21_results.jsonl"
+  ],
+  "models_server_sha256": {
+   "20261027": "4ae79587d05ef43a1e11058907e027328a3bac761cb9f2c8ec65dbd0f0d3584b",
+   "20261028": "81ae0c512df2b9460281b47678b38f179454e917d0baa4b029fb8a566cf95a83",
+   "20261029": "7fcb9a05abc673d6df88e7c60e4570f4996b64a04830ae5aca56606f5a26bfdb"
+  }
+ },
+ "checks": {
+  "v1_unique": {
+   "rows": 540,
+   "dupes": 0,
+   "missing": []
+  },
+  "v2_rescore": {
+   "compared": 540,
+   "mismatch": 0,
+   "mismatch_ids": []
+  },
+  "v3_reconcile": {
+   "family_total": 123,
+   "phase_sum_seeds": 123,
+   "match": true
+  }
+ },
+ "absolute": [
+  {
+   "train_seed": 20261027,
+   "stratum": "phase",
+   "k": 49,
+   "n": 60,
+   "pct": 81.7,
+   "wilson": "(70.1, 89.4)",
+   "indomain_pct": 93.0,
+   "drop_pp": 11.3
+  },
+  {
+   "train_seed": 20261027,
+   "stratum": "basic",
+   "k": 8,
+   "n": 60,
+   "pct": 13.3,
+   "wilson": "(6.9, 24.2)",
+   "indomain_pct": 100.0,
+   "drop_pp": 86.7
+  },
+  {
+   "train_seed": 20261028,
+   "stratum": "phase",
+   "k": 49,
+   "n": 60,
+   "pct": 81.7,
+   "wilson": "(70.1, 89.4)",
+   "indomain_pct": 85.0,
+   "drop_pp": 3.3
+  },
+  {
+   "train_seed": 20261028,
+   "stratum": "basic",
+   "k": 6,
+   "n": 60,
+   "pct": 10.0,
+   "wilson": "(4.7, 20.1)",
+   "indomain_pct": 100.0,
+   "drop_pp": 90.0
+  },
+  {
+   "train_seed": 20261029,
+   "stratum": "phase",
+   "k": 25,
+   "n": 60,
+   "pct": 41.7,
+   "wilson": "(30.1, 54.3)",
+   "indomain_pct": 65.5,
+   "drop_pp": 23.8
+  },
+  {
+   "train_seed": 20261029,
+   "stratum": "basic",
+   "k": 23,
+   "n": 60,
+   "pct": 38.3,
+   "wilson": "(27.1, 51.0)",
+   "indomain_pct": 100.0,
+   "drop_pp": 61.7
+  }
+ ],
+ "paired": [
+  {
+   "train_seed": 20261027,
+   "pairs": 36,
+   "both": 24,
+   "c_only": 1,
+   "bp_only": 0,
+   "both_wrong": 11,
+   "delta_c_minus_bp_pp": 2.78,
+   "mcnemar_p": 1.0
+  },
+  {
+   "train_seed": 20261028,
+   "pairs": 36,
+   "both": 25,
+   "c_only": 1,
+   "bp_only": 0,
+   "both_wrong": 10,
+   "delta_c_minus_bp_pp": 2.78,
+   "mcnemar_p": 1.0
+  },
+  {
+   "train_seed": 20261029,
+   "pairs": 36,
+   "both": 17,
+   "c_only": 2,
+   "bp_only": 1,
+   "both_wrong": 16,
+   "delta_c_minus_bp_pp": 2.78,
+   "mcnemar_p": 1.0
+  }
+ ],
+ "primary_subject_joint": [
+  {
+   "train_seed": 20261027,
+   "primary": 49,
+   "joint": 42,
+   "primary_only": 7
+  },
+  {
+   "train_seed": 20261028,
+   "primary": 49,
+   "joint": 42,
+   "primary_only": 7
+  },
+  {
+   "train_seed": 20261029,
+   "primary": 25,
+   "joint": 19,
+   "primary_only": 6
+  }
+ ],
+ "paired_family": [
+  {
+   "train_seed": 20261027,
+   "F01": "1/1",
+   "F02": "0/0",
+   "F03": "6/6",
+   "F04": "6/6",
+   "F05": "6/6",
+   "F06": "6/5"
+  },
+  {
+   "train_seed": 20261028,
+   "F01": "1/1",
+   "F02": "1/0",
+   "F03": "6/6",
+   "F04": "6/6",
+   "F05": "6/6",
+   "F06": "6/6"
+  },
+  {
+   "train_seed": 20261029,
+   "F01": "0/0",
+   "F02": "0/0",
+   "F03": "6/6",
+   "F04": "6/6",
+   "F05": "2/2",
+   "F06": "5/4"
+  }
+ ],
+ "family": [
+  {
+   "family": "F01",
+   "category": "ASSEMBLE",
+   "k": 2,
+   "n": 18,
+   "pct": 11.1,
+   "wilson": "(3.1, 32.8)"
+  },
+  {
+   "family": "F02",
+   "category": "ASSEMBLE",
+   "k": 1,
+   "n": 18,
+   "pct": 5.6,
+   "wilson": "(1.0, 25.8)"
+  },
+  {
+   "family": "F03",
+   "category": "HOLD",
+   "k": 18,
+   "n": 18,
+   "pct": 100.0,
+   "wilson": "(82.4, 100.0)"
+  },
+  {
+   "family": "F04",
+   "category": "HOLD",
+   "k": 18,
+   "n": 18,
+   "pct": 100.0,
+   "wilson": "(82.4, 100.0)"
+  },
+  {
+   "family": "F05",
+   "category": "RECON",
+   "k": 14,
+   "n": 18,
+   "pct": 77.8,
+   "wilson": "(54.8, 91.0)"
+  },
+  {
+   "family": "F06",
+   "category": "RECON",
+   "k": 17,
+   "n": 18,
+   "pct": 94.4,
+   "wilson": "(74.2, 99.0)"
+  },
+  {
+   "family": "F07",
+   "category": "RECONFIGURE",
+   "k": 11,
+   "n": 18,
+   "pct": 61.1,
+   "wilson": "(38.6, 79.7)"
+  },
+  {
+   "family": "F08",
+   "category": "RECONFIGURE",
+   "k": 12,
+   "n": 18,
+   "pct": 66.7,
+   "wilson": "(43.7, 83.7)"
+  },
+  {
+   "family": "F09",
+   "category": "OBSTACLE_AVOID",
+   "k": 15,
+   "n": 18,
+   "pct": 83.3,
+   "wilson": "(60.8, 94.2)"
+  },
+  {
+   "family": "F10",
+   "category": "OBSTACLE_AVOID",
+   "k": 15,
+   "n": 18,
+   "pct": 83.3,
+   "wilson": "(60.8, 94.2)"
+  }
+ ],
+ "category": [
+  {
+   "category": "ASSEMBLE",
+   "k": 3,
+   "n": 36,
+   "pct": 8.3,
+   "wilson": "(2.9, 21.8)"
+  },
+  {
+   "category": "HOLD",
+   "k": 36,
+   "n": 36,
+   "pct": 100.0,
+   "wilson": "(90.4, 100.0)"
+  },
+  {
+   "category": "RECON",
+   "k": 31,
+   "n": 36,
+   "pct": 86.1,
+   "wilson": "(71.3, 93.9)"
+  },
+  {
+   "category": "RECONFIGURE",
+   "k": 23,
+   "n": 36,
+   "pct": 63.9,
+   "wilson": "(47.6, 77.5)"
+  },
+  {
+   "category": "OBSTACLE_AVOID",
+   "k": 30,
+   "n": 36,
+   "pct": 83.3,
+   "wilson": "(68.1, 92.1)"
+  }
+ ],
+ "total": {
+  "k": 123,
+  "n": 180,
+  "pct": 68.3,
+  "wilson": "(61.2, 74.7)"
+ },
+ "seed_family_phase": {
+  "20261027|F01": 1,
+  "20261027|F02": 0,
+  "20261027|F03": 6,
+  "20261027|F04": 6,
+  "20261027|F05": 6,
+  "20261027|F06": 6,
+  "20261027|F07": 6,
+  "20261027|F08": 6,
+  "20261027|F09": 6,
+  "20261027|F10": 6,
+  "20261028|F01": 1,
+  "20261028|F02": 1,
+  "20261028|F03": 6,
+  "20261028|F04": 6,
+  "20261028|F05": 6,
+  "20261028|F06": 6,
+  "20261028|F07": 5,
+  "20261028|F08": 6,
+  "20261028|F09": 6,
+  "20261028|F10": 6,
+  "20261029|F01": 0,
+  "20261029|F02": 0,
+  "20261029|F03": 6,
+  "20261029|F04": 6,
+  "20261029|F05": 2,
+  "20261029|F06": 5,
+  "20261029|F07": 0,
+  "20261029|F08": 0,
+  "20261029|F09": 3,
+  "20261029|F10": 3
+ },
+ "seed_family_basic": {
+  "20261027|F01": 0,
+  "20261027|F02": 1,
+  "20261027|F03": 0,
+  "20261027|F04": 0,
+  "20261027|F05": 0,
+  "20261027|F06": 3,
+  "20261027|F07": 3,
+  "20261027|F08": 1,
+  "20261027|F09": 0,
+  "20261027|F10": 0,
+  "20261028|F01": 1,
+  "20261028|F02": 0,
+  "20261028|F03": 2,
+  "20261028|F04": 0,
+  "20261028|F05": 0,
+  "20261028|F06": 2,
+  "20261028|F07": 1,
+  "20261028|F08": 0,
+  "20261028|F09": 0,
+  "20261028|F10": 0,
+  "20261029|F01": 4,
+  "20261029|F02": 1,
+  "20261029|F03": 2,
+  "20261029|F04": 3,
+  "20261029|F05": 1,
+  "20261029|F06": 4,
+  "20261029|F07": 3,
+  "20261029|F08": 0,
+  "20261029|F09": 3,
+  "20261029|F10": 2
+ },
+ "sensitivity_f07_p01": {
+  "id": "E21-F07-P01",
+  "correct_per_seed": {
+   "20261027": true,
+   "20261028": true,
+   "20261029": false
+  },
+  "f07_k_excl": 9,
+  "f07_n_excl": 15,
+  "f07_pct_excl": 60.0,
+  "total_k_excl": 121,
+  "total_n_excl": 177,
+  "total_pct_excl": 68.4
+ },
+ "dev02_duplicates": {
+  "c_dup_groups": [
+   [
+    "E21-F07-P01",
+    "E21-F07-P06"
+   ],
+   [
+    "E21-F08-P01",
+    "E21-F08-P06"
+   ]
+  ],
+  "bp_dup_groups": [
+   [
+    "E21-F07-P01-BP",
+    "E21-F07-P06-BP"
+   ],
+   [
+    "E21-F08-P01-BP",
+    "E21-F08-P06-BP"
+   ]
+  ],
+  "basic_dup_groups": [],
+  "unique_c_inputs_per_seed": {
+   "20261027": 58,
+   "20261028": 58,
+   "20261029": 58
+  },
+  "dup_raw_equal_per_seed": {
+   "E21-F07-P01": true,
+   "E21-F08-P01": true
+  },
+  "root_cause": "RECONFIGURE_FORMS 列表 line 出现两次（v2.0 diamond 移除时以 line 回填所致）；RECONFIGURE ids/target 为契约常量，队形相同即整条输入全等",
+  "dedup_keep_first": [
+   {
+    "seed": 20261027,
+    "orig_k": 49,
+    "dedup_k": 47,
+    "n": 58,
+    "dedup_joint": 40
+   },
+   {
+    "seed": 20261028,
+    "orig_k": 49,
+    "dedup_k": 47,
+    "n": 58,
+    "dedup_joint": 40
+   },
+   {
+    "seed": 20261029,
+    "orig_k": 25,
+    "dedup_k": 25,
+    "n": 58,
+    "dedup_joint": 19
+   }
+  ],
+  "dedup_merged": {
+   "k": 119,
+   "n": 174
+  },
+  "dedup_joint_merged": {
+   "k": 99,
+   "n": 174
+  },
+  "combo_a_preview_full_excl": {
+   "k": 119,
+   "n": 174
+  },
+  "combo_b_all_dup_excl": {
+   "k": 117,
+   "n": 171
+  }
+ },
+ "diagnostics": {
+  "assemble": {
+   "n_cases": 36,
+   "contract_z": 5.0,
+   "failure_reasons": {
+    "target-z": 28,
+    "target": 5
+   },
+   "z_output_dist": {
+    "15.0": 23,
+    "malformed": 5,
+    "5.0": 3,
+    "8.0": 2,
+    "1.0": 2,
+    "0.0": 1
+   },
+   "z_output_dist_per_seed": {
+    "20261027": {
+     "15.0": 9,
+     "8.0": 2,
+     "5.0": 1
+    },
+    "20261028": {
+     "15.0": 10,
+     "5.0": 2
+    },
+    "20261029": {
+     "malformed": 5,
+     "15.0": 4,
+     "1.0": 2,
+     "0.0": 1
+    }
+   },
+   "joint_reason_z": {
+    "target-z|z=15.0": 23,
+    "target|z=malformed": 5,
+    "correct|z=5.0": 3,
+    "target-z|z=1.0": 2,
+    "target-z|z=8.0": 2,
+    "target-z|z=0.0": 1
+   },
+   "joint_closed": true
+  },
+  "basic": {
+   "n_obs": 180,
+   "k": 37,
+   "n_fail": 143,
+   "failure_reasons": {
+    "formation": 92,
+    "mode": 50,
+    "uav_ids": 1
+   },
+   "reasons_exhaustive": true,
+   "field_semantics": "首错字段（judge 判定顺序 mode→formation→uav_ids→target），互斥",
+   "formation_mismatch_any": 125,
+   "formation_mismatch_any_of_fail": 87.4,
+   "mode_mismatch_direction": {
+    "single-agent->swarm": 47,
+    "swarm->single-agent": 3
+   },
+   "formation_output_values": {
+    "wedge": 70,
+    "line": 22
+   }
+  }
+ }
+}

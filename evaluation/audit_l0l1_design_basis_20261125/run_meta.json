@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-11-25T08:45:02.511339+00:00",
+  "git": {
+    "commit": "8ca2a713acf0856bb7b15afb8f94282565f7dfef",
+    "dirty": true
+  },
+  "python": "3.13.5",
+  "script": "scripts/audit_l0l1_design_basis_20261125.py",
+  "script_sha256": "c2e8dc9193f12898c1ecbdd3749ecfc7e73f5a2989a07d4711088ebebc7ebe59",
+  "inputs": {
+    "dataset": "datasets/repair_pilot_a_v0.3.jsonl",
+    "dataset_sha256": "c0b763b717c064208517b1bd4bcf6995c27f075675a0b1cf698464ebce327584",
+    "baseline": "evaluation/repair_pilot_a_v0.3_pipeline_20261118/baseline.csv",
+    "deterministic": "evaluation/repair_pilot_a_v0.3_pipeline_20261118/repair_results.csv",
+    "slm_heldout_eval": "results/qwen_sft_v03_20261119/evaluation/heldout_initial_eval.jsonl",
+    "slm_heldout_eval_sha256": "9c02746f7da95c172e1aa9ab15bcfc083b6e293d4183364351a277ecd57e050f",
+    "note": "Frozen inputs read-only; no new inference; SafetyLayer, operators and pipeline scripts imported, not modified."
+  }
+}

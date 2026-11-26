@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Manifest entries intentionally not archived in Git. SafePlan adapter weights/tokenizers are rebuildable from the base model plus the recorded training config, and 3v3 policy .pth files exceed the repository policy for binary artifacts. Their SHA-256 values remain recorded in the owning MANIFEST. In --manifest-mode repository these entries are reported as EXTERNAL_MISSING when absent; undeclared missing entries remain errors. In --manifest-mode full they must be present and match.",
+  "description": "Manifest entries intentionally not archived in Git. SafePlan adapter weights/tokenizers are rebuildable from the base model plus the recorded training config; 3D policy .pth checkpoints, TensorBoard event files and result tarballs follow the repository policy for regenerable binary artifacts; .mimosa entries are tool state that leaked into a manifest. Their SHA-256 values remain recorded in the owning MANIFEST. In --manifest-mode repository these entries are reported as EXTERNAL_MISSING when absent; undeclared missing entries remain errors. In --manifest-mode full they must be present and match.",
   "manifests": {
     "results/qwen_sft_v03_20261119/MANIFEST.sha256": [
       "adapter/*"
@@ -11,9 +11,27 @@
     "results/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256": [
       "*/adapter/*"
     ],
+    "results/qwen_v04_seeds_20261125/MANIFEST.sha256": [
+      "adapter_*/*"
+    ],
     "results/game_3v3_randomized_3seeds_20261120/MANIFEST.sha256": [
       "seed_*/actor_final.pth",
       "seed_*/critic_final.pth"
+    ],
+    "results/3d_feedforward_20261103_server_20261103/MANIFEST.sha256": [
+      "*.tar.gz",
+      "*/actor_*.pth",
+      "*/critic_*.pth",
+      "*/tensorboard/*"
+    ],
+    "results/3d_feedforward_fix_server_20261103/MANIFEST.sha256": [
+      "*.tar.gz",
+      "*/actor_*.pth",
+      "*/critic_*.pth",
+      "*/tensorboard/*"
+    ],
+    "results/quant_3seeds_server_20261027/MANIFEST.sha256": [
+      "*/.mimosa/*/*"
     ]
   }
 }

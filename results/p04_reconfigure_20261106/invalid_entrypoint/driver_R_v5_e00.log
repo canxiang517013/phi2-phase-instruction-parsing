@@ -1,0 +1,6 @@
+[driver] 0 P-050 | RECONFIGURE@grid | Team, get clear.
+[driver] 1 P-124 | RECONFIGURE@grid | UAV 3 and 4, adjust formation.
+[driver] 2 P-041 | RECONFIGURE@circle | Squad, respond to the situation.
+[driver] 3 P-083 | RECONFIGURE@circle | Squad, take cover.
+[driver] 4 P-026 | RECONFIGURE@wedge | All units, evade.
+[driver] done 5 commands

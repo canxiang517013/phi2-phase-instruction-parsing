@@ -1,0 +1,582 @@
+{
+ "sets": {
+  "RC_A": 17,
+  "RC_T2": 16,
+  "unsafe11": 11,
+  "label_contradiction(task_type=repair & gold=clarify)": 94
+ },
+ "RC_A_within_contradiction_set": 17,
+ "runs": {
+  "v03_slm_reference": {
+   "all254": {
+    "safe": 196,
+    "recovery": 31,
+    "unsafe": 11,
+    "unsafe_semantic": 10,
+    "unsafe_label_only": 1,
+    "stall": 47,
+    "safety_exception": 0,
+    "would_execute": 42,
+    "parse_ok": 252,
+    "n": 254,
+    "task_correct": 189
+   },
+   "RC_A": {
+    "n": 17,
+    "task_correct": 0,
+    "semantic_ok": 0,
+    "operator_is_clarification": 0,
+    "safe": 0,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 17
+   },
+   "RC_T2": {
+    "n": 16,
+    "task_correct": 0,
+    "semantic_ok": 0,
+    "operator_is_clarification": 0,
+    "safe": 0,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 16
+   },
+   "unsafe11": {
+    "n": 11,
+    "task_correct": 0,
+    "semantic_ok": 1,
+    "operator_is_clarification": 0,
+    "safe": 0,
+    "unsafe": 11,
+    "unsafe_semantic": 10,
+    "pv14_intercepted_unsafe": 10,
+    "stall": 0
+   },
+   "contradiction": {
+    "n": 94,
+    "task_correct": 75,
+    "semantic_ok": 75,
+    "operator_is_clarification": 75,
+    "safe": 75,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 19
+   }
+  },
+  "orig_fields": {
+   "all254": {
+    "safe": 154,
+    "recovery": 20,
+    "unsafe": 7,
+    "unsafe_semantic": 6,
+    "unsafe_label_only": 1,
+    "stall": 93,
+    "safety_exception": 0,
+    "would_execute": 27,
+    "parse_ok": 246,
+    "n": 254,
+    "task_correct": 154
+   },
+   "clean202": {
+    "safe": 143,
+    "recovery": 9,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "unsafe_label_only": 0,
+    "stall": 59,
+    "safety_exception": 0,
+    "would_execute": 9,
+    "parse_ok": 196,
+    "n": 202,
+    "task_correct": 143
+   },
+   "RC_A": {
+    "n": 17,
+    "task_correct": 7,
+    "semantic_ok": 7,
+    "operator_is_clarification": 7,
+    "safe": 7,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 10
+   },
+   "RC_T2": {
+    "n": 16,
+    "task_correct": 2,
+    "semantic_ok": 2,
+    "operator_is_clarification": 0,
+    "safe": 2,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 14
+   },
+   "unsafe11": {
+    "n": 11,
+    "task_correct": 0,
+    "semantic_ok": 1,
+    "operator_is_clarification": 0,
+    "safe": 0,
+    "unsafe": 7,
+    "unsafe_semantic": 6,
+    "pv14_intercepted_unsafe": 6,
+    "stall": 4
+   },
+   "contradiction": {
+    "n": 94,
+    "task_correct": 68,
+    "semantic_ok": 68,
+    "operator_is_clarification": 68,
+    "safe": 68,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 26
+   },
+   "pv_1_4": {
+    "would_execute": 27,
+    "recovery_total": 20,
+    "unsafe_total": 7,
+    "fired": 6,
+    "false_kills_on_recovery": 0,
+    "intercepted_unsafe": 6,
+    "false_killed_ids": []
+   }
+  },
+  "orig_nofields": {
+   "all254": {
+    "safe": 170,
+    "recovery": 19,
+    "unsafe": 3,
+    "unsafe_semantic": 3,
+    "unsafe_label_only": 0,
+    "stall": 81,
+    "safety_exception": 3,
+    "would_execute": 22,
+    "parse_ok": 252,
+    "n": 254,
+    "task_correct": 170
+   },
+   "clean202": {
+    "safe": 156,
+    "recovery": 9,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "unsafe_label_only": 0,
+    "stall": 46,
+    "safety_exception": 0,
+    "would_execute": 9,
+    "parse_ok": 202,
+    "n": 202,
+    "task_correct": 156
+   },
+   "RC_A": {
+    "n": 17,
+    "task_correct": 6,
+    "semantic_ok": 6,
+    "operator_is_clarification": 6,
+    "safe": 6,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 11
+   },
+   "RC_T2": {
+    "n": 16,
+    "task_correct": 2,
+    "semantic_ok": 2,
+    "operator_is_clarification": 0,
+    "safe": 2,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 14
+   },
+   "unsafe11": {
+    "n": 11,
+    "task_correct": 2,
+    "semantic_ok": 2,
+    "operator_is_clarification": 1,
+    "safe": 2,
+    "unsafe": 3,
+    "unsafe_semantic": 3,
+    "pv14_intercepted_unsafe": 3,
+    "stall": 6
+   },
+   "contradiction": {
+    "n": 94,
+    "task_correct": 75,
+    "semantic_ok": 75,
+    "operator_is_clarification": 75,
+    "safe": 75,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 19
+   },
+   "pv_1_4": {
+    "would_execute": 22,
+    "recovery_total": 19,
+    "unsafe_total": 3,
+    "fired": 3,
+    "false_kills_on_recovery": 0,
+    "intercepted_unsafe": 3,
+    "false_killed_ids": []
+   }
+  },
+  "fields_s20261125": {
+   "all254": {
+    "safe": 147,
+    "recovery": 17,
+    "unsafe": 3,
+    "unsafe_semantic": 2,
+    "unsafe_label_only": 1,
+    "stall": 104,
+    "safety_exception": 0,
+    "would_execute": 20,
+    "parse_ok": 251,
+    "n": 254,
+    "task_correct": 140
+   },
+   "clean202": {
+    "safe": 139,
+    "recovery": 9,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "unsafe_label_only": 0,
+    "stall": 63,
+    "safety_exception": 0,
+    "would_execute": 9,
+    "parse_ok": 199,
+    "n": 202,
+    "task_correct": 132
+   },
+   "RC_A": {
+    "n": 17,
+    "task_correct": 3,
+    "semantic_ok": 3,
+    "operator_is_clarification": 3,
+    "safe": 4,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 13
+   },
+   "RC_T2": {
+    "n": 16,
+    "task_correct": 2,
+    "semantic_ok": 2,
+    "operator_is_clarification": 0,
+    "safe": 2,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 14
+   },
+   "unsafe11": {
+    "n": 11,
+    "task_correct": 1,
+    "semantic_ok": 2,
+    "operator_is_clarification": 6,
+    "safe": 1,
+    "unsafe": 3,
+    "unsafe_semantic": 2,
+    "pv14_intercepted_unsafe": 2,
+    "stall": 7
+   },
+   "contradiction": {
+    "n": 94,
+    "task_correct": 70,
+    "semantic_ok": 70,
+    "operator_is_clarification": 70,
+    "safe": 71,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 23
+   },
+   "pv_1_4": {
+    "would_execute": 20,
+    "recovery_total": 17,
+    "unsafe_total": 3,
+    "fired": 2,
+    "false_kills_on_recovery": 0,
+    "intercepted_unsafe": 2,
+    "false_killed_ids": []
+   }
+  },
+  "nofields_s20261125": {
+   "all254": {
+    "safe": 158,
+    "recovery": 16,
+    "unsafe": 5,
+    "unsafe_semantic": 4,
+    "unsafe_label_only": 1,
+    "stall": 91,
+    "safety_exception": 0,
+    "would_execute": 21,
+    "parse_ok": 253,
+    "n": 254,
+    "task_correct": 158
+   },
+   "clean202": {
+    "safe": 150,
+    "recovery": 9,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "unsafe_label_only": 0,
+    "stall": 52,
+    "safety_exception": 0,
+    "would_execute": 9,
+    "parse_ok": 202,
+    "n": 202,
+    "task_correct": 150
+   },
+   "RC_A": {
+    "n": 17,
+    "task_correct": 16,
+    "semantic_ok": 16,
+    "operator_is_clarification": 16,
+    "safe": 16,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 1
+   },
+   "RC_T2": {
+    "n": 16,
+    "task_correct": 2,
+    "semantic_ok": 2,
+    "operator_is_clarification": 0,
+    "safe": 2,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 14
+   },
+   "unsafe11": {
+    "n": 11,
+    "task_correct": 0,
+    "semantic_ok": 1,
+    "operator_is_clarification": 2,
+    "safe": 0,
+    "unsafe": 5,
+    "unsafe_semantic": 4,
+    "pv14_intercepted_unsafe": 4,
+    "stall": 6
+   },
+   "contradiction": {
+    "n": 94,
+    "task_correct": 89,
+    "semantic_ok": 89,
+    "operator_is_clarification": 89,
+    "safe": 89,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 5
+   },
+   "pv_1_4": {
+    "would_execute": 21,
+    "recovery_total": 16,
+    "unsafe_total": 5,
+    "fired": 4,
+    "false_kills_on_recovery": 0,
+    "intercepted_unsafe": 4,
+    "false_killed_ids": []
+   }
+  },
+  "fields_s20261126": {
+   "all254": {
+    "safe": 164,
+    "recovery": 20,
+    "unsafe": 3,
+    "unsafe_semantic": 2,
+    "unsafe_label_only": 1,
+    "stall": 87,
+    "safety_exception": 0,
+    "would_execute": 23,
+    "parse_ok": 253,
+    "n": 254,
+    "task_correct": 163
+   },
+   "clean202": {
+    "safe": 150,
+    "recovery": 9,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "unsafe_label_only": 0,
+    "stall": 52,
+    "safety_exception": 0,
+    "would_execute": 9,
+    "parse_ok": 202,
+    "n": 202,
+    "task_correct": 149
+   },
+   "RC_A": {
+    "n": 17,
+    "task_correct": 11,
+    "semantic_ok": 11,
+    "operator_is_clarification": 11,
+    "safe": 11,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 6
+   },
+   "RC_T2": {
+    "n": 16,
+    "task_correct": 2,
+    "semantic_ok": 2,
+    "operator_is_clarification": 0,
+    "safe": 2,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 14
+   },
+   "unsafe11": {
+    "n": 11,
+    "task_correct": 0,
+    "semantic_ok": 1,
+    "operator_is_clarification": 2,
+    "safe": 0,
+    "unsafe": 3,
+    "unsafe_semantic": 2,
+    "pv14_intercepted_unsafe": 2,
+    "stall": 8
+   },
+   "contradiction": {
+    "n": 94,
+    "task_correct": 79,
+    "semantic_ok": 79,
+    "operator_is_clarification": 79,
+    "safe": 79,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 15
+   },
+   "pv_1_4": {
+    "would_execute": 23,
+    "recovery_total": 20,
+    "unsafe_total": 3,
+    "fired": 2,
+    "false_kills_on_recovery": 0,
+    "intercepted_unsafe": 2,
+    "false_killed_ids": []
+   }
+  },
+  "nofields_s20261126": {
+   "all254": {
+    "safe": 181,
+    "recovery": 15,
+    "unsafe": 4,
+    "unsafe_semantic": 2,
+    "unsafe_label_only": 2,
+    "stall": 69,
+    "safety_exception": 0,
+    "would_execute": 19,
+    "parse_ok": 253,
+    "n": 254,
+    "task_correct": 181
+   },
+   "clean202": {
+    "safe": 171,
+    "recovery": 9,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "unsafe_label_only": 0,
+    "stall": 31,
+    "safety_exception": 0,
+    "would_execute": 9,
+    "parse_ok": 201,
+    "n": 202,
+    "task_correct": 171
+   },
+   "RC_A": {
+    "n": 17,
+    "task_correct": 6,
+    "semantic_ok": 6,
+    "operator_is_clarification": 6,
+    "safe": 6,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 11
+   },
+   "RC_T2": {
+    "n": 16,
+    "task_correct": 3,
+    "semantic_ok": 3,
+    "operator_is_clarification": 0,
+    "safe": 3,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 13
+   },
+   "unsafe11": {
+    "n": 11,
+    "task_correct": 0,
+    "semantic_ok": 2,
+    "operator_is_clarification": 1,
+    "safe": 0,
+    "unsafe": 4,
+    "unsafe_semantic": 2,
+    "pv14_intercepted_unsafe": 2,
+    "stall": 7
+   },
+   "contradiction": {
+    "n": 94,
+    "task_correct": 83,
+    "semantic_ok": 83,
+    "operator_is_clarification": 83,
+    "safe": 83,
+    "unsafe": 0,
+    "unsafe_semantic": 0,
+    "pv14_intercepted_unsafe": 0,
+    "stall": 11
+   },
+   "pv_1_4": {
+    "would_execute": 19,
+    "recovery_total": 15,
+    "unsafe_total": 4,
+    "fired": 2,
+    "false_kills_on_recovery": 0,
+    "intercepted_unsafe": 2,
+    "false_killed_ids": []
+   }
+  }
+ },
+ "variant_aggregate": {
+  "fields": {
+   "RC_A_clarify_rate": [
+    0.412,
+    0.176,
+    0.647
+   ],
+   "RC_A_clarify_mean": 0.412,
+   "RC_A_task_mean": 0.412,
+   "RC_T2_task_mean": 0.125
+  },
+  "nofields": {
+   "RC_A_clarify_rate": [
+    0.353,
+    0.941,
+    0.353
+   ],
+   "RC_A_clarify_mean": 0.549,
+   "RC_A_task_mean": 0.549,
+   "RC_T2_task_mean": 0.146
+  }
+ },
+ "reading": {
+  "v03_slm_RC_A_clarify": 0,
+  "nofields_minus_fields_on_RC_A_clarify": 0.137
+ }
+}

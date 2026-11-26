@@ -1,0 +1,34 @@
+{
+  "created_utc": "2026-11-23T03:18:13.030010+00:00",
+  "purpose": "v0.4 template-disjoint dev set (no template from v0.4 train)",
+  "generator": "scripts/build_repair_pilot_a_v04_20261120.py::prompt_text",
+  "audit": {
+    "v04_train_templates": 13,
+    "disjoint_rows": 150,
+    "disjoint_templates": 22,
+    "exact_user_conflicts": 0,
+    "exact_pair_conflicts": 0,
+    "group_conflicts": 0,
+    "session_conflicts": 0,
+    "error_level": {
+      "L2_subject_provenance": 16,
+      "L4_context_conflict": 134
+    },
+    "gold_operator": {
+      "FALLBACK_HOLD": 40,
+      "ID_REPAIR": 16,
+      "REQUEST_CLARIFICATION": 94
+    },
+    "final_eval_exclusion_rows": 16
+  },
+  "files": {
+    "fields": {
+      "rows": 150,
+      "sha256": "0ebf01cd1ca1af43c6b75afe8b3f7767639c4c71bc4262b9c0100dfc423c9a44"
+    },
+    "nofields": {
+      "rows": 150,
+      "sha256": "7497a20285b769cd5fa66b47989691798f5a5de989295b82a28f0f634709745e"
+    }
+  }
+}

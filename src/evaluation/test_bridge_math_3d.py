@@ -90,7 +90,9 @@ def main() -> None:
         scales = np.array([[bm.near_target_scale(
             float(errors[i]), bool(env.formation_complete), bm.BRIDGE_CFG_3D)]
             for i in range(env.n)], dtype=np.float32)
-        v_cmd = bm.velocity_command_3d(env.vel, action, scales, bm.BRIDGE_CFG_3D)
+        v_cmd = bm.velocity_command_3d(
+            env.vel, action, scales, bm.BRIDGE_CFG_3D, leader.vel,
+            bool(env.formation_complete or leader.moving))
 
         obs_env, _, terminated, truncated, info = env.step(action.astype(np.float32))
         diffs["leader_pos"].append(float(np.max(np.abs(env.leader_pos - leader.pos))))

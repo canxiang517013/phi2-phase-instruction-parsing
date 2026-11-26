@@ -1,0 +1,7 @@
+[driver] 0 P-198 | RECON@(200,150) | Team, get clear.
+[driver] 1 P-117 | HOLD@(20,20,2) | Everyone, scout ahead.
+[driver] 2 P-051 | RECONFIGURE@wedge | Squad, take cover.
+[driver] 3 P-034 | ASSEMBLE@(8,-2) | UAV 1, continue.
+[driver] 4 P-194 | OBSTACLE_AVOID@left@45 | Everyone, scout ahead.
+[driver] 5 B-144 | ASSEMBLE@(0,0) | Drones 2 and 3, create a triangle formation going to (-28.7, -25.9, 34.5).
+[driver] done 6 commands

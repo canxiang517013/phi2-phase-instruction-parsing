@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "updated": "2026-11-16",
+  "experiments": [
+    {"id":"E1","title":"师兄 MAPPO 复现","block":"E","status":"complete","claim_ids":["A"],"code":"phase-aware-repro/scripts/","evidence_path":"phase-aware-repro/results","seeds":"10","n":"43 runs","results":"7/10 定量一致","notes":"3 seed 因 RNG 后端差异"},
+    {"id":"E2","title":"五档量化 ×3 seeds","block":"B","status":"complete","claim_ids":["B"],"code":"src/evaluation/run_matrix.py","evidence_path":"results/quant_3seeds_server_20261027","seeds":"3","n":"600×3","results":"Q4−Q8 −0.17±1.89pp；basic ≥97.9%","notes":"服务器 39/39"},
+    {"id":"E3","title":"G1–G7 因果消融","block":"A","status":"complete-single-model","claim_ids":["A"],"code":"src/evaluation/gen_causal.py","evidence_path":"evaluation/results_v2","seeds":"1","n":"80/组","results":"G2 0→G4 55%；G6 100% 捏造","notes":"单模型、小 n"},
+    {"id":"E4","title":"安全层规则","block":"C","status":"complete-corpus","claim_ids":["C"],"code":"src/common/safety_layer.py","evidence_path":"evaluation/safety_residual_analysis.md","seeds":"20260906","n":"240+160","results":"拦截 100%、误拦 0/240、残余 13/160","notes":"语料级"},
+    {"id":"E5","title":"PhaseLink 故障","block":"C","status":"pilot","claim_ids":["C"],"code":"src/common/phase_link.py","evidence_path":"evaluation/P1_comm","seeds":"—","n":"5 场景","results":"断连/恢复/重放 pilot","notes":"无 ROS 长跑"},
+    {"id":"E6","title":"2D 闭环实验 A","block":"C","status":"complete-command-level","claim_ids":["B","C"],"code":"src/nodes/edge/mission_commander_node.py","evidence_path":"results/p04_sim_A","seeds":"20 episodes×3 models","n":"360 命令","results":"Q5 50.8% vs Q4 53.4%；Qwen 19.3%","notes":"full_task_success=0；RECONFIGURE 契约缺口"},
+    {"id":"E7","title":"2v2 对抗","block":"C","status":"pilot","claim_ids":["C"],"code":"src/nodes/referee/referee_node.py","evidence_path":null,"seeds":"1","n":"1 次","results":"red_wins 4.6 m","notes":"无日志"},
+    {"id":"E8","title":"3D 3-seed","block":"D","status":"retracted","claim_ids":["D"],"code":"src/training/experiment_core_3d.py","evidence_path":"results/3d_optimized_20261022","seeds":"3","n":"6 runs","results":"−18.5% 已撤回","notes":"种子选择效应"},
+    {"id":"E9","title":"3D 5 方法×10 seed","block":"D","status":"complete-negative","claim_ids":["D"],"code":"src/training/experiment_core_3d.py","evidence_path":"results/3d_paper_10seeds","seeds":"10","n":"50 runs","results":"50/50 100% 饱和","notes":"80 项 Holm 0"},
+    {"id":"E10","title":"3D 四臂 A–D","block":"D","status":"pilot","claim_ids":["D"],"code":"src/training/experiment_core_3d.py","evidence_path":"results/3d_fix_arms_20261024","seeds":"3","n":"18 runs","results":"pilot","notes":"3 seeds 不能显著"},
+    {"id":"E11","title":"Arm E 10 seed","block":"D","status":"complete-attribution","claim_ids":["D"],"code":"src/training/experiment_core_3d.py","evidence_path":"results/3d_round2_20261024","seeds":"10","n":"10 runs","results":"组合负效应 p_holm=0.0044","notes":"late+bounds 混杂"},
+    {"id":"E12","title":"F/G 归因","block":"D","status":"pilot","claim_ids":["D"],"code":"src/training/experiment_core_3d.py","evidence_path":"results/3d_round3_20261027","seeds":"3","n":"6 runs","results":"bounds 主因","notes":"F 1.109 vs G 2.816"},
+    {"id":"E13","title":"F 10 seed","block":"D","status":"complete-boundary","claim_ids":["D"],"code":"src/training/experiment_core_3d.py","evidence_path":"results/3d_f10seeds_20261027","seeds":"10","n":"20 runs","results":"Δ−0.364；p_holm=0.210","notes":"方向但不显著"},
+    {"id":"E14","title":"执行器滞后 probe","block":"D","status":"pilot","claim_ids":["D"],"code":"src/training/experiment_core_3d.py","evidence_path":"results/3d_round2_20261024","seeds":"3","n":"probe400/600","results":"tau=2.0 FULL=0","notes":"需前馈"},
+    {"id":"E15","title":"3v3 六机（已退役为负对照；迁移至 research_safeplan E24）","block":"C","status":"retired-negative-control","claim_ids":[],"code":"src/training/train_game_3v3.py","evidence_path":"results/game_3v3_randomized_3seeds_20261120","seeds":"3","n":"3 seeds × 200 training; 50 eval/seed=150 eval","results":"full-capture 0/150; blue 150/150; partial 35/150","notes":"moved to research_safeplan E24 (claim H); 3 seeds descriptive; not a main line"},
+    {"id":"E16","title":"v6.1/6.2/6.3 数据修复","block":"A","status":"training-done","claim_ids":["A"],"code":"src/training/train_qlora_v6lc.py","evidence_path":"adapters/dmpc_v6_3","seeds":"1","n":"485 条","results":"v6.3 修复机号 bug","notes":"前两版失败"},
+    {"id":"E17","title":"D4 门禁","block":"A","status":"complete-local-4bit","claim_ids":["A"],"code":"src/evaluation/eval_run.py","evidence_path":"results/d4_gate_20261026.log","seeds":"1","n":"600","results":"basic 100%、phase 73%","notes":"本地 4-bit，不可与服务器横比"},
+    {"id":"E18","title":"外部基线 B1/B1b/B2","block":"E","status":"partial","claim_ids":["A","B"],"code":"scripts/eval_ollama_baseline.py","evidence_path":"evaluation/results_ollama","seeds":"1","n":"440+600","results":"B1 0%；B1b Q8 35.5/1.7%；B2 EM 85.49/CA 91.34","notes":"B1b 单 seed；LMUCS 无适配层"}
+  ]
+}

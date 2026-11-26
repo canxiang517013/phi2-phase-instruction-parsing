@@ -1,0 +1,58 @@
+{
+  "label": "lmucs_adapted",
+  "model": "qwen2.5_0.5b_drone_q4:latest",
+  "model_digest": "5e2a4abb07e352be685887672d3cfba4f6c9bd59dab9f4aeb6f0a2f46efbc739",
+  "modelfile": "external\\LMUCS\\model\\qwen2_5-0_5b_drone_q4\\Modelfile_q4",
+  "template_hash": "127dbf0ede0979fa67d425bbf5eda04ec4699dd2f38c78f27d78981259f77e92",
+  "url": "http://127.0.0.1:11434",
+  "testsets": [
+    "basic",
+    "phase"
+  ],
+  "primary_testsets": [
+    "basic",
+    "phase"
+  ],
+  "n_items": 20,
+  "shots": 3,
+  "shot_records": [
+    {
+      "line": 2,
+      "input": "UAV 3, switch to single-agent mode and fly to (0, -20, 10).",
+      "output": "{\"mode\": \"single-agent\", \"formation\": \"free\", \"uav_ids\": [3], \"target\": [0.0, -20.0, 10.0]}",
+      "mode": "single-agent",
+      "formation": "free",
+      "input_sha256": "c23a86fa515826dc2504bf80c7f8e9e912af59a6928e1ea95e892e1ae7b15836",
+      "output_sha256": "69bf4c64c79c6cd3bb37894746945f24a2464643dbe90a4b91cda85f589c7e1b"
+    },
+    {
+      "line": 1,
+      "input": "UAV 1 and UAV 2, form a triangle formation and move to target coordinates (10, 15, 5).",
+      "output": "{\"mode\": \"swarm\", \"formation\": \"triangle\", \"uav_ids\": [1, 2], \"target\": [10.0, 15.0, 5.0]}",
+      "mode": "swarm",
+      "formation": "triangle",
+      "input_sha256": "713fe2e6d2b5161defcec2b1adeb416d3a8bedc4253f6696b92141d9f7b4cad2",
+      "output_sha256": "f7b890cc66574c502348d5359bd6d85ed3148cfee7fd4d599c87b1e00aee6ce0"
+    },
+    {
+      "line": 3,
+      "input": "UAV 1 and 4 and 5, line formation, target (10, 11, 4).",
+      "output": "{\"mode\": \"swarm\", \"formation\": \"line\", \"uav_ids\": [1, 4, 5], \"target\": [10.0, 11.0, 4.0]}",
+      "mode": "swarm",
+      "formation": "line",
+      "input_sha256": "d58185a23fe28e522af636c7b5a1597ff00c414c4b7f869a277c317238183e10",
+      "output_sha256": "0577b864282f408e6a4d980ef1024871a1f46d31ba14bfa947a44c8ab790e305"
+    }
+  ],
+  "seed": 20261103,
+  "temperature": 0.0,
+  "num_predict": 96,
+  "top_p": 0.9,
+  "parser_policy": "strict: plain JSON or prose containing exactly one JSON object; reject markdown fences, multiple JSON objects, relative commands, empty output",
+  "schema_hint": "Return exactly one JSON object with keys mode, formation, uav_ids, target. mode must be 'single-agent' or 'swarm'. formation must be one of free, triangle, line, grid, wedge, circle, column, or null. uav_ids must be a list of integers 1-5. target must be [x, y, z] in meters. Do not output drone commands or explanations.",
+  "created_at": "2026-11-02T14:37:31",
+  "git": {
+    "commit": "70703f8ad387056030391818278bf013ea8dcab6",
+    "dirty": true
+  }
+}

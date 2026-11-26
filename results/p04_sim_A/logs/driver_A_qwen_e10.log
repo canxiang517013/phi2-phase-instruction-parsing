@@ -1,0 +1,7 @@
+[driver] 0 P-128 | HOLD@(1,-2,6) | UAV 2 and 3, adjust formation.
+[driver] 1 P-189 | OBSTACLE_AVOID@right@40 | UAV 2, continue.
+[driver] 2 P-062 | RECON@(50,300) | All units, evade.
+[driver] 3 P-086 | ASSEMBLE@(5,5) | Squad, take cover.
+[driver] 4 P-030 | RECONFIGURE@grid | UAV 2, proceed.
+[driver] 5 B-136 | ASSEMBLE@(0,0) | UAV 1, 4 and 5, assemble into a triangle and head to (16.2, 13.8, 18.8).
+[driver] done 6 commands

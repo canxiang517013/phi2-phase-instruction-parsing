@@ -1,0 +1,38 @@
+[config] frozen; server sha match: True
+[load] q8_0 -> /home/abc/桌面/syc/syc-quant/e20_models_20261119/phi2-v5-q8_0.gguf
+  [q8_0/C-replay] 20/312 done | 249.2 items/min
+  [q8_0/C-replay] 40/312 done | 262.7 items/min
+  [q8_0/C-replay] 60/312 done | 268.0 items/min
+  [q8_0/B-prime] 80/312 done | 271.3 items/min
+  [q8_0/B-prime] 100/312 done | 272.4 items/min
+  [q8_0/B-prime] 120/312 done | 273.1 items/min
+  [q8_0/B-prime] 140/312 done | 274.0 items/min
+  [q8_0/D-prime] 160/312 done | 275.0 items/min
+  [q8_0/D-prime] 180/312 done | 274.7 items/min
+  [q8_0/D-prime] 200/312 done | 274.8 items/min
+  [q8_0/D-prime] 220/312 done | 275.4 items/min
+  [q8_0/E-prime] 240/312 done | 275.8 items/min
+  [q8_0/E-prime] 260/312 done | 275.5 items/min
+  [q8_0/E-prime] 280/312 done | 275.5 items/min
+  [q8_0/E-prime] 300/312 done | 276.0 items/min
+  [q8_0/E-prime] 312/312 done | 276.2 items/min
+[done] q8_0 312
+[load] q6_k -> /home/abc/桌面/syc/syc-quant/e20_models_20261119/phi2-v5-q6_k.gguf
+  [q6_k/C-replay] 20/312 done | 316.4 items/min
+  [q6_k/C-replay] 40/312 done | 317.3 items/min
+  [q6_k/C-replay] 60/312 done | 318.5 items/min
+  [q6_k/B-prime] 80/312 done | 319.4 items/min
+  [q6_k/B-prime] 100/312 done | 318.7 items/min
+  [q6_k/B-prime] 120/312 done | 319.2 items/min
+  [q6_k/B-prime] 140/312 done | 319.7 items/min
+  [q6_k/D-prime] 160/312 done | 320.0 items/min
+  [q6_k/D-prime] 180/312 done | 319.4 items/min
+  [q6_k/D-prime] 200/312 done | 319.2 items/min
+  [q6_k/D-prime] 220/312 done | 319.6 items/min
+  [q6_k/E-prime] 240/312 done | 319.8 items/min
+  [q6_k/E-prime] 260/312 done | 319.1 items/min
+  [q6_k/E-prime] 280/312 done | 318.1 items/min
+  [q6_k/E-prime] 300/312 done | 318.6 items/min
+  [q6_k/E-prime] 312/312 done | 318.8 items/min
+[done] q6_k 312
+ALL DONE -> /home/abc/桌面/syc/syc-quant/e20_models_20261119/results/e20_results.jsonl

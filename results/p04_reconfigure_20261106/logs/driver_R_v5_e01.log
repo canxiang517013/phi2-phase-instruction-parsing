@@ -1,0 +1,6 @@
+[driver] 0 P-095 | RECONFIGURE@line | UAV 1, proceed.
+[driver] 1 P-188 | RECONFIGURE@wedge | Team, get clear.
+[driver] 2 P-051 | RECONFIGURE@wedge | Squad, take cover.
+[driver] 3 P-102 | RECONFIGURE@circle | UAV 1, change position.
+[driver] 4 P-055 | RECONFIGURE@wedge | UAV 3 and 4, tighten up.
+[driver] done 5 commands

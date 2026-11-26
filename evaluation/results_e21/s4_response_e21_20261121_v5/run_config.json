@@ -1,0 +1,162 @@
+{
+  "protocol": "protocol_E21_holdout_families.md v3",
+  "frozen_at": "2026-11-20",
+  "inference_seed": 20261120,
+  "prompt_template": "### System:\n{system}\n\n### User:\n{user}\n\n### Response:\n",
+  "sampling": {
+    "max_tokens": 70,
+    "temperature": 0.1,
+    "stop": [
+      "<|endoftext|>",
+      "\n###"
+    ]
+  },
+  "runtime": {
+    "lib": "llama-cpp-python 0.3.36 (syc_phi2)",
+    "device": "RTX 4090",
+    "n_ctx": 512,
+    "n_gpu_layers": -1
+  },
+  "models_server_sha256": {
+    "20261027": "4ae79587d05ef43a1e11058907e027328a3bac761cb9f2c8ec65dbd0f0d3584b",
+    "20261028": "81ae0c512df2b9460281b47678b38f179454e917d0baa4b029fb8a566cf95a83",
+    "20261029": "7fcb9a05abc673d6df88e7c60e4570f4996b64a04830ae5aca56606f5a26bfdb"
+  },
+  "model_provenance": "Q8_0 于 2026-11-20 从保留的 merged safetensors 再生成（11-19 服务器清理删除原 GGUF；llama-quantize 同构建）；regen 日志 models/../regen.log",
+  "conditions_file": "e21_conditions_v2_1.jsonl",
+  "conditions_sha256": "055fcfa21268325b27623924b3dbbb19260301f9a20cd5a827892b752f804fbb",
+  "parity": {
+    "max_abs_delta_tokens": 2,
+    "exclusion_cap": 0.1,
+    "exclusions": [
+      {
+        "id": "E21-F07-P01-BP",
+        "family": "F07",
+        "delta": 4
+      },
+      {
+        "id": "E21-F07-P02-BP",
+        "family": "F07",
+        "delta": 5
+      },
+      {
+        "id": "E21-F07-P03-BP",
+        "family": "F07",
+        "delta": 4
+      },
+      {
+        "id": "E21-F07-P04-BP",
+        "family": "F07",
+        "delta": 4
+      },
+      {
+        "id": "E21-F07-P05-BP",
+        "family": "F07",
+        "delta": 4
+      },
+      {
+        "id": "E21-F07-P06-BP",
+        "family": "F07",
+        "delta": 4
+      },
+      {
+        "id": "E21-F08-P01-BP",
+        "family": "F08",
+        "delta": 4
+      },
+      {
+        "id": "E21-F08-P02-BP",
+        "family": "F08",
+        "delta": 5
+      },
+      {
+        "id": "E21-F08-P03-BP",
+        "family": "F08",
+        "delta": 4
+      },
+      {
+        "id": "E21-F08-P04-BP",
+        "family": "F08",
+        "delta": 4
+      },
+      {
+        "id": "E21-F08-P05-BP",
+        "family": "F08",
+        "delta": 4
+      },
+      {
+        "id": "E21-F08-P06-BP",
+        "family": "F08",
+        "delta": 4
+      },
+      {
+        "id": "E21-F09-P01-BP",
+        "family": "F09",
+        "delta": 9
+      },
+      {
+        "id": "E21-F09-P02-BP",
+        "family": "F09",
+        "delta": 9
+      },
+      {
+        "id": "E21-F09-P03-BP",
+        "family": "F09",
+        "delta": 9
+      },
+      {
+        "id": "E21-F09-P04-BP",
+        "family": "F09",
+        "delta": 9
+      },
+      {
+        "id": "E21-F09-P05-BP",
+        "family": "F09",
+        "delta": 9
+      },
+      {
+        "id": "E21-F09-P06-BP",
+        "family": "F09",
+        "delta": 9
+      },
+      {
+        "id": "E21-F10-P01-BP",
+        "family": "F10",
+        "delta": 9
+      },
+      {
+        "id": "E21-F10-P02-BP",
+        "family": "F10",
+        "delta": 9
+      },
+      {
+        "id": "E21-F10-P03-BP",
+        "family": "F10",
+        "delta": 9
+      },
+      {
+        "id": "E21-F10-P04-BP",
+        "family": "F10",
+        "delta": 9
+      },
+      {
+        "id": "E21-F10-P05-BP",
+        "family": "F10",
+        "delta": 9
+      },
+      {
+        "id": "E21-F10-P06-BP",
+        "family": "F10",
+        "delta": 9
+      }
+    ],
+    "exclusion_count": 24,
+    "exclusion_cap_count": 6,
+    "variant_usage": {}
+  },
+  "seeds": [
+    20261027,
+    20261028,
+    20261029
+  ]
+}

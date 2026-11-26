@@ -1,0 +1,7 @@
+[driver] 0 P-010 | ASSEMBLE@(18,0) | UAV 2, proceed.
+[driver] 1 P-014 | HOLD@(-2,-6,9) | Squad, respond to the situation.
+[driver] 2 P-073 | OBSTACLE_AVOID@right@38 | Everyone, scout ahead.
+[driver] 3 P-049 | RECONFIGURE@circle | Squad, stand by.
+[driver] 4 P-180 | RECON@(30,60) | All units, form up.
+[driver] 5 B-014 | ASSEMBLE@(0,0) | UAV 4, navigate to (-9.4, -19.1, 16.9).
+[driver] done 6 commands

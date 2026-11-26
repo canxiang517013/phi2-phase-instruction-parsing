@@ -1,0 +1,30 @@
+{
+  "episodes": 50,
+  "capture_success_rate": 1.0,
+  "escape_success_rate": 0.0,
+  "mean_capture_time": 40.333333333333336,
+  "mean_team_reward": 0.6298006226231033,
+  "min_inter_uav_distance": 2.49570631980896,
+  "collision_rate": 0.0,
+  "boundary_violation_rate": 0.0,
+  "formation_error_red": 0.01985648749700559,
+  "formation_error_blue": 0.0015186239431626398,
+  "communication_cost": 0.0,
+  "energy_proxy": 164.16449344158173,
+  "outcome_counts": {
+    "red_wins": 50
+  },
+  "mean_red_win": 1.0,
+  "mean_blue_win": 0.0,
+  "mean_capture_count": 3.0,
+  "mean_escape_count": 0.0,
+  "mean_episode_steps": 51.0,
+  "mean_mean_red_reward": 0.6298006226231033,
+  "mean_min_inter_uav_distance": 2.49570631980896,
+  "mean_collision_count": 0.0,
+  "mean_boundary_violations": 0.0,
+  "mean_formation_error_red": 0.01985648749700559,
+  "mean_formation_error_blue": 0.0015186239431626398,
+  "mean_communication_messages": 0.0,
+  "mean_energy_proxy": 164.16449344158173
+}

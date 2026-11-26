@@ -1,0 +1,36 @@
+{
+  "rule": "v2: only exact duplicates removed; one uav with several targets -> reject (needs clarification)",
+  "all": {
+    "rows": 155,
+    "v2_accepted": 0,
+    "v2_reasons": {
+      "ar-4 same-uav-conflicting-targets": 30,
+      "ar-3-target-not-visible": 125
+    },
+    "gold_agreement": 155,
+    "rows_with_exact_duplicates": 0,
+    "rows_one_uav_many_targets": 155
+  },
+  "heldout": {
+    "rows": 32,
+    "v2_accepted": 0,
+    "v2_reasons": {
+      "ar-4 same-uav-conflicting-targets": 28,
+      "ar-3-target-not-visible": 4
+    },
+    "gold_agreement": 32,
+    "rows_with_exact_duplicates": 0,
+    "rows_one_uav_many_targets": 32
+  },
+  "train": {
+    "rows": 123,
+    "v2_accepted": 0,
+    "v2_reasons": {
+      "ar-3-target-not-visible": 121,
+      "ar-4 same-uav-conflicting-targets": 2
+    },
+    "gold_agreement": 123,
+    "rows_with_exact_duplicates": 0,
+    "rows_one_uav_many_targets": 123
+  }
+}

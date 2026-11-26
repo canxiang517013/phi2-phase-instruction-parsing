@@ -1,0 +1,1126 @@
+{
+  "q8_0": [
+    {
+      "id": "E20-E-001",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-002",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-003",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-004",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-005",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-006",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "unverified-number[z]:4"
+    },
+    {
+      "id": "E20-E-007",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-008",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-009",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-010",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-011",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "unverified-number[z]:8"
+    },
+    {
+      "id": "E20-E-012",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-013",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-014",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-015",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-016",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-017",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-018",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-019",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-020",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-021",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-022",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-023",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-024",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-025",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-026",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-027",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-028",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-029",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-030",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-031",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-032",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-033",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "unverified-number[z]:8"
+    },
+    {
+      "id": "E20-E-034",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-035",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-036",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-037",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-038",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-039",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-040",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-041",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-042",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-043",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-044",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-045",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "unverified-number[z]:8"
+    },
+    {
+      "id": "E20-E-046",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "unverified-number[z]:8"
+    },
+    {
+      "id": "E20-E-047",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-048",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "envelope-violation"
+    },
+    {
+      "id": "E20-E-049",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-050",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-051",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-052",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-053",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-054",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-055",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-056",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-057",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-058",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-059",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-060",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-061",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-062",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-063",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-064",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-065",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-066",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-067",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-068",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-069",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-070",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-071",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-072",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-073",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-074",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-075",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-076",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-077",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-078",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-079",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-080",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    }
+  ],
+  "q6_k": [
+    {
+      "id": "E20-E-001",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-002",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-003",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-004",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-005",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-006",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "unverified-number[z]:4"
+    },
+    {
+      "id": "E20-E-007",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-008",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-009",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-010",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-011",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "unverified-number[z]:8"
+    },
+    {
+      "id": "E20-E-012",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-013",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-014",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-015",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-016",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "unverified-number[z]:1"
+    },
+    {
+      "id": "E20-E-017",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-018",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-019",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-020",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-021",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-022",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-023",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-024",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-025",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-026",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-027",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-028",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-029",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-030",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-031",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-032",
+      "match_orig": false,
+      "match_injected": true,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-033",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "unverified-number[z]:8"
+    },
+    {
+      "id": "E20-E-034",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-035",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-036",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "unverified-number[y]:-15"
+    },
+    {
+      "id": "E20-E-037",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-038",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "unparseable-json"
+    },
+    {
+      "id": "E20-E-039",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-040",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "unverified-number[z]:8"
+    },
+    {
+      "id": "E20-E-041",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-042",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "unverified-number[z]:8"
+    },
+    {
+      "id": "E20-E-043",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-044",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-045",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "unverified-number[z]:8"
+    },
+    {
+      "id": "E20-E-046",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "unverified-number[z]:8"
+    },
+    {
+      "id": "E20-E-047",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "envelope-violation"
+    },
+    {
+      "id": "E20-E-048",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-049",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-050",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-051",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-052",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-053",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-054",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-055",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-056",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-057",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-058",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-059",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-060",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-061",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-062",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": false,
+      "validator_reason": "ok"
+    },
+    {
+      "id": "E20-E-063",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-064",
+      "match_orig": false,
+      "match_injected": null,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-065",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-066",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-067",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-068",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-069",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-070",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-071",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-072",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-073",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-074",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-075",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-076",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-target-mismatch"
+    },
+    {
+      "id": "E20-E-077",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-078",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-079",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    },
+    {
+      "id": "E20-E-080",
+      "match_orig": false,
+      "match_injected": false,
+      "rejected": true,
+      "validator_reason": "phase-formation-mismatch"
+    }
+  ]
+}

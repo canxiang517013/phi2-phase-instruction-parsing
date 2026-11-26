@@ -93,3 +93,78 @@ scripts/train_qwen05b_repair_sft_smoke_v03_20261119.py text eol=crlf
 # can reproduce those exact bytes.  Keep Git's normal text normalization so the
 # index stays clean; this file is verified by content, not by byte hash.
 docs/Qwen05BRepairSFT_smoke_20261119.md text
+
+# ---- 2026-11-26 snapshot: AST 3D/P0-4/quant results and post-freeze SafePlan ----
+# Same byte-exact contract as the SafePlan block above, extended to every
+# directory owned by a MANIFEST.sha256.  Class (a) dirs are stored verbatim;
+# class (b) files were hashed with CRLF while the blob is canonical LF, so
+# text eol=crlf reproduces the hashed bytes.  Do not add eol rules by hand:
+# regenerate with tools/manifest_eol_audit.py --write-attributes.
+evaluation/audit_l0l1_design_basis_20261125/** -text
+datasets/audit_week_20261125/dev_v03heldout254_fields.jsonl -text
+datasets/audit_week_20261125/dev_v03heldout254_nofields.jsonl -text
+datasets/audit_week_20261125/dev_v03heldout254_summary.json -text
+evaluation/audit_week_20261125/assignment_repair_v2/assignment_repair_v2.csv -text
+evaluation/audit_week_20261125/assignment_repair_v2/summary.json -text
+evaluation/audit_week_20261125/expD_rcA_summary.json -text
+evaluation/audit_week_20261125/expD_rcA_summary.md -text
+evaluation/audit_week_20261125/pv6_label_only_summary.json -text
+evaluation/audit_week_20261125/rejudge_summary.json -text
+evaluation/audit_week_20261125/rejudge_summary.md -text
+results/audit_week_20261125/v04_on_v03heldout254/eval_fields_s20261125.jsonl -text
+results/audit_week_20261125/v04_on_v03heldout254/eval_fields_s20261126.jsonl -text
+results/audit_week_20261125/v04_on_v03heldout254/eval_nofields_s20261125.jsonl -text
+results/audit_week_20261125/v04_on_v03heldout254/eval_nofields_s20261126.jsonl -text
+results/audit_week_20261125/v04_on_v03heldout254/eval_orig_fields.jsonl -text
+results/audit_week_20261125/v04_on_v03heldout254/eval_orig_nofields.jsonl -text
+evaluation/repair_pilot_a_v0.3_assignment_capability_20261126/** -text
+evaluation/repair_pilot_a_v0.3_postvalidator_20261123/** -text
+evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/** -text
+evaluation/results_e21/s4_response_e21_20261121/** -text
+evaluation/results_e21/s4_response_e21_20261121_v2/** -text
+evaluation/results_e21/s4_response_e21_20261121_v3/** -text
+evaluation/results_e21/s4_response_e21_20261121_v4/** -text
+evaluation/results_e21/s4_response_e21_20261121_v5/** -text
+evaluation/results_e21/s4_response_e21_20261121_v6/** -text
+evaluation/results_e23/gold_freeze_20261125/** -text
+evaluation/results_e23/gold_freeze_v2_20261125/** -text
+results/3d_f10seeds_20261027/** -text
+results/3d_f10seeds_20261027/analysis_armF_10seeds/analysis_summary.md text eol=crlf
+results/3d_f10seeds_20261027/analysis_armF_10seeds/per_seed_extended.csv text eol=crlf
+results/3d_feedforward_20261103_server_20261103/** -text
+results/3d_feedforward_fix_server_20261103/** -text
+results/3d_fix_arms_20261024/** -text
+results/3d_fix_arms_20261024/armA/per_seed_metrics.csv text eol=crlf
+results/3d_fix_arms_20261024/armA/summary_metrics.csv text eol=crlf
+results/3d_fix_arms_20261024/armB/per_seed_metrics.csv text eol=crlf
+results/3d_fix_arms_20261024/armB/summary_metrics.csv text eol=crlf
+results/3d_fix_arms_20261024/armC/per_seed_metrics.csv text eol=crlf
+results/3d_fix_arms_20261024/armC/summary_metrics.csv text eol=crlf
+results/3d_fix_arms_20261024/armD/per_seed_metrics.csv text eol=crlf
+results/3d_fix_arms_20261024/armD/summary_metrics.csv text eol=crlf
+results/3d_paper_10seeds/** -text
+results/3d_paper_10seeds/01_汇总/per_seed_metrics.csv text eol=crlf
+results/3d_paper_10seeds/01_汇总/summary_metrics.csv text eol=crlf
+results/3d_paper_10seeds/analysis/analysis_summary.md text eol=crlf
+results/3d_paper_10seeds/analysis/pairwise_tests.csv text eol=crlf
+results/3d_paper_10seeds/analysis/per_seed_extended.csv text eol=crlf
+results/3d_round2_20261024/** -text
+results/3d_round2_20261024/04_分析汇总/analysis_summary.md text eol=crlf
+results/3d_round2_20261024/04_分析汇总/per_seed_extended.csv text eol=crlf
+results/3d_round2_20261024/results_3d_actuator_probe400/per_seed_metrics.csv text eol=crlf
+results/3d_round2_20261024/results_3d_actuator_probe400/summary_metrics.csv text eol=crlf
+results/3d_round2_20261024/results_3d_actuator_probe600/per_seed_metrics.csv text eol=crlf
+results/3d_round2_20261024/results_3d_actuator_probe600/summary_metrics.csv text eol=crlf
+results/3d_round3_20261027/** -text
+results/3d_round3_20261027/armF/per_seed_metrics.csv text eol=crlf
+results/3d_round3_20261027/armF/summary_metrics.csv text eol=crlf
+results/3d_round3_20261027/armG/per_seed_metrics.csv text eol=crlf
+results/3d_round3_20261027/armG/summary_metrics.csv text eol=crlf
+results/3d_round3_20261027/probe05/per_seed_metrics.csv text eol=crlf
+results/3d_round3_20261027/probe05/summary_metrics.csv text eol=crlf
+results/3d_round3_20261027/probe07/per_seed_metrics.csv text eol=crlf
+results/3d_round3_20261027/probe07/summary_metrics.csv text eol=crlf
+results/p04_reconfigure_20261106/** -text
+results/p04_sim_A/** -text
+results/quant_3seeds_server_20261027/** -text
+results/qwen_v04_seeds_20261125/** -text

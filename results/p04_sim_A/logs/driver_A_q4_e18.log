@@ -1,0 +1,7 @@
+[driver] 0 P-082 | RECONFIGURE@wedge | UAV 2, proceed.
+[driver] 1 P-153 | RECON@(163,165) | UAV 1 and 4, move.
+[driver] 2 P-163 | ASSEMBLE@(-2,9) | All units, form up.
+[driver] 3 P-144 | OBSTACLE_AVOID@left@45 | UAV 2 and 3, move.
+[driver] 4 P-012 | HOLD@(3,-2,8) | All units, execute.
+[driver] 5 B-051 | ASSEMBLE@(0,0) | UAV 5, proceed to (-11.3, -29.8, 24.8).
+[driver] done 6 commands

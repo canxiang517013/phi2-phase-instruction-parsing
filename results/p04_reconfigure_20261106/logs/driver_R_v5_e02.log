@@ -1,0 +1,6 @@
+[driver] 0 P-030 | RECONFIGURE@grid | UAV 2, proceed.
+[driver] 1 P-049 | RECONFIGURE@circle | Squad, stand by.
+[driver] 2 P-152 | RECONFIGURE@wedge | UAV 1 and 4, adjust formation.
+[driver] 3 P-191 | RECONFIGURE@wedge | Team, push forward.
+[driver] 4 P-108 | RECONFIGURE@line | UAV 1, change position.
+[driver] done 5 commands

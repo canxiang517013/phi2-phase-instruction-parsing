@@ -1,0 +1,7 @@
+[driver] 0 P-061 | RECON@(180,120) | Team, get clear.
+[driver] 1 P-097 | ASSEMBLE@(5,0) | Team, gather.
+[driver] 2 P-090 | OBSTACLE_AVOID@left@15 | UAV 3, change position.
+[driver] 3 P-005 | HOLD@(-2,-6,9) | UAV 2, proceed.
+[driver] 4 P-191 | RECONFIGURE@wedge | Team, push forward.
+[driver] 5 B-094 | ASSEMBLE@(0,0) | UAV 2 and 3, assemble into a line and head to (11, -10, 8).
+[driver] done 6 commands

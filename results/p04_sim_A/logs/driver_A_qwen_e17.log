@@ -1,0 +1,7 @@
+[driver] 0 P-199 | HOLD@(2,2,7) | UAV 3 and 4, tighten up.
+[driver] 1 P-110 | RECON@(30,60) | All units, advance.
+[driver] 2 P-008 | OBSTACLE_AVOID@right@20 | UAV 3 and 4, adjust formation.
+[driver] 3 P-006 | ASSEMBLE@(12,-9) | UAV 1, continue.
+[driver] 4 P-120 | RECONFIGURE@line | UAV 1, change position.
+[driver] 5 B-089 | ASSEMBLE@(0,0) | UAV 2, proceed to (-36.8, -11.7, 1.5).
+[driver] done 6 commands

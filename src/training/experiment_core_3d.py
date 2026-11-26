@@ -59,9 +59,31 @@ from src.training.formation_3d_profiles import (  # noqa: E402
     apply_formation_profile,
 )
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+try:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+except ModuleNotFoundError:  # plotting is optional; metrics do not depend on it
+    matplotlib = None
+
+    class _MissingPyplot:
+        class Figure:
+            pass
+
+        class rcParams:
+            @staticmethod
+            def update(*args, **kwargs):
+                return None
+
+        @staticmethod
+        def subplots(*args, **kwargs):
+            raise RuntimeError("matplotlib is not installed; plotting is unavailable")
+
+        @staticmethod
+        def close(*args, **kwargs):
+            return None
+
+    plt = _MissingPyplot()
 import numpy as np
 import requests
 import torch

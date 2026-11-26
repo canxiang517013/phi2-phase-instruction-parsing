@@ -1,0 +1,9 @@
+﻿effect,dz,alpha_two_sided,target_power,required_pairs,power_at_n
+F10_pair_error_dz,0.583,0.05,0.8,26,0.8151
+F10_pair_error_dz,0.583,0.05,0.9,33,0.901
+ArmE_pair_error_dz,1.006,0.05,0.8,10,0.8077
+ArmE_pair_error_dz,1.006,0.05,0.9,13,0.9138
+F10_follow_error_dz,1.105,0.05,0.8,9,0.8264
+F10_follow_error_dz,1.105,0.05,0.9,11,0.9092
+ArmE_follow_error_dz,0.832,0.05,0.8,14,0.8204
+ArmE_follow_error_dz,0.832,0.05,0.9,18,0.9138

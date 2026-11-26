@@ -1,0 +1,10 @@
+{
+ "label": "v5_s20261027-Q5_K_M",
+ "model": "v5_s20261027-Q5_K_M.gguf",
+ "testset": "robust",
+ "n": 160,
+ "vram_mb": 3536,
+ "wall_s": 25.9,
+ "note": "",
+ "ts": "2026-10-27 11:33:20"
+}

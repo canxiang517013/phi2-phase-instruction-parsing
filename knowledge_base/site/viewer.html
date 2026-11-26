@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阅读器 · 项目知识库</title>
+<link rel="stylesheet" href="assets/viewer.css">
+</head>
+<body>
+<div class="progress"><div id="progress-bar"></div></div>
+<header class="vhead">
+  <a class="back" href="index.html">← 返回知识库</a>
+  <div class="crumb" id="crumb">加载中…</div>
+  <div class="vactions">
+    <button id="toggle-toc" class="ghost">目录</button>
+    <a id="raw-link" class="ghost" href="#" target="_blank">原文</a>
+  </div>
+</header>
+<main class="vlayout">
+  <aside class="toc" id="toc">
+    <p class="toc-title">目录</p>
+    <nav id="toc-nav"></nav>
+  </aside>
+  <article class="doc" id="doc">
+    <p class="loading">正在加载…</p>
+  </article>
+</main>
+<footer class="vfoot">
+  <span>项目知识库 · 离线阅读</span>
+  <a href="index.html">返回总览</a>
+</footer>
+<script src="assets/viewer.js"></script>
+</body>
+</html>

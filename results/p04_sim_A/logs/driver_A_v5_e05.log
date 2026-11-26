@@ -1,0 +1,7 @@
+[driver] 0 P-190 | OBSTACLE_AVOID@right@33 | UAV 3, change position.
+[driver] 1 P-095 | RECONFIGURE@line | UAV 1, proceed.
+[driver] 2 P-004 | HOLD@(2,-2,10) | Team, reshuffle.
+[driver] 3 P-130 | ASSEMBLE@(-4,-8) | UAV 2, change position.
+[driver] 4 P-053 | RECON@(280,90) | UAV 2, continue.
+[driver] 5 B-021 | ASSEMBLE@(0,0) | Unit 5, move to (0.1, -12.7, 10.7).
+[driver] done 6 commands

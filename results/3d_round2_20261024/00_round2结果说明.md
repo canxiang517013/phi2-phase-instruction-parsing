@@ -2,6 +2,8 @@
 
 ## 运行信息
 
+- **summary 修正（2026-11-02）**：原 `summary_metrics.csv/json` 与 `per_seed_metrics.csv` 只含 7 个种子；已按 10 个 run 重建为 canonical 文件，旧文件保留为 `*_7seeds_legacy.*`。10-seed 编队误差 2.416 m（旧 7-seed 2.132 m）。
+
 - **包**：`training_3d_round2_bundle_20261024.zip`，CRC 正常、`SHA256SUMS.txt` 8/8 通过；
 - `test_round2_smoke.py` 全部 PASS（prompt 边界、late 阈值、执行器滞后、legacy）；
 - **Arm E 3 seeds**：prompt 修复 + late≥1600 + late 最小有效变化 0.3%，结果目录 `results_3d_fix_late_threshold`；

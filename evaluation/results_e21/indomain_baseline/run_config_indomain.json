@@ -1,0 +1,40 @@
+{
+  "purpose": "E21-PD-02 in-domain baseline recalibration（同构建基线；旧 E2 分数为历史参照分列）",
+  "frozen_at": "2026-11-20",
+  "inference_seed": 20261120,
+  "prompt_template": "### System:\n{system}\n\n### User:\n{user}\n\n### Response:\n",
+  "sampling": {
+    "max_tokens": 70,
+    "temperature": 0.1,
+    "stop": [
+      "<|endoftext|>",
+      "\n###"
+    ]
+  },
+  "runtime": {
+    "lib": "llama-cpp-python 0.3.36 (syc_phi2)",
+    "device": "RTX 4090",
+    "n_ctx": 512,
+    "n_gpu_layers": -1
+  },
+  "models_server_sha256": {
+    "20261027": "4ae79587d05ef43a1e11058907e027328a3bac761cb9f2c8ec65dbd0f0d3584b",
+    "20261028": "81ae0c512df2b9460281b47678b38f179454e917d0baa4b029fb8a566cf95a83",
+    "20261029": "7fcb9a05abc673d6df88e7c60e4570f4996b64a04830ae5aca56606f5a26bfdb"
+  },
+  "suites": {
+    "phase": {
+      "n": 200,
+      "sha256": "51c23435667a77d051325a2d50d5b55d22998cdeb40491353712970cc24925d9"
+    },
+    "basic": {
+      "n": 240,
+      "sha256": "b2000c382003b0709c2950befd03ba822dfdc221bacb6510468ae41189a79cb0"
+    }
+  },
+  "seeds": [
+    20261027,
+    20261028,
+    20261029
+  ]
+}

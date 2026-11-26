@@ -1,0 +1,40 @@
+============================================
+  P0-4 闭环 | 相位→SLM→MAPPO→PX4 | 高度30m
+  SLM: qwen05b-v5-Q8_0.gguf @ http://172.21.112.1:8080/v1
+============================================
+[0] 清理旧进程...
+[1] DDS Agent...
+[2.1] PX4 实例 0...
+[2.2] PX4 实例 1...
+[2.3] PX4 实例 2...
+[2.4] PX4 实例 3...
+[3] 验证话题...
+    ✅ 话题正常（96）
+[4] 云端相位生成器（rule）...
+[5] 任务指挥节点...
+[6] MAPPO 执行节点（require_phase_link=true，日志 /tmp/mappo_p04_20261103_122921.jsonl）...
+[INFO] [1793680220.780922426] [mappo_formation_node]: [node_start] {"actor": "/home/chuanyu/px4_ws/models/mappo_2d_seed555_actor.npz", "n": 4, "namespaces": ["/fmu", "/px4_1/fmu", "/px4_2/fmu", "/px4_3/fmu"], "spawn_east": [0.0, 0.0, 0.0, 60.0], "
+[INFO] [1793680220.781434967] [mappo_formation_node]: mappo_formation 就绪: n=4 actor=/home/chuanyu/px4_ws/models/mappo_2d_seed555_actor.npz 高度=30 m
+[INFO] [1793680221.182719798] [mappo_formation_node]: [phase] {"from": "init", "to": "stream"}
+[INFO] [1793680221.281532118] [mappo_formation_node]: [链路·恢复] 心跳恢复（beat_5），相位内容=无
+[INFO] [1793680221.284527848] [mappo_formation_node]: [链路] 接受新相位: HOLD@(0,0,5)
+[INFO] [1793680221.285342045] [mappo_formation_node]: [primitive_applied] {"type": "HOLD", "nl": null, "phase": "HOLD@(0,0,5)"}
+[INFO] [1793680222.232756384] [mappo_formation_node]: [phase] {"from": "stream", "to": "offboard"}
+[INFO] [1793680222.833309596] [mappo_formation_node]: [phase] {"from": "offboard", "to": "armed"}
+[INFO] [1793680223.432475786] [mappo_formation_node]: [phase] {"from": "armed", "to": "takeoff"}
+[INFO] [1793680223.432862952] [mappo_formation_node]: [px4] {"data": "all armed, taking off"}
+[INFO] [1793680228.747146504] [mappo_formation_node]: [链路] 接受新相位: RECONFIGURE@grid
+[INFO] [1793680228.748400647] [mappo_formation_node]: [primitive_reject] {"reason": "formation-unsupported", "formation": "grid"}
+[INFO] [1793680230.298224652] [mappo_formation_node]: [链路] 接受新相位: RECONFIGURE@circle
+[INFO] [1793680230.299492850] [mappo_formation_node]: [primitive_applied] {"type": "RECONFIGURE", "formation": "circle"}
+[INFO] [1793680231.848990935] [mappo_formation_node]: [链路] 接受新相位: RECONFIGURE@wedge
+[INFO] [1793680231.850538428] [mappo_formation_node]: [primitive_reject] {"reason": "formation-unsupported", "formation": "wedge"}
+[INFO] [1793680235.047862714] [mappo_formation_node]: [链路] 接受新相位: RECONFIGURE@line
+[INFO] [1793680235.049074717] [mappo_formation_node]: [primitive_applied] {"type": "RECONFIGURE", "formation": "line"}
+[INFO] [1793680246.033048737] [mappo_formation_node]: [phase] {"from": "takeoff", "to": "prepos"}
+[INFO] [1793680259.332551911] [mappo_formation_node]: [config] {"cfg": {"n_agents": 4, "dt": 0.1, "max_speed": 15.0, "act_scale": 15.0, "formation_radius": 60.0, "formation_threshold": 20.0, "formation_stable_steps": 5, "leader_start": [0.0, 0
+[INFO] [1793680259.333347975] [mappo_formation_node]: [phase] {"from": "prepos", "to": "formation"}
+[INFO] [1793680259.384716368] [mappo_formation_node]: [step] {"t": 0, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.94796752929688, 98.75920867919922], "vel": [-0.006918027997016907, -0.0581357441842556], "cmd": [-1.4907046556472778, 
+[INFO] [1793680259.483360462] [mappo_formation_node]: [step] {"t": 1, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.9268798828125, 98.72433471679688], "vel": [0.17519694566726685, 0.15022386610507965], "cmd": [-1.3086438179016113, -1.
+[INFO] [1793680259.583011928] [mappo_formation_node]: [链路·断连] 3.0s 无新鲜信号，DEGRADED → 相位无关安全悬停（缓存相位 RECONFIGURE@line 不重放）
+[INFO] [1793680259.583428429] [mappo_formation_node]: [link_degraded] {"action": "freeze leader + hover (phase-independent)"}

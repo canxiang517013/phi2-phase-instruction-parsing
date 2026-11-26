@@ -1,0 +1,9 @@
+{"t": 1793240149.868, "event": "node_start", "base_url": "http://172.21.112.1:8080/v1", "model": "qwen05b-v5-Q8_0.gguf"}
+{"t": 1793240152.805, "event": "primitive", "type": "HOLD", "source": "phase", "phase": "HOLD@(0,0,5)"}
+{"t": 1793240164.154, "event": "nl_input", "text": "UAV 1 and UAV 2, form a triangle formation and move to target coordinates (20, 10, 5)."}
+{"t": 1793240164.49, "event": "slm_raw", "prompt_phase": "ASSEMBLE@(0,0)", "raw": "{\"mode\": \"single-agent\", \"uav_ids\": [1, 2], \"formation\": \"triangle\", \"target\": [20.0, 10.0, 5.0]}", "latency_ms": 335.0}
+{"t": 1793240164.491, "event": "safety", "accepted": true, "reason": "ok", "action": {"mode": "single-agent", "uav_ids": [1, 2], "formation": "triangle", "target": [20.0, 10.0, 5.0], "source": "slm"}, "raw": "{\"mode\": \"single-agent\", \"uav_ids\": [1, 2], \"formation\": \"triangle\", \"target\": [20.0, 10.0, 5.0]}"}
+{"t": 1793240164.491, "event": "primitive", "nl": "UAV 1 and UAV 2, form a triangle formation and move to target coordinates (20, 10, 5).", "phase": "ASSEMBLE@(0,0)", "slm_latency_ms": 335.0, "source": "mission_commander", "mode": "single-agent", "uav_ids": [1, 2], "type": "LEADER_TARGET", "target": [20.0, 10.0], "alt_note": 5.0}
+{"t": 1793240180.803, "event": "nl_input", "text": "UAV 1, move to (30, 20, 5)."}
+{"t": 1793240181.226, "event": "slm_raw", "prompt_phase": "RECON@(30,20)", "raw": "{\"mode\": \"single-agent\", \"uav_id\": 1, \"uav_position\": [30.0, 20.0, 5.0], \"drone_type\": \"drones\", \"uav_type\": \"uav\"}", "latency_ms": 422.6}
+{"t": 1793240181.227, "event": "safety", "accepted": false, "reason": "ids-invalid", "action": {"mode": "hold", "source": "safety_layer"}, "raw": "{\"mode\": \"single-agent\", \"uav_id\": 1, \"uav_position\": [30.0, 20.0, 5.0], \"drone_type\": \"drones\", \"uav_type\": \"uav\"}"}

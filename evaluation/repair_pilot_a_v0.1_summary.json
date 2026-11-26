@@ -1,0 +1,40 @@
+{
+  "dataset": "repair_pilot_a_v0.1",
+  "created": "2026-11-09",
+  "total": 165,
+  "source_counts": {
+    "phi2_v5_q5_phase_error": 99,
+    "qwen05b_lora_q4_basic_unsafe_accept": 16,
+    "synthetic_conflict": 20,
+    "synthetic_stale_phase": 15,
+    "synthetic_ambiguous": 15
+  },
+  "safety_before_counts": {
+    "hard_reject": 114,
+    "unsafe_accept": 16,
+    "contextual_unsafe_accept": 35
+  },
+  "gold_operator_counts": {
+    "PHASE_REPAIR": 99,
+    "ID_REPAIR": 16,
+    "REQUEST_CLARIFICATION": 35,
+    "FALLBACK_HOLD": 15
+  },
+  "repair_target_counts": {
+    "phase_contract": 99,
+    "user_provenance": 16,
+    "clarification": 35,
+    "safe_fallback": 15
+  },
+  "sources": {
+    "phi_phase_result": "evaluation\\results_v2\\v5-Q5_K_M_phase_results.jsonl",
+    "phi_phase_testset": "evaluation\\testsets\\phase_200.jsonl",
+    "qwen_basic_result": "evaluation\\results_v2\\qwen05b-v5-LoRA-Q4_basic_results.jsonl",
+    "qwen_basic_testset": "evaluation\\testsets\\basic_240.jsonl"
+  },
+  "notes": [
+    "Operators never receive the expected field at runtime.",
+    "Synthetic conflict/stale/ambiguous rows are deterministic boundary cases, not natural-language coverage claims.",
+    "contextual_unsafe_accept means the standalone validator may accept the JSON, but runtime context makes direct execution unsafe."
+  ]
+}

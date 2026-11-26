@@ -1,0 +1,38 @@
+{
+  "episodes": 20,
+  "seed": 20261103,
+  "device": "cpu",
+  "elapsed_seconds": 169.61435317993164,
+  "final_eval": {
+    "episodes": 50,
+    "capture_success_rate": 0.0,
+    "escape_success_rate": 1.0,
+    "mean_capture_time": NaN,
+    "mean_team_reward": -34.20094779664806,
+    "min_inter_uav_distance": 0.0,
+    "collision_rate": 1.0,
+    "boundary_violation_rate": 1.0,
+    "formation_error_red": 0.06607212688397891,
+    "formation_error_blue": 0.0004606382868908069,
+    "communication_cost": 0.0,
+    "energy_proxy": 635.5229632556438,
+    "outcome_counts": {
+      "blue_wins": 50
+    },
+    "mean_red_win": 0.0,
+    "mean_blue_win": 1.0,
+    "mean_capture_count": 0.0,
+    "mean_escape_count": 2.0,
+    "mean_episode_steps": 600.0,
+    "mean_mean_red_reward": -34.20094779664806,
+    "mean_min_inter_uav_distance": 0.0,
+    "mean_collision_count": 1313.0,
+    "mean_boundary_violations": 1868.0,
+    "mean_formation_error_red": 0.06607212688397891,
+    "mean_formation_error_blue": 0.0004606382868908069,
+    "mean_communication_messages": 0.0,
+    "mean_energy_proxy": 635.5229632556438
+  },
+  "out_dir": "results\\game_3v3_train20",
+  "config": "results\\game_3v3_train20\\config_snapshot.json"
+}

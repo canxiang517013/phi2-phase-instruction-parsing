@@ -1,0 +1,12 @@
+--- 入口点 ---
+uav_adversarial mappo_formation
+uav_adversarial mission_commander
+--- 模块导入 + 链路自检 ---
+p04_link/mapper/commander import OK
+link 状态机: 接受/退化/恢复 OK
+formation circle   offsets ok [60.0, 0.0]
+formation line     offsets ok [-60.0, 0.0]
+formation column   offsets ok [0.0, -60.0]
+--- 安全层自检 ---
+PASS RECONFIGURE 多机正确输出           -> accept=True reason=ok
+PASS RECONFIGURE 单机 free 正确输出     -> accept=True reason=ok

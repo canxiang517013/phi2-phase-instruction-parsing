@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相位感知 LLM × UAV 集群 · 项目知识库</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">
+    <span class="dot"></span>
+    <div>
+      <h1>Phase-Aware LLM</h1>
+      <p>UAV Swarm · 项目知识库</p>
+    </div>
+  </div>
+  <nav>
+    <button class="nav-item active" data-view="dashboard">总览</button>
+    <button class="nav-item" data-view="timeline">时间线</button>
+    <button class="nav-item" data-view="experiments">实验</button>
+    <button class="nav-item" data-view="papers">论文</button>
+    <button class="nav-item" data-view="graph">知识图谱</button>
+    <button class="nav-item" data-view="learning">学习路径</button>
+  </nav>
+  <div class="sidebar-foot">
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="搜索主张 / 实验 / 论文 / 问题…" autocomplete="off">
+    </div>
+    <p class="hint">单一数字源：docs/01_实验基座</p>
+    <p class="hint">离线版 · 2026-10-29</p>
+  </div>
+</aside>
+
+<main>
+  <header class="topbar">
+    <div>
+      <p class="kicker">PROJECT KNOWLEDGE BASE</p>
+      <h2 id="view-title">总览</h2>
+    </div>
+    <div class="top-actions">
+      <span class="pill" id="data-status">加载中…</span>
+      <a class="ghost" href="viewer.html?p=/knowledge_base/content/01_project_overview.md">项目总览</a>
+    </div>
+  </header>
+
+  <div id="file-banner" class="banner hidden">
+    当前以 <code>file://</code> 打开，浏览器会阻止读取 JSON。请运行
+    <code>python knowledge_base/serve.py</code>，再打开
+    <code>http://127.0.0.1:8000/site/</code>。
+  </div>
+
+  <section id="view-dashboard" class="view"></section>
+  <section id="view-timeline" class="view hidden"></section>
+  <section id="view-experiments" class="view hidden"></section>
+  <section id="view-papers" class="view hidden"></section>
+  <section id="view-graph" class="view hidden"></section>
+  <section id="view-learning" class="view hidden"></section>
+</main>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

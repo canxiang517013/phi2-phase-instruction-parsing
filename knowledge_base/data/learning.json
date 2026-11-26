@@ -1,0 +1,20 @@
+{
+  "modules": [
+    {"id": "M0", "title": "RL 基础：MDP→PPO/GAE→MAPPO/QMIX/MADDPG", "file": "content/learning/M0_foundations.md", "summary": "公式、直觉、伪代码、项目代码映射；重点是 CTDE 与信用分配。", "topics": ["MDP/POMDP", "策略梯度", "GAE", "PPO clip", "CTDE", "MAPPO", "QMIX", "MADDPG"], "exercises": ["手算 GAE", "写 PPO 伪代码", "证明 QMIX argmax 可分散"]},
+    {"id": "M1", "title": "论文库：5 RL + 11 AST + 5 竞品 + LMUCS", "file": "content/learning/M1_papers.md", "summary": "45 分钟读法、双语策略、22 篇卡片；付费论文只做章节级摘录。", "topics": ["PPO/GAE/MAPPO/QMIX/MADDPG", "AST 11 篇", "CAIC/LieQ/Kong/Tang/HiPER", "LMUCS"], "exercises": ["写 2 篇 AST 的差异卡", "回答为什么不是增量"]},
+    {"id": "M2", "title": "复现：5 个最小实现 + 项目链路", "file": "content/learning/M2_reproduction.md", "summary": "PPO/GAE、MAPPO、QMIX、MADDPG、P0-4 回放；QLoRA/GGUF/LMUCS 的复现边界。", "topics": ["toy 算法", "QLoRA", "GGUF", "P0-4", "LMUCS"], "exercises": ["改 λ/集中 critic/单调权重", "按类别画接受率"]},
+    {"id": "M3", "title": "工程：AirSim/PX4/ROS2/GGUF", "file": "content/learning/M3_engineering.md", "summary": "4 机 settings、PX4 多实例、DDS、PhaseLink/SafetyLayer、llama.cpp、排障。", "topics": ["AirSim", "PX4 SITL", "ROS2", "Offboard", "GGUF", "WSL 网络"], "exercises": ["画 4 机链路", "定位 41451 拒绝", "写排障顺序"]},
+    {"id": "M4", "title": "实验设计：冻结集、统计、负对照", "file": "content/learning/M4_experiment_design.md", "summary": "Wilson/McNemar/bootstrap/置换/Holm；G1–G7；E06 设计；常见坑。", "topics": ["冻结测试集", "六指标", "Wilson", "McNemar", "置换/Holm", "负结果"], "exercises": ["设计 2×2 归因", "算样本量", "写检查清单"]}
+  ],
+  "weeks": [
+    {"week": 0, "title": "环境与地图", "goals": ["读总览/时间线", "跑两个脚本", "打开知识库"], "reading": ["01_project_overview", "02_timeline"], "code": ["ppo_gae.py", "p04_replay.py"], "acceptance": "能讲清 A/B/C/D 与 Q4 撤回"},
+    {"week": 1, "title": "MDP/策略梯度/GAE", "goals": ["理解 GAE 偏差-方差", "手写 PPO clip"], "reading": ["GAE 1506.02438", "PPO 1707.06347"], "code": ["ppo_gae.py"], "acceptance": "能推 PPO clip 两支"},
+    {"week": 2, "title": "PPO 工程与 MAPPO", "goals": ["CTDE", "共享 actor/集中 critic"], "reading": ["MAPPO 2103.01955"], "code": ["mappo_toy.py", "experiment_core_3d.py"], "acceptance": "20 行写 MAPPO 训练循环"},
+    {"week": 3, "title": "QMIX/MADDPG/信用分配", "goals": ["值分解", "连续控制", "信用分配对比"], "reading": ["QMIX 1803.11485", "MADDPG 1706.02275", "HiPER"], "code": ["qmix_toy.py", "maddpg_toy.py"], "acceptance": "证明单调 argmax 可分散"},
+    {"week": 4, "title": "项目论文 A/B/C/D", "goals": ["11 AST 差异卡", "Limitations 写法"], "reading": ["03/04/00", "M1 论文库"], "code": [], "acceptance": "回答为什么不是增量"},
+    {"week": 5, "title": "QLoRA/GGUF/量化", "goals": ["NF4/LoRA", "五档", "六指标"], "reading": ["QLoRA 2305.14314", "01 §4"], "code": ["train_qlora.py smoke", "eval_run.py", "p04_replay.py"], "acceptance": "画 QLoRA→GGUF 流程"},
+    {"week": 6, "title": "安全层/PhaseLink/闭环", "goals": ["五层拒绝路径", "RECONFIGURE 缺口"], "reading": ["safety_layer.py", "phase_rules.py", "E06"], "code": ["p04_episode_driver.py", "p04_replay.py"], "acceptance": "解释模型可错但动作不可错"},
+    {"week": 7, "title": "3D 实验与统计", "goals": ["种子选择效应", "置换/Holm", "执行器 gap"], "reading": ["撤回记录", "F/G 归因", "E09/E13"], "code": ["experiment_core_3d.py", "analyze_3d_protocol.py"], "acceptance": "设计 2×2 归因"},
+    {"week": 8, "title": "从实验到论文", "goals": ["Methods/Experiments/Limitations", "补实验清单"], "reading": ["01/02/05"], "code": ["用 data/*.json 画图"], "acceptance": "写主张-证据-边界三段"}
+  ]
+}

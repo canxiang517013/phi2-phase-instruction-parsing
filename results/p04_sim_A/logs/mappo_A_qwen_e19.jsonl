@@ -1,0 +1,18 @@
+{"t": 1793255464.273, "event": "node_start", "actor": "/home/chuanyu/px4_ws/models/mappo_2d_seed555_actor.npz", "n": 4, "namespaces": ["/fmu", "/px4_1/fmu", "/px4_2/fmu", "/px4_3/fmu"], "spawn_east": [0.0, 0.0, 0.0, 60.0], "spawn_north": [0.0, 5.0, -5.0, 60.0], "altitude": 30.0}
+{"t": 1793255464.758, "event": "phase", "from": "init", "to": "stream"}
+{"t": 1793255464.891, "event": "primitive_applied", "type": "HOLD", "nl": null, "phase": "HOLD@(0,0,5)"}
+{"t": 1793255465.809, "event": "phase", "from": "stream", "to": "offboard"}
+{"t": 1793255466.408, "event": "phase", "from": "offboard", "to": "armed"}
+{"t": 1793255467.008, "event": "phase", "from": "armed", "to": "takeoff"}
+{"t": 1793255467.009, "event": "px4", "data": "all armed, taking off"}
+{"t": 1793255473.143, "event": "primitive_applied", "type": "LEADER_TARGET", "target": [18.0, 0.0], "leader_target": [18.0, 0.0], "alt_note": 5.0, "nl": "All units, change formation.", "phase": "ASSEMBLE@(18,0)", "slm_latency_ms": 433.3}
+{"t": 1793255473.959, "event": "primitive_applied", "type": "RECONFIGURE", "formation": "circle"}
+{"t": 1793255478.759, "event": "primitive_applied", "type": "HOLD", "nl": null, "phase": "HOLD@(15,0,8)"}
+{"t": 1793255480.946, "event": "primitive_applied", "type": "LEADER_TARGET", "target": [-13.7, -9.8], "leader_target": [-13.699999809265137, -9.800000190734863], "alt_note": 37.7, "nl": "Drones 1 and 5, create a grid formation going to (-13.7, -9.8, 37.7).", "phase": "ASSEMBLE@(0,0)", "slm_latency_ms": 236.7}
+{"t": 1793255521.208, "event": "phase", "from": "takeoff", "to": "prepos"}
+{"t": 1793255534.508, "event": "config", "cfg": {"n_agents": 4, "dt": 0.1, "max_speed": 15.0, "act_scale": 15.0, "formation_radius": 60.0, "formation_threshold": 20.0, "formation_stable_steps": 5, "leader_start": [0.0, 0.0], "leader_target": [200.0, 200.0], "leader_speed": 10.0, "leader_acceleration": 2.0, "follow_error_threshold": 30.0, "follow_retention_threshold": 0.8, "terminal_follow_error_threshold": 30.0, "episode_len": 600, "leader_goal_radius": 5.0, "near_target_radius": 10.0, "near_target_floor": 0.1, "formation_name": "circle"}, "start_east": [100.0, -100.0, -100.0, 100.0], "start_north": [100.0, 100.0, -100.0, -100.0], "altitude": 30.0}
+{"t": 1793255534.509, "event": "phase", "from": "prepos", "to": "formation"}
+{"t": 1793255534.51, "event": "link_degraded", "action": "freeze leader + hover (phase-independent)"}
+{"t": 1793255764.808, "event": "abort", "reason": "max_flight_seconds"}
+{"t": 1793255764.809, "event": "episode_end", "formation_complete": false, "leader_reached_goal": false, "follow_step_count": 0, "per_agent_follow_retention": [0.0, 0.0, 0.0, 0.0], "min_follow_retention": 0.0, "terminal_max_target_error": 1000000000.0, "full_task_success": false, "steps": 0, "avg_position_error": 0.0, "avg_pairwise_error": 0.0, "elapsed_seconds": 230.3}
+{"t": 1793255764.809, "event": "phase", "from": "formation", "to": "hover"}

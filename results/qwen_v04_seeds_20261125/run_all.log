@@ -1,0 +1,40 @@
+== data integrity check ==
+b24ae91177cd9e80b6a4c6dd56cafb62e0975be1af477d022232ccef01a414bb  data/train_v04_fields.jsonl
+1fcd8a1cabe559fbc573955058fc4a34f307110ee0423fcd24d3fdeadcd18995  data/train_v04_nofields.jsonl
+== train fields seed=20261125 ==
+{'train_runtime': 30.7399, 'train_samples_per_second': 52.05, 'train_steps_per_second': 3.253, 'train_loss': 0.19653664652258157, 'epoch': 1.0}
+{"adapter": "results/adapter_fields_s20261125", "output": "results/run_fields_s20261125", "max_steps": 100, "train_rows": 1586}
+== train nofields seed=20261125 ==
+{'train_runtime': 30.8033, 'train_samples_per_second': 51.943, 'train_steps_per_second': 3.246, 'train_loss': 0.20838693238794803, 'epoch': 1.0}
+{"adapter": "results/adapter_nofields_s20261125", "output": "results/run_nofields_s20261125", "max_steps": 100, "train_rows": 1586}
+== train fields seed=20261126 ==
+{'train_runtime': 30.7119, 'train_samples_per_second': 52.097, 'train_steps_per_second': 3.256, 'train_loss': 0.19380462849512697, 'epoch': 1.0}
+{"adapter": "results/adapter_fields_s20261126", "output": "results/run_fields_s20261126", "max_steps": 100, "train_rows": 1586}
+== train nofields seed=20261126 ==
+{'train_runtime': 31.0114, 'train_samples_per_second': 51.594, 'train_steps_per_second': 3.225, 'train_loss': 0.2013577262684703, 'epoch': 1.0}
+{"adapter": "results/adapter_nofields_s20261126", "output": "results/run_nofields_s20261126", "max_steps": 100, "train_rows": 1586}
+== eval orig_fields ==
+  "decoding": "greedy",
+  "max_new_tokens": 256
+}
+== eval orig_nofields ==
+  "decoding": "greedy",
+  "max_new_tokens": 256
+}
+== eval fields_s20261125 ==
+  "decoding": "greedy",
+  "max_new_tokens": 256
+}
+== eval nofields_s20261125 ==
+  "decoding": "greedy",
+  "max_new_tokens": 256
+}
+== eval fields_s20261126 ==
+  "decoding": "greedy",
+  "max_new_tokens": 256
+}
+== eval nofields_s20261126 ==
+  "decoding": "greedy",
+  "max_new_tokens": 256
+}
+ALL_DONE

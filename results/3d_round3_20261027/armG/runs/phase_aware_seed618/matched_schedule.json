@@ -1,0 +1,132 @@
+[
+  {
+    "episode": 30,
+    "phase": "early",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 60,
+    "phase": "early",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 120,
+    "phase": "early",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 150,
+    "phase": "early",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 180,
+    "phase": "early",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 244,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 344,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 399,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 460,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 519,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 638,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 729,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 790,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 840,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 905,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1005,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1124,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1180,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1246,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1308,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1360,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1425,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1495,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1546,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 2306,
+    "phase": "late",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 2410,
+    "phase": "late",
+    "n_parameter_updates": 1
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "created_utc": "2026-11-23T02:53:59.198655+00:00",
+  "git": {
+    "commit": "8ca2a713acf0856bb7b15afb8f94282565f7dfef",
+    "dirty": true
+  },
+  "inputs": {
+    "dataset": "datasets/repair_pilot_a_v0.3.jsonl",
+    "slm_heldout_eval": "results/qwen_sft_v03_20261119/evaluation/heldout_initial_eval.jsonl",
+    "frozen_slm_csv": "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/slm.csv",
+    "note": "复用 11/19 单次推理输出，未做新推理；冻结输入只读。"
+  },
+  "missing_metadata": [
+    "package versions unavailable"
+  ]
+}

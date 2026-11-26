@@ -1,0 +1,132 @@
+[
+  {
+    "episode": 30,
+    "phase": "early",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 150,
+    "phase": "early",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 234,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 285,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 341,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 397,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 497,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 597,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 647,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 699,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 753,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 804,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 865,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 919,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 976,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1026,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1097,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1147,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1199,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1250,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1303,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1358,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1415,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1486,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1538,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1592,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  }
+]

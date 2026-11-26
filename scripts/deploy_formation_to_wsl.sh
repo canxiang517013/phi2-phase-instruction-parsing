@@ -6,6 +6,7 @@ set -e
 
 REPO="/mnt/d/2026-2027/Phi-2 QLoRA"
 EDGE_DIR=/home/chuanyu/px4_ws/src/uav_adversarial/uav_adversarial/edge
+COMMON_DIR=/home/chuanyu/px4_ws/src/uav_adversarial/uav_adversarial/common
 SETUP_PY=/home/chuanyu/px4_ws/src/uav_adversarial/setup.py
 MODEL_DIR=/home/chuanyu/px4_ws/models
 
@@ -14,6 +15,26 @@ cp "$REPO/src/nodes/edge/mappo_bridge_math.py" "$EDGE_DIR/"
 cp "$REPO/src/nodes/edge/mappo_policy_node.py" "$EDGE_DIR/"
 cp "$REPO/src/nodes/edge/p04_link.py" "$EDGE_DIR/"
 cp "$REPO/src/nodes/edge/mission_commander_node.py" "$EDGE_DIR/"
+cp "$REPO/src/common/control_math_3d.py" "$COMMON_DIR/"
+
+python3 - <<'PYEOF'
+from pathlib import Path
+path = Path('/home/chuanyu/px4_ws/src/uav_adversarial/uav_adversarial/edge/mappo_bridge_math.py')
+text = path.read_text(encoding='utf-8')
+marker = 'from src.common.control_math_3d import ('
+if marker in text:
+    start = text.index(marker)
+    end = text.index(')', start) + 1
+    text = text[:start] + (
+        'from uav_adversarial.common.control_math_3d import (\n'
+        '    feedforward_velocity,\n'
+        '    limit_velocity_3d,\n'
+        '    smooth_actions,\n'
+        ')'
+    ) + text[end:]
+    path.write_text(text, encoding='utf-8')
+    print('IMPORT FIX: mappo_bridge_math -> uav_adversarial.common.control_math_3d')
+PYEOF
 
 echo "[2/4] 复制 npz 权重..."
 mkdir -p "$MODEL_DIR"

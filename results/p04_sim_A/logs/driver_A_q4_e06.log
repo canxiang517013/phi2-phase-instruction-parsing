@@ -1,0 +1,7 @@
+[driver] 0 P-119 | RECON@(300,150) | Everyone, scout ahead.
+[driver] 1 P-054 | HOLD@(5,-4,7) | All units, form up.
+[driver] 2 P-188 | RECONFIGURE@wedge | Team, get clear.
+[driver] 3 P-037 | OBSTACLE_AVOID@right@40 | UAV 1 and 2, tighten up.
+[driver] 4 P-056 | ASSEMBLE@(-5,5) | UAV 4, proceed.
+[driver] 5 B-052 | ASSEMBLE@(0,0) | Unit 1, head to (-22, 4, 19).
+[driver] done 6 commands

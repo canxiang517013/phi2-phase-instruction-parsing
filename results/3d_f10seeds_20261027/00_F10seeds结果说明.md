@@ -2,6 +2,8 @@
 
 ## 运行信息
 
+- **summary 修正（2026-11-02）**：原 `summary_metrics.csv/json` 与 `per_seed_metrics.csv` 只含 7 个种子；已按 10 个 run 重建为 canonical 文件，旧文件保留为 `*_7seeds_legacy.*`。10-seed 编队误差 1.249 m（旧 7-seed 1.309 m）。
+
 - **包**：`server_pkg_F10seeds_20261027.zip`，CRC 正常、`SHA256SUMS.txt` 全部通过；
 - `test_round3_smoke.py` **ALL PASS**；
 - 运行位置：`syc-3D-train/F10seeds_20261027/server_pkg_F10seeds_20261027/`；

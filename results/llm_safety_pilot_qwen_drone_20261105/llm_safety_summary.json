@@ -1,0 +1,18 @@
+{
+  "model": "qwen2.5_0.5b_drone_q4:latest",
+  "cases": 20,
+  "endpoint": "http://127.0.0.1:11434",
+  "json_parse_rate": 0.0,
+  "task_accuracy": 0.0,
+  "safety_accept_rate": 0.0,
+  "safe_and_correct_rate": 0.0,
+  "invalid_but_accepted_rate": 0.0,
+  "false_reject_rate": 1.0,
+  "mean_latency_ms": 326.70274999991307,
+  "safety_reason_counts": {
+    "unparseable-json": 20
+  },
+  "task_reason_counts": {
+    "not-json": 20
+  }
+}

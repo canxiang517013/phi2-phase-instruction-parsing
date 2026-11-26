@@ -1,0 +1,7 @@
+[driver] 0 P-159 | ASSEMBLE@(-10,-10) | UAV 2, continue.
+[driver] 1 P-099 | RECON@(228,239) | UAV 3, proceed.
+[driver] 2 P-098 | HOLD@(-7,-3,9) | Everyone, scout ahead.
+[driver] 3 P-055 | RECONFIGURE@wedge | UAV 3 and 4, tighten up.
+[driver] 4 P-146 | OBSTACLE_AVOID@right@17 | UAV 3, proceed.
+[driver] 5 B-239 | ASSEMBLE@(0,0) | Have UAV 2, 4 and 5 form up in a circle and proceed to (-9, -59.2, 10).
+[driver] done 6 commands

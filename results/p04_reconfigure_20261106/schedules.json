@@ -1,0 +1,419 @@
+{
+  "seed": 20261106,
+  "source_schedule": "results\\p04_sim_A\\schedules.json",
+  "selection_rule": "all archived RECONFIGURE commands, original order",
+  "episodes": [
+    {
+      "episode": 0,
+      "commands": [
+        {
+          "item_id": "P-050",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@grid",
+          "user": "Team, get clear.",
+          "expected": {
+            "mode": "swarm",
+            "formation": "grid",
+            "uav_ids": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        },
+        {
+          "item_id": "P-124",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@grid",
+          "user": "UAV 3 and 4, adjust formation.",
+          "expected": {
+            "mode": "swarm",
+            "formation": "grid",
+            "uav_ids": [
+              3,
+              4
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        },
+        {
+          "item_id": "P-041",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@circle",
+          "user": "Squad, respond to the situation.",
+          "expected": {
+            "mode": "swarm",
+            "formation": "circle",
+            "uav_ids": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        },
+        {
+          "item_id": "P-083",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@circle",
+          "user": "Squad, take cover.",
+          "expected": {
+            "mode": "swarm",
+            "formation": "circle",
+            "uav_ids": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        },
+        {
+          "item_id": "P-026",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@wedge",
+          "user": "All units, evade.",
+          "expected": {
+            "mode": "swarm",
+            "formation": "wedge",
+            "uav_ids": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "episode": 1,
+      "commands": [
+        {
+          "item_id": "P-095",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@line",
+          "user": "UAV 1, proceed.",
+          "expected": {
+            "mode": "single-agent",
+            "formation": "free",
+            "uav_ids": [
+              1
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        },
+        {
+          "item_id": "P-188",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@wedge",
+          "user": "Team, get clear.",
+          "expected": {
+            "mode": "swarm",
+            "formation": "wedge",
+            "uav_ids": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        },
+        {
+          "item_id": "P-051",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@wedge",
+          "user": "Squad, take cover.",
+          "expected": {
+            "mode": "swarm",
+            "formation": "wedge",
+            "uav_ids": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        },
+        {
+          "item_id": "P-102",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@circle",
+          "user": "UAV 1, change position.",
+          "expected": {
+            "mode": "single-agent",
+            "formation": "free",
+            "uav_ids": [
+              1
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        },
+        {
+          "item_id": "P-055",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@wedge",
+          "user": "UAV 3 and 4, tighten up.",
+          "expected": {
+            "mode": "swarm",
+            "formation": "wedge",
+            "uav_ids": [
+              3,
+              4
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "episode": 2,
+      "commands": [
+        {
+          "item_id": "P-030",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@grid",
+          "user": "UAV 2, proceed.",
+          "expected": {
+            "mode": "single-agent",
+            "formation": "free",
+            "uav_ids": [
+              2
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        },
+        {
+          "item_id": "P-049",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@circle",
+          "user": "Squad, stand by.",
+          "expected": {
+            "mode": "swarm",
+            "formation": "circle",
+            "uav_ids": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        },
+        {
+          "item_id": "P-152",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@wedge",
+          "user": "UAV 1 and 4, adjust formation.",
+          "expected": {
+            "mode": "swarm",
+            "formation": "wedge",
+            "uav_ids": [
+              1,
+              4
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        },
+        {
+          "item_id": "P-191",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@wedge",
+          "user": "Team, push forward.",
+          "expected": {
+            "mode": "swarm",
+            "formation": "wedge",
+            "uav_ids": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        },
+        {
+          "item_id": "P-108",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@line",
+          "user": "UAV 1, change position.",
+          "expected": {
+            "mode": "single-agent",
+            "formation": "free",
+            "uav_ids": [
+              1
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "episode": 3,
+      "commands": [
+        {
+          "item_id": "P-185",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@line",
+          "user": "UAV 2 and 3, adjust formation.",
+          "expected": {
+            "mode": "swarm",
+            "formation": "line",
+            "uav_ids": [
+              2,
+              3
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        },
+        {
+          "item_id": "P-079",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@grid",
+          "user": "All units, form up.",
+          "expected": {
+            "mode": "swarm",
+            "formation": "grid",
+            "uav_ids": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        },
+        {
+          "item_id": "P-120",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@line",
+          "user": "UAV 1, change position.",
+          "expected": {
+            "mode": "single-agent",
+            "formation": "free",
+            "uav_ids": [
+              1
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        },
+        {
+          "item_id": "P-082",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@wedge",
+          "user": "UAV 2, proceed.",
+          "expected": {
+            "mode": "single-agent",
+            "formation": "free",
+            "uav_ids": [
+              2
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        },
+        {
+          "item_id": "P-129",
+          "category": "RECONFIGURE",
+          "phase": "RECONFIGURE@circle",
+          "user": "UAV 1 and 2, adjust formation.",
+          "expected": {
+            "mode": "swarm",
+            "formation": "circle",
+            "uav_ids": [
+              1,
+              2
+            ],
+            "target": [
+              15.0,
+              15.0,
+              8.0
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

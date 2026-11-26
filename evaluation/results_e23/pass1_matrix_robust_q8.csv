@@ -1,0 +1,3 @@
+snapshot,CA,CR,EA,ER,N,EA_div_N,EA_div_wrong,CR_div_right,CA_div_right
+results_v2,18,4,9,129,160,0.0563,0.0652,0.1818,0.8182
+results_v2_run1_seednone,19,3,9,129,160,0.0563,0.0652,0.1364,0.8636

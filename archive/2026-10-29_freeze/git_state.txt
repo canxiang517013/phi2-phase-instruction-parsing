@@ -1,0 +1,104 @@
+== HEAD ==
+70703f8ad387056030391818278bf013ea8dcab6
+
+== STATUS ==
+ M README.md
+ M adapters/dmpc_qwen05b_v5/README.md
+ M adapters/dmpc_v5ctrl/README.md
+ M "docs/00_\346\212\225\347\250\277\347\272\246\346\235\237\345\215\241_20261027.md"
+ M "docs/01_\345\256\236\351\252\214\345\237\272\345\272\247_20261027.md"
+ M "docs/02_\346\234\237\345\210\212\350\260\203\347\240\224_20261027.md"
+ M "docs/03_\345\267\256\350\267\235\344\270\216\345\210\233\346\226\260_20261027.md"
+ M "docs/04_\344\272\244\345\217\211\345\210\206\346\236\220_20261027.md"
+ M "docs/05_\350\241\245\345\256\236\351\252\214\346\270\205\345\215\225_20261027.md"
+ M docs/Novelty_Matrix_2026.md
+ M "docs/P0-4_\346\216\245\345\217\243\345\256\232\344\271\211\344\270\216\345\256\236\346\226\275\350\256\241\345\210\222.md"
+ M "docs/P0_\346\211\247\350\241\214\346\211\213\345\206\214_20261027.md"
+ M "docs/\346\234\237\345\210\212\350\256\272\346\226\207\345\206\231\344\275\234\346\265\201\347\250\213_20261027.md"
+ M "docs/\346\236\266\346\236\204\345\210\206\346\236\220\344\270\216\346\216\250\350\277\233\346\226\271\346\241\210_2026-10.md"
+ M "docs/\350\256\272\346\226\207\344\270\273\344\275\223\345\210\206\346\236\220\346\217\220\347\244\272\350\257\215_20261027.md"
+ M evaluation/b1b_qwen_baseline.md
+ M evaluation/q4_axis_analysis.md
+ M evaluation/quant_replication_20261028.md
+ M evaluation/safety_residual_analysis.md
+ M launch/launch_4uav_p04_closed.sh
+ M src/common/phase_rules.py
+ M src/common/safety_layer.py
+?? adapters/dmpc_qwen05b_v5/adapter_model.safetensors
+?? adapters/dmpc_qwen05b_v5/merges.txt
+?? adapters/dmpc_qwen05b_v5/tokenizer.json
+?? adapters/dmpc_qwen05b_v5/vocab.json
+?? adapters/dmpc_v5ctrl/adapter_model.safetensors
+?? adapters/dmpc_v5ctrl/tokenizer.json
+?? archive/
+?? evaluation/analyze_p04_A.py
+?? evaluation/gen_p04_schedules.py
+?? evaluation/p04_sim_A_results.md
+?? evaluation/p04_sim_results_20261029.md
+?? evaluation/quant_3seeds_server_20261027.md
+?? evaluation/safety_layer_contract_fix_20261028.md
+?? results/p04_sim_20261029/
+?? results/p04_sim_A/
+?? results/quant_3seeds_server_20261027/
+?? scripts/archive_p04_sim_20261029.sh
+?? scripts/p04_episode_driver.py
+?? scripts/p04_pilot_en.sh
+?? scripts/p04_run_A_batch.sh
+?? scripts/p04_run_episode.sh
+?? scripts/p04_run_episode_A.sh
+?? server_pkg_quant3seeds_20261028.zip
+
+== LOG ==
+70703f8 feat(adapters): 新增 dmpc_v5ctrl/dmpc_qwen05b_v5 训练产物并支持端侧 SLM 切换
+6d34c74 实验与文档归档：10-seed 协议、3D 修复归因、D4 门禁与文献笔记
+8b9e8ef 3D 桥接联调：地板保护/放行参数与差距入档
+0ce93bb Step 3：3D 四面体策略接入仿真桥接
+4164558 入库 3D 优化版训练结果（3 seeds）与评估脚本修正
+6f122c9 打通 2D MAPPO 仿真桥接与 P0-4 闭环，并同步 3D 训练优化
+1572a81 train: v6.3 修机号bug重训（方案D7）+ 训练脚本环境变量化 + 恢复AGENTS.md
+ad3fedc 整理 3D 训练包：新增方法/种子/设备/Ollama 参数、Linux 运行脚本与训练指南
+41bc320 新增 3D MAPPO 环境：四面体编队、20维观测、3维动作与分轴速度约束
+a4718dd 新增 2D→3D MAPPO 环境扩展技术方案
+81e2c5b 新增六机并发指令脚本（消除队间发送延迟）
+7f52e83 W1：3v3 六机对抗全链路实现
+26d9617 阶段三：3v3 对抗系统技术方案
+1630681 修复安全层对抗模式误拦：指令显式坐标允许与相位默认不同
+78cc672 新增第3周周报（涵盖第1-3周全部工作，补交前两周内容）
+
+== DIFFSTAT ==
+warning: in the working copy of 'adapters/dmpc_qwen05b_v5/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/02_期刊调研_20261027.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/Novelty_Matrix_2026.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/P0-4_接口定义与实施计划.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/期刊论文写作流程_20261027.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/架构分析与推进方案_2026-10.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/论文主体分析提示词_20261027.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'evaluation/b1b_qwen_baseline.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'evaluation/q4_axis_analysis.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'evaluation/quant_replication_20261028.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'evaluation/safety_residual_analysis.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'launch/launch_4uav_p04_closed.sh', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/common/phase_rules.py', LF will be replaced by CRLF the next time Git touches it
+ README.md                                          |  49 +++--
+ adapters/dmpc_qwen05b_v5/README.md                 | 236 ++++-----------------
+ adapters/dmpc_v5ctrl/README.md                     | 230 +++-----------------
+ ...47\272\246\346\235\237\345\215\241_20261027.md" |   4 +-
+ ...51\252\214\345\237\272\345\272\247_20261027.md" |  18 +-
+ ...45\210\212\350\260\203\347\240\224_20261027.md" |   4 +-
+ ...44\270\216\345\210\233\346\226\260_20261027.md" |  56 ++---
+ ...45\217\211\345\210\206\346\236\220_20261027.md" |  68 +++---
+ ...51\252\214\346\270\205\345\215\225_20261027.md" |  46 ++--
+ docs/Novelty_Matrix_2026.md                        |   2 +-
+ ...256\236\346\226\275\350\256\241\345\210\222.md" |   2 +-
+ ...50\241\214\346\211\213\345\206\214_20261027.md" |  74 ++++---
+ ...44\275\234\346\265\201\347\250\213_20261027.md" |   4 +-
+ ...350\277\233\346\226\271\346\241\210_2026-10.md" |   2 +-
+ ...46\217\220\347\244\272\350\257\215_20261027.md" |   8 +-
+ evaluation/b1b_qwen_baseline.md                    |  18 +-
+ evaluation/q4_axis_analysis.md                     |   4 +-
+ evaluation/quant_replication_20261028.md           |  20 +-
+ evaluation/safety_residual_analysis.md             |  60 ++++--
+ launch/launch_4uav_p04_closed.sh                   |   2 +-
+ src/common/phase_rules.py                          |   5 +
+ src/common/safety_layer.py                         |  91 +++++++-
+ 22 files changed, 415 insertions(+), 588 deletions(-)

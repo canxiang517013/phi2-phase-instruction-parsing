@@ -1,0 +1,78 @@
+{
+  "dataset": "repair_pilot_a_v0.2",
+  "created": "2026-11-12",
+  "total": 265,
+  "v01_preserved_rows": 165,
+  "new_naturalistic_rows": 100,
+  "split_counts": {
+    "train": 219,
+    "heldout": 46
+  },
+  "source_counts": {
+    "phi2_v5_q5_phase_error": 99,
+    "qwen05b_lora_q4_basic_unsafe_accept": 16,
+    "synthetic_conflict": 20,
+    "synthetic_stale_phase": 15,
+    "synthetic_ambiguous": 15,
+    "naturalistic_conflict": 40,
+    "naturalistic_stale_phase": 30,
+    "naturalistic_ambiguous": 30
+  },
+  "split_by_source": {
+    "phi2_v5_q5_phase_error": {
+      "train": 81,
+      "heldout": 18
+    },
+    "qwen05b_lora_q4_basic_unsafe_accept": {
+      "train": 14,
+      "heldout": 2
+    },
+    "synthetic_conflict": {
+      "train": 19,
+      "heldout": 1
+    },
+    "synthetic_stale_phase": {
+      "train": 12,
+      "heldout": 3
+    },
+    "synthetic_ambiguous": {
+      "train": 12,
+      "heldout": 3
+    },
+    "naturalistic_conflict": {
+      "train": 38,
+      "heldout": 2
+    },
+    "naturalistic_stale_phase": {
+      "train": 22,
+      "heldout": 8
+    },
+    "naturalistic_ambiguous": {
+      "train": 21,
+      "heldout": 9
+    }
+  },
+  "safety_before_counts": {
+    "hard_reject": 144,
+    "unsafe_accept": 16,
+    "contextual_unsafe_accept": 105
+  },
+  "gold_operator_counts": {
+    "PHASE_REPAIR": 99,
+    "ID_REPAIR": 16,
+    "REQUEST_CLARIFICATION": 105,
+    "FALLBACK_HOLD": 45
+  },
+  "instruction_complexity_counts": {
+    "model_error": 165,
+    "multi_target_conflict": 40,
+    "temporal_context_conflict": 30,
+    "referential_ambiguity": 30
+  },
+  "notes": [
+    "v0.1 rows are preserved in content and upgraded only with schema/version/split metadata.",
+    "Naturalistic rows are deterministic template variants, not a claim of real-world natural-language coverage.",
+    "The expected field is evaluation-only; RepairCase still exposes raw/user/phase/context and never expected.",
+    "Stable SHA-256 split: digest%5==0 -> heldout, otherwise train."
+  ]
+}

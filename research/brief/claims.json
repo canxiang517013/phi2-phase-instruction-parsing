@@ -1,0 +1,128 @@
+{
+ "version": 1,
+ "updated": "2026-11-21",
+ "status_values": [
+  "proposed",
+  "supported",
+  "boundary",
+  "retracted",
+  "archived"
+ ],
+ "claims": [
+  {
+   "id": "A",
+   "title": "紧凑任务状态输入提升端侧解析；相位词表独立增益未获证实（boundary）",
+   "status": "boundary",
+   "statement": "紧凑、显式的任务状态输入使 2.7B 端侧 SLM 的目标匹配从长上下文的 0% 提升到约 55-57.5%；但 E20 受控消融（48 parity-valid 配对，仅 ASM/HOLD/RECON）未能证明相位词表相对 token 级匹配中性状态存在 >=10pp 的独立优势（Δ=-10.42pp，Newcombe Method 10 95% CI 上界 +2.23pp）。收益归因于紧凑与 payload 显式呈现；工程价值保留，相位词汇独立增益不再作为已证实机制。",
+   "falsifier": "若在覆盖五任务族的更大 parity-valid 样本上，相位标签相对等长中性状态出现 >=10pp 且 Holm 校正后显著的稳定优势，则 boundary 可升级 supported。",
+   "evidence_required": [
+    "G2 vs G4 对照",
+    "G3 同长结构化对照",
+    "G5 随机标签对照",
+    "G6 错误标签对照",
+    "E20 受控消融（C-replay vs B-prime 配对）"
+   ],
+   "evidence_ids": [
+    "EV-A-01",
+    "EV-A-02",
+    "EV-A-03",
+    "EV-A-04",
+    "EV-A-05",
+    "EV-A-06",
+    "EV-A-07",
+    "EV-A-08"
+   ],
+   "forbidden_wording": [
+    "相位协议必然提升闭环性能",
+    "55% 是通用能力上限",
+    "相位词表独立增益已证实",
+    "55% 增益来自相位语义",
+    "B-prime 与相位标签等效（已证明）"
+   ],
+   "owner": "student",
+   "last_review": "2026-11-21",
+   "notes": "boundary 依据 ADR-0006 / E20 v3：confirmatory 仅覆盖 ASSEMBLE/HOLD/RECON（48 parity-valid 对，Δ=-10.42pp，M10 CI 上界 +2.23）；OBSTACLE/RECONFIGURE 未配对（E20-PD-01）；Q6_K 重复验证；D-prime 不证等效；E-prime 为反事实探针不进安全主张。 EV-A-08（E21 held-out 十族，2026-11-21 S4-E21-RESULT-PASS）：新模板上 Phase primary 123/180=68.3%（描述性；不含主体约束）、primary+subject 联合 103/180=57.2%、Basic 37/180=20.6%、ASSEMBLE 3/36=8.3% 类别失效；36 对 parity-valid 配对 Δ(C−B′)=+1/36×3 seed（p=1.0，仅探索性，未提供独立相位标签收益证据，不证等效）——与 E20 boundary 一致。去重敏感性 119/174；剔除 F07/F08（E4 词义裁决后合同假设族）100/144。偏离（DEV-01/02、F07-P01 预览、E4 事后裁决）如实披露；跨 seed 合并仅描述性；无飞行安全主张。"
+  },
+  {
+   "id": "B",
+   "title": "2.7B 上 Q4 与 Q8 的 phase 差异不可检测；旧 Q4 悬崖不可复现",
+   "status": "supported",
+   "statement": "在服务器同环境下，2.7B 模型 Q4_K_M 相对 Q8_0 的 phase 差为 −0.17±1.89pp（3 seeds，0/3 显著），basic ≥97.9%；旧 16.5pp 悬崖来自单个不可复现产物。",
+   "falsifier": "3 seeds 配对 Δ 的均值显著低于 −5pp，或 basic 在某档低于 97%。",
+   "evidence_required": [
+    "服务器 3 seeds×5 档×600 条",
+    "同 adapter 复量化",
+    "跨环境对照",
+    "0.5B 容量对照（假设级）"
+   ],
+   "evidence_ids": [
+    "EV-B-01",
+    "EV-B-02",
+    "EV-B-03",
+    "EV-B-04"
+   ],
+   "forbidden_wording": [
+    "Q4 悬崖",
+    "Q4 稳定伤 z 约 5pp",
+    "Q4 只做 basic"
+   ],
+   "owner": "student",
+   "last_review": "2026-10-29",
+   "notes": "0.5B 的 −14pp 只有 1 seed，只能作假设。"
+  },
+  {
+   "id": "C",
+   "title": "parser 外安全层 + PhaseLink 使模型错误不变成可执行动作",
+   "status": "supported",
+   "statement": "五层确定性安全层 + TTL 链路状态机，使错误标签/断连/陈旧指令不变成可执行动作；在 60 集闭环中 Q5 接受 50.8%、Q4 53.4%、Qwen 19.3%，被拒命令未产生错误动作。",
+   "falsifier": "被安全层接受的命令中出现包络外/相位不一致动作；或断连后仍执行陈旧指令。",
+   "evidence_required": [
+    "危险指令拦截 100%",
+    "basic 误拦 0/240",
+    "robust 残余 13/160",
+    "E06 60 集命令级接受率",
+    "影子检查"
+   ],
+   "evidence_ids": [
+    "EV-C-01",
+    "EV-C-02",
+    "EV-C-03",
+    "EV-C-04"
+   ],
+   "forbidden_wording": [
+    "安全层保证语义正确",
+    "安全层防住所有危险动作",
+    "实机验证"
+   ],
+   "owner": "student",
+   "last_review": "2026-10-29",
+   "notes": "安全≠语义正确；RECONFIGURE 契约缺口未修；无实机/对抗长跑。"
+  },
+  {
+   "id": "D",
+   "title": "3D 饱和/负结果作为迁移性边界",
+   "status": "boundary",
+   "statement": "3D 四面体任务对 phase-aware 元控制饱和，5 方法×10 seeds 全部 100% 成功、0 碰撞、80 项 Holm 0 显著；只能作迁移边界，不能作优势主张。",
+   "falsifier": "在更敏感的任务/指标上，phase-aware 相对 baseline 有稳定、显著的提升。",
+   "evidence_required": [
+    "5 方法×10 seeds",
+    "F10 10 seeds",
+    "Arm E/F/G 归因",
+    "执行器 tau probe"
+   ],
+   "evidence_ids": [
+    "EV-D-01",
+    "EV-D-02",
+    "EV-D-03"
+   ],
+   "forbidden_wording": [
+    "3D 优于 baseline",
+    "3-seed −18.5%",
+    "3D 正结果"
+   ],
+   "owner": "student",
+   "last_review": "2026-10-27",
+   "notes": "3-seed −18.5% 已撤回；F10 p_holm=0.210；只放 Discussion/Limitations。"
+  }
+ ]
+}

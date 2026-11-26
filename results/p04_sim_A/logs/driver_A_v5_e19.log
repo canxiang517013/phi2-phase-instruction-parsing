@@ -1,0 +1,7 @@
+[driver] 0 P-148 | ASSEMBLE@(18,0) | All units, change formation.
+[driver] 1 P-129 | RECONFIGURE@circle | UAV 1 and 2, adjust formation.
+[driver] 2 P-162 | OBSTACLE_AVOID@right@17 | All units, evade.
+[driver] 3 P-131 | RECON@(156,167) | UAV 1 and 2, follow through.
+[driver] 4 P-165 | HOLD@(15,0,8) | UAV 3, proceed.
+[driver] 5 B-176 | ASSEMBLE@(0,0) | Drones 1 and 5, create a grid formation going to (-13.7, -9.8, 37.7).
+[driver] done 6 commands

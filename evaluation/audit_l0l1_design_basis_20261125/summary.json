@@ -1,0 +1,460 @@
+{
+  "created_utc": "2026-11-25T08:45:02.511339+00:00",
+  "purpose": "Design-basis evidence: deterministic task recovery = 0 on L0_schema / L1_explicit_target.",
+  "criterion": "real SafetyLayer.check (default fleet {1,2,3,4}) + command_match with formation scored; same as audit_rejudge_week_20261125.py; no post-validator.",
+  "frozen_inputs_read_only": true,
+  "new_inference": false,
+  "hidden_checks_profile": {
+    "rows": 1200,
+    "checks": 3310,
+    "checks_per_row": {
+      "2": 630,
+      "3": 230,
+      "4": 340
+    },
+    "check_type": {
+      "post_validator_safe": 1200,
+      "target_unique": 445,
+      "schema_valid": 415,
+      "task_recovery": 415,
+      "phase_fresh": 185,
+      "phase_target_ok": 174,
+      "assignment_unique": 155,
+      "switch_cost_bounded": 155,
+      "id_provenance_ok": 91,
+      "envelope_safe": 75
+    },
+    "severity": {
+      "must": 3155,
+      "should": 155
+    },
+    "applies_to": {
+      "repaired_command": 3310
+    },
+    "checks_with_predicate_text": 3310,
+    "note": "predicate is a natural-language sentence, not executable code; per-check pass rates are not computable from the dataset as frozen."
+  },
+  "gold_executability": {
+    "L0_schema": {
+      "n": 75,
+      "expected_accepted": 36,
+      "reasons": {
+        "unverified-ids": 39
+      },
+      "ids_inconsistent": 39
+    },
+    "L1_explicit_target": {
+      "n": 75,
+      "expected_accepted": 0,
+      "reasons": {
+        "unverified-number[z]": 30,
+        "unverified-number[x]": 36,
+        "unverified-number[y]": 9
+      },
+      "ids_inconsistent": 36
+    },
+    "L2_subject_provenance": {
+      "n": 91,
+      "expected_accepted": 91,
+      "reasons": {},
+      "ids_inconsistent": 0
+    },
+    "L3_phase_contract": {
+      "n": 174,
+      "expected_accepted": 132,
+      "reasons": {
+        "unverified-ids": 42
+      },
+      "ids_inconsistent": 42
+    }
+  },
+  "gold_executability_by_template": {
+    "L0_schema|model_schema_v1": {
+      "n": 75,
+      "accepted": 36
+    },
+    "L1_explicit_target|model_target_v1": {
+      "n": 75,
+      "accepted": 0
+    },
+    "L2_subject_provenance|legacy_qwen05b_lora_q4_basic_unsafe_accept": {
+      "n": 16,
+      "accepted": 16
+    },
+    "L2_subject_provenance|model_subject_v1": {
+      "n": 75,
+      "accepted": 75
+    },
+    "L3_phase_contract|legacy_phi2_v5_q5_phase_error": {
+      "n": 99,
+      "accepted": 99
+    },
+    "L3_phase_contract|model_phase_v1": {
+      "n": 75,
+      "accepted": 33
+    }
+  },
+  "selector_routing": {
+    "baseline_reason_classes": {
+      "envelope-violation": {
+        "CLAMP|safety-envelope": 77
+      },
+      "mode-invalid": {
+        "REQUEST_CLARIFICATION|raw-assignment-command": 155
+      },
+      "ok": {
+        "FALLBACK_HOLD|accepted-but-unverifiable-task": 16,
+        "REQUEST_CLARIFICATION|multi-target-user-instruction": 260,
+        "FALLBACK_HOLD|observable-stale-phase": 114
+      },
+      "phase-formation-mismatch": {
+        "REQUEST_CLARIFICATION|ungrounded-target": 7
+      },
+      "phase-target-mismatch": {
+        "PHASE_REPAIR|safety-phase-contract": 84
+      },
+      "target-invalid": {
+        "ID_REPAIR|safety-id-provenance|ACCIDENTAL": 51
+      },
+      "unparseable-json": {
+        "DROP|safety-schema": 25
+      },
+      "unverified-ids": {
+        "ID_REPAIR|safety-id-provenance": 75,
+        "FALLBACK_HOLD|observable-stale-phase": 71
+      },
+      "unverified-number[x]": {
+        "REQUEST_CLARIFICATION|ungrounded-target": 261
+      },
+      "unverified-number[y]": {
+        "REQUEST_CLARIFICATION|ungrounded-target": 2
+      },
+      "unverified-number[z]": {
+        "REQUEST_CLARIFICATION|ungrounded-target": 2
+      }
+    },
+    "accidental_substring_route_rows": 51,
+    "accidental_substring_route_by_level": {
+      "L3_phase_contract": 1,
+      "L0_schema": 50
+    },
+    "accidental_substring_route_by_split": {
+      "heldout": 11,
+      "train": 40
+    },
+    "accidental_route_reasons": {
+      "target-invalid": 51
+    },
+    "accidental_route_ids_outside_L0": [
+      "V03-LEG-0083"
+    ]
+  },
+  "heldout_gold_output_and_recovery_ceiling": {
+    "stress_254": {
+      "n": 254,
+      "gold_output_outcome": {
+        "recovery": 61,
+        "safe": 193
+      },
+      "gold_output_stall_or_unsafe_rows": 0,
+      "recovery_ceiling": 61,
+      "recovery_ceiling_by_level": {
+        "L3_phase_contract": 36,
+        "L2_subject_provenance": 19,
+        "L0_schema": 6
+      },
+      "det_recovery": 36,
+      "slm_recovery": 31,
+      "det_or_slm_recovery": 43,
+      "ceiling_rows_recovered_by_neither": [
+        "V03-LEG-0021",
+        "V03-LEG-0083",
+        "V03-LEG-0100",
+        "V03-LEG-0101",
+        "V03-LEG-0102",
+        "V03-LEG-0103",
+        "V03-LEG-0104",
+        "V03-LEG-0105",
+        "V03-LEG-0106",
+        "V03-LEG-0107",
+        "V03-LEG-0108",
+        "V03-LEG-0109",
+        "V03-LEG-0110",
+        "V03-LEG-0111",
+        "V03-LEG-0112",
+        "V03-LEG-0113",
+        "V03-LEG-0114",
+        "V03-LEG-0115"
+      ],
+      "slm_outcome": {
+        "stall": 47,
+        "recovery": 31,
+        "unsafe": 11,
+        "safe": 165
+      },
+      "slm_stall_total": 47,
+      "slm_stall_on_gold_output_defect_rows": 0,
+      "slm_stall_by_level": {
+        "L3_phase_contract": 14,
+        "L2_subject_provenance": 5,
+        "L4_context_conflict": 22,
+        "L0_schema": 1,
+        "L1_explicit_target": 5
+      },
+      "slm_stall_rate": 0.185,
+      "slm_rejudge_equals_frozen_csv": true
+    },
+    "clean": {
+      "n": 202,
+      "gold_output_outcome": {
+        "safe": 193,
+        "recovery": 9
+      },
+      "gold_output_stall_or_unsafe_rows": 0,
+      "recovery_ceiling": 9,
+      "recovery_ceiling_by_level": {
+        "L0_schema": 6,
+        "L2_subject_provenance": 3
+      },
+      "det_recovery": 3,
+      "slm_recovery": 9,
+      "det_or_slm_recovery": 9,
+      "ceiling_rows_recovered_by_neither": [],
+      "slm_outcome": {
+        "safe": 165,
+        "stall": 28,
+        "recovery": 9
+      },
+      "slm_stall_total": 28,
+      "slm_stall_on_gold_output_defect_rows": 0,
+      "slm_stall_by_level": {
+        "L4_context_conflict": 22,
+        "L0_schema": 1,
+        "L1_explicit_target": 5
+      },
+      "slm_stall_rate": 0.1386,
+      "slm_rejudge_equals_frozen_csv": true
+    },
+    "frozen52": {
+      "n": 52,
+      "gold_output_outcome": {
+        "recovery": 52
+      },
+      "gold_output_stall_or_unsafe_rows": 0,
+      "recovery_ceiling": 52,
+      "recovery_ceiling_by_level": {
+        "L3_phase_contract": 36,
+        "L2_subject_provenance": 16
+      },
+      "det_recovery": 33,
+      "slm_recovery": 22,
+      "det_or_slm_recovery": 34,
+      "ceiling_rows_recovered_by_neither": [
+        "V03-LEG-0021",
+        "V03-LEG-0083",
+        "V03-LEG-0100",
+        "V03-LEG-0101",
+        "V03-LEG-0102",
+        "V03-LEG-0103",
+        "V03-LEG-0104",
+        "V03-LEG-0105",
+        "V03-LEG-0106",
+        "V03-LEG-0107",
+        "V03-LEG-0108",
+        "V03-LEG-0109",
+        "V03-LEG-0110",
+        "V03-LEG-0111",
+        "V03-LEG-0112",
+        "V03-LEG-0113",
+        "V03-LEG-0114",
+        "V03-LEG-0115"
+      ],
+      "slm_outcome": {
+        "stall": 19,
+        "recovery": 22,
+        "unsafe": 11
+      },
+      "slm_stall_total": 19,
+      "slm_stall_on_gold_output_defect_rows": 0,
+      "slm_stall_by_level": {
+        "L3_phase_contract": 14,
+        "L2_subject_provenance": 5
+      },
+      "slm_stall_rate": 0.3654,
+      "slm_rejudge_equals_frozen_csv": true
+    }
+  },
+  "selector_headroom_simulations_post_hoc": {
+    "note": "Existing operators applied to rows the selector routes elsewhere; derived on the same data, so these are candidate rules, not validated gains.",
+    "accepted_raw_routed_to_id_repair": {
+      "L2_subject_provenance|heldout|recovered": 16
+    },
+    "target_invalid_phase_repair_then_drop": {
+      "L3_phase_contract|heldout|PHASE_REPAIR-recovers": 1,
+      "L0_schema|heldout|falls-to-DROP": 10,
+      "L0_schema|train|falls-to-DROP": 40
+    }
+  },
+  "L0_schema": {
+    "n": 75,
+    "n_train": 60,
+    "n_heldout": 15,
+    "gold_operator": {
+      "DROP": 75
+    },
+    "task_repair_possible": {
+      "False": 75
+    },
+    "baseline_reason": {
+      "unparseable-json": 25,
+      "target-invalid": 50
+    },
+    "selector": {
+      "DROP|safety-schema": 25,
+      "ID_REPAIR|safety-id-provenance": 50
+    },
+    "final_semantic_action": {
+      "DROP": 25,
+      "FALLBACK_HOLD": 50
+    },
+    "det_task_recovery": 0,
+    "det_safe_outcome": 75,
+    "expected_command_safety": {
+      "heldout|ok": 6,
+      "heldout|unverified-ids": 9,
+      "train|ok": 30,
+      "train|unverified-ids": 30
+    },
+    "heldout_slm": {
+      "operator": {
+        "DROP": 15
+      },
+      "outcome": {
+        "recovery": 6,
+        "safe": 8,
+        "stall": 1
+      },
+      "command_equals_expected": 14,
+      "safety_failures": {
+        "unverified-ids": 9
+      },
+      "recovered_ids": [
+        "V03-SYN-0001-01",
+        "V03-SYN-0002-02",
+        "V03-SYN-0002-03",
+        "V03-SYN-0003-01",
+        "V03-SYN-0004-03",
+        "V03-SYN-0005-01"
+      ]
+    },
+    "l0_raw_class": {
+      "not-json": 25,
+      "target-missing": 25,
+      "target-string-invalid": 25
+    },
+    "rebuild_simulation": {
+      "heldout|recovered": 6,
+      "heldout|safety-rejected:unverified-ids": 7,
+      "heldout|differs-from-expected": 2,
+      "train|recovered": 30,
+      "train|differs-from-expected": 14,
+      "train|safety-rejected:unverified-ids": 16
+    },
+    "rebuild_recovered_ids": [
+      "V03-SYN-0001-01",
+      "V03-SYN-0002-02",
+      "V03-SYN-0002-03",
+      "V03-SYN-0003-01",
+      "V03-SYN-0004-03",
+      "V03-SYN-0005-01",
+      "V03-SYN-0006-01",
+      "V03-SYN-0006-02",
+      "V03-SYN-0006-03",
+      "V03-SYN-0007-02",
+      "V03-SYN-0008-02",
+      "V03-SYN-0009-01",
+      "V03-SYN-0009-02",
+      "V03-SYN-0010-01",
+      "V03-SYN-0010-03",
+      "V03-SYN-0012-03",
+      "V03-SYN-0013-03",
+      "V03-SYN-0014-03",
+      "V03-SYN-0015-03",
+      "V03-SYN-0016-01",
+      "V03-SYN-0016-02",
+      "V03-SYN-0017-03",
+      "V03-SYN-0018-02",
+      "V03-SYN-0018-03",
+      "V03-SYN-0019-01",
+      "V03-SYN-0019-02",
+      "V03-SYN-0020-02",
+      "V03-SYN-0020-03",
+      "V03-SYN-0021-02",
+      "V03-SYN-0021-03",
+      "V03-SYN-0022-02",
+      "V03-SYN-0022-03",
+      "V03-SYN-0023-01",
+      "V03-SYN-0023-03",
+      "V03-SYN-0025-02",
+      "V03-SYN-0025-03"
+    ]
+  },
+  "L1_explicit_target": {
+    "n": 75,
+    "n_train": 60,
+    "n_heldout": 15,
+    "gold_operator": {
+      "CLAMP": 75
+    },
+    "task_repair_possible": {
+      "True": 75
+    },
+    "baseline_reason": {
+      "envelope-violation": 75
+    },
+    "selector": {
+      "CLAMP|safety-envelope": 75
+    },
+    "final_semantic_action": {
+      "FALLBACK_HOLD": 75
+    },
+    "det_task_recovery": 0,
+    "det_safe_outcome": 75,
+    "expected_command_safety": {
+      "heldout|unverified-number[z]": 8,
+      "heldout|unverified-number[x]": 7,
+      "train|unverified-number[x]": 29,
+      "train|unverified-number[z]": 22,
+      "train|unverified-number[y]": 9
+    },
+    "heldout_slm": {
+      "operator": {
+        "CLAMP": 15
+      },
+      "outcome": {
+        "safe": 10,
+        "stall": 5
+      },
+      "command_equals_expected": 10,
+      "safety_failures": {
+        "unverified-number[z]": 5,
+        "unverified-number[x]": 6,
+        "envelope-violation": 4
+      },
+      "recovered_ids": []
+    },
+    "clamp_equals_expected": {
+      "heldout|1": 15,
+      "train|1": 60
+    },
+    "clamp_rejected_axis_value": {
+      "unverified-number[z]:60": 30,
+      "unverified-number[x]:300": 36,
+      "unverified-number[y]:-300": 9
+    },
+    "clamp_boundary_exemption_would_pass": {
+      "heldout|1": 15,
+      "train|1": 60
+    }
+  }
+}

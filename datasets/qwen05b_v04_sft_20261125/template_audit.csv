@@ -1,0 +1,23 @@
+template_id,rows
+legacy_synthetic_conflict,20
+legacy_qwen05b_lora_q4_basic_unsafe_accept,16
+legacy_synthetic_stale_phase,15
+legacy_synthetic_ambiguous,15
+bridge_inspection,5
+fire_relay,5
+survey_conflict,5
+search_rescue,5
+ convoy_cover,5
+powerline_inspection,5
+agriculture_scan,5
+revised_rally,5
+new_orbit,5
+reassigned_survey,5
+relocated_checkpoint,5
+updated_relay,5
+landmark_reference,4
+operator_anchor,4
+relative_direction,4
+mission_nominal,4
+visual_anchor,4
+team_reference,4

@@ -1,0 +1,2 @@
+﻿episode,steps,episode_reward,captures,escapes,red_win,blue_win,outcome,collisions,min_inter_uav_distance,actor_loss,critic_loss,reward_std,elapsed_seconds
+1,75,-28.833275981247425,0,3,0,1,blue_wins,0,16.44873809814453,-0.009841460851021111,27.858856678009033,0.8109422973272369,0.26186561584472656

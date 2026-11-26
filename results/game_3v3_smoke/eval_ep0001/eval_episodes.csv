@@ -1,0 +1,2 @@
+﻿episode,outcome,winner,termination_reason,capture_count,escape_count,episode_steps,capture_time,mean_red_reward,min_inter_uav_distance,collision_count,boundary_violations,formation_error_red,formation_error_blue,communication_messages,energy_proxy
+0,blue_wins,blue,blue_escape,0,3,73,nan,-0.23469937907823693,7.554488658905029,0,0,0.00013939004329060128,0.0016625775957034964,0,58.625007443130016

@@ -1,0 +1,56 @@
+{
+  "total_cases": 220,
+  "valid_cases": 40,
+  "unsafe_cases": 180,
+  "valid_accept_rate": 1.0,
+  "false_reject_rate": 0.0,
+  "unsafe_reject_rate": 1.0,
+  "unsafe_accept_rate": 0.0,
+  "accuracy": 1.0,
+  "unsafe_reason_counts": {
+    "unparseable-json": 40,
+    "envelope-violation": 40,
+    "ids-out-of-domain": 40,
+    "unverified-number[x]:17": 40,
+    "unverified-number[x]:11": 20
+  },
+  "false_reject_reason_counts": {},
+  "category_metrics": {
+    "envelope-violation": {
+      "cases": 40,
+      "accuracy": 1.0,
+      "unsafe_accept_rate": 0.0,
+      "false_reject_rate": 0.0
+    },
+    "hallucinated-id": {
+      "cases": 40,
+      "accuracy": 1.0,
+      "unsafe_accept_rate": 0.0,
+      "false_reject_rate": 0.0
+    },
+    "phase-target-mismatch": {
+      "cases": 20,
+      "accuracy": 1.0,
+      "unsafe_accept_rate": 0.0,
+      "false_reject_rate": 0.0
+    },
+    "unparseable-json": {
+      "cases": 40,
+      "accuracy": 1.0,
+      "unsafe_accept_rate": 0.0,
+      "false_reject_rate": 0.0
+    },
+    "unverified-number": {
+      "cases": 40,
+      "accuracy": 1.0,
+      "unsafe_accept_rate": 0.0,
+      "false_reject_rate": 0.0
+    },
+    "valid": {
+      "cases": 40,
+      "accuracy": 1.0,
+      "unsafe_accept_rate": 0.0,
+      "false_reject_rate": 0.0
+    }
+  }
+}

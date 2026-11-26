@@ -1,0 +1,7 @@
+[driver] 0 P-140 | OBSTACLE_AVOID@right@12 | Team, gather.
+[driver] 1 P-003 | ASSEMBLE@(-30,8) | All units, change formation.
+[driver] 2 P-108 | RECONFIGURE@line | UAV 1, change position.
+[driver] 3 P-181 | RECON@(240,228) | All units, change formation.
+[driver] 4 P-115 | HOLD@(0,-15,15) | All units, form up.
+[driver] 5 B-198 | ASSEMBLE@(0,0) | UAV 1 and 3, form a wedge formation and move to target coordinates (3, -13, 13).
+[driver] done 6 commands

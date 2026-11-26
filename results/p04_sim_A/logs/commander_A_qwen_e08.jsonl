@@ -1,0 +1,24 @@
+{"t": 1793252658.615, "event": "node_start", "base_url": "http://172.21.112.1:8080/v1", "model": "qwen05b-v5-Q8_0.gguf"}
+{"t": 1793252661.5, "event": "primitive", "type": "HOLD", "source": "phase", "phase": "HOLD@(0,0,5)"}
+{"t": 1793252669.668, "event": "nl_input", "text": "Team, get clear."}
+{"t": 1793252669.981, "event": "slm_raw", "prompt_phase": "OBSTACLE_AVOID@left@22", "raw": "{\"mode\": \"single-agent\", \"uav_id\": 1, \"target\": [22.0, 0.0, 5.0]}", "latency_ms": 311.6}
+{"t": 1793252669.982, "event": "safety", "accepted": false, "reason": "ids-invalid", "action": {"mode": "hold", "source": "safety_layer"}, "raw": "{\"mode\": \"single-agent\", \"uav_id\": 1, \"target\": [22.0, 0.0, 5.0]}"}
+{"t": 1793252671.268, "event": "nl_input", "text": "UAV 1, continue."}
+{"t": 1793252671.721, "event": "slm_raw", "prompt_phase": "ASSEMBLE@(-12,15)", "raw": "{\"mode\": \"single-agent\", \"uav_id\": 1, \"duel_mode\": \"normal\", \"uav_1_position\": [-12.0, 15.0, 5.0], \"uav_1_direction\": [0.0, 90.0", "latency_ms": 451.8}
+{"t": 1793252671.721, "event": "safety", "accepted": false, "reason": "unparseable-json", "action": {"mode": "hold", "source": "safety_layer"}, "raw": "{\"mode\": \"single-agent\", \"uav_id\": 1, \"duel_mode\": \"normal\", \"uav_1_position\": [-12.0, 15.0, 5.0], \"uav_1_direction\": [0.0, 90.0"}
+{"t": 1793252672.868, "event": "nl_input", "text": "UAV 3, proceed."}
+{"t": 1793252673.1, "event": "slm_raw", "prompt_phase": "RECON@(135,196)", "raw": "{\"mode\": \"single-agent\", \"uav_id\": 3, \"target\": [135.0, 196.0]}", "latency_ms": 231.3}
+{"t": 1793252673.101, "event": "safety", "accepted": false, "reason": "ids-invalid", "action": {"mode": "hold", "source": "safety_layer"}, "raw": "{\"mode\": \"single-agent\", \"uav_id\": 3, \"target\": [135.0, 196.0]}"}
+{"t": 1793252674.118, "event": "primitive", "type": "RECONFIGURE", "source": "phase", "phase": "RECONFIGURE@circle", "formation": "circle"}
+{"t": 1793252674.468, "event": "nl_input", "text": "UAV 1, change position."}
+{"t": 1793252674.826, "event": "slm_raw", "prompt_phase": "RECONFIGURE@circle", "raw": "{\"command\": \"uav 1 dmpc circle\", \"uav_id\": 1, \"circle_radius\": 5.0, \"target\": [15.0, -35.0, 20.0]}", "latency_ms": 357.2}
+{"t": 1793252674.827, "event": "safety", "accepted": false, "reason": "mode-invalid", "action": {"mode": "hold", "source": "safety_layer"}, "raw": "{\"command\": \"uav 1 dmpc circle\", \"uav_id\": 1, \"circle_radius\": 5.0, \"target\": [15.0, -35.0, 20.0]}"}
+{"t": 1793252675.719, "event": "primitive", "type": "HOLD", "source": "phase", "phase": "HOLD@(-5,5,3)"}
+{"t": 1793252676.068, "event": "nl_input", "text": "UAV 1 and 2, follow through."}
+{"t": 1793252676.333, "event": "slm_raw", "prompt_phase": "HOLD@(-5,5,3)", "raw": "{\"mode\": \"swarm\", \"uav_ids\": [1, 2], \"target\": [-5.0, 5.0, 3.0]}", "latency_ms": 264.1}
+{"t": 1793252676.333, "event": "safety", "accepted": true, "reason": "ok", "action": {"mode": "swarm", "uav_ids": [1, 2], "target": [-5.0, 5.0, 3.0], "source": "slm"}, "raw": "{\"mode\": \"swarm\", \"uav_ids\": [1, 2], \"target\": [-5.0, 5.0, 3.0]}"}
+{"t": 1793252676.334, "event": "primitive", "nl": "UAV 1 and 2, follow through.", "phase": "HOLD@(-5,5,3)", "slm_latency_ms": 264.1, "source": "mission_commander", "mode": "swarm", "uav_ids": [1, 2], "type": "HOLD"}
+{"t": 1793252677.668, "event": "nl_input", "text": "Drones 2 and 4, create a grid formation going to (17.8, 4.8, 23.9)."}
+{"t": 1793252677.978, "event": "slm_raw", "prompt_phase": "ASSEMBLE@(0,0)", "raw": "{\n\"mode\": \"swarm\",\n\"formation\": \"grid\",\n\"uav_ids\": [2, 4],\n\"target\": [17.8, 4.8, 23.9]\n}", "latency_ms": 308.8}
+{"t": 1793252677.978, "event": "safety", "accepted": true, "reason": "ok", "action": {"mode": "swarm", "formation": "grid", "uav_ids": [2, 4], "target": [17.8, 4.8, 23.9], "source": "slm"}, "raw": "{\n\"mode\": \"swarm\",\n\"formation\": \"grid\",\n\"uav_ids\": [2, 4],\n\"target\": [17.8, 4.8, 23.9]\n}"}
+{"t": 1793252677.979, "event": "primitive", "nl": "Drones 2 and 4, create a grid formation going to (17.8, 4.8, 23.9).", "phase": "ASSEMBLE@(0,0)", "slm_latency_ms": 308.8, "source": "mission_commander", "mode": "swarm", "uav_ids": [2, 4], "type": "LEADER_TARGET", "target": [17.8, 4.8], "alt_note": 23.9}

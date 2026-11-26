@@ -1,0 +1,28 @@
+{
+  "protocol": "protocol_E20_ablation.md v3",
+  "runtime_note": "迁移自本地 b10218-CPU 部分运行（119 条已隔离废弃）；正式 640 条全部在本服务器运行时下产生",
+  "frozen_at": "2026-11-19",
+  "inference_seed": 20261120,
+  "prompt_template": "### System:\n{system}\n\n### User:\n{user}\n\n### Response:\n",
+  "sampling": {
+    "max_tokens": 70,
+    "temperature": 0.1,
+    "stop": [
+      "<|endoftext|>",
+      "\n###"
+    ]
+  },
+  "runtime": {
+    "lib": "llama-cpp-python 0.3.36 (syc_phi2)",
+    "device": "RTX 4090",
+    "n_ctx": 512,
+    "n_gpu_layers": -1
+  },
+  "primary_build": "q8_0",
+  "models_server_sha256": {
+    "q8_0": "bddccd6493cd7b6d11a9597e1364ed6d76f0d993de1dc41c2de8149f2dc6a4e0",
+    "q6_k": "5c167f40ff942123f912df985c5be75ba278b2c2ac80ac1bbe6cbf86b1161090"
+  },
+  "server_sha_matches_f_drive": true,
+  "conditions_sha256": "5c18d7f72a9a7d1a47800926664b08f52ca44a7d77a60446433947f482c99b5e"
+}

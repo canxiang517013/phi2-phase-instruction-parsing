@@ -72,7 +72,8 @@ adapters/dmpc_v5_s*/
 external/
 
 # 训练运行产物（checkpoint/日志可再生；里程碑记录归档到 docs/training_runs/）
-runs/
+# 2026-11-26 加锚点：原规则 runs/ 未锚定，会连带忽略 results/**/runs/ 下的实验结果文件
+/runs/
 
 # 实验室训练机离线安装包（2.6GB，不入库）
 wheels/
@@ -130,3 +131,12 @@ research_safeplan/papers/_tmp/
 # 验证器/ledger 的备份文件（保留在盘但不入库）
 *.bak_2026*
 # 注意：*.orig_* 不忽略——SP-ADR-0009 的原始 MANIFEST 历史记录需要入库
+
+# ===== 2026-11-26 重构快照 =====
+# Crossref 临时响应（2026-11-21 文献核验的原始返回；核验结论见 research/manuscript/references_verified_list_20261121.md）
+/cr_*.json
+/crossref_batch.json
+# 周报的提取中间文件（正式周报的 md/docx 入库）
+docs/.weekly_*_extracted.md
+# SafePlan v0.4 多 seed 复训的 LoRA adapter（可由 base+seed 重建；sha256 记录于所在目录的 MANIFEST.sha256）
+results/*/adapter_*/

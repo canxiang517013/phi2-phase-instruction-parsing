@@ -82,7 +82,7 @@ ros2 run uav_adversarial mappo_formation --ros-args \
     -p 'start_north:=[100.0,100.0,-100.0,-100.0]' \
     -p altitude:=30.0 \
     -p require_phase_link:=true \
-    -p episode_ticks:=1500 \
+    -p episode_ticks:=${EPISODE_TICKS:-1500} \
     -p log_file:=$LOG_JSONL \
     2>&1 | tee /tmp/mappo_p04_stdout.log
 

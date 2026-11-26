@@ -1,0 +1,7 @@
+[driver] 0 P-100 | ASSEMBLE@(7,9) | UAV 1 and 2, tighten up.
+[driver] 1 P-132 | HOLD@(1,-4,8) | UAV 3 and 4, adjust formation.
+[driver] 2 P-124 | RECONFIGURE@grid | UAV 3 and 4, adjust formation.
+[driver] 3 P-147 | OBSTACLE_AVOID@left@50 | UAV 4, continue.
+[driver] 4 P-048 | RECON@(107,118) | UAV 2 and 3, move.
+[driver] 5 B-159 | ASSEMBLE@(0,0) | Drones 2 and 5, create a grid formation going to (-15, -2, 14).
+[driver] done 6 commands

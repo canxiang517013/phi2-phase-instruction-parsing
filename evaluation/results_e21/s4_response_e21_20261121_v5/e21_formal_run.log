@@ -1,0 +1,27 @@
+[config] frozen; models found: ['20261027', '20261028', '20261029'] | B-prime parity exclusions: 24 | variants used: {}
+[load] seed 20261027 -> v5_s20261027-Q8_0.gguf
+  [20261027] 30/180 | 278 items/min
+  [20261027] 60/180 | 283 items/min
+  [20261027] 90/180 | 286 items/min
+  [20261027] 120/180 | 288 items/min
+  [20261027] 150/180 | 290 items/min
+  [20261027] 180/180 | 290 items/min
+[done] 20261027 180
+[load] seed 20261028 -> v5_s20261028-Q8_0.gguf
+  [20261028] 30/180 | 289 items/min
+  [20261028] 60/180 | 288 items/min
+  [20261028] 90/180 | 290 items/min
+  [20261028] 120/180 | 291 items/min
+  [20261028] 150/180 | 292 items/min
+  [20261028] 180/180 | 292 items/min
+[done] 20261028 180
+[load] seed 20261029 -> v5_s20261029-Q8_0.gguf
+  [20261029] 30/180 | 309 items/min
+  [20261029] 60/180 | 299 items/min
+  [20261029] 90/180 | 291 items/min
+  [20261029] 120/180 | 293 items/min
+  [20261029] 150/180 | 294 items/min
+  [20261029] 180/180 | 294 items/min
+[done] 20261029 180
+parity: B-prime total 180, excluded 72 (cap 18)
+ALL DONE -> /home/abc/桌面/syc/syc-quant/e21_run_20261120/results/e21_results.jsonl

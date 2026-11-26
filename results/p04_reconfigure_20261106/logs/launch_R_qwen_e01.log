@@ -1,0 +1,59 @@
+============================================
+  P0-4 闭环 | 相位→SLM→MAPPO→PX4 | 高度30m
+  SLM: qwen05b-v5-Q8_0.gguf @ http://172.21.112.1:8080/v1
+============================================
+[0] 清理旧进程...
+[1] DDS Agent...
+[2.1] PX4 实例 0...
+[2.2] PX4 实例 1...
+[2.3] PX4 实例 2...
+[2.4] PX4 实例 3...
+[3] 验证话题...
+    ✅ 话题正常（96）
+[4] 云端相位生成器（rule）...
+[5] 任务指挥节点...
+[6] MAPPO 执行节点（require_phase_link=true，日志 /tmp/mappo_p04_20261103_122443.jsonl）...
+[INFO] [1793679942.635431820] [mappo_formation_node]: [node_start] {"actor": "/home/chuanyu/px4_ws/models/mappo_2d_seed555_actor.npz", "n": 4, "namespaces": ["/fmu", "/px4_1/fmu", "/px4_2/fmu", "/px4_3/fmu"], "spawn_east": [0.0, 0.0, 0.0, 60.0], "
+[INFO] [1793679942.635953509] [mappo_formation_node]: mappo_formation 就绪: n=4 actor=/home/chuanyu/px4_ws/models/mappo_2d_seed555_actor.npz 高度=30 m
+[INFO] [1793679943.036951664] [mappo_formation_node]: [phase] {"from": "init", "to": "stream"}
+[INFO] [1793679943.523519301] [mappo_formation_node]: [链路] 接受新相位: HOLD@(0,0,5)
+[INFO] [1793679943.523879967] [mappo_formation_node]: [链路·恢复] 新鲜相位恢复: HOLD@(0,0,5)
+[INFO] [1793679943.524581643] [mappo_formation_node]: [primitive_applied] {"type": "HOLD", "nl": null, "phase": "HOLD@(0,0,5)"}
+[INFO] [1793679944.087256567] [mappo_formation_node]: [phase] {"from": "stream", "to": "offboard"}
+[INFO] [1793679944.687318082] [mappo_formation_node]: [phase] {"from": "offboard", "to": "armed"}
+[INFO] [1793679945.287311604] [mappo_formation_node]: [phase] {"from": "armed", "to": "takeoff"}
+[INFO] [1793679945.287696807] [mappo_formation_node]: [px4] {"data": "all armed, taking off"}
+[INFO] [1793679949.908657164] [mappo_formation_node]: [链路] 接受新相位: RECONFIGURE@line
+[INFO] [1793679949.910019971] [mappo_formation_node]: [primitive_applied] {"type": "RECONFIGURE", "formation": "line"}
+[INFO] [1793679951.459032750] [mappo_formation_node]: [链路] 接受新相位: RECONFIGURE@wedge
+[INFO] [1793679951.459941936] [mappo_formation_node]: [primitive_reject] {"reason": "formation-unsupported", "formation": "wedge"}
+[INFO] [1793679954.659436618] [mappo_formation_node]: [链路] 接受新相位: RECONFIGURE@circle
+[INFO] [1793679954.660663769] [mappo_formation_node]: [primitive_applied] {"type": "RECONFIGURE", "formation": "circle"}
+[INFO] [1793679956.259273038] [mappo_formation_node]: [链路] 接受新相位: RECONFIGURE@wedge
+[INFO] [1793679956.260466417] [mappo_formation_node]: [primitive_reject] {"reason": "formation-unsupported", "formation": "wedge"}
+[INFO] [1793679965.336881115] [mappo_formation_node]: [phase] {"from": "takeoff", "to": "prepos"}
+[INFO] [1793679978.637326486] [mappo_formation_node]: [config] {"cfg": {"n_agents": 4, "dt": 0.1, "max_speed": 15.0, "act_scale": 15.0, "formation_radius": 60.0, "formation_threshold": 20.0, "formation_stable_steps": 5, "leader_start": [0.0, 0
+[INFO] [1793679978.637921953] [mappo_formation_node]: [phase] {"from": "prepos", "to": "formation"}
+[INFO] [1793679978.639131612] [mappo_formation_node]: [step] {"t": 0, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [99.01054382324219, 98.86567687988281], "vel": [-0.20995201170444489, -0.27544674277305603], "cmd": [-1.4419313669204712, 
+[INFO] [1793679978.738559900] [mappo_formation_node]: [step] {"t": 1, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.96031951904297, 98.80303955078125], "vel": [0.006740362383425236, -0.03432464227080345], "cmd": [-1.2279117107391357, 
+[INFO] [1793679978.837884253] [mappo_formation_node]: [step] {"t": 2, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.93562316894531, 98.76828002929688], "vel": [0.14614100754261017, 0.11591976135969162], "cmd": [-1.090255618095398, -1.
+[INFO] [1793679978.937918710] [mappo_formation_node]: [step] {"t": 3, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.9251937866211, 98.74739074707031], "vel": [0.15326319634914398, 0.10604824125766754], "cmd": [-1.083145022392273, -1.3
+[INFO] [1793679979.037660185] [mappo_formation_node]: [step] {"t": 4, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.91956329345703, 98.73133087158203], "vel": [0.05629870668053627, -0.019070880487561226], "cmd": [-1.178781270980835, -
+[INFO] [1793679979.138419989] [mappo_formation_node]: [step] {"t": 5, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.91443634033203, 98.71491241455078], "vel": [-0.05893021821975708, -0.1648835390806198], "cmd": [-1.292421817779541, -1
+[INFO] [1793679979.237702088] [mappo_formation_node]: [step] {"t": 6, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.91120910644531, 98.6996841430664], "vel": [-0.15266862511634827, -0.289958655834198], "cmd": [-1.3848252296447754, -1.
+[INFO] [1793679979.338129343] [mappo_formation_node]: [step] {"t": 7, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.91004943847656, 98.6855239868164], "vel": [-0.22874894738197327, -0.3963727355003357], "cmd": [-1.4598017930984497, -1
+[INFO] [1793679979.437729333] [mappo_formation_node]: [step] {"t": 8, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.909423828125, 98.67021179199219], "vel": [-0.29988399147987366, -0.5008907318115234], "cmd": [-1.529868721961975, -1.9
+[INFO] [1793679979.537895138] [mappo_formation_node]: [step] {"t": 9, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.90636444091797, 98.6502456665039], "vel": [-0.37542960047721863, -0.6092484593391418], "cmd": [-1.6042667627334595, -2
+[INFO] [1793679979.637973026] [mappo_formation_node]: [step] {"t": 10, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.89958190917969, 98.6240005493164], "vel": [-0.453164279460907, -0.7229709625244141], "cmd": [-1.6807589530944824, -2.
+[INFO] [1793679979.738824254] [mappo_formation_node]: [step] {"t": 11, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.8871841430664, 98.589111328125], "vel": [-0.5337423086166382, -0.8377562761306763], "cmd": [-1.7600058317184448, -2.3
+[INFO] [1793679979.838419588] [mappo_formation_node]: [step] {"t": 12, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.8663330078125, 98.53994750976562], "vel": [-0.6226999163627625, -0.966203510761261], "cmd": [-1.847383975982666, -2.4
+[INFO] [1793679979.937968278] [mappo_formation_node]: [step] {"t": 13, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.8393783569336, 98.48313903808594], "vel": [-0.7069196701049805, -1.0877039432525635], "cmd": [-1.9299927949905396, -2
+[INFO] [1793679980.037736280] [mappo_formation_node]: [step] {"t": 14, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.80396270751953, 98.41397857666016], "vel": [-0.794877827167511, -1.2134747505187988], "cmd": [-2.0161325931549072, -2
+[INFO] [1793679980.137646864] [mappo_formation_node]: [step] {"t": 15, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.75953674316406, 98.33169555664062], "vel": [-0.8863841891288757, -1.343830943107605], "cmd": [-2.1055705547332764, -2
+[INFO] [1793679980.237884327] [mappo_formation_node]: [step] {"t": 16, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.704833984375, 98.23480987548828], "vel": [-0.9807544350624084, -1.4797890186309814], "cmd": [-2.197561025619507, -2.9
+[INFO] [1793679980.337809062] [mappo_formation_node]: [step] {"t": 17, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.6396255493164, 98.1229476928711], "vel": [-1.079933524131775, -1.6193560361862183], "cmd": [-2.2939884662628174, -3.1
+[INFO] [1793679980.437702867] [mappo_formation_node]: [step] {"t": 18, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.56279754638672, 97.99498748779297], "vel": [-1.1819031238555908, -1.7633246183395386], "cmd": [-2.392765522003174, -3
+[INFO] [1793679980.538002887] [mappo_formation_node]: [step] {"t": 19, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.47447967529297, 97.85093688964844], "vel": [-1.285972237586975, -1.9123109579086304], "cmd": [-2.493126630783081, -3.
+[INFO] [1793679980.638838169] [mappo_formation_node]: [step] {"t": 20, "leader": [0.0, 0.0], "drones": [{"i": 0, "pos": [98.36427307128906, 97.67427825927734], "vel": [-1.4019778966903687, -2.077761173248291], "cmd": [-2.604421377182007, -3.
+[INFO] [1793679980.737548701] [mappo_formation_node]: [链路·断连] 3.0s 无新鲜信号，DEGRADED → 相位无关安全悬停（缓存相位 RECONFIGURE@wedge 不重放）
+[INFO] [1793679980.738274012] [mappo_formation_node]: [link_degraded] {"action": "freeze leader + hover (phase-independent)"}

@@ -1,0 +1,127 @@
+[
+  {
+    "episode": 30,
+    "phase": "early",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 90,
+    "phase": "early",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 150,
+    "phase": "early",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 180,
+    "phase": "early",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 232,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 341,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 463,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 574,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 634,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 684,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 734,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 786,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 844,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 897,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 949,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1005,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1106,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1210,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1260,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1313,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1363,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1416,
+    "phase": "mid",
+    "n_parameter_updates": 1
+  },
+  {
+    "episode": 1466,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1519,
+    "phase": "mid",
+    "n_parameter_updates": 2
+  },
+  {
+    "episode": 1727,
+    "phase": "late",
+    "n_parameter_updates": 1
+  }
+]

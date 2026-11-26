@@ -1,0 +1,101 @@
+# E21 S4 整改回件包 v4（2026-11-21；v3 技术验收后的文字勘误与 E4 稳健性轮）
+
+本包为 v3（s4_response_e21_20261121_v3，28 文件，已通过审查方 27/27 哈希、VERIFY ALL PASS、S4-STAT-RECALC PASS 与 S4-E21-TECHNICAL-EVIDENCE PASS）的**完整超集**；v1–v3 目录与 ZIP 保留不动。v4 新增：README 第 23 行历史表述勘误（readme_errata_dualsig_20261121.md，本 README 对应行已改为中性表述）、E4 稳健性子集（剔 F07/F08：100/144=69.44%，stats §6c + verify 自动检查）。
+
+响应 S4 统计与证据复核四项意见（S4-E21-01/02/03/04）与原始证据清单。
+全部统计由 `stats_e21.py` 从冻结产物单一来源重算；三项自检全绿：
+- V1 唯一性：540 行 (train_seed,id) 无重复、无缺失；
+- V2 重判一致性：540 条 raw 以冻结 judge 离线复算，与冻结 primary_ok 一致 540/540；
+- V3 对账：族级合计 123 = 三 seed Phase 合计 123。
+
+## S4 四项整改关闭方式
+
+- **S4-E21-01（族级分母）**：全表改按 18/族（6 案例/seed × 3 seed）、36/类别、180 总分母；族级数值与复核方给出表格逐格一致（F01 2/18 … F10 15/18，合计 123/180=68.3%）；
+- **S4-E21-02（配对方向）**：三 seed Δ(C−B′) 均为 +2.78pp 方向一致；不一致对仅 1/1/3 个，p=1.0×3，表述改为「受限探索性样本中未观察到相位标签优势，估计精度不足」；
+- **S4-E21-03（Basic 措辞）**：删除「exact-match 合同不可泛化」因果归因，改为联合 OOD 口径 + 字段级诊断（mode 失配 single-agent→swarm 47 例，集体名词表面特征；formation 输出 wedge/line 92 例而非契约 free；uav_ids 仅 1 例）；
+- **S4-E21-04（ASSEMBLE）**：先诊断后归因——36 例全分母联合表闭合（correct 3 + target 结构失配 5 + target-z 28，两处口径互斥穷尽，36=3+5+28）；target-z 中 23 例 z=15.0（与 RECON 高度常量一致）。「RECON 高度泄漏」仅为机制假设，论文只报告系统性高度偏差，因果解释留待 Discussion。
+
+## 复审轮追加关闭（2026-11-21）
+
+- **联合分母闭合**：见 stats_e21_summary.md §6a 联合表；
+- **Basic 分母与重叠**：首错字段口径（mode→formation→uav_ids→target 判定顺序）互斥穷尽 143；mode 首错 50（single-agent→swarm 47 + 反向 3）中 33 例 formation 亦失配；合并口径 125/143（87.4%）涉及 formation，92 为首错下界；
+- **敏感性措辞**：更名「预览案例排除敏感性分析」，68.333%→68.362%（+0.028pp），删除规则=剔除 F07-P01 在三 train_seed 下的 3 条记录；
+- **E21-DEV-01 双签时间线偏离**：文件审计确认 v1.2.1 审查表签注行为空白模板（无签名无日期、git 无历史），归档电子包无可核验双签证据；正式运行（2026-11-20）前门禁未关闭，登记为执行偏离（decisions.md，2026-11-21，不追溯）。作者其后补充陈述线下双签已完成、未电子化留存——本节早期版本的「双签从未发生」措辞已由 audit_e21_signoff_timeline_v2.md 正式取代（另见 readme_errata_dualsig_20261121.md）；申请事后有效性审查。
+
+## 附加核验
+
+- **判分确定性**：540 条 raw 以冻结 judge 离线复判，与冻结判分一致 540/540（运行中途曾以两种 gold 构造复判 basic 180 行亦逐条一致）；
+- **模型 SHA256**：见 run_config.json（三再生成 Q8_0，全 64 位哈希）。
+
+## 文件清单（SHA256 前 16 位）
+
+| 文件 | SHA256-16 | 字节 |
+|---|---|---|
+| e21_results_540.jsonl | e006ca585e160d60 | 220025 |
+| e21_formal_run.log | ecbf81675a908344 | 1112 |
+| run_config.json | 66582e39eb1a57fb | 3549 |
+| e21_conditions_v2_1.jsonl | 055fcfa21268325b | 117286 |
+| stats_e21.py | cef88787fbfeb936 | 35718 |
+| stats_e21_summary.md | ca904e09196df08b | 13977 |
+| stats_e21_summary.json | a6a860728fbef481 | 9981 |
+| e21_gold_contract_check.md | 32d3b26c938630b0 | 748 |
+| e21_gold_contract_detail.csv | 393e144e9c5077ce | 8298 |
+| pd01_parity_table_v2_1_final.csv | f5c28f4e509ffd3d | 3626 |
+| pd01_parity_table_v2_1_final.md | 1710584a265624ff | 3971 |
+| indomain_baseline_summary.json | f6f57feed97501ca | 701 |
+| audit_e21_signoff_timeline.md | 56e0e9cdaf03afc5 | 2355 |
+| frozen_source/eval_run.py | 8d6f27523ee13cf2 | 13226 |
+| frozen_source/gen_testset.py | 7946589f60410901 | 17694 |
+| frozen_source/check_e21_gold_contract.py | edc5f9e4f8b95f0c | 8010 |
+| verify_package.py | cb5e5e03005f312b | 11291 |
+| e21_neardup_audit.md | 523346647926a393 | 31663 |
+| e21_family_registry.json | e5c0308bb0c7b920 | 5773 |
+| e21_family_registry_v1_1.json | 2c16848b9e8fa7c6 | 7044 |
+| e21_registry_errata_dev02.md | 3a7dde95e086707e | 3377 |
+| e21_family_registry_v1_2.json | f3b51fe9665cbe49 | 7720 |
+| e21_registry_errata_e5_20261121.md | 8709ab62436ae187 | 1510 |
+| audit_e21_signoff_timeline_v2.md | 5cdf6282882e5cea | 2778 |
+| e4_collective_vocabulary_contract_note.md | 22675f27975df093 | 2222 |
+| readme_errata_dualsig_20261121.md | 8457d522c8608479 | 886 |
+| frozen_source/phase_rules.py | 1cbe8f65cf9fe96f | 13991 |
+
+包内共 29 个普通文件（上表 28 项列于 MANIFEST.sha256，MANIFEST 自身不在自哈希清单中）+ 1 个目录项（frozen_source/）。
+
+## S4 原件复核轮整改映射（2026-11-21，响应 S4-STAT-RECALC PASS 后的 HOLD 项）
+
+- **官方 judge 源码缺口**：frozen_source/ 内含 eval_run.py、gen_testset.py、check_e21_gold_contract.py 冻结副本（与本仓库对应文件逐字节一致，哈希见上表）；verify_package.py 仅依赖包内文件，在包目录执行 `python verify_package.py` 即用官方 judge 复现 V1/V2/V3 与全部报告表格（本轮已在包内实跑通过）；
+- **68.300 文本错误**：根因是源码修复后未重生成 md 即打包——本包 stats_e21_summary.md 由冻结脚本原地重生成（§5 现为 68.333%），MANIFEST 同步；
+- **主判据标注**：§1 增判据标注 + §1b primary+subject 联合达标（42/42/19，合计 103/180；primary-only 7/7/6=20/180），声明不得称「完整命令 exact-match」、不与 in-domain primary 基线直接算 drop；
+- **合并口径限定**：§4 声明合并表仅描述性、Wilson CI 不作推断区间，补充逐 seed×族 36 对 C/B′ 成功明细（§3，与复核方独立重算逐格一致）；
+- **v1.2.1 人工复核资料**：e21_neardup_audit.md（30 组，签注行待两位真实审查人签署）+ e21_family_registry.json 随包提交；PD-04 正式独立裁决与 DEV-01 事后判定请求审查方签发（本方不代签、不追溯日期）。
+
+## v2 新增（DEV-02 勘误轮，2026-11-21）
+
+- **E21-DEV-02 登记**：RECONFIGURE 两组完全重复输入（F07-P01=P06、F08-P01=P06，B′ 同；basic 零重复；每 seed 唯一输入 58/60）——根因 formations_reconfigure line 回填重复；decisions.md 已登记（结果查看后披露、不追溯、保留原始 540 行）；
+- **去重敏感性**（stats §6c，事后描述性）：保首条 47/58、47/58、25/58，合并 119/174=68.39%，去重联合 99/174；组合稳健性：预览全排除（F07-P01+P06）119/174，再消除 F08 重复 117/171=68.42%——§5 的 F07-P01 删除规则不构成被预览输入内容完全排除，已加相互作用说明；
+- **Registry 勘误**：e21_family_registry_v1_1.json（diamond_ood_subset 旧值作废、skeleton 80/53 并存已标注、formations line 重复如实登记）+ e21_registry_errata_dev02.md 独立补遗；原 registry 与 v1 哈希证据不动；
+- **cmd_subject 词义裁决请求**：Brigade/Fleet 不在 cmd_subject 集体前缀（All units/Everyone/Squad/Team）；RECONFIGURE gold [1,2,3,4] 依据冻结核约常量（PD-04 G-A）；词义合同可追溯性请求审查方语义裁决；
+- **源码链**：frozen_source/ 补 phase_rules.py（导入链完整）；check_e21_gold_contract.py 声明为仓库参考实现（路径仓库相对），ZIP 内可移植判分以 verify_package.py 为准（本包内实跑 VERIFY ALL PASS，含 DEV-02 全部新增检查）。
+
+## v3 新增（E5/E4/双签表述修订轮，2026-11-21）
+
+- **E5 案例独立性勘误**：registry v1.2（e21_family_registry_v1_2.json，supersedes v1.1）+ e21_registry_errata_e5_20261121.md——「120 个独立任务案例」改为「120 设计槽位；118 唯一任务（58 Phase + 60 Basic）；每 seed 180 渲染行；三 seed 540 推理记录」；verify_package.py 增自动检查；
+- **双签时间线修订**：audit_e21_signoff_timeline_v2.md——撤回 v1「双签从未发生」表述，改为「截至归档电子包无可核验双签证据；据作者补充陈述，真人双签已在线下完成，实际时间与逐组记录待核验」；原文件与哈希保留；补证三路径（原件数字化 / retrospective attestation 以真实当前日期 / 如实归档交独立裁定）已列明，待作者执行；DEV-01 偏离本身不变，不追认运行前签署；
+- **E4 合同注记**：e4_collective_vocabulary_contract_note.md——RECONFIGURE 集体词版本化合同来源（契约常量 PD-04 G-A + phase_200 集体约定先例 + cmd_subject 显式前缀清单逐条溯源）；解释范围约束立即生效；Brigade/Fleet 词汇层效力待审查方语义裁决；
+- **论文证据边界（审查方拟议口径，本方采纳为工作约束）**：Phase primary 123/180（描述性，ASSEMBLE 3/36）；Basic 37/180；primary+subject 联合 103/180（不称完整命令 exact-match）；36 对配对仅受限探索性（C−B′ 均 +1/36，不证零效应/等效）；三 seed 不合并为独立自由度，合并率与 Wilson CI 仅描述；报告 F07-P01 预览、DEV-01/02、diamond 覆盖偏离与集体词合同不确定性；不宣称任务/飞行安全；正式程序性决议前不写入 AST §5.1 与 claim ledger。
+
+## v4 新增（v3 技术验收后的文字勘误轮，2026-11-21）
+
+- **README 勘误**：v3 README 第 23 行历史表述「双签从未发生」已由 audit_e21_signoff_timeline_v2.md 取代；独立短勘误 readme_errata_dualsig_20261121.md 归档；本 README 对应行改为中性表述；历史包与哈希不倒填；
+- **E4 稳健性子集**（审查方提供口径，stats §6c + verify 自动检查）：剔除 F07/F08（Brigade/Fleet 词义合同未决族）后 C-style primary 100/144 = 69.44%——事后子集，不替换 123/180 主结果；36 对配对全部在 F01–F06，完全不受 E4 影响；
+- **门禁状态确认**：S4-STAT-RECALC PASS、S4-E21-TECHNICAL-EVIDENCE PASS（含 E5，E4 按合同假设限定）；S4-E21-RESULT 维持 HOLD——待 E4 语义裁决、双签实证留存（原件影像或两份真实日期 retrospective attestation）、DEV-01 有权人员事后裁定、PD-04 有权批准文件；冻结 540 条不重跑、不替换；后续论文无论批准与否均须报告全部限定口径，Claim A 不升格，无飞行安全主张。
+
+
+## 待审查方裁决
+
+1. v3 包核验（哈希链 v1→v2→v3 超集关系；verify_package.py 含 E5 检查）；
+2. E5 registry v1.2 勘误是否关闭该补遗项；
+3. E4 Brigade/Fleet 语义裁决（版本化扩展规则或独立裁定）；
+4. 双签补证材料（原件数字化或 retrospective attestation）的接收与 DEV-01 事后裁定；PD-04 正式有权签发文件；
+5. 关闭并签发 S4-E21-RESULT 后按计划：正式 540 结果在限定口径下写入 docs/01 §11 + ledger EV-A-08+ → S8 §5.1 按 boundary 口径改写（本执行方不自行改 claim/正文）。
+

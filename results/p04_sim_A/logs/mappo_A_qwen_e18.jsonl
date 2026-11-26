@@ -1,0 +1,16 @@
+{"t": 1793255101.504, "event": "node_start", "actor": "/home/chuanyu/px4_ws/models/mappo_2d_seed555_actor.npz", "n": 4, "namespaces": ["/fmu", "/px4_1/fmu", "/px4_2/fmu", "/px4_3/fmu"], "spawn_east": [0.0, 0.0, 0.0, 60.0], "spawn_north": [0.0, 5.0, -5.0, 60.0], "altitude": 30.0}
+{"t": 1793255101.799, "event": "phase", "from": "init", "to": "stream"}
+{"t": 1793255102.39, "event": "primitive_applied", "type": "HOLD", "nl": null, "phase": "HOLD@(0,0,5)"}
+{"t": 1793255102.85, "event": "phase", "from": "stream", "to": "offboard"}
+{"t": 1793255103.449, "event": "phase", "from": "offboard", "to": "armed"}
+{"t": 1793255104.049, "event": "phase", "from": "armed", "to": "takeoff"}
+{"t": 1793255104.05, "event": "px4", "data": "all armed, taking off"}
+{"t": 1793255108.902, "event": "primitive_reject", "reason": "formation-unsupported", "formation": "wedge"}
+{"t": 1793255115.252, "event": "primitive_applied", "type": "HOLD", "nl": null, "phase": "HOLD@(3,-2,8)"}
+{"t": 1793255154.299, "event": "phase", "from": "takeoff", "to": "prepos"}
+{"t": 1793255167.6, "event": "config", "cfg": {"n_agents": 4, "dt": 0.1, "max_speed": 15.0, "act_scale": 15.0, "formation_radius": 60.0, "formation_threshold": 20.0, "formation_stable_steps": 5, "leader_start": [0.0, 0.0], "leader_target": [200.0, 200.0], "leader_speed": 10.0, "leader_acceleration": 2.0, "follow_error_threshold": 30.0, "follow_retention_threshold": 0.8, "terminal_follow_error_threshold": 30.0, "episode_len": 600, "leader_goal_radius": 5.0, "near_target_radius": 10.0, "near_target_floor": 0.1, "formation_name": "circle"}, "start_east": [100.0, -100.0, -100.0, 100.0], "start_north": [100.0, 100.0, -100.0, -100.0], "altitude": 30.0}
+{"t": 1793255167.6, "event": "phase", "from": "prepos", "to": "formation"}
+{"t": 1793255167.65, "event": "link_degraded", "action": "freeze leader + hover (phase-independent)"}
+{"t": 1793255401.849, "event": "abort", "reason": "max_flight_seconds"}
+{"t": 1793255401.85, "event": "episode_end", "formation_complete": false, "leader_reached_goal": false, "follow_step_count": 0, "per_agent_follow_retention": [0.0, 0.0, 0.0, 0.0], "min_follow_retention": 0.0, "terminal_max_target_error": 1000000000.0, "full_task_success": false, "steps": 0, "avg_position_error": 0.0, "avg_pairwise_error": 0.0, "elapsed_seconds": 234.25}
+{"t": 1793255401.85, "event": "phase", "from": "formation", "to": "hover"}

@@ -1,0 +1,7 @@
+[driver] 0 P-085 | ASSEMBLE@(-10,-10) | Squad, stand by.
+[driver] 1 P-064 | OBSTACLE_AVOID@right@25 | UAV 2, change position.
+[driver] 2 P-083 | RECONFIGURE@circle | Squad, take cover.
+[driver] 3 P-091 | RECON@(30,60) | UAV 3 and 4, tighten up.
+[driver] 4 P-047 | HOLD@(15,0,8) | Team, push forward.
+[driver] 5 B-043 | ASSEMBLE@(0,0) | UAV 4, proceed to (-13.3, 24.1, 22.2).
+[driver] done 6 commands

@@ -1,0 +1,34 @@
+[
+  {
+    "method": "greedy",
+    "capture_count_delta": 0.0,
+    "capture_episode_rate_delta": 0.0,
+    "collision_count_delta": 0.0,
+    "invalid_delta": -1.0,
+    "switch_delta": -2.0
+  },
+  {
+    "method": "nearest_dynamic",
+    "capture_count_delta": 0.0,
+    "capture_episode_rate_delta": 0.0,
+    "collision_count_delta": 0.0,
+    "invalid_delta": 0.0,
+    "switch_delta": 0.0
+  },
+  {
+    "method": "optimal",
+    "capture_count_delta": 0.0,
+    "capture_episode_rate_delta": 0.0,
+    "collision_count_delta": 0.0,
+    "invalid_delta": 0.0,
+    "switch_delta": 1.0
+  },
+  {
+    "method": "random",
+    "capture_count_delta": -0.4,
+    "capture_episode_rate_delta": -0.4,
+    "collision_count_delta": 7.8,
+    "invalid_delta": 2.0,
+    "switch_delta": 1.7999999999999998
+  }
+]
