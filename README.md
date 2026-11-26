@@ -1,107 +1,122 @@
-# phi2-phase-instruction-parsing
+# 端侧小模型驱动的多无人机：实验平台
 
-**相位条件化的端侧轻量化 LLM 指令解析**（多无人机集群分层协同控制主线）+ **师兄 Phase-Aware LLM 元控制器仓库的完整复现**。
+这个仓库研究一件事：**把一个小语言模型放到无人机端侧，让它把自然语言指令和云端下发的相位信号变成可执行的飞行命令，并保证这件事安全、可部署。** 围绕这个主题，仓库目前承载两条都在推进的论文线、一次已完成的研究复现，以及它们共用的安全层、评测体系和证据链流程。
 
-> **2026-10-29 收口入口**：项目知识库 `knowledge_base/`（`.venv/Scripts/python.exe knowledge_base/serve.py` → http://127.0.0.1:8000/knowledge_base/site/）；冻结快照 `archive/2026-10-29_freeze/`；清理候选 `archive/deprecation_list.md`；实验索引 `experiments/README.md`；学习材料 `knowledge_base/content/learning/`。
-> **科研 agent 包**：`.zcode/agents/`（orchestrator + lit-scout + paper-reader + experiment-auditor + writer-reviewer + archivist）；工作区 `research/`；校验 `python scripts/validate_research_artifacts.py`。先读 `research/README.md`，调用方式与边界见 `research/agent_package.md`；新建/修改 agent 后需重启 ZCode 会话加载。
-> 当前唯一数字源仍是 `docs/01_实验基座_20261027.md`；旧数字（Q4 41.5%、3D −18.5%）只作历史/已撤回。
+- **第一次接触这个项目**：读 [`docs/overview/项目说明.md`](docs/overview/项目说明.md)。它从零讲清项目是什么、做到哪一步、还缺什么。
+- **想知道规矩**：读 [`docs/platform/`](docs/platform/README.md)。目录怎么放、文件怎么命名、数据怎么存、文档怎么写、证据链怎么走。
+- **想找某份文档或某个脚本**：看 [`docs/README.md`](docs/README.md)，或查生成的清单 `docs/overview/inventory/`。
 
-RTX 3060 Laptop（6GB）上完成的全链路：QLoRA 4-bit 微调 Phi-2 → 五档量化基准 → 相位条件化（5 轮迭代）→ 单机/双机 PX4 飞行闭环 → 云-边相位协同与断连降级（8 月）；论文级评测体系与因果消融（10 月 P0-2/P0-3）；MAPPO + Phase-Aware LLM 元控制器 E1/E3/诊断实验复现（10 月 P0-1）。
+## 两条论文线
 
-**已验证的完整架构**：
+| 线 | 研究什么 | 主模型 | 现状（2026-11-26） | 入口 |
+|---|---|---|---|---|
+| **AST 线** | Phi-2 2.7B 经 QLoRA 微调，做相位条件化的指令解析；输出经过确定性安全层（SafetyLayer）再进入 MAPPO/PX4。2026-11-20 起，论文主线改写为"任务状态表示 + 命令验证" | Phi-2 2.7B | 处于写作阶段（S8）。合并稿已有一版经过一致性审计；E23 pass-2、合并稿逐段审查和若干待决事项排在下周 | [`research/README.md`](research/README.md) |
+| **SafePlan-UAV 线** | 端侧 SLM 输出的多无人机任务指令可能出错；研究如何在执行前做确定性验证与修复（repair、safe fallback、clarification），并量化安全与任务恢复之间的取舍 | Qwen2.5-0.5B-Instruct | S0–S5 于 2026-11-19 冻结。冻结之后又做了约十项补充实验，尚未写回 claim 登记表 | [`research_safeplan/README.md`](research_safeplan/README.md) |
 
-```
-云端（态势→相位信号，10 token）→ 端侧（Phi-2 v5 Q5_K_M 1.87GB，解析→PX4）
-  → 起飞→巡航→悬停→返回→降落→上锁（全程相位缓存）
-  → 断连→自主降级（飞往缓存相位安全目标）→ 恢复对齐
-```
+两条线各有独立的 claim 编号、证据编号和**数字唯一源**，互不混用：
 
-## 三大板块与目录导览
-
-| 板块 | 目录 | 内容 | 状态 |
-|---|---|---|---|
-| **A. 端侧指令解析基础链路**（8 月） | `src/training/`、`src/evaluation/` | download_model → train_qlora → merge_and_quantize → benchmark_gguf 四步训练/量化链；phase_verify*（相位一致性验证）、context_compression、benchmark_matrix（五档量化基准） | ✅ 端到端跑通（分步细节见各脚本头部注释与 `docs/八月成果总览.md`） |
-| | `scripts/` | 云-边-端 ROS2 链路：cloud_phase_generator（云端相位生成）、nl_command_node（端侧解析→PX4 Offboard）、双机 demo、WSL 部署/评测脚本 | ✅ 双机闭环 + 断连降级验证 |
-| | `datasets/` | 训练集版本清单见 `datasets/README.md`（109 条原始 → v5 330 条 → v6lc 450 条，含 120 条长态势原料） | 归档 |
-| | `adapters/dmpc_v5/`、`adapters/dmpc_v6lc/` | QLoRA adapter 权重（merged 模型与 GGUF 按 .gitignore 不入库，可由 adapter+基座重建） | 归档 |
-| | `logs/`、`eval_out/` | 训练/合并历史日志、峰值显存记录、相位一致性产物 | 归档 |
-| | `docs/` | 8 月工作汇报、MAPPO 原理学习文档、px4_ws 架构分析、论文草稿 v2 等 docx | 归档 |
-| **B. 论文级评测体系**（10 月） | `evaluation/` | P0-2 基准（600 条冻结测试集 basic_240+phase_200+robust_160，隔离校验零泄漏，一键六指标评测）、P0-3 因果消融（G1-G7）、错误模式深度分析；testsets/ 与 results*/ 为冻结测试集与评测产物 | ✅ 完成 |
-| **C. 师兄仓库复现**（10 月） | `phase-aware-repro/` | [ACHICHU666/phase-aware-llm-meta-controller](https://github.com/ACHICHU666/phase-aware-llm-meta-controller) @ `c767b88` 的完整复现：E1 四臂（baseline/uniform/random/phase_aware ×10 预注册 seed）、E3 规则臂、31415 熵边界诊断，共 40+3 run 原始产物 + 驱动/分析脚本 + 报告 | ✅ 完成（P0-1） |
-
-> 不入库目录（.gitignore）：上游克隆 `phase-aware-llm-meta-controller/`、`llama.cpp/`、`models/`、`*.gguf`、merged 模型、训练中间产物 `phi2-*-3060/`、`.venv/`。
-
-## 10 月任务书 P0 进度
-
-| 任务 | 状态 | 记录文档 |
+| 线 | 数字唯一源 | 验证命令 |
 |---|---|---|
-| P0-1 MAPPO baseline 独立复现 | ✅ 达标（7/10 seed 定量一致，远超 ≥3 要求） | `phase-aware-repro/docs/复现报告.md`、`MAPPO_baseline_代码论文对照表.md`（10 项待与师兄确认） |
-| P0-2 指令解析 Benchmark v1 | ✅ 600 条冻结测试集，训练/测试隔离零泄漏，一键评测 | `evaluation/P0-2_实验记录.md`、`P0-2_深度分析.md`、`matrix_report_v2.md` |
-| P0-3 Phase 因果消融 | ✅ G1-G7 七组对照完成 | `evaluation/P0-3_实验记录.md` |
-| P0-4 SLM+MAPPO 双机闭环 | ✅ 闭环 demo（2D 桥接 7 集 + P0-4 2 集） | `results/sim_bridge_2d/`、`docs/P0-4_接口定义与实施计划.md` |
-| P1 文献 novelty matrix / 统计方法 | 🔄 进行中 | — |
+| AST 线 | `docs/01_实验基座_20261027.md` | `python scripts/validate_research_artifacts.py --root research --manifest-mode repository` |
+| SafePlan-UAV 线 | `docs/SafePlan_实验基座_20261120.md` | `python scripts/validate_research_artifacts.py --root research_safeplan --manifest-mode repository` |
 
-## 关键结论速览
+本 README 不放研究数字。每个数字只存在于它所属线的数字唯一源里。
 
-> 口径：所有数字以 `docs/01_实验基座_20261027.md` 为准；已撤回结论不在此复述。
+## 目录导览
 
-- **量化边界（B）**：服务器 3 训练 seed ×5 档（FP16 仅 phase）×3 测试集（39/39）显示 Q4−Q8 的 phase 差为 **−0.17 ± 1.89pp（0/3 McNemar 显著）**，basic 全档最低 97.9%；**旧 16.5pp“Q4 悬崖”与本地 z ~5pp 均不可复现**，只作“旧产物”负结果。训练 seed 方差（Q8 phase 68.0–93.0%）远大于量化档位差（≤2pp）。
-- **相位协议因果链（A）**：散文态势 0/80 → 同长结构化 8.8–12.5%（崩溃主因是长度/分布而非格式）→ 相位标签 55.0%（+55pp）→ 随机标签 63–70% 被跟随（phase 是真语义信号）→ 错误标签 100% 捏造、0 graceful（**安全层必须外置于 parser**）→ 长样本重训 0→57% 但 basic 100→82.9%（固定预算挤占）。
-- **安全层（C）**：危险指令拦截 100%、basic 误拦 0/240；修复 ID 溯源与 RECONFIGURE 契约后，robust_160 残余从 25/160 降到 **13/160**（9 条未知相位标签 + 4 条长上下文语义错）；phase_200 的 84 条错误输出 0 条被接受、440 条金标准全部被接受（2026-10-28 回放）。
-- **3D（D，边界）**：5 方法 ×10 seeds 全部 100% 成功、0 碰撞，80 项 Holm 0 显著；phase vs baseline 编队 −0.247 m（p=0.063）；F10 编队 −0.364 m（p_holm=0.210）。**不宣称 3D 优势**，只写饱和/负结果与执行器迁移边界。
-- **复现（P0-1）**：机制层完全复现；定量 7/10 seed 一致，3 个困难 seed（999/31415/789）根因是动作采样 RNG 后端差异（CPU MT19937 vs CUDA Philox），非方法失效；phase_aware 在 seed999 上 0→86%。
+| 目录 | 内容 | 说明 |
+|---|---|---|
+| `src/` | 公共代码：`common`（安全层、相位规则、修复算子）、`evaluation`、`training`、`nodes`（ROS 2） | [`src/README.md`](src/README.md) |
+| `scripts/` | 平台工具与尚未归属到项目的实验脚本 | [`scripts/README.md`](scripts/README.md) |
+| `tools/` | 仓库工具：清单生成、清单换行审计、断链扫描、项目脚本启动器、迁移校验 | [`tools/README.md`](tools/README.md) |
+| `research/`、`research_safeplan/` | 两条线的科研工作区：brief、证据台账、实验台账、稿件 | 工作区索引 `configs/research_workspaces.json` |
+| `datasets/` | Phi-2 训练集与 SafePlan 的 repair 数据集 | [`datasets/README.md`](datasets/README.md) |
+| `evaluation/` | 冻结测试集、评测代码、判定产物 | [`evaluation/README.md`](evaluation/README.md) |
+| `results/` | 训练与仿真运行的原始产物 | [`results/README.md`](results/README.md) |
+| `adapters/` | 入库的 Phi-2 与 Qwen LoRA 权重 | [`adapters/README.md`](adapters/README.md) |
+| `docs/` | `overview/` 项目总览，`platform/` 规范，`reports/` 周报与工作记录，各线的实验报告 | [`docs/README.md`](docs/README.md) |
+| `knowledge_base/` | 文献库，`data/papers.json` 是文献元数据主表 | [`knowledge_base/README.md`](knowledge_base/README.md) |
+| `projects/` | 按课题分区的新布局，目前只有 `_template/` | [`docs/platform/01_目录与项目布局.md`](docs/platform/01_目录与项目布局.md) |
+| `tests/` | 公共模块的测试 | [`tests/README.md`](tests/README.md) |
+| `launch/`、`configs/` | 仿真启动脚本；平台级配置与外部资产声明 | [`launch/README.md`](launch/README.md)、[`configs/README.md`](configs/README.md) |
+| `phase-aware-repro/` | 对师兄仓库 Phase-Aware LLM 元控制器的完整复现（P0-1，已完成） | [`phase-aware-repro/README.md`](phase-aware-repro/README.md) |
+| `archive/`、`artifacts/` | 归档；大文件清单与重建命令 | [`archive/README.md`](archive/README.md) |
+
+## 环境与测试
+
+仓库同时在几套环境里运行，各管一段；没有一套是全的。完整的环境矩阵、版本与网络问题的解法见 [`docs/platform/06_环境与依赖.md`](docs/platform/06_环境与依赖.md)。
+
+| 环境 | 用途 |
+|---|---|
+| 本机 `.venv`（Python 3.12，不入库） | 跑测试；需要 torch 的本机推理 |
+| 本机 Anaconda base（Python 3.13） | 跑测试；数据构建、统计、周报生成 |
+| 本机 conda `phase-llm` | 师兄仓库复现 |
+| 服务器 conda `syc_phi2` | **所有 GPU 训练**；GGUF 推理 |
+| 本机 WSL2（ROS 2 Humble、PX4、AirSim） | 仿真部署 |
+
+在仓库根目录跑测试：
+
+```bash
+python -m pytest -q
+```
+
+服务器上的规则见 [`AGENTS.md`](AGENTS.md)：自建的 conda 环境带 `syc_` 前缀，不碰他人的环境与目录。
+
+## 常用命令
+
+```bash
+# 校验两条线的证据链（干净检出里没有 adapter 与 .pth，用 repository 模式）
+python scripts/validate_research_artifacts.py --root research --manifest-mode repository
+python scripts/validate_research_artifacts.py --root research_safeplan --manifest-mode repository
+
+# 清单：校验哈希，补换行规则（新增带 MANIFEST 的目录后必跑）
+python tools/manifest_eol_audit.py --root . --verify
+python tools/manifest_eol_audit.py --root . --write-attributes
+
+# 文档里的路径引用是否还有效
+python tools/check_doc_links.py --verbose
+
+# 重新生成资产清单
+python tools/inventory.py --root . --out docs/overview/inventory
+```
 
 ## 复跑指引
 
-**三套独立环境，勿混用**：
-
-| 环境 | 用途 | 关键依赖 |
-|---|---|---|
-| `.venv/`（Windows，Python 3.12） | 板块 A 训练/量化、板块 B GGUF 评测 | torch 2.11+cu128（必须 CUDA 版）、transformers/trl/peft/bitsandbytes、llama-cpp-python（评测） |
-| conda `syc_phi2`（Linux 训练机，Python 3.11） | 服务器训练/量化/评测 | 见 `requirements.txt`（训练栈）；GGUF 评测另装 llama-cpp-python 0.3.36 |
-| conda `phase-llm`（Python 3.11） | 板块 C 复现 | torch 2.14 CPU、Ollama 0.40.2 + deepseek-r1:14b（本地构建） |
-
 ```bash
-# 板块 A：训练链路（以仓库根为 cwd；分步说明见各脚本头部注释）
-python src/training/download_model.py
-python src/training/train_qlora.py                 # 默认 v5；PHI2_QWEN=1 切换 Qwen2.5-0.5B 基线
-python src/training/merge_and_quantize.py
-python src/evaluation/benchmark_gguf.py            # 或 benchmark_matrix.py
+# Phi-2 QLoRA 训练链（服务器，conda syc_phi2）
+python src/training/download_model.py                 # ModelScope 源
+python src/training/train_qlora.py                    # 默认 v5；PHI2_QWEN=1 切换 Qwen2.5-0.5B
+python src/training/merge_and_quantize.py             # GGUF 量化命令需手工执行
 
-# 板块 B：一键评测矩阵（5 档量化 × 600 条；v2 评测器）
-python src/evaluation/run_matrix.py                # 产物写到 evaluation/results_v2/
-# 单档：python src/evaluation/eval_run.py --model <gguf> --label <name> --testset all
+# SafePlan 确定性修复管线（v0.3，full 1200）
+python scripts/run_repair_pilot_a_v03_pipeline_20261118.py --help
 
-# 板块 C：复现（需先 clone 上游 c767b88 至本目录）
-cd phase-aware-repro
-python scripts/repro_baseline_n10.py               # baseline ×10 seed
-PYTHONUNBUFFERED=1 python scripts/repro_e1_llm_arms.py   # 需 Ollama 服务运行
-python analysis/analysis_part1_perseed.py          # 逐项分析（part1-6 依次）
+# 师兄仓库复现（需先 clone 上游 c767b88）
+cd phase-aware-repro && python scripts/repro_baseline_n10.py
 ```
 
-**环境坑（均已踩过并验证解法）**：
+各脚本的说明见 [`scripts/README.md`](scripts/README.md) 与 [`src/training/README.md`](src/training/README.md)。
 
-- `pip install torch` 默认装 CPU 版 → 必须用 `--index-url https://download.pytorch.org/whl/cu128`；
-- HF 直连不可用 → `download_model.py` 已内置 ModelScope 源；
-- GitHub 大文件限速 → gh-proxy.com + 显式 `Range` 头多路并行下载；
-- Ollama 官方 registry 被校园网 DNS 污染（`auth.ollama.ai` 无解析）→ 模型从 ModelScope 下 GGUF 后 `ollama create` 本地构建。
+## 实验室服务器
 
-## 记录规范
+服务器（RTX 4090 24 GB）**只负责训练，不负责仿真**。项目目录 `/home/abc/桌面/syc/`。
 
-所有实验遵循 10 月任务书第五节：日期 / git commit / 模型与数据版本 / seed / 配置 / 硬件 / 命令 / 结果路径八要素齐全；失败实验保留（含现象、排查、根因、验证计划）；图表数据均可由脚本从原始 `results.json` 重新生成。复现工作的唯一配置偏差（`llm_timeout` 120→600，本机 LLM 延迟所致）声明于 `phase-aware-repro/results/e1_llm_arms_config.json`。
+- 环境：conda `syc_phi2`，版本见 `requirements.txt`。
+- 基座模型：`models/phi-2/`、`models/Qwen2.5-0.5B-Instruct/`（不入库）。
+- 训练：`python src/training/train_qlora.py`；冒烟加 `PHI2_SMOKE=40`。
+- Phi-2 的正式 adapter 入库在 `adapters/`；SafePlan 的 adapter 不入库，哈希记录在各结果目录的 MANIFEST 中。
+- 服务器上的仓库与本地不是同一状态，同步前先读 [`docs/platform/08_同步runbook.md`](docs/platform/08_同步runbook.md)。
 
----
+## 演进
 
-## 实验室训练机工作流（2026-10-15 接入）
+| 时间 | 做了什么 |
+|---|---|
+| 2026-08 至 09 | Phi-2 QLoRA 训练链、五档量化、相位条件化、单机与双机 PX4 飞行闭环（入库之前） |
+| 2026-10-12 至 13 | 入库。600 条冻结测试集（P0-2）、G1–G7 因果消融（P0-3）、师兄仓库复现（P0-1） |
+| 2026-10-15 | 第一次结构重构，代码迁入 `src/`；四机对抗仿真；接入训练服务器 |
+| 2026-10-18 至 28 | 3v3 与 3D MAPPO（最终为负结果）；P0-4 双机闭环；投稿流水线 S0–S5 |
+| 2026-11-10 至 13 | A、B、C 三个方向的最小实验；修复数据泄漏；11-13 决定主方向为 SafePlan-UAV |
+| 2026-11-16 至 21 | SafePlan-UAV 的 S0–S5 并冻结；AST 线补 E20、E21，claim A 降级，论文主线改写 |
+| 2026-11-23 至 26 | SafePlan 冻结后的补充实验与重新审核；AST 线稿件合并；11-26 开始平台化重构 |
 
-实验室服务器（RTX 4090 24GB）**只负责训练，不负责仿真**。分工与流程：
-
-- **环境**：conda env `syc_phi2`（Python 3.11，版本组合见 `requirements.txt` 钉版注释）
-- **基座模型**：`models/phi-2/`（不入库）— 缺失时 `python src/training/download_model.py`（ModelScope 源；网络慢用 `scripts/pdl.py` 并行下载）
-- **训练**：`python src/training/train_qlora.py`（默认 v5 主力数据集）
-  - 冒烟：`PHI2_SMOKE=40 python src/training/train_qlora.py`（产物带 `_smoke` 后缀，不覆盖正式权重）
-- **产物入库**：训练完成 → `git add adapters/ && git commit -m "train: <版本> <说明>" && git push`
-  - 正式权重：`adapters/dmpc_v5/`（本机 2026-10-15 复训件）；`adapters/dmpc_v5_original/`（原机权威件，只读）；`adapters/dmpc_v6lc/`
-  - 若新 adapter 的 `adapter_model.safetensors` 未入库（如 `dmpc_qwen05b_v5`、`dmpc_v5ctrl`），按对应目录 `README.md` 的重建命令生成；不要只提交配置文件
-  - 里程碑训练记录归档：`docs/training_runs/`
-- **认证安全**：GitHub 凭据仅会话内有效，断开连接自动登出（`~/.bash_logout`）
+详细的演进脉络见《项目说明》。

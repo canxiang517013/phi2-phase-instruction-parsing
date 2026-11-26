@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "description": "科研工作区索引。.zcode/agents/*.md 里的 <工作区> 按这里的 root 替换。每条论文线有独立的工作区、claim 编号、证据编号和数字唯一源，互不混用；跨线引用只允许作背景。结构规范见 docs/platform/05_证据链与科研工作区规范.md。",
+  "workspaces": [
+    {
+      "key": "phase_aware_ast",
+      "line": "AST 线：Phi-2 2.7B QLoRA 相位条件化指令解析，外加确定性安全层",
+      "root": "research",
+      "numeric_source": "docs/01_实验基座_20261027.md",
+      "claim_ids": ["A", "B", "C", "D"],
+      "experiments": "E1–E18 已登记；E20、E21、E22a、E23 pass-1 已完成但未入账；E22b 待授权",
+      "target_venue": "Aerospace Science and Technology（内部初稿 2027-01-15，投稿窗口 2027-03-31）",
+      "validator_args": "--root research --manifest-mode repository"
+    },
+    {
+      "key": "safeplan_uav",
+      "line": "SafePlan-UAV 线：端侧 SLM 输出的多无人机任务指令出错时，在执行前做确定性验证与修复",
+      "root": "research_safeplan",
+      "numeric_source": "docs/SafePlan_实验基座_20261120.md",
+      "claim_ids": ["E1", "E2", "F", "G1", "G2", "H"],
+      "experiments": "E19–E24 已登记并于 2026-11-19 冻结；冻结之后的实验尚未入账",
+      "target_venue": "待定",
+      "validator_args": "--root research_safeplan --manifest-mode repository"
+    }
+  ]
+}

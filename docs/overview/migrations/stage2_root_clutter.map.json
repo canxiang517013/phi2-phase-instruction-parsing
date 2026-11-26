@@ -1,0 +1,291 @@
+{
+ "schema": 1,
+ "spec": [
+  {
+   "from": "server_pkg_20261027",
+   "to": "archive/bundles_20261027/server_pkg_20261027"
+  },
+  {
+   "from": "server_pkg_20261027.zip",
+   "to": "archive/bundles_20261027/server_pkg_20261027.zip"
+  },
+  {
+   "from": "server_pkg_F10seeds_20261027",
+   "to": "archive/bundles_20261027/server_pkg_F10seeds_20261027"
+  },
+  {
+   "from": "server_pkg_F10seeds_20261027.zip",
+   "to": "archive/bundles_20261027/server_pkg_F10seeds_20261027.zip"
+  },
+  {
+   "from": "server_pkg_quant3seeds_20261028",
+   "to": "archive/bundles_20261027/server_pkg_quant3seeds_20261028"
+  },
+  {
+   "from": "training_3d_bundle",
+   "to": "archive/bundles_20261027/training_3d_bundle"
+  },
+  {
+   "from": "training_3d_bundle.zip",
+   "to": "archive/bundles_20261027/training_3d_bundle.zip"
+  },
+  {
+   "from": "training_3d_fix_bundle_20261024",
+   "to": "archive/bundles_20261027/training_3d_fix_bundle_20261024"
+  },
+  {
+   "from": "training_3d_fix_bundle_20261024.zip",
+   "to": "archive/bundles_20261027/training_3d_fix_bundle_20261024.zip"
+  },
+  {
+   "from": "training_3d_round2_bundle_20261024",
+   "to": "archive/bundles_20261027/training_3d_round2_bundle_20261024"
+  },
+  {
+   "from": "training_3d_round2_bundle_20261024.zip",
+   "to": "archive/bundles_20261027/training_3d_round2_bundle_20261024.zip"
+  },
+  {
+   "from": "training_3d_round3_bundle_20261024",
+   "to": "archive/bundles_20261027/training_3d_round3_bundle_20261024"
+  },
+  {
+   "from": "training_3d_round3_bundle_20261024.zip",
+   "to": "archive/bundles_20261027/training_3d_round3_bundle_20261024.zip"
+  },
+  {
+   "from": "cleanup_old_structure.py",
+   "to": "archive/one_off_scripts_20261015/cleanup_old_structure.py"
+  },
+  {
+   "from": "migrate_2d_to_3d.py",
+   "to": "archive/one_off_scripts_20261015/migrate_2d_to_3d.py"
+  },
+  {
+   "from": "prepare_training_bundle.py",
+   "to": "archive/one_off_scripts_20261015/prepare_training_bundle.py"
+  },
+  {
+   "from": "_fg_summary.json",
+   "to": "archive/one_off_scripts_20261015/_fg_summary.json"
+  },
+  {
+   "from": "启动指令",
+   "to": "archive/one_off_scripts_20261015/启动指令"
+  }
+ ],
+ "files": {
+  "_fg_summary.json": "archive/one_off_scripts_20261015/_fg_summary.json",
+  "cleanup_old_structure.py": "archive/one_off_scripts_20261015/cleanup_old_structure.py",
+  "migrate_2d_to_3d.py": "archive/one_off_scripts_20261015/migrate_2d_to_3d.py",
+  "prepare_training_bundle.py": "archive/one_off_scripts_20261015/prepare_training_bundle.py",
+  "server_pkg_20261027.zip": "archive/bundles_20261027/server_pkg_20261027.zip",
+  "server_pkg_20261027/00_READ_ME_FIRST.md": "archive/bundles_20261027/server_pkg_20261027/00_READ_ME_FIRST.md",
+  "server_pkg_20261027/SHA256SUMS.txt": "archive/bundles_20261027/server_pkg_20261027/SHA256SUMS.txt",
+  "server_pkg_20261027/analyze_3d_protocol.py": "archive/bundles_20261027/server_pkg_20261027/analyze_3d_protocol.py",
+  "server_pkg_20261027/analyze_F_G.sh": "archive/bundles_20261027/server_pkg_20261027/analyze_F_G.sh",
+  "server_pkg_20261027/baseline_3seeds/baseline_seed2024/best_checkpoint.json": "archive/bundles_20261027/server_pkg_20261027/baseline_3seeds/baseline_seed2024/best_checkpoint.json",
+  "server_pkg_20261027/baseline_3seeds/baseline_seed2024/config_snapshot.json": "archive/bundles_20261027/server_pkg_20261027/baseline_3seeds/baseline_seed2024/config_snapshot.json",
+  "server_pkg_20261027/baseline_3seeds/baseline_seed2024/results.json.gz": "archive/bundles_20261027/server_pkg_20261027/baseline_3seeds/baseline_seed2024/results.json.gz",
+  "server_pkg_20261027/baseline_3seeds/baseline_seed21/best_checkpoint.json": "archive/bundles_20261027/server_pkg_20261027/baseline_3seeds/baseline_seed21/best_checkpoint.json",
+  "server_pkg_20261027/baseline_3seeds/baseline_seed21/config_snapshot.json": "archive/bundles_20261027/server_pkg_20261027/baseline_3seeds/baseline_seed21/config_snapshot.json",
+  "server_pkg_20261027/baseline_3seeds/baseline_seed21/results.json.gz": "archive/bundles_20261027/server_pkg_20261027/baseline_3seeds/baseline_seed21/results.json.gz",
+  "server_pkg_20261027/baseline_3seeds/baseline_seed618/best_checkpoint.json": "archive/bundles_20261027/server_pkg_20261027/baseline_3seeds/baseline_seed618/best_checkpoint.json",
+  "server_pkg_20261027/baseline_3seeds/baseline_seed618/config_snapshot.json": "archive/bundles_20261027/server_pkg_20261027/baseline_3seeds/baseline_seed618/config_snapshot.json",
+  "server_pkg_20261027/baseline_3seeds/baseline_seed618/results.json.gz": "archive/bundles_20261027/server_pkg_20261027/baseline_3seeds/baseline_seed618/results.json.gz",
+  "server_pkg_20261027/check_late.py": "archive/bundles_20261027/server_pkg_20261027/check_late.py",
+  "server_pkg_20261027/config_reference_3d.json": "archive/bundles_20261027/server_pkg_20261027/config_reference_3d.json",
+  "server_pkg_20261027/experiment_core_3d.py": "archive/bundles_20261027/server_pkg_20261027/experiment_core_3d.py",
+  "server_pkg_20261027/run_actuator_speed_probe.sh": "archive/bundles_20261027/server_pkg_20261027/run_actuator_speed_probe.sh",
+  "server_pkg_20261027/run_all_remaining.sh": "archive/bundles_20261027/server_pkg_20261027/run_all_remaining.sh",
+  "server_pkg_20261027/run_armF_nobounds_late03_3seeds.sh": "archive/bundles_20261027/server_pkg_20261027/run_armF_nobounds_late03_3seeds.sh",
+  "server_pkg_20261027/run_armG_bounds_nolate_3seeds.sh": "archive/bundles_20261027/server_pkg_20261027/run_armG_bounds_nolate_3seeds.sh",
+  "server_pkg_20261027/test_round3_smoke.py": "archive/bundles_20261027/server_pkg_20261027/test_round3_smoke.py",
+  "server_pkg_F10seeds_20261027.zip": "archive/bundles_20261027/server_pkg_F10seeds_20261027.zip",
+  "server_pkg_F10seeds_20261027/00_READ_ME_FIRST.md": "archive/bundles_20261027/server_pkg_F10seeds_20261027/00_READ_ME_FIRST.md",
+  "server_pkg_F10seeds_20261027/SHA256SUMS.txt": "archive/bundles_20261027/server_pkg_F10seeds_20261027/SHA256SUMS.txt",
+  "server_pkg_F10seeds_20261027/analyze_3d_protocol.py": "archive/bundles_20261027/server_pkg_F10seeds_20261027/analyze_3d_protocol.py",
+  "server_pkg_F10seeds_20261027/analyze_F_10seeds.sh": "archive/bundles_20261027/server_pkg_F10seeds_20261027/analyze_F_10seeds.sh",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed2024/best_checkpoint.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed2024/best_checkpoint.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed2024/config_snapshot.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed2024/config_snapshot.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed2024/results.json.gz": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed2024/results.json.gz",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed21/best_checkpoint.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed21/best_checkpoint.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed21/config_snapshot.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed21/config_snapshot.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed21/results.json.gz": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed21/results.json.gz",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed31415/best_checkpoint.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed31415/best_checkpoint.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed31415/config_snapshot.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed31415/config_snapshot.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed31415/results.json.gz": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed31415/results.json.gz",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed456/best_checkpoint.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed456/best_checkpoint.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed456/config_snapshot.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed456/config_snapshot.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed456/results.json.gz": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed456/results.json.gz",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed555/best_checkpoint.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed555/best_checkpoint.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed555/config_snapshot.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed555/config_snapshot.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed555/results.json.gz": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed555/results.json.gz",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed618/best_checkpoint.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed618/best_checkpoint.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed618/config_snapshot.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed618/config_snapshot.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed618/results.json.gz": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed618/results.json.gz",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed7/best_checkpoint.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed7/best_checkpoint.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed7/config_snapshot.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed7/config_snapshot.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed7/results.json.gz": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed7/results.json.gz",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed789/best_checkpoint.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed789/best_checkpoint.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed789/config_snapshot.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed789/config_snapshot.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed789/results.json.gz": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed789/results.json.gz",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed8888/best_checkpoint.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed8888/best_checkpoint.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed8888/config_snapshot.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed8888/config_snapshot.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed8888/results.json.gz": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed8888/results.json.gz",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed999/best_checkpoint.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed999/best_checkpoint.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed999/config_snapshot.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed999/config_snapshot.json",
+  "server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed999/results.json.gz": "archive/bundles_20261027/server_pkg_F10seeds_20261027/baseline_10seeds/baseline_seed999/results.json.gz",
+  "server_pkg_F10seeds_20261027/check_late.py": "archive/bundles_20261027/server_pkg_F10seeds_20261027/check_late.py",
+  "server_pkg_F10seeds_20261027/config_reference_3d.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/config_reference_3d.json",
+  "server_pkg_F10seeds_20261027/experiment_core_3d.py": "archive/bundles_20261027/server_pkg_F10seeds_20261027/experiment_core_3d.py",
+  "server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed2024/best_checkpoint.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed2024/best_checkpoint.json",
+  "server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed2024/config_snapshot.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed2024/config_snapshot.json",
+  "server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed2024/llm_calls.jsonl": "archive/bundles_20261027/server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed2024/llm_calls.jsonl",
+  "server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed2024/matched_schedule.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed2024/matched_schedule.json",
+  "server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed2024/results.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed2024/results.json",
+  "server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed21/best_checkpoint.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed21/best_checkpoint.json",
+  "server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed21/config_snapshot.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed21/config_snapshot.json",
+  "server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed21/llm_calls.jsonl": "archive/bundles_20261027/server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed21/llm_calls.jsonl",
+  "server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed21/matched_schedule.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed21/matched_schedule.json",
+  "server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed21/results.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed21/results.json",
+  "server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed618/best_checkpoint.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed618/best_checkpoint.json",
+  "server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed618/config_snapshot.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed618/config_snapshot.json",
+  "server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed618/llm_calls.jsonl": "archive/bundles_20261027/server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed618/llm_calls.jsonl",
+  "server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed618/matched_schedule.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed618/matched_schedule.json",
+  "server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed618/results.json": "archive/bundles_20261027/server_pkg_F10seeds_20261027/results_3d_armF_nobounds_late03/phase_aware_seed618/results.json",
+  "server_pkg_F10seeds_20261027/run_F_10seeds_extension.sh": "archive/bundles_20261027/server_pkg_F10seeds_20261027/run_F_10seeds_extension.sh",
+  "server_pkg_F10seeds_20261027/test_round3_smoke.py": "archive/bundles_20261027/server_pkg_F10seeds_20261027/test_round3_smoke.py",
+  "server_pkg_quant3seeds_20261028/00_READ_ME_FIRST.md": "archive/bundles_20261027/server_pkg_quant3seeds_20261028/00_READ_ME_FIRST.md",
+  "server_pkg_quant3seeds_20261028/SHA256SUMS.txt": "archive/bundles_20261027/server_pkg_quant3seeds_20261028/SHA256SUMS.txt",
+  "server_pkg_quant3seeds_20261028/datasets/dataset_phased_v5.jsonl": "archive/bundles_20261027/server_pkg_quant3seeds_20261028/datasets/dataset_phased_v5.jsonl",
+  "server_pkg_quant3seeds_20261028/evaluation/eval_run.py": "archive/bundles_20261027/server_pkg_quant3seeds_20261028/evaluation/eval_run.py",
+  "server_pkg_quant3seeds_20261028/evaluation/testsets/basic_240.jsonl": "archive/bundles_20261027/server_pkg_quant3seeds_20261028/evaluation/testsets/basic_240.jsonl",
+  "server_pkg_quant3seeds_20261028/evaluation/testsets/phase_200.jsonl": "archive/bundles_20261027/server_pkg_quant3seeds_20261028/evaluation/testsets/phase_200.jsonl",
+  "server_pkg_quant3seeds_20261028/evaluation/testsets/robust_160.jsonl": "archive/bundles_20261027/server_pkg_quant3seeds_20261028/evaluation/testsets/robust_160.jsonl",
+  "server_pkg_quant3seeds_20261028/run_quant_3seeds.sh": "archive/bundles_20261027/server_pkg_quant3seeds_20261028/run_quant_3seeds.sh",
+  "server_pkg_quant3seeds_20261028/scripts/summarize_quant_seeds.py": "archive/bundles_20261027/server_pkg_quant3seeds_20261028/scripts/summarize_quant_seeds.py",
+  "server_pkg_quant3seeds_20261028/src/evaluation/eval_run.py": "archive/bundles_20261027/server_pkg_quant3seeds_20261028/src/evaluation/eval_run.py",
+  "server_pkg_quant3seeds_20261028/src/training/merge_and_quantize.py": "archive/bundles_20261027/server_pkg_quant3seeds_20261028/src/training/merge_and_quantize.py",
+  "server_pkg_quant3seeds_20261028/src/training/train_qlora.py": "archive/bundles_20261027/server_pkg_quant3seeds_20261028/src/training/train_qlora.py",
+  "training_3d_bundle.zip": "archive/bundles_20261027/training_3d_bundle.zip",
+  "training_3d_bundle/README_训练指南.md": "archive/bundles_20261027/training_3d_bundle/README_训练指南.md",
+  "training_3d_bundle/SHA256SUMS.txt": "archive/bundles_20261027/training_3d_bundle/SHA256SUMS.txt",
+  "training_3d_bundle/check_environment.py": "archive/bundles_20261027/training_3d_bundle/check_environment.py",
+  "training_3d_bundle/config_reference_3d.json": "archive/bundles_20261027/training_3d_bundle/config_reference_3d.json",
+  "training_3d_bundle/experiment_core_3d.py": "archive/bundles_20261027/training_3d_bundle/experiment_core_3d.py",
+  "training_3d_bundle/requirements.txt": "archive/bundles_20261027/training_3d_bundle/requirements.txt",
+  "training_3d_bundle/run_all_5methods_10seeds.sh": "archive/bundles_20261027/training_3d_bundle/run_all_5methods_10seeds.sh",
+  "training_3d_bundle/run_baseline_3seeds.sh": "archive/bundles_20261027/training_3d_bundle/run_baseline_3seeds.sh",
+  "training_3d_bundle/run_phase_aware_3seeds.sh": "archive/bundles_20261027/training_3d_bundle/run_phase_aware_3seeds.sh",
+  "training_3d_bundle/run_probe_optimized.sh": "archive/bundles_20261027/training_3d_bundle/run_probe_optimized.sh",
+  "training_3d_bundle/run_smoke_check.sh": "archive/bundles_20261027/training_3d_bundle/run_smoke_check.sh",
+  "training_3d_fix_bundle_20261024.zip": "archive/bundles_20261027/training_3d_fix_bundle_20261024.zip",
+  "training_3d_fix_bundle_20261024/README_运行说明.md": "archive/bundles_20261027/training_3d_fix_bundle_20261024/README_运行说明.md",
+  "training_3d_fix_bundle_20261024/SHA256SUMS.txt": "archive/bundles_20261027/training_3d_fix_bundle_20261024/SHA256SUMS.txt",
+  "training_3d_fix_bundle_20261024/analyze_3d_protocol.py": "archive/bundles_20261027/training_3d_fix_bundle_20261024/analyze_3d_protocol.py",
+  "training_3d_fix_bundle_20261024/config_reference_3d.json": "archive/bundles_20261027/training_3d_fix_bundle_20261024/config_reference_3d.json",
+  "training_3d_fix_bundle_20261024/experiment_core_3d.py": "archive/bundles_20261027/training_3d_fix_bundle_20261024/experiment_core_3d.py",
+  "training_3d_fix_bundle_20261024/run_actuator_3seeds.sh": "archive/bundles_20261027/training_3d_fix_bundle_20261024/run_actuator_3seeds.sh",
+  "training_3d_fix_bundle_20261024/run_actuator_fix_3seeds.sh": "archive/bundles_20261027/training_3d_fix_bundle_20261024/run_actuator_fix_3seeds.sh",
+  "training_3d_fix_bundle_20261024/run_fix_prompt_3seeds.sh": "archive/bundles_20261027/training_3d_fix_bundle_20261024/run_fix_prompt_3seeds.sh",
+  "training_3d_fix_bundle_20261024/run_fix_prompt_late_3seeds.sh": "archive/bundles_20261027/training_3d_fix_bundle_20261024/run_fix_prompt_late_3seeds.sh",
+  "training_3d_fix_bundle_20261024/test_fix_smoke.py": "archive/bundles_20261027/training_3d_fix_bundle_20261024/test_fix_smoke.py",
+  "training_3d_round2_bundle_20261024.zip": "archive/bundles_20261027/training_3d_round2_bundle_20261024.zip",
+  "training_3d_round2_bundle_20261024/README_运行说明.md": "archive/bundles_20261027/training_3d_round2_bundle_20261024/README_运行说明.md",
+  "training_3d_round2_bundle_20261024/SHA256SUMS.txt": "archive/bundles_20261027/training_3d_round2_bundle_20261024/SHA256SUMS.txt",
+  "training_3d_round2_bundle_20261024/analyze_3d_protocol.py": "archive/bundles_20261027/training_3d_round2_bundle_20261024/analyze_3d_protocol.py",
+  "training_3d_round2_bundle_20261024/config_reference_3d.json": "archive/bundles_20261027/training_3d_round2_bundle_20261024/config_reference_3d.json",
+  "training_3d_round2_bundle_20261024/experiment_core_3d.py": "archive/bundles_20261027/training_3d_round2_bundle_20261024/experiment_core_3d.py",
+  "training_3d_round2_bundle_20261024/run_actuator_probe.sh": "archive/bundles_20261027/training_3d_round2_bundle_20261024/run_actuator_probe.sh",
+  "training_3d_round2_bundle_20261024/run_armE_10seeds_extension.sh": "archive/bundles_20261027/training_3d_round2_bundle_20261024/run_armE_10seeds_extension.sh",
+  "training_3d_round2_bundle_20261024/run_armE_latefix_3seeds.sh": "archive/bundles_20261027/training_3d_round2_bundle_20261024/run_armE_latefix_3seeds.sh",
+  "training_3d_round2_bundle_20261024/test_round2_smoke.py": "archive/bundles_20261027/training_3d_round2_bundle_20261024/test_round2_smoke.py",
+  "training_3d_round3_bundle_20261024.zip": "archive/bundles_20261027/training_3d_round3_bundle_20261024.zip",
+  "training_3d_round3_bundle_20261024/README_运行说明.md": "archive/bundles_20261027/training_3d_round3_bundle_20261024/README_运行说明.md",
+  "training_3d_round3_bundle_20261024/SHA256SUMS.txt": "archive/bundles_20261027/training_3d_round3_bundle_20261024/SHA256SUMS.txt",
+  "training_3d_round3_bundle_20261024/_smoke_armF.log": "archive/bundles_20261027/training_3d_round3_bundle_20261024/_smoke_armF.log",
+  "training_3d_round3_bundle_20261024/analyze_3d_protocol.py": "archive/bundles_20261027/training_3d_round3_bundle_20261024/analyze_3d_protocol.py",
+  "training_3d_round3_bundle_20261024/config_reference_3d.json": "archive/bundles_20261027/training_3d_round3_bundle_20261024/config_reference_3d.json",
+  "training_3d_round3_bundle_20261024/experiment_core_3d.py": "archive/bundles_20261027/training_3d_round3_bundle_20261024/experiment_core_3d.py",
+  "training_3d_round3_bundle_20261024/run_actuator_speed_probe.sh": "archive/bundles_20261027/training_3d_round3_bundle_20261024/run_actuator_speed_probe.sh",
+  "training_3d_round3_bundle_20261024/run_armF_nobounds_late03_3seeds.sh": "archive/bundles_20261027/training_3d_round3_bundle_20261024/run_armF_nobounds_late03_3seeds.sh",
+  "training_3d_round3_bundle_20261024/run_armG_bounds_nolate_3seeds.sh": "archive/bundles_20261027/training_3d_round3_bundle_20261024/run_armG_bounds_nolate_3seeds.sh",
+  "training_3d_round3_bundle_20261024/test_round3_smoke.py": "archive/bundles_20261027/training_3d_round3_bundle_20261024/test_round3_smoke.py",
+  "启动指令": "archive/one_off_scripts_20261015/启动指令"
+ },
+ "prefixes": [
+  [
+   "training_3d_round2_bundle_20261024.zip",
+   "archive/bundles_20261027/training_3d_round2_bundle_20261024.zip"
+  ],
+  [
+   "training_3d_round3_bundle_20261024.zip",
+   "archive/bundles_20261027/training_3d_round3_bundle_20261024.zip"
+  ],
+  [
+   "training_3d_fix_bundle_20261024.zip",
+   "archive/bundles_20261027/training_3d_fix_bundle_20261024.zip"
+  ],
+  [
+   "training_3d_round2_bundle_20261024",
+   "archive/bundles_20261027/training_3d_round2_bundle_20261024"
+  ],
+  [
+   "training_3d_round3_bundle_20261024",
+   "archive/bundles_20261027/training_3d_round3_bundle_20261024"
+  ],
+  [
+   "server_pkg_F10seeds_20261027.zip",
+   "archive/bundles_20261027/server_pkg_F10seeds_20261027.zip"
+  ],
+  [
+   "server_pkg_quant3seeds_20261028",
+   "archive/bundles_20261027/server_pkg_quant3seeds_20261028"
+  ],
+  [
+   "training_3d_fix_bundle_20261024",
+   "archive/bundles_20261027/training_3d_fix_bundle_20261024"
+  ],
+  [
+   "server_pkg_F10seeds_20261027",
+   "archive/bundles_20261027/server_pkg_F10seeds_20261027"
+  ],
+  [
+   "prepare_training_bundle.py",
+   "archive/one_off_scripts_20261015/prepare_training_bundle.py"
+  ],
+  [
+   "cleanup_old_structure.py",
+   "archive/one_off_scripts_20261015/cleanup_old_structure.py"
+  ],
+  [
+   "server_pkg_20261027.zip",
+   "archive/bundles_20261027/server_pkg_20261027.zip"
+  ],
+  [
+   "training_3d_bundle.zip",
+   "archive/bundles_20261027/training_3d_bundle.zip"
+  ],
+  [
+   "migrate_2d_to_3d.py",
+   "archive/one_off_scripts_20261015/migrate_2d_to_3d.py"
+  ],
+  [
+   "server_pkg_20261027",
+   "archive/bundles_20261027/server_pkg_20261027"
+  ],
+  [
+   "training_3d_bundle",
+   "archive/bundles_20261027/training_3d_bundle"
+  ],
+  [
+   "_fg_summary.json",
+   "archive/one_off_scripts_20261015/_fg_summary.json"
+  ],
+  [
+   "启动指令",
+   "archive/one_off_scripts_20261015/启动指令"
+  ]
+ ]
+}

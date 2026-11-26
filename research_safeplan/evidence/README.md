@@ -6,11 +6,11 @@
 
 | 字段 | 必填 | 说明 |
 |---|---|---|
-| `evidence_id` | 是 | `EV-<claim>-<nn>`，唯一 |
-| `claim_id` | 是 | A/B/C/D 或子 claim |
-| `type` | 是 | `experiment` / `paper` / `negative` / `artifact` |
-| `source` | 是 | 文件路径、DOI、Zotero key、URL |
-| `locator` | 是 | 页码/章节/图号/表号/行号；没有就 `[待核]` |
+| `evidence_id` | 是 | `EV-SP-<claim>-<nn>`（论文证据用 `EV-<简称>-<nn>`），唯一 |
+| `claim_id` | 是 | `E1` / `E2` / `F` / `G1` / `G2` / `H` |
+| `type` | 是 | `experiment` / `result` / `doc` / `paper`（与验证器的取值一致） |
+| `source` | 是 | 文件路径、DOI、`zotero:<key>`、URL |
+| `locator` | 是 | 字段路径/页码/章节/图号/表号；没有就 `[待核]` |
 | `value` | 是 | 数值/结论；论文证据可写短引文 |
 | `metric` | 否 | 指标名 |
 | `n` | 否 | 样本量 |
@@ -19,6 +19,7 @@
 | `supports` | 是 | `yes` / `no` / `partial` |
 | `strength` | 是 | `strong` / `medium` / `weak` |
 | `added` | 是 | 日期 |
+| `nominal_work_date`、`created_utc` | 是 | 两者同时记录，见 SP-ADR-0002 |
 | `notes` | 否 | 边界/冲突/待核 |
 
 ## 规则
@@ -32,5 +33,7 @@
 ## 快速检查
 
 ```bash
-python scripts/validate_research_artifacts.py
+python scripts/validate_research_artifacts.py --root research_safeplan --manifest-mode repository
 ```
+
+必须带 `--root`：验证器的默认根是 AST 线的 `research`，不带参数校验的是另一条线。干净检出里没有 adapter 与 `.pth`，所以用 `--manifest-mode repository`。

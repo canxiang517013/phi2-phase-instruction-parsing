@@ -1,0 +1,20 @@
+[
+  {"from": "server_pkg_20261027", "to": "archive/bundles_20261027/server_pkg_20261027"},
+  {"from": "server_pkg_20261027.zip", "to": "archive/bundles_20261027/server_pkg_20261027.zip"},
+  {"from": "server_pkg_F10seeds_20261027", "to": "archive/bundles_20261027/server_pkg_F10seeds_20261027"},
+  {"from": "server_pkg_F10seeds_20261027.zip", "to": "archive/bundles_20261027/server_pkg_F10seeds_20261027.zip"},
+  {"from": "server_pkg_quant3seeds_20261028", "to": "archive/bundles_20261027/server_pkg_quant3seeds_20261028"},
+  {"from": "training_3d_bundle", "to": "archive/bundles_20261027/training_3d_bundle"},
+  {"from": "training_3d_bundle.zip", "to": "archive/bundles_20261027/training_3d_bundle.zip"},
+  {"from": "training_3d_fix_bundle_20261024", "to": "archive/bundles_20261027/training_3d_fix_bundle_20261024"},
+  {"from": "training_3d_fix_bundle_20261024.zip", "to": "archive/bundles_20261027/training_3d_fix_bundle_20261024.zip"},
+  {"from": "training_3d_round2_bundle_20261024", "to": "archive/bundles_20261027/training_3d_round2_bundle_20261024"},
+  {"from": "training_3d_round2_bundle_20261024.zip", "to": "archive/bundles_20261027/training_3d_round2_bundle_20261024.zip"},
+  {"from": "training_3d_round3_bundle_20261024", "to": "archive/bundles_20261027/training_3d_round3_bundle_20261024"},
+  {"from": "training_3d_round3_bundle_20261024.zip", "to": "archive/bundles_20261027/training_3d_round3_bundle_20261024.zip"},
+  {"from": "cleanup_old_structure.py", "to": "archive/one_off_scripts_20261015/cleanup_old_structure.py"},
+  {"from": "migrate_2d_to_3d.py", "to": "archive/one_off_scripts_20261015/migrate_2d_to_3d.py"},
+  {"from": "prepare_training_bundle.py", "to": "archive/one_off_scripts_20261015/prepare_training_bundle.py"},
+  {"from": "_fg_summary.json", "to": "archive/one_off_scripts_20261015/_fg_summary.json"},
+  {"from": "启动指令", "to": "archive/one_off_scripts_20261015/启动指令"}
+]

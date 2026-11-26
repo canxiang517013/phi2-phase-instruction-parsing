@@ -1,0 +1,21 @@
+# 阶段 2 验证记录（2026-11-26，分支 restructure/platform-v1，提交前）
+
+## pytest（.venv，Python 3.12）
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+146 passed, 1 skipped, 1 warning in 17.38s
+
+## 验证器
+--root research_safeplan: OK: 15 warning(s)
+--root research: OK: 8 warning(s)
+
+## MANIFEST 换行与哈希审计
+hashed files=1453 a=1176 b=38 bin=195 x=0 ?=0 m=0 u=0 g=44 not-byte-exact=44 verify-failed=0
+  IGNORED x44 by .gitignore:142 (results/*/adapter_*/); e.g. results/qwen_v04_seeds_20261125/adapter_fields_s20261125/README.md
+
+## 文档断链（相对重构前基线）
+dangling references: 91 distinct, 143 citations
+new dangling references since baseline: 1
+  docs/overview/项目说明.md  <- README.md:5
+
+## 根目录归位的逐文件校验（基线 d63e41a，空白名单）
+moved files=138 blob-identical=138 allowlisted=0 unexpected=0

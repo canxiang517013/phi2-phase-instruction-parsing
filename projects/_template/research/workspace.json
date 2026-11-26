@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "name": "<项目名>",
+  "numeric_source": "<数字唯一源的仓库相对路径>",
+  "extra_manifests": [],
+  "forbidden_extras": [],
+  "manuscript_globs": ["methods_*.md", "experiments_*.md"]
+}

@@ -1,0 +1,15 @@
+# 开发与测试的额外依赖
+
+# requirements.txt 覆盖的是服务器 syc_phi2 环境的 GPU 训练依赖。
+# 这里列的是跑测试、构建数据、做统计和生成周报需要的包，requirements.txt 没有声明。
+#
+# 版本下限取自 2026-11-26 本机两个可用环境的实测值（见 docs/platform/06_环境与依赖.md）：
+#   .venv (Python 3.12)：有 torch，缺 scipy 与 jsonschema
+#   Anaconda base (Python 3.13)：有 scipy 与 jsonschema，缺 torch
+
+pytest>=8.3
+jsonschema>=4.23
+scipy>=1.16
+numpy>=1.26
+pandas>=2.2
+matplotlib>=3.10
