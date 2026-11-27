@@ -1,0 +1,162 @@
+# 阶段 3a 验证记录（2026-11-27）：SafePlan-UAV 线归位并重新冻结
+# 解释器：主工作区 .venv，python 3.12.0；对象：重构分支 restructure/platform-v1 的暂存区；基线：2ef9a8f（阶段 3a 之前的最后一个提交）
+# 命令在仓库根执行；python 指 D:/2026-2027/Phi-2 QLoRA/.venv/Scripts/python.exe -I -X utf8
+
+## 1. 逐文件对比基线（被跟踪的文件，移动的与未移动的）
+$ python tools/path_map.py verify docs/overview/migrations/stage3a_safeplan.map.json --baseline 2ef9a8f --allowlist docs/overview/migrations/stage3a_safeplan.hand_edited.json
+exit=0
+compared with 2ef9a8f: byte-identical=3083 rewritten (paths only)=77 hand-edited=40 added=15 problems=0
+
+说明：byte-identical 与基线 blob 逐字节相同；rewritten (paths only) 指两边都按映射表换回旧路径后与基线逐字节相同；hand-edited 是手工编辑过的文件，清单见 stage3a_safeplan.hand_edited.json；added 是本阶段新增的文件。
+
+## 2. 搬迁文件的换行属性
+$ python tools/path_map.py attrs-check docs/overview/migrations/stage3a_safeplan.map.json --baseline docs/overview/migrations/stage3a_safeplan.attrs.json
+exit=0
+checked=439 attribute-drift=0
+
+
+## 3. 清单审计（以 MANIFEST 记录的哈希为准绳，重新计算工作区文件的哈希）
+$ python tools/manifest_eol_audit.py --root . --verify
+exit=0
+archive/2026-10-29_freeze/MANIFEST.sha256 base=dir entries=1476 ok=0 mismatch=0 missing=1476
+evaluation/results_e21/s4_response_e21_20261121/MANIFEST.sha256 base=dir entries=20 ok=20 mismatch=0 missing=0
+evaluation/results_e21/s4_response_e21_20261121_v2/MANIFEST.sha256 base=dir entries=23 ok=23 mismatch=0 missing=0
+evaluation/results_e21/s4_response_e21_20261121_v3/MANIFEST.sha256 base=dir entries=27 ok=27 mismatch=0 missing=0
+evaluation/results_e21/s4_response_e21_20261121_v4/MANIFEST.sha256 base=dir entries=28 ok=28 mismatch=0 missing=0
+evaluation/results_e21/s4_response_e21_20261121_v5/MANIFEST.sha256 base=dir entries=31 ok=31 mismatch=0 missing=0
+evaluation/results_e21/s4_response_e21_20261121_v6/MANIFEST.sha256 base=dir entries=32 ok=32 mismatch=0 missing=0
+evaluation/results_e23/gold_freeze_20261125/MANIFEST.sha256 base=dir entries=2 ok=2 mismatch=0 missing=0
+evaluation/results_e23/gold_freeze_v2_20261125/MANIFEST.sha256 base=dir entries=2 ok=2 mismatch=0 missing=0
+knowledge_base/MANIFEST.sha256 base=dir entries=30 ok=0 mismatch=0 missing=30
+projects/safeplan_uav/datasets/qwen05b_v04_sft_20261120/MANIFEST.sha256 base=project entries=5 ok=5 mismatch=0 missing=0
+projects/safeplan_uav/datasets/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256 base=project entries=7 ok=7 mismatch=0 missing=0
+projects/safeplan_uav/datasets/repair_pilot_a_v0.3_manifest.sha256 base=project entries=4 ok=4 mismatch=0 missing=0
+projects/safeplan_uav/datasets/repair_pilot_a_v0.4_manifest.sha256 base=project entries=4 ok=4 mismatch=0 missing=0
+projects/safeplan_uav/evaluation/audit_l0l1_design_basis_20261125/MANIFEST.sha256 base=project entries=7 ok=7 mismatch=0 missing=0
+projects/safeplan_uav/evaluation/audit_week_20261125/assignment_repair_v2/MANIFEST.sha256 base=dir entries=2 ok=2 mismatch=0 missing=0
+projects/safeplan_uav/evaluation/audit_week_20261125/MANIFEST.sha256 base=project entries=16 ok=16 mismatch=0 missing=0
+projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_assignment_capability_20261126/MANIFEST.sha256 base=dir entries=2 ok=2 mismatch=0 missing=0
+projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_pipeline_20261118/MANIFEST.sha256 base=dir entries=6 ok=6 mismatch=0 missing=0
+projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_postvalidator_20261123/MANIFEST.sha256 base=dir entries=4 ok=4 mismatch=0 missing=0
+projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/MANIFEST.sha256 base=dir entries=4 ok=4 mismatch=0 missing=0
+projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/MANIFEST.sha256 base=dir entries=9 ok=9 mismatch=0 missing=0
+projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/MANIFEST.sha256 base=dir entries=28 ok=22 mismatch=0 missing=6
+projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256 base=dir entries=56 ok=23 mismatch=0 missing=33
+projects/safeplan_uav/results/qwen_sft_v03_20261119/MANIFEST.sha256 base=dir entries=17 ok=6 mismatch=0 missing=11
+projects/safeplan_uav/results/qwen_v04_20261120/MANIFEST.sha256 base=dir entries=35 ok=13 mismatch=0 missing=22
+projects/safeplan_uav/results/qwen_v04_seeds_20261125/MANIFEST.sha256 base=dir entries=73 ok=73 mismatch=0 missing=0
+results/3d_f10seeds_20261027/MANIFEST.sha256 base=dir entries=94 ok=94 mismatch=0 missing=0
+results/3d_feedforward_20261103_server_20261103/MANIFEST.sha256 base=dir entries=34 ok=19 mismatch=0 missing=15
+results/3d_feedforward_fix_server_20261103/MANIFEST.sha256 base=dir entries=218 ok=135 mismatch=0 missing=83
+results/3d_fix_arms_20261024/MANIFEST.sha256 base=dir entries=111 ok=111 mismatch=0 missing=0
+results/3d_paper_10seeds/MANIFEST.sha256 base=dir entries=201 ok=201 mismatch=0 missing=0
+results/3d_round2_20261024/MANIFEST.sha256 base=dir entries=88 ok=88 mismatch=0 missing=0
+results/3d_round3_20261027/MANIFEST.sha256 base=dir entries=75 ok=75 mismatch=0 missing=0
+results/p04_reconfigure_20261106/MANIFEST.sha256 base=dir entries=59 ok=59 mismatch=0 missing=0
+results/p04_sim_20261029/MANIFEST.sha256 base=dir entries=27 ok=0 mismatch=0 missing=27
+results/p04_sim_A/MANIFEST.sha256 base=dir entries=182 ok=182 mismatch=0 missing=0
+results/quant_3seeds_server_20261027/MANIFEST.sha256 base=dir entries=122 ok=120 mismatch=0 missing=2
+hashed files=1453 a=1176 b=38 bin=195 x=0 ?=0 m=0 u=0 g=44 not-byte-exact=44 verify-failed=0
+
+说明：base=dir 的清单条目相对于清单所在目录，base=project 相对于项目目录（SafePlan 的 6 份跨目录清单）。missing 只出现在声明为外部资产的条目（adapter、*.pth，干净检出里没有）和两份三列旧格式清单上，与 2026-11-26 的记录相同。
+
+## 4. 验证器
+2026-11-26 基线（归位前）：--root research_safeplan 得到 OK: 15 warning(s)；--root research 得到 OK: 8 warning(s)
+$ python scripts/validate_research_artifacts.py --root projects/safeplan_uav/research --manifest-mode repository
+exit=0
+root=projects/safeplan_uav/research | registry=research_safeplan | claims: 6 | evidence: 22 | experiments: 6 | agents: 6
+MANIFEST: projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_pipeline_20261118/MANIFEST.sha256 [repository] base=dir entries=6 matched=6 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: projects/safeplan_uav/results/qwen_sft_v03_20261119/MANIFEST.sha256 [repository] base=dir entries=17 matched=6 external_missing=11 missing=0 mismatch=0 untracked_present=0
+MANIFEST: projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/MANIFEST.sha256 [repository] base=dir entries=9 matched=9 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: projects/safeplan_uav/results/qwen_v04_20261120/MANIFEST.sha256 [repository] base=dir entries=35 matched=13 external_missing=22 missing=0 mismatch=0 untracked_present=0
+MANIFEST: projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256 [repository] base=dir entries=56 matched=23 external_missing=33 missing=0 mismatch=0 untracked_present=0
+MANIFEST: projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/MANIFEST.sha256 [repository] base=dir entries=28 matched=22 external_missing=6 missing=0 mismatch=0 untracked_present=0
+MANIFEST: projects/safeplan_uav/datasets/repair_pilot_a_v0.3_manifest.sha256 [repository] base=project entries=4 matched=4 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: projects/safeplan_uav/datasets/repair_pilot_a_v0.4_manifest.sha256 [repository] base=project entries=4 matched=4 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: projects/safeplan_uav/datasets/qwen05b_v04_sft_20261120/MANIFEST.sha256 [repository] base=project entries=5 matched=5 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: projects/safeplan_uav/datasets/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256 [repository] base=project entries=7 matched=7 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: projects/safeplan_uav/evaluation/audit_l0l1_design_basis_20261125/MANIFEST.sha256 [repository] base=project entries=7 matched=7 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: projects/safeplan_uav/evaluation/audit_week_20261125/MANIFEST.sha256 [repository] base=project entries=16 matched=16 external_missing=0 missing=0 mismatch=0 untracked_present=0
+WARN: EXTERNAL_MISSING projects/safeplan_uav/results/qwen_sft_v03_20261119/MANIFEST.sha256: 11 declared external asset(s) absent from this checkout (patterns: adapter/*)
+WARN: EXTERNAL_MISSING projects/safeplan_uav/results/qwen_v04_20261120/MANIFEST.sha256: 22 declared external asset(s) absent from this checkout (patterns: */adapter/*)
+WARN: EXTERNAL_MISSING projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256: 33 declared external asset(s) absent from this checkout (patterns: */adapter/*)
+WARN: EXTERNAL_MISSING projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/MANIFEST.sha256: 6 declared external asset(s) absent from this checkout (patterns: seed_*/actor_final.pth, seed_*/critic_final.pth)
+WARN: projects/safeplan_uav/results/qwen_sft_v03_20261119/run_meta.json: dirty tree without diff patch in missing_metadata
+WARN: projects/safeplan_uav/results/qwen_sft_v03_20261119/run_meta.json: environment versions unverified (provenance limitation)
+WARN: projects/safeplan_uav/results/qwen_v04_20261120/run_meta.json: dirty tree without diff patch in missing_metadata
+WARN: projects/safeplan_uav/results/qwen_v04_20261120/run_meta.json: environment versions unverified (provenance limitation)
+WARN: projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/run_meta.json: dirty tree without diff patch in missing_metadata
+WARN: projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/run_meta.json: environment versions unverified (provenance limitation)
+WARN: projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/run_meta.json: environment versions unverified (provenance limitation)
+WARN: projects/safeplan_uav/research/manuscript/methods_safeplan_20261120.md: forbidden phrase in limiting context (allowed): 'oracle-free'
+WARN: projects/safeplan_uav/research/manuscript/experiments_safeplan_20261120.md: forbidden phrase in limiting context (allowed): 'oracle-free'
+WARN: projects/safeplan_uav/research/manuscript/experiments_safeplan_20261120.md: forbidden phrase in limiting context (allowed): '字段对任务必要'
+WARN: projects/safeplan_uav/research/manuscript/experiments_safeplan_20261120.md: forbidden phrase in limiting context (allowed): '字段对任务必要'
+OK: 15 warning(s)
+
+与基线的差别只有四处：路径按映射表换到了新位置；首行多了 registry=research_safeplan（登记表命名空间取自 workspace.json）；4 份数据集清单的 base=repo 变为 base=project；多校验了 2 份 11-25 的审计清单（7 个、16 个条目全部匹配）。其余逐行相同。
+
+$ python scripts/validate_research_artifacts.py --root research --manifest-mode repository
+exit=0
+root=research | claims: 4 | evidence: 21 | experiments: 18 | agents: 6
+MANIFEST: results/quant_3seeds_server_20261027/MANIFEST.sha256 [repository] base=dir entries=122 matched=120 external_missing=2 missing=0 mismatch=0 untracked_present=0
+MANIFEST: results/p04_sim_A/MANIFEST.sha256 [repository] base=dir entries=182 matched=182 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: results/3d_paper_10seeds/MANIFEST.sha256 [repository] base=dir entries=201 matched=201 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: results/3d_fix_arms_20261024/MANIFEST.sha256 [repository] base=dir entries=111 matched=111 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: results/3d_round2_20261024/MANIFEST.sha256 [repository] base=dir entries=88 matched=88 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: results/3d_round3_20261027/MANIFEST.sha256 [repository] base=dir entries=75 matched=75 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: results/3d_f10seeds_20261027/MANIFEST.sha256 [repository] base=dir entries=94 matched=94 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: results/3d_round2_20261024/MANIFEST.sha256 [repository] base=dir entries=88 matched=88 external_missing=0 missing=0 mismatch=0 untracked_present=0
+MANIFEST: projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/MANIFEST.sha256 [repository] base=dir entries=28 matched=22 external_missing=6 missing=0 mismatch=0 untracked_present=0
+WARN: missing MANIFEST: phase-aware-repro/results/MANIFEST.sha256
+WARN: EXTERNAL_MISSING results/quant_3seeds_server_20261027/MANIFEST.sha256: 2 declared external asset(s) absent from this checkout (patterns: */.mimosa/*/*)
+WARN: missing MANIFEST: evaluation/results_v2/MANIFEST.sha256
+WARN: missing MANIFEST: evaluation/P1_comm/MANIFEST.sha256
+WARN: missing MANIFEST: results/3d_optimized_20261022/MANIFEST.sha256
+WARN: EXTERNAL_MISSING projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/MANIFEST.sha256: 6 declared external asset(s) absent from this checkout (patterns: seed_*/actor_final.pth, seed_*/critic_final.pth)
+WARN: missing MANIFEST: adapters/dmpc_v6_3/MANIFEST.sha256
+WARN: missing MANIFEST: evaluation/results_ollama/MANIFEST.sha256
+OK: 8 warning(s)
+
+与基线逐行相同。
+
+## 5. 测试
+$ python -m pytest -q
+exit=0
+ckages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+    import pynvml  # type: ignore[import]
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+157 passed, 1 skipped, 1 warning in 13.49s
+
+基线 146 passed / 1 skipped；多出的 11 个是 tests/test_path_map.py（工具的回归测试）。projects/safeplan_uav/tests 下的 4 个测试文件未经修改。
+
+## 6. 文档断链
+$ python tools/check_doc_links.py --baseline docs/overview/baseline/dangling_refs_baseline_20261126.txt --map docs/overview/migrations/stage3a_safeplan.map.json
+exit=1
+dangling references: 81 distinct, 133 citations
+new dangling references since baseline: 5
+  docs/SafePlan_实验基座_20261120.md  <- research/brief/research_brief.md:51
+  phase-aware-llm-meta-controller  <- phase-aware-repro/README.md:8
+  temp/00-总览.md  <- docs/八月成果总览.md:56
+  temp/15-开发路线图.md  <- docs/八月成果总览.md:56
+  temp/归档_旧版  <- docs/八月成果总览.md:61
+
+相对归位前的基线"新增"的 5 条，没有一条是归位造成的：
+  docs/SafePlan_实验基座_20261120.md   <- research/brief/research_brief.md：有意恢复原文的 2026-11-20 迁移说明，下一行给出了新位置
+  phase-aware-llm-meta-controller    <- phase-aware-repro/README.md：.gitignore 排除的外部仓库克隆，句子里已说明不入库
+  temp/00-总览.md、temp/15-开发路线图.md、temp/归档_旧版 <- docs/八月成果总览.md：8 月的文档指向已不存在的 temp/ 目录
+后四条是检查器学会解析不带前缀的相对链接之后才被发现的既有问题。
+搬迁的 Markdown 文件里没有以 ./ 或 ../ 开头的相对引用；全仓库的 Markdown 链接目标都能解析，只有上述既有问题例外。
+本阶段结束时的状态另存为 dangling_refs_baseline_20261127.txt。
+
+## 7. 脚本可用性（只做了 --help 级别的冒烟，没有重跑任何实验）
+python tools/run.py safeplan_uav scripts/run_repair_pilot_a_v03_pipeline_20261118.py --help     打印用法，exit 0（.venv）
+python tools/run.py safeplan_uav scripts/eval_qwen05b_sft_heldout_v03_20261119.py --help               打印用法，exit 0（.venv）
+python tools/run.py safeplan_uav scripts/run_repair_pilot_eval.py --help                               打印用法，exit 0（.venv）
+python tools/run.py safeplan_uav scripts/compare_three_methods_heldout_20261120.py --help              打印用法，exit 0（Anaconda base）
+python projects/safeplan_uav/scripts/run_repair_pilot_a_v03_pipeline_20261118.py --help                 ModuleNotFoundError: No module named 'src'（不经启动器直接运行不行）
+.venv 没有 jsonschema：依赖它的 4 个脚本在 .venv 下导入即失败，与归位无关。
+误操作与恢复：用 --help 试跑了 run_postvalidator_eval_20261123.py 与 run_slm_error_attribution_20261124.py。这两个脚本不解析参数，直接执行了完整流程，各重写了输出目录里的 5 个文件：
+  projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_postvalidator_20261123/{MANIFEST.sha256, postvalidator.csv, run_meta.json, summary.json, summary.md}
+  projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/{MANIFEST.sha256, attribution.csv, run_meta.json, summary.json, summary.md}
+其中 6 个数据文件重算后与原文件逐字节相同；4 个（两份 run_meta.json、两份 MANIFEST.sha256）内容变了，已用 git checkout 从暂存区恢复。恢复后对两个目录的全部 10 个文件做 git hash-object --no-filters，与 2ef9a8f 里的原文件逐个相同。主工作区与远程未受影响。

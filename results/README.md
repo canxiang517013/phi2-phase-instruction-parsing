@@ -1,8 +1,9 @@
-# results/：训练与仿真运行的原始产物
+# results/：AST 线的训练与仿真运行产物
 
-> 状态：现行说明（2026-11-26）。每个实验目录应有 `run_meta.json`、`MANIFEST.sha256`、汇总与逐条原始数据，规范见 `docs/platform/03_数据与结果存储规范.md`。哪些目录缺 `run_meta` 或 MANIFEST 见 `docs/overview/inventory/data_results.md`。
+> 状态：现行说明（2026-11-27）。每个实验目录应有 `run_meta.json`、`MANIFEST.sha256`、汇总与逐条原始数据，规范见 `docs/platform/03_数据与结果存储规范.md`。哪些目录缺 `run_meta` 或 MANIFEST 见 `docs/overview/inventory/data_results.md`。
+> SafePlan-UAV 的运行产物已于 2026-11-27 迁到 `projects/safeplan_uav/results/`，说明见 [`../projects/safeplan_uav/results/README.md`](../projects/safeplan_uav/results/README.md)。
 
-## AST 线
+## 实验目录
 
 | 目录 | 内容 |
 |---|---|
@@ -17,21 +18,6 @@
 | `formation_safe60_smoke/` | `safe60` 编队几何的冒烟 |
 | `wsl_deploy_backup_20261105/` | WSL 部署前的备份 |
 | `d4_gate_20261026.log` | v6.3 的 D4 门禁日志 |
-
-## SafePlan 线
-
-| 目录 | 内容 |
-|---|---|
-| `qwen_sft_v03_20261119/` | Qwen0.5B v0.3 SFT 冒烟：训练日志、heldout 逐条推理 |
-| `qwen_ablation_prompt_fields_20261120/` | 提示字段消融与依赖测试（G1） |
-| `qwen_v04_20261120/` | v0.4 去字段重训（G2） |
-| `qwen_v04_seeds_20261125/` | **冻结之后**：v0.4 模板不相交 heldout 上的多 seed 复训 |
-| `audit_week_20261125/` | 冻结之后：11-25 重新审核的逐条推理 |
-| `game_3v3_randomized_3seeds_20261120/` | 3v3 随机化 + 3 seeds，已退役为负对照 |
-| `comm_factorial_20261111/`、`comm_pilot_extended_ttl20_20261110/` | 方向 B（通信扰动）的最小实验，已并入 SafePlan |
-| `alloc_enhanced_40_20261112/`、`alloc_enhanced_smoke_20261111/` | 方向 C（任务分配）的最小实验，已并入 SafePlan |
-| `direction_pilot_20261105/`、`llm_safety_*_20261105/` | 方向选择的 pilot |
-| `game_3v3_*`（smoke、train20、train100、rule_baseline） | 3v3 的冒烟与小规模训练，均为预实验 |
 
 ## 不入库的内容
 

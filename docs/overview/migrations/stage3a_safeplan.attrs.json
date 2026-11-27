@@ -1,0 +1,1758 @@
+{
+ "datasets/audit_week_20261125/dev_v03heldout254_fields.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/audit_week_20261125/dev_v03heldout254_nofields.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/audit_week_20261125/dev_v03heldout254_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/qwen05b_repair_sft_train_v03_20261119.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/qwen05b_repair_sft_train_v03_20261119_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/qwen05b_v04_sft_20261120/MANIFEST.sha256": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/qwen05b_v04_sft_20261120/dev_v04_fields.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/qwen05b_v04_sft_20261120/dev_v04_nofields.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/qwen05b_v04_sft_20261120/summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/qwen05b_v04_sft_20261120/train_v04_fields.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/qwen05b_v04_sft_20261120/train_v04_nofields.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/qwen05b_v04_sft_20261125/dev_v04_disjoint_fields.jsonl": [
+  "unspecified",
+  "unspecified"
+ ],
+ "datasets/qwen05b_v04_sft_20261125/dev_v04_disjoint_nofields.jsonl": [
+  "unspecified",
+  "unspecified"
+ ],
+ "datasets/qwen05b_v04_sft_20261125/summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "datasets/qwen05b_v04_sft_20261125/template_audit.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "datasets/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/qwen_ablation_prompt_fields_20261120/dev_full.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/qwen_ablation_prompt_fields_20261120/dev_no_task_no_scenario.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/qwen_ablation_prompt_fields_20261120/dev_no_task_type.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/qwen_ablation_prompt_fields_20261120/summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/qwen_ablation_prompt_fields_20261120/train_full.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/qwen_ablation_prompt_fields_20261120/train_no_task_no_scenario.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/qwen_ablation_prompt_fields_20261120/train_no_task_type.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/repair_pilot_a_v0.1.jsonl": [
+  "unspecified",
+  "unspecified"
+ ],
+ "datasets/repair_pilot_a_v0.2.1.jsonl": [
+  "unspecified",
+  "unspecified"
+ ],
+ "datasets/repair_pilot_a_v0.2.jsonl": [
+  "unspecified",
+  "unspecified"
+ ],
+ "datasets/repair_pilot_a_v0.3.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/repair_pilot_a_v0.3_examples_draft.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/repair_pilot_a_v0.3_manifest.sha256": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/repair_pilot_a_v0.3_schema_draft.json": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/repair_pilot_a_v0.3_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/repair_pilot_a_v0.4.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/repair_pilot_a_v0.4_manifest.sha256": [
+  "unset",
+  "unspecified"
+ ],
+ "datasets/repair_pilot_a_v0.4_schema.json": [
+  "unset",
+  "unspecified"
+ ],
+ "docs/11月16-20日工作核验与偏差清单_20261120.md": [
+  "set",
+  "crlf"
+ ],
+ "docs/3v3随机化3seeds_20261120.md": [
+  "unset",
+  "unspecified"
+ ],
+ "docs/A方向RepairBeforeAfter_20261110.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "docs/A方向RepairPilot_v0.2_20261112.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "docs/A方向v0.2.1_证据修复_20261112.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "docs/B方向通信因子分析_20261111.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "docs/B方向通信扰动实验_20261110.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "docs/C方向增强分配40集_20261112.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "docs/C方向增强场景Smoke_20261111.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "docs/HiddenCheck迁移对照表_20261116.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "docs/HiddenCheck迁移对照表_定稿_20261125.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "docs/Qwen05BRepairSFT_smoke_20261119.md": [
+  "set",
+  "unspecified"
+ ],
+ "docs/Qwen05B提示字段消融_20261120.md": [
+  "unset",
+  "unspecified"
+ ],
+ "docs/RepairPilotA_v0.3三方法heldout对照_20261120.md": [
+  "unset",
+  "unspecified"
+ ],
+ "docs/RepairPilotA_v0.3数据生成_20261117.md": [
+  "unset",
+  "unspecified"
+ ],
+ "docs/RepairPilotA_v0.3确定性Pipeline_20261118.md": [
+  "unset",
+  "unspecified"
+ ],
+ "docs/RepairPilotA_v0.3语义后置校验_20261123.md": [
+  "unset",
+  "unspecified"
+ ],
+ "docs/RepairPilotA_v0.3错误归因与GRPO建议_20261124.md": [
+  "unset",
+  "unspecified"
+ ],
+ "docs/RepairPilotA_v0.4独立heldout与seeds复跑_20261125.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "docs/SafePlanUAV_ASSIGNMENT_REPAIR接入与契约_20261126.md": [
+  "unset",
+  "unspecified"
+ ],
+ "docs/SafePlanUAV_deterministic_L0L1恢复为零的设计依据_20261125.md": [
+  "unset",
+  "unspecified"
+ ],
+ "docs/SafePlanUAV_mission_recovery指标定义_20261126.md": [
+  "unset",
+  "unspecified"
+ ],
+ "docs/SafePlanUAV_v0.3_schema设计_20261116.md": [
+  "unset",
+  "unspecified"
+ ],
+ "docs/SafePlan_实验基座_20261120.md": [
+  "unset",
+  "unspecified"
+ ],
+ "docs/v0.4提示去字段重训与新heldout_20261120.md": [
+  "unset",
+  "unspecified"
+ ],
+ "docs/方向选择memo_20261113.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "docs/最小实验汇总表_20261113.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "docs/最小方向决策实验结果_20261105.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "docs/本周工作重新审核报告_20261125.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "docs/问题成因与影响分析_20261120.md": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/audit_l0l1_design_basis_20261125/MANIFEST.sha256": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/audit_l0l1_design_basis_20261125/gold_executability.csv": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/audit_l0l1_design_basis_20261125/heldout_winnability_rows.csv": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/audit_l0l1_design_basis_20261125/l0l1_rows.csv": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/audit_l0l1_design_basis_20261125/run_meta.json": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/audit_l0l1_design_basis_20261125/selector_routes.csv": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/audit_l0l1_design_basis_20261125/summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/audit_l0l1_design_basis_20261125/summary.md": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/audit_week_20261125/MANIFEST.sha256": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/audit_week_20261125/assignment_repair_v2/MANIFEST.sha256": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/audit_week_20261125/assignment_repair_v2/assignment_repair_v2.csv": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/audit_week_20261125/assignment_repair_v2/summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/audit_week_20261125/expD_rcA_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/audit_week_20261125/expD_rcA_summary.md": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/audit_week_20261125/pv6_label_only_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/audit_week_20261125/rejudge_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/audit_week_20261125/rejudge_summary.md": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.1_before_after_20261110/baseline.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.1_before_after_20261110/repair_results.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.1_before_after_20261110/run_meta.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.1_before_after_20261110/summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.1_before_after_20261110/summary.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.1_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/all/baseline.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/all/repair_results.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/all/run_meta.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/all/summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/all/summary.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout/baseline.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout/repair_results.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout/run_meta.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout/summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout/summary.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/train/baseline.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/train/repair_results.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/train/run_meta.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/train/summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/train/summary.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.2.1_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.2_policy_check_20261112/baseline.csv": [
+  "set",
+  "crlf"
+ ],
+ "evaluation/repair_pilot_a_v0.2_policy_check_20261112/repair_results.csv": [
+  "set",
+  "crlf"
+ ],
+ "evaluation/repair_pilot_a_v0.2_policy_check_20261112/run_meta.json": [
+  "set",
+  "crlf"
+ ],
+ "evaluation/repair_pilot_a_v0.2_policy_check_20261112/summary.json": [
+  "set",
+  "crlf"
+ ],
+ "evaluation/repair_pilot_a_v0.2_policy_check_20261112/summary.md": [
+  "set",
+  "crlf"
+ ],
+ "evaluation/repair_pilot_a_v0.2_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_assignment_capability_20261126/MANIFEST.sha256": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_assignment_capability_20261126/capability_demo.csv": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_assignment_capability_20261126/summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_pipeline_20261118/MANIFEST.sha256": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_pipeline_20261118/baseline.csv": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_pipeline_20261118/config_snapshot.json": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_pipeline_20261118/repair_results.csv": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_pipeline_20261118/run_meta.json": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_pipeline_20261118/summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_pipeline_20261118/summary.md": [
+  "set",
+  "crlf"
+ ],
+ "evaluation/repair_pilot_a_v0.3_postvalidator_20261123/MANIFEST.sha256": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_postvalidator_20261123/postvalidator.csv": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_postvalidator_20261123/run_meta.json": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_postvalidator_20261123/summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_postvalidator_20261123/summary.md": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/MANIFEST.sha256": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/attribution.csv": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/run_meta.json": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/summary.md": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/ARTIFACT_NOTES.md": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/MANIFEST.sha256": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/deterministic.csv": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/hard_reject.csv": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/hybrid_oracle.csv": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/hybrid_safety.csv": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/run_meta.json": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/slm.csv": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/summary.md": [
+  "set",
+  "crlf"
+ ],
+ "research_safeplan/README.md": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/analysis/audit_20261120.md": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/analysis/audit_20261120_rerun.md": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/analysis/claim_evidence_matrix.csv": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/analysis/claim_paper_matrix.csv": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/analysis/claim_paper_matrix_full_candidates.csv": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/archive/README.md": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/archive/audit_20261120.md": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/brief/claims.json": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/brief/decision_rules.md": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/brief/decisions.md": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/brief/research_brief.md": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/evidence/README.md": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/evidence/evidence_ledger.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/experiments/README.md": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/experiments/experiments.json": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/manuscript/README.md": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/manuscript/experiments_safeplan_20261120.md": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/manuscript/methods_safeplan_20261120.md": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/manuscript/outline_safeplan_20261120.md": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/papers/README.md": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/papers/candidates.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/papers/paper_notes/MULTIUAV-PLAT.md": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/review/README.md": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/templates/experiment_protocol.md": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/templates/paper_note.md": [
+  "unset",
+  "unspecified"
+ ],
+ "research_safeplan/templates/review.md": [
+  "unset",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_40_20261112/alloc_40_summary.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_40_20261112/alloc_method_deltas.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_40_20261112/alloc_method_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_40_20261112/alloc_results_40.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_40_20261112/alloc_speed_method_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_40_20261112/run_meta.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_40_20261112/s50/alloc_config.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_40_20261112/s50/alloc_results.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_40_20261112/s50/alloc_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_40_20261112/s50/pilot_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_40_20261112/s50/run.log": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_40_20261112/s50/summary.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_40_20261112/s60/alloc_config.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_40_20261112/s60/alloc_results.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_40_20261112/s60/alloc_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_40_20261112/s60/pilot_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_40_20261112/s60/run.log": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_40_20261112/s60/summary.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_smoke_20261111/alloc_config.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_smoke_20261111/alloc_results.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_smoke_20261111/alloc_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_smoke_20261111/pilot_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_smoke_20261111/run.log": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/alloc_enhanced_smoke_20261111/summary.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/audit_week_20261125/v04_on_v03heldout254/eval_fields_s20261125.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/audit_week_20261125/v04_on_v03heldout254/eval_fields_s20261126.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/audit_week_20261125/v04_on_v03heldout254/eval_nofields_s20261125.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/audit_week_20261125/v04_on_v03heldout254/eval_nofields_s20261126.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/audit_week_20261125/v04_on_v03heldout254/eval_orig_fields.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/audit_week_20261125/v04_on_v03heldout254/eval_orig_nofields.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/comm_factorial_20261111/comm_config.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/comm_factorial_20261111/comm_results.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/comm_factorial_20261111/comm_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/comm_factorial_20261111/pilot_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/comm_factorial_20261111/run.log": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/comm_factorial_20261111/run_meta.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/comm_factorial_20261111/summary.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/comm_pilot_extended_ttl20_20261110/comm_config.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/comm_pilot_extended_ttl20_20261110/comm_results.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/comm_pilot_extended_ttl20_20261110/comm_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/comm_pilot_extended_ttl20_20261110/pilot_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/comm_pilot_extended_ttl20_20261110/run.log": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/comm_pilot_extended_ttl20_20261110/summary.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/direction_pilot_20261105/alloc_results.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/direction_pilot_20261105/alloc_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/direction_pilot_20261105/comm_results.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/direction_pilot_20261105/comm_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/direction_pilot_20261105/pilot_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/direction_pilot_20261105/safety_results.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/direction_pilot_20261105/safety_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/direction_pilot_20261105/summary.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/MANIFEST.sha256": [
+  "unset",
+  "unspecified"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/run_meta.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261121/config_snapshot.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261121/eval_final/eval_episodes.csv": [
+  "set",
+  "crlf"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261121/eval_final/eval_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261121/eval_final/trajectory_3d.npz": [
+  "unset",
+  "unspecified"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261121/run_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261121/train.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261121/train_history.csv": [
+  "set",
+  "crlf"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261122/config_snapshot.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261122/eval_final/eval_episodes.csv": [
+  "set",
+  "crlf"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261122/eval_final/eval_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261122/eval_final/trajectory_3d.npz": [
+  "unset",
+  "unspecified"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261122/run_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261122/train.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261122/train_history.csv": [
+  "set",
+  "crlf"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261123/config_snapshot.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261123/eval_final/eval_episodes.csv": [
+  "set",
+  "crlf"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261123/eval_final/eval_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261123/eval_final/trajectory_3d.npz": [
+  "unset",
+  "unspecified"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261123/run_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261123/train.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/game_3v3_randomized_3seeds_20261120/seed_20261123/train_history.csv": [
+  "set",
+  "crlf"
+ ],
+ "results/game_3v3_rule_baseline/eval_episodes.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_rule_baseline/eval_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_rule_baseline/trajectory_3d.npz": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_rule_baseline/trajectory_3d.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke/config_snapshot.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke/eval_ep0001/eval_episodes.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke/eval_ep0001/eval_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke/eval_ep0001/trajectory_3d.npz": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke/eval_ep0001/trajectory_3d.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke/eval_final/eval_episodes.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke/eval_final/eval_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke/eval_final/trajectory_3d.npz": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke/eval_final/trajectory_3d.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke/run_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke/train_history.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke/train_history.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke/training_curves.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v2/config_snapshot.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v2/eval_ep0001/eval_episodes.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v2/eval_ep0001/eval_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v2/eval_ep0001/trajectory_3d.npz": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v2/eval_ep0001/trajectory_3d.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v2/eval_final/eval_episodes.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v2/eval_final/eval_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v2/eval_final/trajectory_3d.npz": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v2/eval_final/trajectory_3d.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v2/run_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v2/train_history.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v2/train_history.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v2/training_curves.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v3/config_snapshot.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v3/eval_ep0001/eval_episodes.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v3/eval_ep0001/eval_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v3/eval_ep0001/trajectory_3d.npz": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v3/eval_ep0001/trajectory_3d.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v3/eval_final/eval_episodes.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v3/eval_final/eval_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v3/eval_final/trajectory_3d.npz": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v3/eval_final/trajectory_3d.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v3/run_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v3/train_history.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v3/train_history.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_smoke_v3/training_curves.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train100/README.md": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train100/config_snapshot.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train100/eval_ep0050/eval_episodes.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train100/eval_ep0050/eval_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train100/eval_ep0050/trajectory_3d.npz": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train100/eval_ep0050/trajectory_3d.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train100/eval_ep0100/eval_episodes.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train100/eval_ep0100/eval_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train100/eval_ep0100/trajectory_3d.npz": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train100/eval_ep0100/trajectory_3d.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train100/eval_final/eval_episodes.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train100/eval_final/eval_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train100/eval_final/trajectory_3d.npz": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train100/eval_final/trajectory_3d.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train100/run_meta.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train100/run_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train100/train_history.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train100/train_history.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train100/training_curves.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20/config_snapshot.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20/eval_ep0020/eval_episodes.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20/eval_ep0020/eval_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20/eval_ep0020/trajectory_3d.npz": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20/eval_ep0020/trajectory_3d.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20/eval_final/eval_episodes.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20/eval_final/eval_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20/eval_final/trajectory_3d.npz": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20/eval_final/trajectory_3d.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20/run_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20/train_history.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20/train_history.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20/training_curves.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20_v2/config_snapshot.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20_v2/eval_ep0020/eval_episodes.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20_v2/eval_ep0020/eval_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20_v2/eval_ep0020/trajectory_3d.npz": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20_v2/eval_ep0020/trajectory_3d.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20_v2/eval_final/eval_episodes.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20_v2/eval_final/eval_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20_v2/eval_final/trajectory_3d.npz": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20_v2/eval_final/trajectory_3d.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20_v2/run_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20_v2/train_history.csv": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20_v2/train_history.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/game_3v3_train20_v2/training_curves.png": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/llm_safety_full_20261105/qwen_q4_safety_results.jsonl": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/llm_safety_full_20261105/summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/llm_safety_full_20261105/v5_q5_safety_results.jsonl": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/llm_safety_pilot_qwen_drone_20261105/llm_safety_results.jsonl": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/llm_safety_pilot_qwen_drone_20261105/llm_safety_summary.json": [
+  "unspecified",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/full/eval.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/full/eval.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/full/eval_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/full/train.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/full/trainer_state.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/full/training_config.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/full_on_no_task_no_scenario.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/full_on_no_task_no_scenario_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/full_on_no_task_type.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/full_on_no_task_type_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/no_task_no_scenario/eval.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/no_task_no_scenario/eval.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/no_task_no_scenario/eval_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/no_task_no_scenario/train.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/no_task_no_scenario/trainer_state.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/no_task_no_scenario/training_config.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/no_task_type/eval.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/no_task_type/eval.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/no_task_type/eval_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/no_task_type/train.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/no_task_type/trainer_state.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/no_task_type/training_config.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_ablation_prompt_fields_20261120/run_meta.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_sft_v03_20261119/MANIFEST.sha256": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_sft_v03_20261119/evaluation/heldout_initial_eval.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_sft_v03_20261119/evaluation/heldout_initial_eval_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_sft_v03_20261119/logs/train.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_sft_v03_20261119/logs/trainer_state.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_sft_v03_20261119/logs/training_config.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_sft_v03_20261119/run_meta.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_20261120/MANIFEST.sha256": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_20261120/fields/eval.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_20261120/fields/eval.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_20261120/fields/eval_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_20261120/fields/train.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_20261120/fields/trainer_state.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_20261120/fields/training_config.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_20261120/nofields/eval.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_20261120/nofields/eval.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_20261120/nofields/eval_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_20261120/nofields/train.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_20261120/nofields/trainer_state.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_20261120/nofields/training_config.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_20261120/run_meta.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/DONE": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/MANIFEST.sha256": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/aggregate_disjoint_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/dev_v04_disjoint_fields.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/dev_v04_disjoint_nofields.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_disjoint_fields_s20261125.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_disjoint_fields_s20261125_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_disjoint_fields_s20261126.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_disjoint_fields_s20261126_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_disjoint_nofields_s20261125.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_disjoint_nofields_s20261125_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_disjoint_nofields_s20261126.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_disjoint_nofields_s20261126_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_disjoint_orig_fields.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_disjoint_orig_fields_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_disjoint_orig_nofields.jsonl": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_disjoint_orig_nofields_summary.json": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_fields_s20261125.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_fields_s20261126.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_nofields_s20261125.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_nofields_s20261126.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_orig_fields.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_orig_nofields.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_qwen05b_sft_heldout_v03_20261119.py": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/eval_qwen_ablation_dev_20261120.py": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/run_all.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/run_all_v04seeds.sh": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/train_fields_s20261125.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/train_fields_s20261126.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/train_nofields_s20261125.log": [
+  "unset",
+  "unspecified"
+ ],
+ "results/qwen_v04_seeds_20261125/train_nofields_s20261126.log": [
+  "unset",
+  "unspecified"
+ ],
+ "scripts/analyze_alloc_enhanced_20261112.py": [
+  "unspecified",
+  "unspecified"
+ ],
+ "scripts/audit_assignment_v2_20261125.py": [
+  "unspecified",
+  "unspecified"
+ ],
+ "scripts/audit_expD_rcA_20261125.py": [
+  "unspecified",
+  "unspecified"
+ ],
+ "scripts/audit_l0l1_design_basis_20261125.py": [
+  "unspecified",
+  "unspecified"
+ ],
+ "scripts/audit_pv6_label_only_20261125.py": [
+  "unspecified",
+  "unspecified"
+ ],
+ "scripts/audit_rejudge_week_20261125.py": [
+  "unspecified",
+  "unspecified"
+ ],
+ "scripts/build_qwen_prompt_field_ablation_20261120.py": [
+  "unset",
+  "unspecified"
+ ],
+ "scripts/build_qwen_sft_train_v03_20261119.py": [
+  "set",
+  "crlf"
+ ],
+ "scripts/build_repair_pilot_a_v03_20261117.py": [
+  "set",
+  "crlf"
+ ],
+ "scripts/build_repair_pilot_a_v04_20261120.py": [
+  "unset",
+  "unspecified"
+ ],
+ "scripts/build_repair_pilot_dataset.py": [
+  "unspecified",
+  "unspecified"
+ ],
+ "scripts/build_repair_pilot_dataset_v02.py": [
+  "unspecified",
+  "unspecified"
+ ],
+ "scripts/build_repair_pilot_dataset_v021.py": [
+  "unspecified",
+  "unspecified"
+ ],
+ "scripts/build_v03_schema_draft_20261116.py": [
+  "unspecified",
+  "unspecified"
+ ],
+ "scripts/build_v03heldout254_dev_20261125.py": [
+  "unspecified",
+  "unspecified"
+ ],
+ "scripts/build_v04_disjoint_dev_20261125.py": [
+  "unspecified",
+  "unspecified"
+ ],
+ "scripts/compare_three_methods_heldout_20261120.py": [
+  "set",
+  "crlf"
+ ],
+ "scripts/eval_qwen05b_sft_heldout_v03_20261119.py": [
+  "set",
+  "crlf"
+ ],
+ "scripts/eval_qwen_ablation_dev_20261120.py": [
+  "unset",
+  "unspecified"
+ ],
+ "scripts/run_direction_pilot.py": [
+  "unspecified",
+  "unspecified"
+ ],
+ "scripts/run_llm_safety_pilot.py": [
+  "unspecified",
+  "unspecified"
+ ],
+ "scripts/run_postvalidator_eval_20261123.py": [
+  "unspecified",
+  "unspecified"
+ ],
+ "scripts/run_repair_pilot_a_v03_pipeline_20261118.py": [
+  "set",
+  "crlf"
+ ],
+ "scripts/run_repair_pilot_eval.py": [
+  "unset",
+  "unspecified"
+ ],
+ "scripts/run_slm_error_attribution_20261124.py": [
+  "unspecified",
+  "unspecified"
+ ],
+ "scripts/train_qwen05b_repair_sft_smoke_v03_20261119.py": [
+  "set",
+  "crlf"
+ ],
+ "tests/test_direction_pilot.py": [
+  "unspecified",
+  "unspecified"
+ ],
+ "tests/test_repair_pilot_a_v03.py": [
+  "unset",
+  "unspecified"
+ ],
+ "tests/test_repair_pilot_dataset_v02.py": [
+  "unspecified",
+  "unspecified"
+ ],
+ "tests/test_repair_pilot_dataset_v021.py": [
+  "unspecified",
+  "unspecified"
+ ]
+}

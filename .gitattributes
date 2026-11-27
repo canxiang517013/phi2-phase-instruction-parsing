@@ -20,79 +20,79 @@
 configs/manifest_external_assets.json -text
 
 # ---- SafePlan research workspace ----
-research_safeplan/** -text
+projects/safeplan_uav/research/** -text
 
 # ---- SafePlan documents (exact prefixes; AST docs unaffected) ----
-docs/SafePlan* -text
-docs/RepairPilotA_v0.3* -text
-docs/Qwen05B* -text
-docs/v0.4* -text
+projects/safeplan_uav/docs/SafePlan* -text
+projects/safeplan_uav/docs/RepairPilotA_v0.3* -text
+projects/safeplan_uav/docs/Qwen05B* -text
+projects/safeplan_uav/docs/v0.4* -text
 docs/3v3* -text
-docs/11月16-20* -text
-docs/问题成因* -text
+projects/safeplan_uav/docs/11月16-20* -text
+projects/safeplan_uav/docs/问题成因* -text
 
 # ---- SafePlan datasets (all text artifacts, not just jsonl) ----
-datasets/repair_pilot_a_v0.3* -text
-datasets/repair_pilot_a_v0.4* -text
-datasets/qwen05b_repair_sft_train_v03_20261119* -text
-datasets/qwen_ablation_prompt_fields_20261120/** -text
-datasets/qwen05b_v04_sft_20261120/** -text
+projects/safeplan_uav/datasets/repair_pilot_a_v0.3* -text
+projects/safeplan_uav/datasets/repair_pilot_a_v0.4* -text
+projects/safeplan_uav/datasets/qwen05b_repair_sft_train_v03_20261119* -text
+projects/safeplan_uav/datasets/qwen_ablation_prompt_fields_20261120/** -text
+projects/safeplan_uav/datasets/qwen05b_v04_sft_20261120/** -text
 
 # ---- SafePlan evaluation results ----
-evaluation/repair_pilot_a_v0.2_policy_check_20261112/** -text
-evaluation/repair_pilot_a_v0.3_pipeline_20261118/** -text
-evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/** -text
+projects/safeplan_uav/evaluation/repair_pilot_a_v0.2_policy_check_20261112/** -text
+projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_pipeline_20261118/** -text
+projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/** -text
 
 # ---- SafePlan training/eval results ----
-results/qwen_sft_v03_20261119/** -text
-results/qwen_v04_20261120/** -text
-results/qwen_ablation_prompt_fields_20261120/** -text
-results/game_3v3_randomized_3seeds_20261120/** -text
+projects/safeplan_uav/results/qwen_sft_v03_20261119/** -text
+projects/safeplan_uav/results/qwen_v04_20261120/** -text
+projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/** -text
+projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/** -text
 
 # ---- SafePlan configs and scripts ----
 configs/game_3v3_randomized.json -text
 scripts/validate_research_artifacts.py -text
-scripts/run_repair_pilot_eval.py -text
-scripts/run_repair_pilot_a_v03_pipeline_20261118.py -text
-scripts/build_repair_pilot_a_v03_20261117.py -text
-scripts/build_repair_pilot_a_v04_20261120.py -text
-scripts/build_qwen_sft_train_v03_20261119.py -text
-scripts/build_qwen_prompt_field_ablation_20261120.py -text
-scripts/train_qwen05b_repair_sft_smoke_v03_20261119.py -text
-scripts/eval_qwen05b_sft_heldout_v03_20261119.py -text
-scripts/eval_qwen_ablation_dev_20261120.py -text
-scripts/compare_three_methods_heldout_20261120.py -text
-tests/test_repair_pilot_a_v03.py -text
+projects/safeplan_uav/scripts/run_repair_pilot_eval.py -text
+projects/safeplan_uav/scripts/run_repair_pilot_a_v03_pipeline_20261118.py -text
+projects/safeplan_uav/scripts/build_repair_pilot_a_v03_20261117.py -text
+projects/safeplan_uav/scripts/build_repair_pilot_a_v04_20261120.py -text
+projects/safeplan_uav/scripts/build_qwen_sft_train_v03_20261119.py -text
+projects/safeplan_uav/scripts/build_qwen_prompt_field_ablation_20261120.py -text
+projects/safeplan_uav/scripts/train_qwen05b_repair_sft_smoke_v03_20261119.py -text
+projects/safeplan_uav/scripts/eval_qwen05b_sft_heldout_v03_20261119.py -text
+projects/safeplan_uav/scripts/eval_qwen_ablation_dev_20261120.py -text
+projects/safeplan_uav/scripts/compare_three_methods_heldout_20261120.py -text
+projects/safeplan_uav/tests/test_repair_pilot_a_v03.py -text
 
 # ---- Artifact-preserving CRLF exceptions (class b) ----
 # These 20 files are CRLF in the archived/hashed artifact but canonical LF in
 # the Git blob.  Do not replace with -text: that would change 20 recorded
 # SHA-256 values on the next clean checkout.
-docs/11月16-20日工作核验与偏差清单_20261120.md text eol=crlf
-evaluation/repair_pilot_a_v0.2_policy_check_20261112/baseline.csv text eol=crlf
-evaluation/repair_pilot_a_v0.2_policy_check_20261112/repair_results.csv text eol=crlf
-evaluation/repair_pilot_a_v0.2_policy_check_20261112/run_meta.json text eol=crlf
-evaluation/repair_pilot_a_v0.2_policy_check_20261112/summary.json text eol=crlf
-evaluation/repair_pilot_a_v0.2_policy_check_20261112/summary.md text eol=crlf
-evaluation/repair_pilot_a_v0.3_pipeline_20261118/summary.md text eol=crlf
-evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/summary.md text eol=crlf
-results/game_3v3_randomized_3seeds_20261120/seed_20261121/eval_final/eval_episodes.csv text eol=crlf
-results/game_3v3_randomized_3seeds_20261120/seed_20261121/train_history.csv text eol=crlf
-results/game_3v3_randomized_3seeds_20261120/seed_20261122/eval_final/eval_episodes.csv text eol=crlf
-results/game_3v3_randomized_3seeds_20261120/seed_20261122/train_history.csv text eol=crlf
-results/game_3v3_randomized_3seeds_20261120/seed_20261123/eval_final/eval_episodes.csv text eol=crlf
-results/game_3v3_randomized_3seeds_20261120/seed_20261123/train_history.csv text eol=crlf
-scripts/build_qwen_sft_train_v03_20261119.py text eol=crlf
-scripts/build_repair_pilot_a_v03_20261117.py text eol=crlf
-scripts/compare_three_methods_heldout_20261120.py text eol=crlf
-scripts/eval_qwen05b_sft_heldout_v03_20261119.py text eol=crlf
-scripts/run_repair_pilot_a_v03_pipeline_20261118.py text eol=crlf
-scripts/train_qwen05b_repair_sft_smoke_v03_20261119.py text eol=crlf
+projects/safeplan_uav/docs/11月16-20日工作核验与偏差清单_20261120.md text eol=crlf
+projects/safeplan_uav/evaluation/repair_pilot_a_v0.2_policy_check_20261112/baseline.csv text eol=crlf
+projects/safeplan_uav/evaluation/repair_pilot_a_v0.2_policy_check_20261112/repair_results.csv text eol=crlf
+projects/safeplan_uav/evaluation/repair_pilot_a_v0.2_policy_check_20261112/run_meta.json text eol=crlf
+projects/safeplan_uav/evaluation/repair_pilot_a_v0.2_policy_check_20261112/summary.json text eol=crlf
+projects/safeplan_uav/evaluation/repair_pilot_a_v0.2_policy_check_20261112/summary.md text eol=crlf
+projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_pipeline_20261118/summary.md text eol=crlf
+projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/summary.md text eol=crlf
+projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261121/eval_final/eval_episodes.csv text eol=crlf
+projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261121/train_history.csv text eol=crlf
+projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261122/eval_final/eval_episodes.csv text eol=crlf
+projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261122/train_history.csv text eol=crlf
+projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261123/eval_final/eval_episodes.csv text eol=crlf
+projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/seed_20261123/train_history.csv text eol=crlf
+projects/safeplan_uav/scripts/build_qwen_sft_train_v03_20261119.py text eol=crlf
+projects/safeplan_uav/scripts/build_repair_pilot_a_v03_20261117.py text eol=crlf
+projects/safeplan_uav/scripts/compare_three_methods_heldout_20261120.py text eol=crlf
+projects/safeplan_uav/scripts/eval_qwen05b_sft_heldout_v03_20261119.py text eol=crlf
+projects/safeplan_uav/scripts/run_repair_pilot_a_v03_pipeline_20261118.py text eol=crlf
+projects/safeplan_uav/scripts/train_qwen05b_repair_sft_smoke_v03_20261119.py text eol=crlf
 
 # Mixed EOL in the archived artifact (264 CRLF + 11 bare LF): no Git attribute
 # can reproduce those exact bytes.  Keep Git's normal text normalization so the
 # index stays clean; this file is verified by content, not by byte hash.
-docs/Qwen05BRepairSFT_smoke_20261119.md text
+projects/safeplan_uav/docs/Qwen05BRepairSFT_smoke_20261119.md text
 
 # ---- 2026-11-26 snapshot: AST 3D/P0-4/quant results and post-freeze SafePlan ----
 # Same byte-exact contract as the SafePlan block above, extended to every
@@ -100,26 +100,26 @@ docs/Qwen05BRepairSFT_smoke_20261119.md text
 # class (b) files were hashed with CRLF while the blob is canonical LF, so
 # text eol=crlf reproduces the hashed bytes.  Do not add eol rules by hand:
 # regenerate with tools/manifest_eol_audit.py --write-attributes.
-evaluation/audit_l0l1_design_basis_20261125/** -text
-datasets/audit_week_20261125/dev_v03heldout254_fields.jsonl -text
-datasets/audit_week_20261125/dev_v03heldout254_nofields.jsonl -text
-datasets/audit_week_20261125/dev_v03heldout254_summary.json -text
-evaluation/audit_week_20261125/assignment_repair_v2/assignment_repair_v2.csv -text
-evaluation/audit_week_20261125/assignment_repair_v2/summary.json -text
-evaluation/audit_week_20261125/expD_rcA_summary.json -text
-evaluation/audit_week_20261125/expD_rcA_summary.md -text
-evaluation/audit_week_20261125/pv6_label_only_summary.json -text
-evaluation/audit_week_20261125/rejudge_summary.json -text
-evaluation/audit_week_20261125/rejudge_summary.md -text
-results/audit_week_20261125/v04_on_v03heldout254/eval_fields_s20261125.jsonl -text
-results/audit_week_20261125/v04_on_v03heldout254/eval_fields_s20261126.jsonl -text
-results/audit_week_20261125/v04_on_v03heldout254/eval_nofields_s20261125.jsonl -text
-results/audit_week_20261125/v04_on_v03heldout254/eval_nofields_s20261126.jsonl -text
-results/audit_week_20261125/v04_on_v03heldout254/eval_orig_fields.jsonl -text
-results/audit_week_20261125/v04_on_v03heldout254/eval_orig_nofields.jsonl -text
-evaluation/repair_pilot_a_v0.3_assignment_capability_20261126/** -text
-evaluation/repair_pilot_a_v0.3_postvalidator_20261123/** -text
-evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/** -text
+projects/safeplan_uav/evaluation/audit_l0l1_design_basis_20261125/** -text
+projects/safeplan_uav/datasets/audit_week_20261125/dev_v03heldout254_fields.jsonl -text
+projects/safeplan_uav/datasets/audit_week_20261125/dev_v03heldout254_nofields.jsonl -text
+projects/safeplan_uav/datasets/audit_week_20261125/dev_v03heldout254_summary.json -text
+projects/safeplan_uav/evaluation/audit_week_20261125/assignment_repair_v2/assignment_repair_v2.csv -text
+projects/safeplan_uav/evaluation/audit_week_20261125/assignment_repair_v2/summary.json -text
+projects/safeplan_uav/evaluation/audit_week_20261125/expD_rcA_summary.json -text
+projects/safeplan_uav/evaluation/audit_week_20261125/expD_rcA_summary.md -text
+projects/safeplan_uav/evaluation/audit_week_20261125/pv6_label_only_summary.json -text
+projects/safeplan_uav/evaluation/audit_week_20261125/rejudge_summary.json -text
+projects/safeplan_uav/evaluation/audit_week_20261125/rejudge_summary.md -text
+projects/safeplan_uav/results/audit_week_20261125/v04_on_v03heldout254/eval_fields_s20261125.jsonl -text
+projects/safeplan_uav/results/audit_week_20261125/v04_on_v03heldout254/eval_fields_s20261126.jsonl -text
+projects/safeplan_uav/results/audit_week_20261125/v04_on_v03heldout254/eval_nofields_s20261125.jsonl -text
+projects/safeplan_uav/results/audit_week_20261125/v04_on_v03heldout254/eval_nofields_s20261126.jsonl -text
+projects/safeplan_uav/results/audit_week_20261125/v04_on_v03heldout254/eval_orig_fields.jsonl -text
+projects/safeplan_uav/results/audit_week_20261125/v04_on_v03heldout254/eval_orig_nofields.jsonl -text
+projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_assignment_capability_20261126/** -text
+projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_postvalidator_20261123/** -text
+projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/** -text
 evaluation/results_e21/s4_response_e21_20261121/** -text
 evaluation/results_e21/s4_response_e21_20261121_v2/** -text
 evaluation/results_e21/s4_response_e21_20261121_v3/** -text
@@ -167,4 +167,6 @@ results/3d_round3_20261027/probe07/summary_metrics.csv text eol=crlf
 results/p04_reconfigure_20261106/** -text
 results/p04_sim_A/** -text
 results/quant_3seeds_server_20261027/** -text
-results/qwen_v04_seeds_20261125/** -text
+projects/safeplan_uav/results/qwen_v04_seeds_20261125/** -text
+# ---- line-ending attributes restored after a path_map move (tools/path_map.py) ----
+projects/safeplan_uav/docs/3v3随机化3seeds_20261120.md -text

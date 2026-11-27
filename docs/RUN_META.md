@@ -18,10 +18,10 @@ results/<experiment>/
 ```json
 {
   "created_utc": "2026-11-12T08:00:00+00:00",
-  "command": ["python", "scripts/run_direction_pilot.py", "..."],
+  "command": ["python", "tools/run.py", "safeplan_uav", "scripts/run_direction_pilot.py", "..."],
   "seed": 20261112,
   "config": {"path": "configs/game_3v3.json", "sha256": "...", "bytes": "..."},
-  "datasets": [{"path": "datasets/repair_pilot_a_v0.2.1.jsonl", "sha256": "...", "bytes": "..."}],
+  "datasets": [{"path": "projects/safeplan_uav/datasets/repair_pilot_a_v0.2.1.jsonl", "sha256": "...", "bytes": "..."}],
   "python": "3.11.9",
   "platform": "Linux-...",
   "git": {"commit": "70703f8...", "dirty": true},
@@ -33,24 +33,24 @@ results/<experiment>/
 
 ## 2. 生成方式
 
-通用入口：
+通用入口（项目里的脚本经 `tools/run.py` 启动：脚本从自己所在的目录推导数据路径，同时要从仓库根导入 `src`，直接按路径运行会找不到 `src`）：
 
 ```bash
 python scripts/write_run_meta.py \
-  --out results/comm_factorial_20261111/run_meta.json \
-  --config results/comm_factorial_20261111/comm_config.json \
-  --dataset datasets/repair_pilot_a_v0.2.1.jsonl \
+  --out projects/safeplan_uav/results/comm_factorial_20261111/run_meta.json \
+  --config projects/safeplan_uav/results/comm_factorial_20261111/comm_config.json \
+  --dataset projects/safeplan_uav/datasets/repair_pilot_a_v0.2.1.jsonl \
   --seed 20261111 \
   --note "B factorial: 6 arms x 3 speeds x 10 episodes" \
-  -- python scripts/run_direction_pilot.py --comm-profile factorial
+  -- python tools/run.py safeplan_uav scripts/run_direction_pilot.py --comm-profile factorial
 ```
 
 A repair 评估器已经自动写 `run_meta.json`：
 
 ```bash
-python scripts/run_repair_pilot_eval.py \
-  --dataset datasets/repair_pilot_a_v0.2.1.jsonl \
-  --out-dir evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout \
+python tools/run.py safeplan_uav scripts/run_repair_pilot_eval.py \
+  --dataset projects/safeplan_uav/datasets/repair_pilot_a_v0.2.1.jsonl \
+  --out-dir projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout \
   --split heldout
 ```
 

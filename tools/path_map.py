@@ -6,13 +6,17 @@ A move spec is a JSON list of {"from": ..., "to": ..., "include": [...]} entries
 holds optional fnmatch patterns applied to the entries directly under "from"
 for partial moves.  The workflow:
 
-    plan        expand the spec into a per-file map (path_map.json) and report
-    apply       git mv every mapped file (whole directories in one step)
-    rewrite     replace old paths by new paths in Markdown prose
-    verify      every moved file keeps its blob (or is on the allowlist of
-                path-bearing files)
-    attrs-save  record the line-ending attribute of every mapped file
-    attrs-check compare those attributes after the move, restore any that drifted
+    plan           expand the spec into a per-file map (path_map.json) and report
+    apply          git mv every mapped file (whole directories in one step)
+    rewrite        replace old paths by new paths in Markdown prose
+    verify         against the baseline commit: every tracked file is
+                   byte-identical, on the allowlist of hand-edited files, or
+                   changed by paths the map explains and nothing else
+    attrs-save     record the line-ending attribute of every mapped file
+    attrs-check    compare those attributes after the move, restore any that drifted
+    map-attributes carry the .gitattributes rules of the mapped files to their new paths
+    resolve        print where an old path lives now
+    leftovers      list the untracked and ignored files still at the old paths
 
 Rewriting is limited to Markdown on purpose.  Result summaries, dataset
 summaries, registries and run records hold paths too, but they are evidence
@@ -24,13 +28,21 @@ them is resolved through the map instead:
 
     python tools/path_map.py resolve <map.json> results/foo/summary.json
 
+A citation starts and ends at a path boundary, so a unit is rewritten inside
+``<unit>/x.json`` but not inside a longer name that merely starts like it,
+nor inside a Windows-style path (``D:\\...\\<unit>``), which stays as written.
+An edit is accepted only when it leaves the text unchanged in old-path form.
+
 Usage:
     python tools/path_map.py plan --spec moves.json --out path_map.json
     python tools/path_map.py attrs-save path_map.json --out attrs.json
     python tools/path_map.py apply path_map.json [--dry-run]
     python tools/path_map.py rewrite path_map.json [--dry-run] [--also <file> ...]
-    python tools/path_map.py verify path_map.json --baseline <commit> [--allowlist allow.json]
+    python tools/path_map.py verify path_map.json --baseline <commit> [--allowlist hand_edited.json]
     python tools/path_map.py attrs-check path_map.json --baseline attrs.json [--write-attributes]
+    python tools/path_map.py map-attributes path_map.json [--dry-run]
+    python tools/path_map.py resolve path_map.json <old path>
+    python tools/path_map.py leftovers path_map.json [--root <another checkout>] [--verbose]
 """
 from __future__ import annotations
 
@@ -55,9 +67,11 @@ IMMUTABLE_NAMES = {"run_meta.json", "config_snapshot.json", ".gitattributes", ".
 # records that quote pre-move paths on purpose: the archive, agent definitions,
 # baseline and migration records
 IMMUTABLE_PREFIXES = ("archive/", ".zcode/", "docs/overview/baseline/", "docs/overview/migrations/")
-# a citation starts and ends at a path boundary; neither side may continue the name
-BEFORE = re.compile(rb"[A-Za-z0-9_.\-/]")
-AFTER = re.compile(rb"[A-Za-z0-9_.\-]")
+# a citation starts and ends at a path boundary; neither side may continue the
+# name.  A backslash counts as a separator too, so a Windows-style path
+# (D:\...\results\...) is left as written instead of ending up with mixed ones.
+BEFORE = re.compile(rb"[A-Za-z0-9_.\-/\\]")
+AFTER = re.compile(rb"[A-Za-z0-9_.\-\\]")
 
 
 def git(*args: str, stdin: bytes | None = None) -> bytes:
@@ -96,9 +110,16 @@ def manifest_bound() -> set[str]:
                    for m in (LINE_RE.match(line) for line in text.splitlines()) if m]
         if not entries:
             continue
-        repo_hits = sum((REPO_ROOT / e).exists() for _, e in entries)
-        dir_hits = sum((REPO_ROOT / rel).parent.joinpath(e).exists() for _, e in entries)
-        base = "" if repo_hits > dir_hits else str(PurePosixPath(rel).parent) + "/"
+        # entries are relative to the manifest's directory, to the project root
+        # for a cross-directory manifest inside projects/<name>/, or to the
+        # repository root; the nearest directory under which they exist wins
+        parts = rel.split("/")
+        bases = [str(PurePosixPath(rel).parent) + "/"]
+        if len(parts) > 3 and parts[0] == "projects":
+            bases.append("/".join(parts[:2]) + "/")
+        bases.append("")
+        hits = [sum((REPO_ROOT / (base + entry)).exists() for _, entry in entries) for base in bases]
+        base = bases[hits.index(max(hits))] if max(hits) else bases[0]
         for _, entry in entries:
             bound.add((base + entry.lstrip("./")).rstrip("/"))
     return bound
@@ -227,17 +248,28 @@ def substitute(data: bytes, rules: list[tuple[bytes, bytes]]) -> bytes:
         pos = hit + len(old)
 
 
+def rewrite_rules(doc: dict) -> list[tuple[bytes, bytes]]:
+    """(old, new) pairs for every move unit and every single mapped file."""
+    # a unit is rewritten as a bare name that must not continue into a longer
+    # one, so "unit" and "unit/anything" both follow.  A rule with a trailing
+    # slash would be rejected in substitute(): the boundary check there reads
+    # the first letter of the next component as the name going on.
+    units = dict(doc["prefixes"])
+    rules = [(o.encode("utf-8"), n.encode("utf-8")) for o, n in doc["prefixes"]]
+    rules += [(o.encode("utf-8"), n.encode("utf-8")) for o, n in doc["files"].items() if o not in units]
+    # a path that was only archived is quoted in dated records as what was run
+    # or shipped at the time (scp, unzip); those records stay as written
+    return [(o, n) for o, n in rules if not n.startswith(b"archive/")]
+
+
+def old_form(data: bytes, rules: list[tuple[bytes, bytes]]) -> bytes:
+    """The text with every mapped path put back where it was before the move."""
+    return substitute(data, [(n, o) for o, n in rules])
+
+
 def cmd_rewrite(args: argparse.Namespace) -> int:
     doc = json.loads(Path(args.map).read_text(encoding="utf-8"))
-    forward = [(o.encode("utf-8") + b"/", n.encode("utf-8") + b"/") for o, n in doc["prefixes"]]
-    forward += [(o.encode("utf-8"), n.encode("utf-8")) for o, n in doc["prefixes"]]
-    forward += [(o.encode("utf-8"), n.encode("utf-8")) for o, n in doc["files"].items()
-                if o not in dict(doc["prefixes"])]
-    # anything that used to sit directly at the repository root (a file or a
-    # directory name without a parent) is quoted in dated records as what was
-    # run or shipped at the time (scp, unzip); those records stay as written
-    forward = [(o, n) for o, n in forward if b"/" in o.rstrip(b"/")]
-    backward = [(n, o) for o, n in forward]
+    forward = rewrite_rules(doc)
     changed = 0
     for rel in mutable(args.also or []):
         path = REPO_ROOT / rel
@@ -245,7 +277,11 @@ def cmd_rewrite(args: argparse.Namespace) -> int:
         data = substitute(original, forward)
         if data == original:
             continue
-        if substitute(data, backward) != original:
+        # the edit must not change what the file looks like in old form.
+        # Comparing that form on both sides (instead of demanding the old form
+        # back) keeps the check valid for a file that already holds new paths
+        # from an earlier pass.
+        if old_form(data, forward) != old_form(original, forward):
             print(f"  NOT REVERSIBLE, left untouched: {rel}")
             continue
         changed += 1
@@ -256,30 +292,54 @@ def cmd_rewrite(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_verify(args: argparse.Namespace) -> int:
-    doc = json.loads(Path(args.map).read_text(encoding="utf-8"))
-    allow = set(json.loads(Path(args.allowlist).read_text(encoding="utf-8"))) if args.allowlist else set()
-    old_blobs: dict[str, str] = {}
-    for entry in git("ls-tree", "-r", "-z", args.baseline).decode("utf-8").split("\0"):
+def tree_blobs(commit: str) -> dict[str, str]:
+    out = {}
+    for entry in git("ls-tree", "-r", "-z", commit).decode("utf-8").split("\0"):
         if entry:
             meta, path = entry.split("\t", 1)
-            old_blobs[path] = meta.split()[2]
-    mapping = doc["files"]
-    new_blobs = index_blobs(list(mapping.values()))
-    same = listed = drifted = 0
-    for old, new in mapping.items():
+            out[path] = meta.split()[2]
+    return out
+
+
+def blob(oid: str) -> bytes:
+    return git("cat-file", "blob", oid)
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    """Compare the index with the baseline commit, tracked file by tracked file.
+
+    A file the baseline already held must be byte-identical, be on the
+    allowlist of files edited by hand, or differ from its baseline text only
+    by paths the map explains, which means both texts are identical once put
+    back in old form."""
+    doc = json.loads(Path(args.map).read_text(encoding="utf-8"))
+    allow = set(json.loads(Path(args.allowlist).read_text(encoding="utf-8"))) if args.allowlist else set()
+    old_blobs = tree_blobs(args.baseline)
+    to_old = {n: o for o, n in doc["files"].items()}
+    rules = rewrite_rules(doc)
+    new_blobs = index_blobs(tracked())
+    same = rewritten = hand = added = problems = 0
+    for new in sorted(set(new_blobs) | set(to_old)):
         if new not in new_blobs:
-            print(f"  MISSING {new}")
-            drifted += 1
-        elif new_blobs[new] == old_blobs.get(old):
+            if new in to_old:
+                print(f"  MISSING {new}")
+                problems += 1
+            continue
+        old = to_old.get(new, new)
+        if old not in old_blobs:
+            added += 1
+        elif new_blobs[new] == old_blobs[old]:
             same += 1
         elif new in allow:
-            listed += 1
+            hand += 1
+        elif old_form(blob(new_blobs[new]), rules) == old_form(blob(old_blobs[old]), rules):
+            rewritten += 1
         else:
-            print(f"  BLOB CHANGED {old} -> {new}")
-            drifted += 1
-    print(f"moved files={len(mapping)} blob-identical={same} allowlisted={listed} unexpected={drifted}")
-    return 1 if drifted else 0
+            print(f"  UNEXPLAINED CHANGE {old}" + (f" -> {new}" if new != old else ""))
+            problems += 1
+    print(f"compared with {args.baseline}: byte-identical={same} rewritten (paths only)={rewritten} "
+          f"hand-edited={hand} added={added} problems={problems}")
+    return 1 if problems else 0
 
 
 def cmd_resolve(args: argparse.Namespace) -> int:
@@ -295,6 +355,46 @@ def cmd_resolve(args: argparse.Namespace) -> int:
             return 0
     print("(not moved)")
     return 1
+
+
+def cmd_leftovers(args: argparse.Namespace) -> int:
+    """List files still sitting at the old paths of a move that the move does
+    not track: untracked or ignored files.  git mv and git merge never carry
+    them along, so once a move lands they have to be moved by hand.  Files the
+    move does track are left out: after the merge the index holds them at the
+    new path and the old copy is merely redundant."""
+    doc = json.loads(Path(args.map).read_text(encoding="utf-8"))
+    root = Path(args.root).resolve() if args.root else REPO_ROOT
+    listing = subprocess.run(["git", "--no-optional-locks", "-c", "core.quotepath=false", "ls-files", "-z"],
+                             cwd=root, capture_output=True, check=True).stdout.decode("utf-8")
+    tracked_now = {p for p in listing.split("\0") if p}
+    mapped = doc["files"]
+    total = tracked_elsewhere = clashes = 0
+    for old, new in doc["prefixes"]:
+        source = root / old
+        if not source.exists():
+            continue
+        on_disk = [source] if source.is_file() else sorted(p for p in source.rglob("*") if p.is_file())
+        folders: dict[str, list[tuple[str, str]]] = collections.defaultdict(list)
+        for path in on_disk:
+            rel = path.relative_to(root).as_posix()
+            if rel in tracked_now:
+                continue
+            if rel in mapped:
+                tracked_elsewhere += 1
+                continue
+            folders[str(PurePosixPath(rel).parent)].append((rel, new + rel[len(old):]))
+        for folder, items in sorted(folders.items()):
+            print(f"{folder}/  ({len(items)} file(s))  ->  {str(PurePosixPath(items[0][1]).parent)}/")
+            for rel, target in items:
+                if args.verbose or (root / target).exists():
+                    note = "  ALREADY EXISTS AT THE NEW PATH" if (root / target).exists() else ""
+                    print(f"    {rel}{note}")
+                    clashes += bool(note)
+            total += len(items)
+    print(f"left-over files at old paths: {total} (already present at the new path: {clashes}); "
+          f"old copies of files the move tracks: {tracked_elsewhere}")
+    return 0
 
 
 def attributes(paths: list[str]) -> dict[str, tuple[str, str]]:
@@ -366,6 +466,52 @@ def cmd_attrs_check(args: argparse.Namespace) -> int:
     return 1 if bad else 0
 
 
+def cmd_map_attributes(args: argparse.Namespace) -> int:
+    """Carry the path of every .gitattributes rule along with the move.
+
+    A rule is rewritten only when every file it matches is mapped and the
+    rewrite comes out the same for all of them.  Global rules and rules that
+    match a mixture of moved and unmoved files are left alone and reported."""
+    doc = json.loads(Path(args.map).read_text(encoding="utf-8"))
+    mapping = doc["files"]
+    unmoved = [p for p in tracked() if p not in mapping.values()]
+    target = REPO_ROOT / ".gitattributes"
+    out: list[str] = []
+    changed: list[tuple[str, str]] = []
+    kept: list[str] = []
+    for line in target.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            out.append(line)
+            continue
+        pattern = stripped.split()[0]
+        new = None
+        if "*" not in pattern:
+            new = mapping.get(pattern)
+            if new is None:
+                new = next((dest + pattern[len(old):] for old, dest in doc["prefixes"]
+                            if pattern.startswith(old + "/")), None)
+        elif pattern.index("*") > 0:
+            head = pattern[:pattern.index("*")]
+            moved = [old for old in mapping if fnmatch.fnmatchcase(old, pattern)]
+            stays = [p for p in unmoved if fnmatch.fnmatchcase(p, pattern)]
+            heads = {mapping[old][:len(mapping[old]) - len(old) + len(head)] for old in moved}
+            if moved and not stays and len(heads) == 1:
+                new = heads.pop() + pattern[len(head):]
+        if new is None:
+            kept.append(pattern)
+            out.append(line)
+        else:
+            changed.append((pattern, new))
+            out.append(line.replace(pattern, new, 1))
+    for old, new in changed:
+        print(f"  {old}  ->  {new}")
+    print(f"rules rewritten={len(changed)} left unchanged={len(kept)}")
+    if not args.dry_run:
+        target.write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -393,10 +539,18 @@ def main() -> int:
     attrs_check.add_argument("map")
     attrs_check.add_argument("--baseline", required=True)
     attrs_check.add_argument("--write-attributes", action="store_true")
+    map_attributes = sub.add_parser("map-attributes", help="carry .gitattributes rules along")
+    map_attributes.add_argument("map")
+    map_attributes.add_argument("--dry-run", action="store_true")
+    leftovers = sub.add_parser("leftovers", help="list untracked files left behind at the old paths")
+    leftovers.add_argument("map")
+    leftovers.add_argument("--root", help="another checkout to look at (default: this repository)")
+    leftovers.add_argument("--verbose", action="store_true", help="name every file")
     args = parser.parse_args()
     return {"plan": cmd_plan, "apply": cmd_apply, "rewrite": cmd_rewrite,
-            "verify": cmd_verify, "resolve": cmd_resolve,
-            "attrs-save": cmd_attrs_save, "attrs-check": cmd_attrs_check}[args.command](args)
+            "verify": cmd_verify, "resolve": cmd_resolve, "leftovers": cmd_leftovers,
+            "attrs-save": cmd_attrs_save, "attrs-check": cmd_attrs_check,
+            "map-attributes": cmd_map_attributes}[args.command](args)
 
 
 if __name__ == "__main__":

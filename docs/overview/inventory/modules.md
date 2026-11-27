@@ -1,23 +1,23 @@
 <!-- 由 tools/inventory.py 生成，请勿手工编辑；重新生成：python tools/inventory.py -->
 
-# 代码模块清单（生成于 2026-11-26，基于提交 `0bf9b6e 2026-11-26`）
+# 代码模块清单（生成于 2026-11-27，基于提交 `2ef9a8f 2026-11-26`）
 
 ## 按区域汇总
 
 | 区域 | 文件数 | 行数 |
 |---|---|---|
 | archive/bundles_20261027 | 47 | 21950 |
-| scripts | 82 | 15864 |
 | evaluation/results_e21 | 37 | 13308 |
+| projects/safeplan_uav | 33 | 10885 |
 | src/training | 14 | 6125 |
+| scripts | 56 | 6111 |
 | evaluation | 27 | 6023 |
 | src/evaluation | 22 | 4385 |
 | src/nodes | 18 | 3884 |
 | src/common | 10 | 1879 |
-| tests | 12 | 1861 |
+| tests | 9 | 1528 |
+| tools | 5 | 1347 |
 | evaluation/results_e20 | 6 | 1306 |
-| tools | 5 | 1114 |
-| results/qwen_v04_seeds_20261125 | 3 | 640 |
 | knowledge_base/site | 2 | 638 |
 | launch | 7 | 618 |
 | archive/one_off_scripts_20261015 | 3 | 576 |
@@ -179,34 +179,48 @@
 | `phase-aware-repro/scripts/repro_e1_llm_arms.py` | 75 | Reproduction: E1 LLM arms — phase_aware -> uniform_matched -> random_matched, |  |  |
 | `phase-aware-repro/scripts/repro_rule_based_n10.py` | 33 | Reproduction: E3 rule-based phase controller, 10 preregistered seeds (mirrors run_e3 cfg). |  |  |
 | `phase-aware-repro/scripts/smoke_test.py` | 24 | Smoke test: short baseline MAPPO run to verify the pipeline and measure speed. |  |  |
+| `projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_qwen05b_sft_heldout_v03_20261119.py` | 353 | Single heldout initial evaluation for Qwen0.5B v0.3 repair SFT smoke. | 是 |  |
+| `projects/safeplan_uav/results/qwen_v04_seeds_20261125/eval_qwen_ablation_dev_20261120.py` | 190 | Evaluate one prompt-field ablation variant on the group-disjoint dev split. | 是 | `(bare)eval_qwen05b_sft_heldout_v03_20261119` |
+| `projects/safeplan_uav/results/qwen_v04_seeds_20261125/run_all_v04seeds.sh` | 97 | 2026-11-25: v0.4 seed reruns (fields/nofields x 2 seeds) + disjoint-dev eval, on server. | 是 |  |
+| `projects/safeplan_uav/scripts/analyze_alloc_enhanced_20261112.py` | 196 | Aggregate and analyze the 11/12 enhanced allocation 40-episode pilot. | 是 |  |
+| `projects/safeplan_uav/scripts/audit_assignment_v2_20261125.py` | 86 | Audit experiment C (2026-11-25): re-validate ASSIGNMENT_REPAIR v2 on v0.3. | 是 |  |
+| `projects/safeplan_uav/scripts/audit_expD_rcA_20261125.py` | 135 | Audit experiment D (2026-11-25): shortcut field vs training-distribution gap. | 是 |  |
+| `projects/safeplan_uav/scripts/audit_l0l1_design_basis_20261125.py` | 632 | Audit: why the deterministic pipeline recovers 0 on L0/L1 (2026-11-25). | 是 | `src.common.repair_operators`, `src.common.safety_layer` |
+| `projects/safeplan_uav/scripts/audit_pv6_label_only_20261125.py` | 237 | Audit follow-up (2026-11-25): handle "label-only" unsafe under the confirmed | 是 |  |
+| `projects/safeplan_uav/scripts/audit_rejudge_week_20261125.py` | 348 | Audit re-judge (2026-11-25): one consistent criterion for every SLM output. | 是 |  |
+| `projects/safeplan_uav/scripts/build_qwen_prompt_field_ablation_20261120.py` | 244 | Build prompt-field ablation data for Qwen0.5B on v0.3. | 是 |  |
+| `projects/safeplan_uav/scripts/build_qwen_sft_train_v03_20261119.py` | 213 | Build a train-only Qwen0.5B SFT dataset from repair pilot A v0.3. | 是 |  |
+| `projects/safeplan_uav/scripts/build_repair_pilot_a_v03_20261117.py` | 1104 | Build SafePlan-UAV repair pilot A v0.3 (2026-11-17). | 是 |  |
+| `projects/safeplan_uav/scripts/build_repair_pilot_a_v04_20261120.py` | 386 | Build v0.4: fresh synthetic heldout + reused v0.3 train, prompt fields removed. | 是 |  |
+| `projects/safeplan_uav/scripts/build_repair_pilot_dataset.py` | 354 | Build repair-pilot dataset v0.1 from deterministic, traceable sources. | 是 | `src.common.repair_operators`, `src.common.safety_layer` |
+| `projects/safeplan_uav/scripts/build_repair_pilot_dataset_v02.py` | 348 | Build repair-pilot dataset A v0.2 with naturalistic boundary augmentation. | 是 | `scripts.build_repair_pilot_dataset`, `src.common.safety_layer` |
+| `projects/safeplan_uav/scripts/build_repair_pilot_dataset_v021.py` | 269 | Build repair-pilot A v0.2.1 with a leakage-free grouped split. | 是 |  |
+| `projects/safeplan_uav/scripts/build_v03_schema_draft_20261116.py` | 673 | Build the v0.3 schema draft and five draft examples for 2026-11-16. | 是 |  |
+| `projects/safeplan_uav/scripts/build_v03heldout254_dev_20261125.py` | 96 | Audit (2026-11-25): build v0.3-heldout-254 dev files in the v0.4 prompt format. | 是 |  |
+| `projects/safeplan_uav/scripts/build_v04_disjoint_dev_20261125.py` | 140 | Build the v0.4 template-disjoint dev set (2026-11-25). | 是 |  |
+| `projects/safeplan_uav/scripts/compare_three_methods_heldout_20261120.py` | 798 | Compare hard reject, deterministic pipeline, and Qwen0.5B SLM on heldout. | 是 | `src.common.safety_layer` |
+| `projects/safeplan_uav/scripts/eval_qwen05b_sft_heldout_v03_20261119.py` | 353 | Single heldout initial evaluation for Qwen0.5B v0.3 repair SFT smoke. | 是 |  |
+| `projects/safeplan_uav/scripts/eval_qwen_ablation_dev_20261120.py` | 190 | Evaluate one prompt-field ablation variant on the group-disjoint dev split. | 是 | `(bare)eval_qwen05b_sft_heldout_v03_20261119` |
+| `projects/safeplan_uav/scripts/run_direction_pilot.py` | 838 | Minimal decision pilot for candidate research directions A/B/C. | 是 | `src.common.safety_layer`, `src.training.game_3v3_config`, `src.training.game_3v3_env` |
+| `projects/safeplan_uav/scripts/run_llm_safety_pilot.py` | 240 | Minimal LLM safety-parsing pilot for direction A. | 是 | `src.common.safety_layer` |
+| `projects/safeplan_uav/scripts/run_postvalidator_eval_20261123.py` | 348 | SafePlan semantic post-validator evaluation (2026-11-23). | 是 |  |
+| `projects/safeplan_uav/scripts/run_repair_pilot_a_v03_pipeline_20261118.py` | 597 | Run the SafePlan-UAV v0.3 deterministic repair pipeline. | 是 | `src.common.repair_operators`, `src.common.safety_layer` |
+| `projects/safeplan_uav/scripts/run_repair_pilot_eval.py` | 528 | Run before/after evaluation for repair pilot A v0.1. | 是 | `src.common.repair_operators`, `src.common.safety_layer` |
+| `projects/safeplan_uav/scripts/run_slm_error_attribution_20261124.py` | 272 | SafePlan SLM error attribution (2026-11-24). | 是 |  |
+| `projects/safeplan_uav/scripts/train_qwen05b_repair_sft_smoke_v03_20261119.py` | 172 | Qwen2.5-0.5B-Instruct LoRA SFT smoke for SafePlan-UAV v0.3. | 是 |  |
+| `projects/safeplan_uav/tests/test_direction_pilot.py` | 81 | Tests for extended communication-pilot arms. |  | `scripts.run_direction_pilot`, `src.training.game_3v3_config` |
+| `projects/safeplan_uav/tests/test_repair_pilot_a_v03.py` | 163 | Integrity, leakage, and split tests for repair pilot A v0.3. |  |  |
+| `projects/safeplan_uav/tests/test_repair_pilot_dataset_v02.py` | 106 | Integrity tests for repair-pilot dataset A v0.2. |  | `src.common.repair_operators` |
+| `projects/safeplan_uav/tests/test_repair_pilot_dataset_v021.py` | 98 | Integrity and leakage tests for repair-pilot dataset A v0.2.1. |  | `src.common.repair_operators` |
 | `research/brief/fix_claims_ev_a08.py` | 43 | claims.json：Claim A 追加 EV-A-08（E21 held-out 十族证据）；状态保持 boundary。 | 是 |  |
 | `research/manuscript/assemble_s8_merged.py` | 253 | S8-MERGE-GO：组装 S8_merged_draft_v2.md（独立整合稿；v1 DOCX 保留不动）。 | 是 |  |
-| `results/qwen_v04_seeds_20261125/eval_qwen05b_sft_heldout_v03_20261119.py` | 353 | Single heldout initial evaluation for Qwen0.5B v0.3 repair SFT smoke. | 是 |  |
-| `results/qwen_v04_seeds_20261125/eval_qwen_ablation_dev_20261120.py` | 190 | Evaluate one prompt-field ablation variant on the group-disjoint dev split. | 是 | `(bare)eval_qwen05b_sft_heldout_v03_20261119` |
-| `results/qwen_v04_seeds_20261125/run_all_v04seeds.sh` | 97 | 2026-11-25: v0.4 seed reruns (fields/nofields x 2 seeds) + disjoint-dev eval, on server. | 是 |  |
 | `scripts/adv_command.sh` | 38 | adv_command.sh - 给红/蓝队发对抗指令的快捷入口 | 是 |  |
 | `scripts/analyze_3d_protocol.py` | 316 | Analyze 3D MAPPO protocol runs: final metrics, sample-efficiency AUC, | 是 |  |
-| `scripts/analyze_alloc_enhanced_20261112.py` | 196 | Aggregate and analyze the 11/12 enhanced allocation 40-episode pilot. | 是 |  |
 | `scripts/analyze_formation_log.py` | 73 | analyze_formation_log.py — 分析 mappo_formation 的 episode JSONL 日志 | 是 |  |
 | `scripts/analyze_p04_episode.py` | 53 | analyze_p04_episode.py — P0-4 闭环 episode 的关键事件与 leader 轨迹 | 是 |  |
 | `scripts/archive_p04_logs.sh` | 11 | archive_p04_logs.sh — 归档 P0-4 闭环的 episode 与指挥节点日志到仓库 | 是 |  |
 | `scripts/archive_p04_sim_20261029.sh` | 12 | Copy the 9 P0-4 episode logs (v5 Q5 / v5 Q4 / Qwen Q8) into the repo results directory. | 是 |  |
-| `scripts/audit_assignment_v2_20261125.py` | 86 | Audit experiment C (2026-11-25): re-validate ASSIGNMENT_REPAIR v2 on v0.3. | 是 |  |
-| `scripts/audit_expD_rcA_20261125.py` | 135 | Audit experiment D (2026-11-25): shortcut field vs training-distribution gap. | 是 |  |
-| `scripts/audit_l0l1_design_basis_20261125.py` | 632 | Audit: why the deterministic pipeline recovers 0 on L0/L1 (2026-11-25). | 是 | `src.common.repair_operators`, `src.common.safety_layer` |
-| `scripts/audit_pv6_label_only_20261125.py` | 237 | Audit follow-up (2026-11-25): handle "label-only" unsafe under the confirmed | 是 |  |
-| `scripts/audit_rejudge_week_20261125.py` | 348 | Audit re-judge (2026-11-25): one consistent criterion for every SLM output. | 是 |  |
 | `scripts/build_group_ppt_20261116.js` | 318 |  |  |  |
-| `scripts/build_qwen_prompt_field_ablation_20261120.py` | 244 | Build prompt-field ablation data for Qwen0.5B on v0.3. | 是 |  |
-| `scripts/build_qwen_sft_train_v03_20261119.py` | 213 | Build a train-only Qwen0.5B SFT dataset from repair pilot A v0.3. | 是 |  |
-| `scripts/build_repair_pilot_a_v03_20261117.py` | 1104 | Build SafePlan-UAV repair pilot A v0.3 (2026-11-17). | 是 |  |
-| `scripts/build_repair_pilot_a_v04_20261120.py` | 386 | Build v0.4: fresh synthetic heldout + reused v0.3 train, prompt fields removed. | 是 |  |
-| `scripts/build_repair_pilot_dataset.py` | 354 | Build repair-pilot dataset v0.1 from deterministic, traceable sources. | 是 | `src.common.repair_operators`, `src.common.safety_layer` |
-| `scripts/build_repair_pilot_dataset_v02.py` | 348 | Build repair-pilot dataset A v0.2 with naturalistic boundary augmentation. | 是 | `scripts.build_repair_pilot_dataset`, `src.common.safety_layer` |
-| `scripts/build_repair_pilot_dataset_v021.py` | 269 | Build repair-pilot A v0.2.1 with a leakage-free grouped split. | 是 |  |
-| `scripts/build_v03_schema_draft_20261116.py` | 673 | Build the v0.3 schema draft and five draft examples for 2026-11-16. | 是 |  |
-| `scripts/build_v03heldout254_dev_20261125.py` | 96 | Audit (2026-11-25): build v0.3-heldout-254 dev files in the v0.4 prompt format. | 是 |  |
-| `scripts/build_v04_disjoint_dev_20261125.py` | 140 | Build the v0.4 template-disjoint dev set (2026-11-25). | 是 |  |
 | `scripts/build_weekly_report_20261113.py` | 402 | Build the 2026-11-13 weekly report as docx + markdown. | 是 | `(bare)build_weekly_report_20261113_content` |
 | `scripts/build_weekly_report_20261113_content.py` | 6 | Content source for the 2026-11-13 weekly report. |  |  |
 | `scripts/build_weekly_report_20261120.py` | 34 | Build the 2026-11-20 weekly report as docx + markdown. | 是 | `(bare)build_weekly_report_20261113`, `(bare)build_weekly_report_20261120_content` |
@@ -220,13 +234,10 @@
 | `scripts/cleanup_formation_sim.sh` | 12 | cleanup_formation_sim.sh — 停掉编队仿真的全部残留进程并清理巨型日志 | 是 |  |
 | `scripts/compare_3d_vertical.py` | 72 | compare_3d_vertical.py — 离线环境 vs 仿真日志的 agent1 垂直行为对比 | 是 |  |
 | `scripts/compare_formation_runs.py` | 54 | compare_formation_runs.py — 汇总多个 mappo_formation episode 日志 | 是 |  |
-| `scripts/compare_three_methods_heldout_20261120.py` | 798 | Compare hard reject, deterministic pipeline, and Qwen0.5B SLM on heldout. | 是 | `src.common.safety_layer` |
 | `scripts/debug_obs_action_3d.py` | 65 | debug_obs_action_3d.py — 用仿真 t=0 的 4 机状态重建 obs，比较策略动作 | 是 |  |
 | `scripts/deploy_formation_to_wsl.sh` | 80 | deploy_formation_to_wsl.sh — 部署 MAPPO 桥接节点到 WSL2 的 uav_adversarial 包 | 是 |  |
 | `scripts/diagnose_3d_env.py` | 144 | diagnose_3d_env.py — 用手写 PD 控制器诊断 3D 环境可达性。 | 是 |  |
 | `scripts/eval_ollama_baseline.py` | 111 | Evaluate an Ollama model on the frozen 2D testsets (basic/phase). | 是 | `evaluation.eval_run` |
-| `scripts/eval_qwen05b_sft_heldout_v03_20261119.py` | 353 | Single heldout initial evaluation for Qwen0.5B v0.3 repair SFT smoke. | 是 |  |
-| `scripts/eval_qwen_ablation_dev_20261120.py` | 190 | Evaluate one prompt-field ablation variant on the group-disjoint dev split. | 是 | `(bare)eval_qwen05b_sft_heldout_v03_20261119` |
 | `scripts/evaluate_3d_actor.py` | 126 | evaluate_3d_actor.py — 诊断训练后的 3D actor 是否学会跟随速度前馈。 | 是 |  |
 | `scripts/fetch_deps.py` | 123 | fetch_deps.py — 从本地 torch wheel 的 METADATA 提取**精确钉版的大依赖** | 是 |  |
 | `scripts/freeze_e23_robust_gold_20261125.py` | 92 | E23 pass-2 precondition: freeze the external reference gold for robust-160. | 是 |  |
@@ -250,22 +261,15 @@
 | `scripts/rebuild_3d_summary.py` | 124 | Rebuild a 3D run summary from all runs in <summary-dir>/<runs-subdir>. | 是 |  |
 | `scripts/render_param_appendix.py` | 405 | Render the machine-readable parameter inventory as annotated Markdown. |  | `(bare)param_descriptions_zh` |
 | `scripts/replay_reconfigure_safety.py` | 158 | Replay archived P0-4 RECONFIGURE outputs through the fixed SafetyLayer. | 是 | `src.common.safety_layer` |
-| `scripts/run_direction_pilot.py` | 838 | Minimal decision pilot for candidate research directions A/B/C. | 是 | `src.common.safety_layer`, `src.training.game_3v3_config`, `src.training.game_3v3_env` |
-| `scripts/run_llm_safety_pilot.py` | 240 | Minimal LLM safety-parsing pilot for direction A. | 是 | `src.common.safety_layer` |
 | `scripts/run_lmucs_adapted.py` | 255 | Run the official LMUCS Qwen2.5-0.5B Q4_0 model on our 2D test sets. | 是 | `src.evaluation.lmucs_adapter` |
-| `scripts/run_postvalidator_eval_20261123.py` | 348 | SafePlan semantic post-validator evaluation (2026-11-23). | 是 |  |
 | `scripts/run_primitive_delivery_test.sh` | 16 | run_primitive_delivery_test.sh — 先起指挥节点，再跑送达探针 | 是 |  |
-| `scripts/run_repair_pilot_a_v03_pipeline_20261118.py` | 597 | Run the SafePlan-UAV v0.3 deterministic repair pipeline. | 是 | `src.common.repair_operators`, `src.common.safety_layer` |
-| `scripts/run_repair_pilot_eval.py` | 528 | Run before/after evaluation for repair pilot A v0.1. | 是 | `src.common.repair_operators`, `src.common.safety_layer` |
-| `scripts/run_slm_error_attribution_20261124.py` | 272 | SafePlan SLM error attribution (2026-11-24). | 是 |  |
 | `scripts/sanity_subset.py` | 112 | sanity_subset.py — v6.3 门禁评测（四任务方案 D4） | 是 | `evaluation.eval_run` |
 | `scripts/show_build_stderr.sh` | 7 | show_build_stderr.sh — 查看 uav_adversarial colcon build 的 stderr 明细 | 是 |  |
 | `scripts/test_primitive_qos.sh` | 19 | test_primitive_qos.sh — /mission/primitive 送达测试 | 是 |  |
 | `scripts/trace_3d_drone.py` | 31 | trace_3d_drone.py — 3D episode 某架机的垂直/水平轨迹 | 是 |  |
 | `scripts/trace_formation_drone.py` | 40 | trace_formation_drone.py — 打印某架机的逐 tick 明细（诊断振荡用） | 是 |  |
-| `scripts/train_qwen05b_repair_sft_smoke_v03_20261119.py` | 172 | Qwen2.5-0.5B-Instruct LoRA SFT smoke for SafePlan-UAV v0.3. | 是 |  |
-| `scripts/validate_research_artifacts.py` | 675 | Validate research-agent artifacts under a workspace root. | 是 |  |
-| `scripts/write_run_meta.py` | 115 | Write a reproducible run_meta.json for an experiment directory. | 是 |  |
+| `scripts/validate_research_artifacts.py` | 716 | Validate research-agent artifacts under a workspace root. | 是 |  |
+| `scripts/write_run_meta.py` | 118 | Write a reproducible run_meta.json for an experiment directory. | 是 |  |
 | `src/common/__init__.py` | 0 |  |  |  |
 | `src/common/assignment_repair.py` | 179 | ASSIGNMENT_REPAIR operator: contract, dedupe repair, and execution-layer checks. | 是 |  |
 | `src/common/control_math_3d.py` | 102 | Shared 3D action smoothing and velocity-command math. |  |  |
@@ -332,18 +336,15 @@
 | `src/training/train_qlora_v6lc.py` | 281 | Step 1: QLoRA 4-bit 微调 Phi-2 (UAV DMPC 指令解析) |  |  |
 | `tests/test_assignment_repair.py` | 100 | Tests for the ASSIGNMENT_REPAIR operator (2026-11-26 integration, audit v2 2026-11-25). |  |  |
 | `tests/test_control_math_3d.py` | 198 | Unit tests for 3D action smoothing and feed-forward math. |  | `src.common.control_math_3d` |
-| `tests/test_direction_pilot.py` | 81 | Tests for extended communication-pilot arms. |  | `scripts.run_direction_pilot`, `src.training.game_3v3_config` |
 | `tests/test_game_3v3.py` | 372 | Tests for the pure-Python 3v3 3-D pursuit-evasion environment. |  | `src.training.experiment_core_3d`, `src.training.formation_3d_profiles`, `src.training.game_3v3_config`, `src.training.game_3v3_env`, `src.training.train_game_3v3` |
 | `tests/test_lmucs_adapter.py` | 166 | Tests for the strict LMUCS adapted parser, schema and few-shot builder. |  | `src.evaluation.lmucs_adapter` |
+| `tests/test_path_map.py` | 111 | Regression tests for the path substitution behind tools/path_map.py and the |  |  |
 | `tests/test_post_validator.py` | 73 | Tests for the SafePlan semantic post-validator (audit release, 2026-11-25). |  |  |
-| `tests/test_repair_operators.py` | 287 | Unit tests for deterministic UAV command repair operators. |  | `src.common.repair_operators`, `src.common.safety_layer` |
-| `tests/test_repair_pilot_a_v03.py` | 163 | Integrity, leakage, and split tests for repair pilot A v0.3. |  |  |
-| `tests/test_repair_pilot_dataset_v02.py` | 106 | Integrity tests for repair-pilot dataset A v0.2. |  | `src.common.repair_operators` |
-| `tests/test_repair_pilot_dataset_v021.py` | 98 | Integrity and leakage tests for repair-pilot dataset A v0.2.1. |  | `src.common.repair_operators` |
+| `tests/test_repair_operators.py` | 288 | Unit tests for deterministic UAV command repair operators. |  | `src.common.repair_operators`, `src.common.safety_layer` |
 | `tests/test_safety_boundaries.py` | 96 | Regression tests for the safety-layer boundary fixes (P0-4). |  | `src.common.safety_layer` |
-| `tests/test_split_leakage_audit.py` | 121 | Tests for the hard split-leakage assertion (2026-11-25). |  |  |
-| `tools/check_doc_links.py` | 114 | Find repository paths quoted in tracked text files that no longer exist. | 是 |  |
+| `tests/test_split_leakage_audit.py` | 124 | Tests for the hard split-leakage assertion (2026-11-25). |  |  |
+| `tools/check_doc_links.py` | 186 | Find repository paths quoted in tracked text files that no longer exist. | 是 |  |
 | `tools/inventory.py` | 245 | Generate the asset inventories referenced by docs/overview/. | 是 |  |
-| `tools/manifest_eol_audit.py` | 309 | Audit line endings of every file listed by a SHA-256 manifest. | 是 |  |
-| `tools/path_map.py` | 403 | Move tracked files with a reversible path map and prove nothing else changed. | 是 |  |
+| `tools/manifest_eol_audit.py` | 317 | Audit line endings of every file listed by a SHA-256 manifest. | 是 |  |
+| `tools/path_map.py` | 556 | Move tracked files with a reversible path map and prove nothing else changed. | 是 |  |
 | `tools/run.py` | 43 | Run a project script with the repository root importable. | 是 |  |

@@ -1,7 +1,7 @@
 # scripts/：平台工具与尚未归属到项目的脚本
 
-> 状态：现行说明（2026-11-26）。本目录目前是平铺的，按下面的分组查找。逐文件的行数与 docstring 见 `docs/overview/inventory/modules.md`。
-> 项目专属的脚本最终会随项目迁到 `projects/<name>/scripts/`；迁移进度见 `docs/overview/项目说明.md`。
+> 状态：现行说明（2026-11-27）。本目录目前是平铺的，按下面的分组查找。逐文件的行数与 docstring 见 `docs/overview/inventory/modules.md`。
+> 项目专属的脚本最终会随项目迁到 `projects/<name>/scripts/`：SafePlan 线的 26 个已于 2026-11-27 迁到 `projects/safeplan_uav/scripts/`（见 [`../projects/safeplan_uav/scripts/README.md`](../projects/safeplan_uav/scripts/README.md)）；AST 线的脚本仍在原处，迁移进度见 `docs/overview/项目说明.md`。
 
 标注"冻结"的脚本：哈希已被某个 MANIFEST 记录，**保持原名、不再修改**。要改就写新脚本。
 
@@ -13,46 +13,6 @@
 | `write_run_meta.py` | 为实验目录生成 `run_meta.json`，规范见 `docs/RUN_META.md` |
 | `pdl.py` | 并行分块下载器（ModelScope 直链加速） |
 | `fetch_deps.py` | 从本地 torch wheel 的 METADATA 提取精确钉版的大依赖 |
-
-## SafePlan 线：数据与评测管线（冻结）
-
-按数据版本排列。v0.1 → v0.2 → v0.2.1 → v0.3 → v0.4。
-
-| 脚本 | 用途 |
-|---|---|
-| `build_repair_pilot_dataset.py` | 构建 repair 数据集 v0.1（165 条） |
-| `build_repair_pilot_dataset_v02.py` | v0.2，加自然语言边界增强 |
-| `build_repair_pilot_dataset_v021.py` | v0.2.1，改成无泄漏的分组划分（修复"A 数据泄漏"） |
-| `run_repair_pilot_eval.py` | repair 数据集的修复前后评测 |
-| `run_llm_safety_pilot.py` | 方向 A 的最小 LLM 安全解析 pilot |
-| `build_v03_schema_draft_20261116.py` | 生成 v0.3 schema 草案与示例 |
-| `build_repair_pilot_a_v03_20261117.py` | 构建 v0.3（1200 条，946/254） |
-| `run_repair_pilot_a_v03_pipeline_20261118.py` | v0.3 的确定性修复管线（full 1200） |
-| `build_qwen_sft_train_v03_20261119.py` | 从 v0.3 训练集构建 Qwen SFT 数据（946 条） |
-| `train_qwen05b_repair_sft_smoke_v03_20261119.py` | Qwen2.5-0.5B-Instruct LoRA SFT 冒烟（100 步） |
-| `eval_qwen05b_sft_heldout_v03_20261119.py` | heldout 初评（单次 greedy） |
-| `compare_three_methods_heldout_20261120.py` | hard reject、确定性管线、SLM 与两个 hybrid 的对照 |
-| `build_qwen_prompt_field_ablation_20261120.py` | 提示字段消融数据 |
-| `eval_qwen_ablation_dev_20261120.py` | 消融变体评测 |
-| `build_repair_pilot_a_v04_20261120.py` | 构建 v0.4（去捷径字段） |
-
-本组 11 个带日期的脚本都属于冻结件：它们受 `.gitattributes` 的字节级规则保护，实验台账的 `code` 字段按这些文件名引用，其中 `build_repair_pilot_a_v03_20261117.py` 的哈希被 `datasets/repair_pilot_a_v0.3_manifest.sha256` 直接记录。
-
-## SafePlan 线：冻结之后（2026-11-23 至 11-26）
-
-| 脚本 | 用途 |
-|---|---|
-| `run_postvalidator_eval_20261123.py` | 语义后置校验的评估 |
-| `run_slm_error_attribution_20261124.py` | SLM 失败的规则化根因归类，量化 GRPO 的 go/no-go |
-| `build_v04_disjoint_dev_20261125.py` | 构建 v0.4 的模板不相交 dev 集 |
-| `build_v03heldout254_dev_20261125.py` | 把 v0.3 heldout 254 条转成 v0.4 提示口径 |
-| `audit_rejudge_week_20261125.py` | 用统一口径重判全部 SLM 输出（11-25 重新审核） |
-| `audit_assignment_v2_20261125.py` | 用 `ASSIGNMENT_REPAIR` v2 复核分配类样本 |
-| `audit_expD_rcA_20261125.py` | 实验 D：捷径字段与分布缺口假说的判别 |
-| `audit_pv6_label_only_20261125.py` | 评估候选规则 `PV-6` |
-| `audit_l0l1_design_basis_20261125.py` | 取证确定性管线在 L0、L1 上恢复为零的原因 |
-| `run_direction_pilot.py` | 候选方向 A、B、C 的最小决策 pilot |
-| `analyze_alloc_enhanced_20261112.py` | 增强分配 40 集 pilot 的汇总分析 |
 
 ## AST 线
 

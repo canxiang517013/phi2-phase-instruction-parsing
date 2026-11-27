@@ -1,7 +1,7 @@
 # α³-Bench 补充笔记：Safety Policy 与 Network Robustness 映射（2026-11-10）
 
 > 本文是 `读书笔记_alpha3Bench_20261109.md` 的 11/10 补充，服务 B 方向通信扰动实验：
-> `results/comm_pilot_extended_ttl20_20261110/`。
+> `projects/safeplan_uav/results/comm_pilot_extended_ttl20_20261110/`。
 
 ---
 

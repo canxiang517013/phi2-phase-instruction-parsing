@@ -1,37 +1,23 @@
 <!-- 由 tools/inventory.py 生成，请勿手工编辑；重新生成：python tools/inventory.py -->
 
-# 数据与结果目录清单（生成于 2026-11-26，基于提交 `0bf9b6e 2026-11-26`）
+# 数据与结果目录清单（生成于 2026-11-27，基于提交 `2ef9a8f 2026-11-26`）
 
 | 目录 | 文件数 | 大小 | 顶层 jsonl 行数 | MANIFEST | run_meta | 汇总 md | 最后提交 |
 |---|---|---|---|---|---|---|---|
-| `datasets` | 25 | 14.49 MB | 7986 | 有 | — | 有 | 2026-11-26 |
-| `datasets/audit_week_20261125` | 3 | 904.0 KB | 508 | — | — | — | 2026-11-26 |
-| `datasets/qwen05b_v04_sft_20261120` | 6 | 5.47 MB | 3492 | 有 | — | — | 2026-11-19 |
-| `datasets/qwen05b_v04_sft_20261125` | 4 | 531.0 KB | 300 | — | — | — | 2026-11-26 |
-| `datasets/qwen_ablation_prompt_fields_20261120` | 8 | 4.53 MB | 2838 | 有 | — | — | 2026-11-19 |
-| `evaluation` | 73 | 615.8 KB | — | — | — | 有 | 2026-11-26 |
+| `datasets` | 12 | 1.02 MB | 3394 | — | — | 有 | 2026-11-26 |
+| `evaluation` | 70 | 608.5 KB | — | — | — | 有 | 2026-11-26 |
 | `evaluation/.mimosa` | 2 | 0.6 KB | — | — | — | — | 2026-10-13 |
 | `evaluation/P1_comm` | 2 | 2.3 KB | — | — | — | — | 2026-10-12 |
-| `evaluation/audit_l0l1_design_basis_20261125` | 8 | 295.8 KB | — | 有 | 有 | 有 | 2026-11-26 |
-| `evaluation/audit_week_20261125` | 9 | 57.8 KB | — | 有 | — | — | 2026-11-26 |
 | `evaluation/lmucs_adapted` | 18 | 894.4 KB | — | — | 有 | 有 | 2026-11-26 |
-| `evaluation/repair_pilot_a_v0.1_before_after_20261110` | 5 | 321.0 KB | — | — | 有 | 有 | 2026-11-26 |
-| `evaluation/repair_pilot_a_v0.2.1_policy_check_20261112` | 15 | 1.14 MB | — | — | 有 | 有 | 2026-11-12 |
-| `evaluation/repair_pilot_a_v0.2_policy_check_20261112` | 5 | 513.8 KB | — | — | 有 | 有 | 2026-11-19 |
-| `evaluation/repair_pilot_a_v0.3_assignment_capability_20261126` | 3 | 3.7 KB | — | 有 | — | — | 2026-11-26 |
-| `evaluation/repair_pilot_a_v0.3_pipeline_20261118` | 7 | 520.4 KB | — | 有 | 有 | 有 | 2026-11-19 |
-| `evaluation/repair_pilot_a_v0.3_postvalidator_20261123` | 5 | 51.8 KB | — | 有 | 有 | 有 | 2026-11-26 |
-| `evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124` | 5 | 28.1 KB | — | 有 | 有 | 有 | 2026-11-26 |
-| `evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120` | 10 | 319.6 KB | — | 有 | 有 | 有 | 2026-11-19 |
 | `evaluation/results` | 47 | 916.9 KB | 2150 | — | — | — | 2026-11-26 |
 | `evaluation/results_e20` | 34 | 1.15 MB | 959 | — | — | 有 | 2026-11-26 |
 | `evaluation/results_e21` | 218 | 4.82 MB | — | 有 | — | 有 | 2026-11-26 |
-| `evaluation/results_e23` | 11 | 79.8 KB | — | 有 | — | 有 | 2026-11-26 |
+| `evaluation/results_e23` | 11 | 79.9 KB | — | 有 | — | 有 | 2026-11-26 |
 | `evaluation/results_ollama` | 5 | 179.3 KB | 442 | — | — | 有 | 2026-11-26 |
 | `evaluation/results_v2` | 129 | 5.42 MB | 8840 | — | — | — | 2026-10-27 |
 | `evaluation/results_v2_run1_seednone` | 64 | 2.60 MB | 4180 | — | — | 有 | 2026-11-26 |
 | `evaluation/testsets` | 9 | 1.16 MB | 1780 | — | — | — | 2026-11-26 |
-| `results` | 2 | 6.2 KB | — | — | — | 有 | 2026-11-26 |
+| `results` | 2 | 5.4 KB | — | — | — | 有 | 2026-11-26 |
 | `results/3d_f10seeds_20261027` | 95 | 3.80 MB | — | 有 | — | 有 | 2026-11-26 |
 | `results/3d_feedforward_20261103` | 41 | 2.03 MB | — | — | — | 有 | 2026-11-26 |
 | `results/3d_feedforward_20261103_server_20261103` | 20 | 1.89 MB | — | 有 | — | 有 | 2026-11-26 |
@@ -41,31 +27,11 @@
 | `results/3d_paper_10seeds` | 203 | 9.97 MB | — | 有 | 有 | 有 | 2026-11-26 |
 | `results/3d_round2_20261024` | 89 | 4.61 MB | — | 有 | — | 有 | 2026-11-26 |
 | `results/3d_round3_20261027` | 76 | 3.34 MB | — | 有 | — | 有 | 2026-11-26 |
-| `results/alloc_enhanced_40_20261112` | 18 | 74.1 KB | — | — | 有 | 有 | 2026-11-26 |
-| `results/alloc_enhanced_smoke_20261111` | 6 | 25.4 KB | — | — | — | 有 | 2026-11-26 |
-| `results/audit_week_20261125` | 6 | 3.21 MB | — | — | — | — | 2026-11-26 |
-| `results/comm_factorial_20261111` | 7 | 127.8 KB | — | — | 有 | 有 | 2026-11-26 |
-| `results/comm_pilot_extended_ttl20_20261110` | 6 | 34.6 KB | — | — | — | 有 | 2026-11-26 |
-| `results/direction_pilot_20261105` | 8 | 51.8 KB | — | — | — | 有 | 2026-11-26 |
 | `results/formation_safe60_smoke` | 16 | 919.4 KB | — | — | — | — | 2026-11-26 |
-| `results/game_3v3_randomized_3seeds_20261120` | 23 | 258.8 KB | — | 有 | 有 | — | 2026-11-19 |
-| `results/game_3v3_rule_baseline` | 4 | 342.8 KB | — | — | — | — | 2026-11-26 |
-| `results/game_3v3_smoke` | 13 | 800.6 KB | — | — | — | — | 2026-11-26 |
-| `results/game_3v3_smoke_v2` | 13 | 820.6 KB | — | — | — | — | 2026-11-26 |
-| `results/game_3v3_smoke_v3` | 13 | 820.4 KB | — | — | — | — | 2026-11-26 |
-| `results/game_3v3_train100` | 19 | 1.44 MB | — | — | 有 | 有 | 2026-11-26 |
-| `results/game_3v3_train20` | 13 | 1.01 MB | — | — | — | — | 2026-11-26 |
-| `results/game_3v3_train20_v2` | 13 | 924.3 KB | — | — | — | — | 2026-11-26 |
-| `results/llm_safety_full_20261105` | 3 | 209.7 KB | 880 | — | — | — | 2026-11-26 |
-| `results/llm_safety_pilot_qwen_drone_20261105` | 2 | 10.1 KB | 20 | — | — | — | 2026-11-26 |
 | `results/p04_reconfigure_20261106` | 60 | 954.9 KB | — | 有 | — | 有 | 2026-11-26 |
 | `results/p04_sim_20261029` | 28 | 2.20 MB | 1972 | 有 | — | 有 | 2026-11-26 |
 | `results/p04_sim_A` | 184 | 13.10 MB | — | 有 | — | 有 | 2026-11-26 |
 | `results/quant_3seeds_server_20261027` | 122 | 4.70 MB | — | 有 | — | 有 | 2026-11-26 |
-| `results/qwen_ablation_prompt_fields_20261120` | 24 | 2.10 MB | 388 | 有 | 有 | — | 2026-11-19 |
-| `results/qwen_sft_v03_20261119` | 7 | 498.7 KB | — | 有 | 有 | — | 2026-11-19 |
-| `results/qwen_v04_20261120` | 14 | 725.3 KB | — | 有 | 有 | — | 2026-11-19 |
-| `results/qwen_v04_seeds_20261125` | 31 | 2.58 MB | 1200 | 有 | — | — | 2026-11-26 |
 | `results/sim_bridge_2d` | 11 | 4.98 MB | 5120 | — | — | 有 | 2026-11-26 |
 | `results/sim_bridge_3d` | 5 | 1.87 MB | 1534 | — | — | 有 | 2026-11-26 |
 | `results/wsl_deploy_backup_20261105` | 5 | 2.1 KB | — | — | — | — | 2026-11-26 |

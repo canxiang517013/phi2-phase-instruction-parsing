@@ -3,13 +3,15 @@
 这套目录把“科研流程”固化成 agent 可读写的 artifact。agent 不靠聊天记忆，靠这里的文件交接。
 
 > 2026-11-20：SafePlan-UAV 已迁至独立工作区 `research_safeplan/`；本目录保留 AST 旧线 A–D，不再包含 E1/E2/F/G1/G2/H。SafePlan 专属的 audit、outline、paper note、candidates 与 EV-MUP 证据已迁出。
+>
+> 2026-11-27：SafePlan-UAV 工作区随平台重构再迁至 `projects/safeplan_uav/research/`，上条的 `research_safeplan/` 已不存在（记录见 `projects/safeplan_uav/research/brief/decisions.md` 的 SP-ADR-0010）。AST 线本目录暂不移动。
 
 ## 快速开始
 
 ```bash
 # 1. 校验 artifact 是否完整（2026-11-19 起支持 --root 跨工作区）
 python scripts/validate_research_artifacts.py --root research
-python scripts/validate_research_artifacts.py --root research_safeplan
+python scripts/validate_research_artifacts.py --root projects/safeplan_uav/research
 
 # 2. 让总编排决定下一步
 #    在 ZCode 中调用 research-orchestrator，并说：

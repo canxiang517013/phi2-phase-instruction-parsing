@@ -2,9 +2,12 @@
 """Write a reproducible run_meta.json for an experiment directory.
 
 Usage:
-  python scripts/write_run_meta.py --out results/foo/run_meta.json \
-      --config configs/game_3v3.json --dataset datasets/repair_pilot_a_v0.2.1.jsonl \
+  python scripts/write_run_meta.py --out projects/safeplan_uav/results/foo/run_meta.json \
+      --config configs/game_3v3.json --dataset projects/safeplan_uav/datasets/repair_pilot_a_v0.2.1.jsonl \
       --seed 20261112 --note "3v3 smoke" --python -m src.training.train_game_3v3
+
+Paths are taken as written, relative to the current directory; the example
+assumes the repository root.
 
 The script records the git commit/dirty state, SHA-256 of input files, the
 command line, Python/platform, and the caller-supplied seed/note.  It does not

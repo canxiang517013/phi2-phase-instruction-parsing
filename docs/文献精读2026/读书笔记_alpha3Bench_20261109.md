@@ -493,6 +493,6 @@ RepairActionConsistency=
 - arXiv abs：https://arxiv.org/abs/2601.03281
 - arXiv HTML：https://arxiv.org/html/2601.03281
 - GitHub：https://github.com/maferrag/AlphaBench
-- 本项目数据集：`datasets/repair_pilot_a_v0.1.jsonl`
+- 本项目数据集：`projects/safeplan_uav/datasets/repair_pilot_a_v0.1.jsonl`
 - operator 实现：`src/common/repair_operators.py`
 - operator 测试：`tests/test_repair_operators.py`

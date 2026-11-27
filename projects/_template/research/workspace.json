@@ -1,5 +1,6 @@
 {
   "schema_version": 1,
+  "registry_key": "<登记表命名空间：claim 与 evidence 编号所属的工作区名>",
   "name": "<项目名>",
   "numeric_source": "<数字唯一源的仓库相对路径>",
   "extra_manifests": [],

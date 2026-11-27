@@ -57,7 +57,7 @@ PHI2_QWEN=1 PHI2_VER=qwen05b_v5 python src/training/train_qlora.py  # Qwen2.5-0.
 | `game_3v3_config.py`、`game_3v3_env.py`、`game_3v3_eval.py` | 纯 Python 的 3v3 三维追逃环境、配置加载、评估与轨迹图 |
 | `train_game_3v3.py` | 训练红队 MAPPO，蓝队为规则策略 |
 
-这条线在 2026-11-20 按预注册规则退役：随机化后 3 个 seed 全部无法形成捕获能力，保留为负对照。结果在 `results/game_3v3_randomized_3seeds_20261120/`。
+这条线在 2026-11-20 按预注册规则退役：随机化后 3 个 seed 全部无法形成捕获能力，保留为负对照。结果在 `projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/`。
 
 ## 依赖
 

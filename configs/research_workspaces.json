@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "科研工作区索引。.zcode/agents/*.md 里的 <工作区> 按这里的 root 替换。每条论文线有独立的工作区、claim 编号、证据编号和数字唯一源，互不混用；跨线引用只允许作背景。结构规范见 docs/platform/05_证据链与科研工作区规范.md。",
+  "description": "科研工作区索引。.zcode/agents/*.md 里的 <工作区> 按这里的 root 替换。每条论文线有独立的工作区、claim 编号、证据编号和数字唯一源，互不混用；跨线引用只允许作背景。结构规范见 docs/platform/05_证据链与科研工作区规范.md。这里的 key 是线索引名；工作区自己的 workspace.json 里另有一个 registry_key（登记表命名空间），两者不是一回事。",
   "workspaces": [
     {
       "key": "phase_aware_ast",
@@ -15,12 +15,12 @@
     {
       "key": "safeplan_uav",
       "line": "SafePlan-UAV 线：端侧 SLM 输出的多无人机任务指令出错时，在执行前做确定性验证与修复",
-      "root": "research_safeplan",
-      "numeric_source": "docs/SafePlan_实验基座_20261120.md",
+      "root": "projects/safeplan_uav/research",
+      "numeric_source": "projects/safeplan_uav/docs/SafePlan_实验基座_20261120.md",
       "claim_ids": ["E1", "E2", "F", "G1", "G2", "H"],
       "experiments": "E19–E24 已登记并于 2026-11-19 冻结；冻结之后的实验尚未入账",
       "target_venue": "待定",
-      "validator_args": "--root research_safeplan --manifest-mode repository"
+      "validator_args": "--root projects/safeplan_uav/research --manifest-mode repository"
     }
   ]
 }

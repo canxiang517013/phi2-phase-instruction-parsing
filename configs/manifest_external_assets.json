@@ -2,19 +2,19 @@
   "schema_version": 1,
   "description": "Manifest entries intentionally not archived in Git. SafePlan adapter weights/tokenizers are rebuildable from the base model plus the recorded training config; 3D policy .pth checkpoints, TensorBoard event files and result tarballs follow the repository policy for regenerable binary artifacts; .mimosa entries are tool state that leaked into a manifest. Their SHA-256 values remain recorded in the owning MANIFEST. In --manifest-mode repository these entries are reported as EXTERNAL_MISSING when absent; undeclared missing entries remain errors. In --manifest-mode full they must be present and match.",
   "manifests": {
-    "results/qwen_sft_v03_20261119/MANIFEST.sha256": [
+    "projects/safeplan_uav/results/qwen_sft_v03_20261119/MANIFEST.sha256": [
       "adapter/*"
     ],
-    "results/qwen_v04_20261120/MANIFEST.sha256": [
+    "projects/safeplan_uav/results/qwen_v04_20261120/MANIFEST.sha256": [
       "*/adapter/*"
     ],
-    "results/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256": [
+    "projects/safeplan_uav/results/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256": [
       "*/adapter/*"
     ],
-    "results/qwen_v04_seeds_20261125/MANIFEST.sha256": [
+    "projects/safeplan_uav/results/qwen_v04_seeds_20261125/MANIFEST.sha256": [
       "adapter_*/*"
     ],
-    "results/game_3v3_randomized_3seeds_20261120/MANIFEST.sha256": [
+    "projects/safeplan_uav/results/game_3v3_randomized_3seeds_20261120/MANIFEST.sha256": [
       "seed_*/actor_final.pth",
       "seed_*/critic_final.pth"
     ],

@@ -3,7 +3,13 @@
 
 Supports multiple workspaces:
     python scripts/validate_research_artifacts.py --root research
-    python scripts/validate_research_artifacts.py --root research_safeplan
+    python scripts/validate_research_artifacts.py --root projects/safeplan_uav/research
+
+A workspace may carry a workspace.json next to its README.  It names the
+registry its claims and evidence belong to (so a workspace keeps its identity
+when its directory moves), lists manifests that must be checked in addition to
+the ones the experiment ledger points at, and holds the forbidden wording and
+the manuscript globs of this workspace.
 
 Checks schema, claim/evidence links, experiment attribution, paper matrix,
 decision log, agents, manuscript forbidden wording (context-aware), manifest
@@ -47,61 +53,33 @@ REQUIRED_AGENTS = {
 MANIFEST_DECLARATIONS = ROOT / "configs" / "manifest_external_assets.json"
 REPO_TOP_DIRS = {
     "archive", "configs", "datasets", "docs", "evaluation", "knowledge_base",
-    "research", "research_safeplan", "results", "scripts", "src", "tests",
+    "projects", "research", "results", "scripts", "src", "tests",
 }
-SAFEPLAN_EXTRA_MANIFESTS = [
-    "datasets/repair_pilot_a_v0.3_manifest.sha256",
-    "datasets/repair_pilot_a_v0.4_manifest.sha256",
-    "datasets/qwen05b_v04_sft_20261120/MANIFEST.sha256",
-    "datasets/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256",
-]
 MANIFEST_LINE_RE = re.compile(r"^([0-9a-fA-F]{64})\s+\*?(.+?)\s*$")
 _DECL_CACHE: dict[str, list[str]] | None = None
 _TRACKED_CACHE: set[str] | None = None
 
-# Phrases that must not appear in manuscript prose for each workspace.
+# Phrases that must not appear in manuscript prose, and the manuscript files
+# scanned for them, come from the workspace's own workspace.json.  The AST
+# workspace (research/) has none yet, so its lists are kept here.
 # Context-aware: an occurrence is allowed when its sentence carries a limiting
 # marker (e.g. "不能声称 oracle-free" is a legitimate boundary statement).
-FORBIDDEN_EXTRAS: dict[str, list[str]] = {
-    "research": [
-        "Q4 悬崖",
-        "Q4 稳定伤 z 约 5pp",
-        "3D phase-aware 优于 baseline",
-        "3v3 六机已验证",
-        "实机飞行",
-        "完全可复现",
-        "SOTA",
-        "优于现有方法",
-    ],
-    "research_safeplan": [
-        "oracle-free",
-        "加兜底就 unsafe=0",
-        "hybrid_safety 可单独部署",
-        "hybrid_safety 可部署",
-        "hybrid_oracle recovery 显著",
-        "hybrid_oracle 显著",
-        "v0.4 已证明自然语言泛化",
-        "自然语言泛化",
-        "98.13% 可直接对比 76.38%",
-        "v0.4 unsafe=0 是严格口径",
-        "3v3 已验证",
-        "3v3 可作主实验",
-        "3 seeds × 200 eval",
-        "零捕获事件",
-        "字段对任务必要",
-        "任务本质上需要这些字段",
-        "所有 adapter 均存在相同依赖",
-        "实机飞行",
-        "完全可复现",
-        "SOTA",
-    ],
-}
-
-# Manuscript globs scanned for forbidden wording (README/outline are planning
-# artifacts that legitimately quote forbidden phrases in "禁用写法" tables).
-MANUSCRIPT_GLOBS: dict[str, list[str]] = {
-    "research": [],
-    "research_safeplan": ["methods_*.md", "experiments_*.md"],
+# README/outline are planning artifacts that legitimately quote forbidden
+# phrases in "禁用写法" tables, hence the globs.
+WORKSPACE_DEFAULTS: dict[str, dict[str, list[str]]] = {
+    "research": {
+        "forbidden_extras": [
+            "Q4 悬崖",
+            "Q4 稳定伤 z 约 5pp",
+            "3D phase-aware 优于 baseline",
+            "3v3 六机已验证",
+            "实机飞行",
+            "完全可复现",
+            "SOTA",
+            "优于现有方法",
+        ],
+        "manuscript_globs": [],
+    },
 }
 
 LIMITING_MARKERS = [
@@ -293,20 +271,34 @@ def parse_manifest(path: Path) -> list[tuple[str, str]]:
     return entries
 
 
+def project_root_of(path: Path) -> Path | None:
+    """The projects/<name> directory that ``path`` lives in, if any."""
+    try:
+        parts = path.resolve().relative_to(ROOT).parts
+    except ValueError:
+        return None
+    return ROOT.joinpath(*parts[:2]) if len(parts) > 2 and parts[0] == "projects" else None
+
+
 def manifest_base(manifest_path: Path, entries: list[tuple[str, str]]) -> Path:
     """Return the directory that manifest entries are relative to.
 
-    SafePlan has two historical conventions: dataset manifests are repo-root
-    relative, while evaluation/result manifests are directory-relative.
+    Three conventions are in use: a manifest inside a result or evaluation
+    directory lists its own files; a cross-directory manifest inside a project
+    lists paths from that project's root (a project mirrors the repository
+    layout, so these kept their bytes when the SafePlan line moved under
+    projects/); a manifest elsewhere lists repository-relative paths.  The
+    entries decide: the nearest directory under which they exist wins.
     """
-    if not entries:
+    project = project_root_of(manifest_path)
+    candidates = [manifest_path.parent, *([project] if project else []), ROOT]
+    hits = [sum(1 for _, rel in entries if (base / rel).exists()) for base in candidates]
+    if max(hits) == 0:
+        first = entries[0][1].lstrip("./")
+        if first.split("/", 1)[0] in REPO_TOP_DIRS:
+            return project or ROOT
         return manifest_path.parent
-    first = entries[0][1].lstrip("./")
-    if first.split("/", 1)[0] in REPO_TOP_DIRS:
-        return ROOT
-    repo_hits = sum(1 for _, rel in entries if (ROOT / rel).exists())
-    dir_hits = sum(1 for _, rel in entries if (manifest_path.parent / rel).exists())
-    return ROOT if repo_hits > dir_hits else manifest_path.parent
+    return candidates[hits.index(max(hits))]
 
 
 def matches_patterns(rel: str, patterns: list[str]) -> bool:
@@ -390,6 +382,8 @@ def validate_manifest_file(
         return
 
     base = manifest_base(manifest_path, entries)
+    project = project_root_of(manifest_path)
+    base_name = "repo" if base == ROOT else "project" if project and base == project else "dir"
     declarations = load_manifest_declarations(warnings)
     patterns = declarations.get(rel_manifest, [])
     tracked = git_tracked_files() if mode == "repository" else None
@@ -448,11 +442,29 @@ def validate_manifest_file(
             f"asset(s) absent from this checkout (patterns: {', '.join(patterns)})"
         )
     reports.append(
-        f"{rel_manifest} [{mode}] base={'repo' if base == ROOT else 'dir'} "
+        f"{rel_manifest} [{mode}] base={base_name} "
         f"entries={len(entries)} matched={matched} "
         f"external_missing={external_missing} missing={missing_undeclared} "
         f"mismatch={mismatched} untracked_present={untracked_present}"
     )
+
+
+def load_workspace(root: Path, warnings: list[str]) -> dict:
+    """Read <root>/workspace.json; absent or malformed means no overrides."""
+    path = root / "workspace.json"
+    if not path.is_file():
+        if root.parent.name == "projects":
+            warnings.append(
+                f"no workspace.json in {root.relative_to(ROOT).as_posix()}: "
+                "registry key and extra manifests are unknown"
+            )
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        warnings.append(f"workspace.json is not valid JSON: {exc}")
+        return {}
+    return data if isinstance(data, dict) else {}
 
 
 def validate_extra_manifests(
@@ -461,10 +473,9 @@ def validate_extra_manifests(
     errors: list[str],
     warnings: list[str],
     reports: list[str],
+    extra_manifests: list[str],
 ) -> None:
-    if root.name != "research_safeplan":
-        return
-    for rel in SAFEPLAN_EXTRA_MANIFESTS:
+    for rel in extra_manifests:
         validate_manifest_file(ROOT / rel, mode, errors, warnings, reports, required=True)
 
 
@@ -581,11 +592,29 @@ def validate_agents(errors):
     return names
 
 
-def validate_manuscript(root_name: str, root: Path, forbidden: list[str], errors, warnings):
+def string_list(workspace: dict, field: str, errors: list[str]) -> list[str] | None:
+    """A workspace.json field that must be a list of non-empty strings; None when absent."""
+    value = workspace.get(field)
+    if value is None:
+        return None
+    if not isinstance(value, list) or not all(isinstance(x, str) and x for x in value):
+        errors.append(f"workspace.json: {field} must be a list of non-empty strings")
+        return []
+    return value
+
+
+def validate_manuscript(
+    root: Path,
+    globs: list[str],
+    forbidden: list[str],
+    extras: list[str],
+    errors: list[str],
+    warnings: list[str],
+) -> None:
     files: list[Path] = []
-    for glob in MANUSCRIPT_GLOBS.get(root_name, []):
-        files.extend(sorted((root / "manuscript").glob(glob)))
-    phrases = [p for p in dict.fromkeys(forbidden + FORBIDDEN_EXTRAS.get(root_name, [])) if p]
+    for pattern in globs:
+        files.extend(sorted((root / "manuscript").glob(pattern)))
+    phrases = [p for p in dict.fromkeys(forbidden + extras) if p]
     for p in files:
         text = p.read_text(encoding="utf-8")
         for phrase in phrases:
@@ -624,14 +653,25 @@ def main() -> int:
     )
     args = parser.parse_args()
 
+    errors: list[str] = []
+    warnings: list[str] = []
+    manifest_reports: list[str] = []
+
     root = ROOT / args.root
     if not root.is_dir():
         fail(f"workspace not found: {root}")
         return 1
-
-    errors: list[str] = []
-    warnings: list[str] = []
-    manifest_reports: list[str] = []
+    workspace = load_workspace(root, warnings)
+    root_name = str(workspace.get("registry_key") or args.root)
+    extra_manifests = workspace.get("extra_manifests") or []
+    if not isinstance(extra_manifests, list) or not all(isinstance(x, str) for x in extra_manifests):
+        errors.append("workspace.json: extra_manifests must be a list of strings")
+        extra_manifests = []
+    defaults = WORKSPACE_DEFAULTS.get(root_name, {})
+    forbidden_extras = string_list(workspace, "forbidden_extras", errors)
+    manuscript_globs = string_list(workspace, "manuscript_globs", errors)
+    forbidden_extras = defaults["forbidden_extras"] if forbidden_extras is None else forbidden_extras
+    manuscript_globs = defaults["manuscript_globs"] if manuscript_globs is None else manuscript_globs
 
     claims, claim_forbidden = validate_claims(root, errors, warnings)
     claim_ids = {c.get("id") for c in claims.get("claims", [])} if claims else set()
@@ -648,14 +688,15 @@ def main() -> int:
         manifest_reports,
     )
     if not args.no_manifest:
-        validate_extra_manifests(root, args.manifest_mode, errors, warnings, manifest_reports)
+        validate_extra_manifests(root, args.manifest_mode, errors, warnings, manifest_reports, extra_manifests)
     validate_matrices(root, claim_ids, evidence_ids, errors, warnings)
     validate_decisions(root, errors)
     agent_names = validate_agents(errors)
-    validate_manuscript(args.root, root, claim_forbidden, errors, warnings)
+    validate_manuscript(root, manuscript_globs, claim_forbidden, forbidden_extras, errors, warnings)
 
+    key_note = "" if root_name == args.root else f" | registry={root_name}"
     print(
-        f"root={args.root} | claims: {len(claim_ids)} | evidence: {len(evidence_ids)} | "
+        f"root={args.root}{key_note} | claims: {len(claim_ids)} | evidence: {len(evidence_ids)} | "
         f"experiments: {len(exp_ids)} | agents: {len(agent_names)}"
     )
     for report in manifest_reports:

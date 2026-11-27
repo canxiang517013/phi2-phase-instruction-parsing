@@ -49,3 +49,5 @@
 ---
 
 > 2026-11-20 迁移：SafePlan-UAV 已迁至 `research_safeplan/`（claims E1/E2/F/G1/G2/H，数字源 `docs/SafePlan_实验基座_20261120.md`）。本文只保留 AST A–D；不要在本工作区引用 SafePlan 数字。
+>
+> 2026-11-27：SafePlan-UAV 工作区已迁至 `projects/safeplan_uav/research/`，数字源为 `projects/safeplan_uav/docs/SafePlan_实验基座_20261120.md`；上条中的两个路径已不存在。

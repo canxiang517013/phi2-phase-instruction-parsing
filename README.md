@@ -10,15 +10,15 @@
 
 | 线 | 研究什么 | 主模型 | 现状（2026-11-26） | 入口 |
 |---|---|---|---|---|
-| **AST 线** | Phi-2 2.7B 经 QLoRA 微调，做相位条件化的指令解析；输出经过确定性安全层（SafetyLayer）再进入 MAPPO/PX4。2026-11-20 起，论文主线改写为"任务状态表示 + 命令验证" | Phi-2 2.7B | 处于写作阶段（S8）。合并稿已有一版经过一致性审计；E23 pass-2、合并稿逐段审查和若干待决事项排在下周 | [`research/README.md`](research/README.md) |
-| **SafePlan-UAV 线** | 端侧 SLM 输出的多无人机任务指令可能出错；研究如何在执行前做确定性验证与修复（repair、safe fallback、clarification），并量化安全与任务恢复之间的取舍 | Qwen2.5-0.5B-Instruct | S0–S5 于 2026-11-19 冻结。冻结之后又做了约十项补充实验，尚未写回 claim 登记表 | [`research_safeplan/README.md`](research_safeplan/README.md) |
+| **AST 线** | Phi-2 2.7B 经 QLoRA 微调，做相位条件化的指令解析；输出经过确定性安全层（SafetyLayer）再进入 MAPPO/PX4。2026-11-20 起，论文主线改写为"任务状态表示 + 命令验证" | Phi-2 2.7B | 处于写作阶段（S8）。合并稿已有一版经过一致性审计；E23 pass-2、合并稿逐段审查和若干待决事项排在下周 | [`research/README.md`](research/README.md)（尚未归入 `projects/`） |
+| **SafePlan-UAV 线** | 端侧 SLM 输出的多无人机任务指令可能出错；研究如何在执行前做确定性验证与修复（repair、safe fallback、clarification），并量化安全与任务恢复之间的取舍 | Qwen2.5-0.5B-Instruct | S0–S5 于 2026-11-19 冻结。冻结之后又做了约十项补充实验，尚未走 claim 状态变更流程 | [`projects/safeplan_uav/README.md`](projects/safeplan_uav/README.md) |
 
 两条线各有独立的 claim 编号、证据编号和**数字唯一源**，互不混用：
 
 | 线 | 数字唯一源 | 验证命令 |
 |---|---|---|
 | AST 线 | `docs/01_实验基座_20261027.md` | `python scripts/validate_research_artifacts.py --root research --manifest-mode repository` |
-| SafePlan-UAV 线 | `docs/SafePlan_实验基座_20261120.md` | `python scripts/validate_research_artifacts.py --root research_safeplan --manifest-mode repository` |
+| SafePlan-UAV 线 | `projects/safeplan_uav/docs/SafePlan_实验基座_20261120.md` | `python scripts/validate_research_artifacts.py --root projects/safeplan_uav/research --manifest-mode repository` |
 
 本 README 不放研究数字。每个数字只存在于它所属线的数字唯一源里。
 
@@ -29,15 +29,15 @@
 | `src/` | 公共代码：`common`（安全层、相位规则、修复算子）、`evaluation`、`training`、`nodes`（ROS 2） | [`src/README.md`](src/README.md) |
 | `scripts/` | 平台工具与尚未归属到项目的实验脚本 | [`scripts/README.md`](scripts/README.md) |
 | `tools/` | 仓库工具：清单生成、清单换行审计、断链扫描、项目脚本启动器、迁移校验 | [`tools/README.md`](tools/README.md) |
-| `research/`、`research_safeplan/` | 两条线的科研工作区：brief、证据台账、实验台账、稿件 | 工作区索引 `configs/research_workspaces.json` |
-| `datasets/` | Phi-2 训练集与 SafePlan 的 repair 数据集 | [`datasets/README.md`](datasets/README.md) |
-| `evaluation/` | 冻结测试集、评测代码、判定产物 | [`evaluation/README.md`](evaluation/README.md) |
-| `results/` | 训练与仿真运行的原始产物 | [`results/README.md`](results/README.md) |
+| `research/` | AST 线的科研工作区：brief、证据台账、实验台账、稿件 | [`research/README.md`](research/README.md) |
+| `projects/` | 按课题分区的新布局。`safeplan_uav/` 是 SafePlan-UAV 线的自包含实验根（数据、评测、结果、脚本、测试、文档、科研工作区）；`_template/` 是新项目的起点 | [`projects/safeplan_uav/README.md`](projects/safeplan_uav/README.md)、[`docs/platform/01_目录与项目布局.md`](docs/platform/01_目录与项目布局.md) |
+| `datasets/` | Phi-2 训练集（AST 线） | [`datasets/README.md`](datasets/README.md) |
+| `evaluation/` | AST 线的冻结测试集、评测代码、判定产物 | [`evaluation/README.md`](evaluation/README.md) |
+| `results/` | AST 线的训练与仿真运行产物 | [`results/README.md`](results/README.md) |
 | `adapters/` | 入库的 Phi-2 与 Qwen LoRA 权重 | [`adapters/README.md`](adapters/README.md) |
-| `docs/` | `overview/` 项目总览，`platform/` 规范，`reports/` 周报与工作记录，各线的实验报告 | [`docs/README.md`](docs/README.md) |
+| `docs/` | `overview/` 项目总览，`platform/` 规范，周报与工作记录（目前平铺在 `docs/` 顶层），AST 线的实验报告 | [`docs/README.md`](docs/README.md) |
 | `knowledge_base/` | 文献库，`data/papers.json` 是文献元数据主表 | [`knowledge_base/README.md`](knowledge_base/README.md) |
-| `projects/` | 按课题分区的新布局，目前只有 `_template/` | [`docs/platform/01_目录与项目布局.md`](docs/platform/01_目录与项目布局.md) |
-| `tests/` | 公共模块的测试 | [`tests/README.md`](tests/README.md) |
+| `tests/` | 公共模块的测试与工具的回归测试 | [`tests/README.md`](tests/README.md) |
 | `launch/`、`configs/` | 仿真启动脚本；平台级配置与外部资产声明 | [`launch/README.md`](launch/README.md)、[`configs/README.md`](configs/README.md) |
 | `phase-aware-repro/` | 对师兄仓库 Phase-Aware LLM 元控制器的完整复现（P0-1，已完成） | [`phase-aware-repro/README.md`](phase-aware-repro/README.md) |
 | `archive/`、`artifacts/` | 归档；大文件清单与重建命令 | [`archive/README.md`](archive/README.md) |
@@ -67,7 +67,7 @@ python -m pytest -q
 ```bash
 # 校验两条线的证据链（干净检出里没有 adapter 与 .pth，用 repository 模式）
 python scripts/validate_research_artifacts.py --root research --manifest-mode repository
-python scripts/validate_research_artifacts.py --root research_safeplan --manifest-mode repository
+python scripts/validate_research_artifacts.py --root projects/safeplan_uav/research --manifest-mode repository
 
 # 清单：校验哈希，补换行规则（新增带 MANIFEST 的目录后必跑）
 python tools/manifest_eol_audit.py --root . --verify
@@ -88,14 +88,14 @@ python src/training/download_model.py                 # ModelScope 源
 python src/training/train_qlora.py                    # 默认 v5；PHI2_QWEN=1 切换 Qwen2.5-0.5B
 python src/training/merge_and_quantize.py             # GGUF 量化命令需手工执行
 
-# SafePlan 确定性修复管线（v0.3，full 1200）
-python scripts/run_repair_pilot_a_v03_pipeline_20261118.py --help
+# SafePlan 确定性修复管线（v0.3，full 1200）。项目脚本经 tools/run.py 启动，直接按路径运行找不到 src
+python tools/run.py safeplan_uav scripts/run_repair_pilot_a_v03_pipeline_20261118.py --help
 
 # 师兄仓库复现（需先 clone 上游 c767b88）
 cd phase-aware-repro && python scripts/repro_baseline_n10.py
 ```
 
-各脚本的说明见 [`scripts/README.md`](scripts/README.md) 与 [`src/training/README.md`](src/training/README.md)。
+各脚本的说明见 [`scripts/README.md`](scripts/README.md)、[`src/training/README.md`](src/training/README.md) 与 [`projects/safeplan_uav/scripts/README.md`](projects/safeplan_uav/scripts/README.md)。
 
 ## 实验室服务器
 
@@ -118,5 +118,6 @@ cd phase-aware-repro && python scripts/repro_baseline_n10.py
 | 2026-11-10 至 13 | A、B、C 三个方向的最小实验；修复数据泄漏；11-13 决定主方向为 SafePlan-UAV |
 | 2026-11-16 至 21 | SafePlan-UAV 的 S0–S5 并冻结；AST 线补 E20、E21，claim A 降级，论文主线改写 |
 | 2026-11-23 至 26 | SafePlan 冻结后的补充实验与重新审核；AST 线稿件合并；11-26 开始平台化重构 |
+| 2026-11-27 | SafePlan 线整体迁入 `projects/safeplan_uav/`；AST 线的归位推迟到 E23 pass-2 之后 |
 
-详细的演进脉络见《项目说明》。
+详细的演进脉络见《项目说明》；重构各阶段的进度见其第 10 节。

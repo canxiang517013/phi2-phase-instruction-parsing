@@ -21,6 +21,9 @@ from split_leakage_audit import (  # noqa: E402
     violations,
 )
 
+# the frozen datasets live in the SafePlan-UAV project; see docs/platform/01_目录与项目布局.md
+DATASETS = ROOT / "projects" / "safeplan_uav" / "datasets"
+
 V03_OVERLAP = [
     "ambiguous_reference_v1",
     "duplicate_assignment_v1",
@@ -32,7 +35,7 @@ V03_OVERLAP = [
 
 
 def _load(name):
-    with (ROOT / "datasets" / name).open(encoding="utf-8") as handle:
+    with (DATASETS / name).open(encoding="utf-8") as handle:
         return [json.loads(line) for line in handle if line.strip()]
 
 
@@ -49,7 +52,7 @@ def test_frozen_v03_matches_the_disclosed_template_overlap():
     assert [report[key] for key in EXACT_KEYS] == [0, 0, 0, 0]
     assert report["template_overlap"] == 6
     assert report["template_overlap_ids"] == V03_OVERLAP
-    summary = json.loads((ROOT / "datasets" / "repair_pilot_a_v0.3_summary.json").read_text(encoding="utf-8"))
+    summary = json.loads((DATASETS / "repair_pilot_a_v0.3_summary.json").read_text(encoding="utf-8"))
     assert summary["leakage_checks"]["template_overlap_ids"] == report["template_overlap_ids"]
 
 

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "registry_key": "research_safeplan",
+  "name": "SafePlan-UAV",
+  "numeric_source": "projects/safeplan_uav/docs/SafePlan_实验基座_20261120.md",
+  "extra_manifests": [
+    "projects/safeplan_uav/datasets/repair_pilot_a_v0.3_manifest.sha256",
+    "projects/safeplan_uav/datasets/repair_pilot_a_v0.4_manifest.sha256",
+    "projects/safeplan_uav/datasets/qwen05b_v04_sft_20261120/MANIFEST.sha256",
+    "projects/safeplan_uav/datasets/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256",
+    "projects/safeplan_uav/evaluation/audit_l0l1_design_basis_20261125/MANIFEST.sha256",
+    "projects/safeplan_uav/evaluation/audit_week_20261125/MANIFEST.sha256"
+  ],
+  "forbidden_extras": [
+    "oracle-free",
+    "加兜底就 unsafe=0",
+    "hybrid_safety 可单独部署",
+    "hybrid_safety 可部署",
+    "hybrid_oracle recovery 显著",
+    "hybrid_oracle 显著",
+    "v0.4 已证明自然语言泛化",
+    "自然语言泛化",
+    "98.13% 可直接对比 76.38%",
+    "v0.4 unsafe=0 是严格口径",
+    "3v3 已验证",
+    "3v3 可作主实验",
+    "3 seeds × 200 eval",
+    "零捕获事件",
+    "字段对任务必要",
+    "任务本质上需要这些字段",
+    "所有 adapter 均存在相同依赖",
+    "实机飞行",
+    "完全可复现",
+    "SOTA"
+  ],
+  "manuscript_globs": ["methods_*.md", "experiments_*.md"]
+}

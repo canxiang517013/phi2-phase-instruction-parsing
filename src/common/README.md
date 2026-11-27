@@ -40,7 +40,7 @@ python -m pytest tests/test_safety_boundaries.py tests/test_repair_operators.py 
 | 名字 | 是什么 | 在哪 |
 |---|---|---|
 | **SafetyLayer** | 方法的一部分。运行时的安全关卡，拦截不合法的指令 | 本目录的 `safety_layer.py` |
-| **task judge** | 评测里的 oracle 门。读取 `expected` 判断任务是否正确，不对就降级。**不可部署** | `scripts/run_repair_pilot_a_v03_pipeline_20261118.py` |
+| **task judge** | 评测里的 oracle 门。读取 `expected` 判断任务是否正确，不对就降级。**不可部署** | `projects/safeplan_uav/scripts/run_repair_pilot_a_v03_pipeline_20261118.py` |
 | **科研工件验证器** | 检查 claim、证据台账、清单、稿件措辞是否自洽。**与飞行安全无关** | `scripts/validate_research_artifacts.py` |
 
 ## 注意

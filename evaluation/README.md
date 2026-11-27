@@ -1,6 +1,7 @@
-# evaluation/：评测代码、冻结测试集与判定产物
+# evaluation/：AST 线的评测代码、冻结测试集与判定产物
 
-> 状态：现行说明（2026-11-26）。本目录里 **683 个文件中约 95% 是产物**，代码只有少数几个文件。内容分属两条线，目录名能看出来：`repair_pilot_*`、`audit_*` 是 SafePlan 线，其余是 AST 线。
+> 状态：现行说明（2026-11-27）。本目录现有 609 个被跟踪的文件，绝大多数是产物，代码只有少数几个文件，全部属于 AST 线。
+> SafePlan-UAV 的判定产物已于 2026-11-27 迁到 `projects/safeplan_uav/evaluation/`，说明见 [`../projects/safeplan_uav/evaluation/README.md`](../projects/safeplan_uav/evaluation/README.md)。带日期的记录里写作 `evaluation/repair_pilot_*`、`evaluation/audit_*` 的路径，现在前面多一层 `projects/safeplan_uav/`。
 
 ## 活代码（AST 线）
 
@@ -26,22 +27,6 @@
 | `results_e21/` | E21 held-out 任务族的六轮 S4 回件包（`s4_response_e21_20261121_v1` 至 `v6`，v6 是终版） |
 | `results_e23/` | E23 validator 矩阵 pass-1 与 gold 冻结（v1、v2） |
 | `P1_comm/` | 通信故障注入的离线 pilot 报告 |
-
-## SafePlan 线的产物
-
-| 目录 | 内容 |
-|---|---|
-| `repair_pilot_a_v0.1_before_after_20261110/` | v0.1 的修复前后对照 |
-| `repair_pilot_a_v0.2_policy_check_20261112/`、`…v0.2.1_…` | v0.2、v0.2.1 的策略检查 |
-| `repair_pilot_a_v0.3_pipeline_20261118/` | v0.3 确定性管线（full 1200） |
-| `repair_pilot_a_v0.3_three_method_heldout_20261120/` | 五方法对照（stress 254 / clean 202） |
-| `repair_pilot_a_v0.3_postvalidator_20261123/` | 语义后置校验评估 |
-| `repair_pilot_a_v0.3_slm_error_attribution_20261124/` | SLM 错误归因 |
-| `repair_pilot_a_v0.3_assignment_capability_20261126/` | `ASSIGNMENT_REPAIR` 能力验证（v1 结论已被 v2 推翻） |
-| `audit_week_20261125/` | 11-25 重新审核的产物 |
-| `audit_l0l1_design_basis_20261125/` | L0、L1 恢复为零的设计依据 |
-
-SafePlan 的四个评测目录带 MANIFEST，且已在 `.gitattributes` 里有字节级规则；冻结之后的目录在 2026-11-26 补上了规则。
 
 ## 文档
 

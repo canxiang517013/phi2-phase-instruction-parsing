@@ -1,14 +1,14 @@
 <!-- 由 tools/inventory.py 生成，请勿手工编辑；重新生成：python tools/inventory.py -->
 
-# 文档清单（生成于 2026-11-26，基于提交 `0bf9b6e 2026-11-26`）
+# 文档清单（生成于 2026-11-27，基于提交 `2ef9a8f 2026-11-26`）
 
 ## 按类型汇总
 
 | 扩展名 与 类型 | 数量 |
 |---|---|
 | .md 手写文档 | 469 |
-| .md 结果汇总 | 156 |
-| .txt 手写文档 | 25 |
+| .md 结果汇总 | 163 |
+| .txt 手写文档 | 27 |
 | .docx 手写文档 | 18 |
 | .md 模板 | 9 |
 | .pdf 手写文档 | 2 |
@@ -25,7 +25,7 @@
 | `.zcode/agents/research-orchestrator.md` | 手写文档 | 3.4 KB | 71 |  | 2026-11-26 | 先确定工作区 |
 | `.zcode/agents/writer-reviewer.md` | 手写文档 | 2.8 KB | 59 |  | 2026-11-26 | 先确定工作区 |
 | `AGENTS.md` | 手写文档 | 2.1 KB | 28 |  | 2026-10-22 | 实验室服务器使用规则（本项目强制遵守） |
-| `README.md` | 结果汇总 | 8.4 KB | 76 |  | 2026-11-26 | 端侧小模型驱动的多无人机：实验平台 |
+| `README.md` | 结果汇总 | 9.1 KB | 69 |  | 2026-11-26 | 端侧小模型驱动的多无人机：实验平台 |
 | `archive/2026-07_08/README.md` | 结果汇总 | 0.5 KB | 9 |  | 2026-11-26 | archive/2026-07_08/ |
 | `archive/2026-09_10/README.md` | 结果汇总 | 0.6 KB | 11 |  | 2026-11-26 | archive/2026-09_10/ |
 | `archive/2026-10-29_freeze/CHANGES.md` | 手写文档 | 2.4 KB | 39 |  | 2026-11-26 | 2026-10-29 收口变更记录 |
@@ -54,7 +54,7 @@
 | `artifacts/README.md` | 结果汇总 | 0.8 KB | 16 |  | 2026-11-26 | artifacts/：大文件清单与重建说明 |
 | `artifacts/REBUILD.md` | 手写文档 | 1.9 KB | 42 |  | 2026-11-26 | artifacts/REBUILD.md：大文件重建命令 |
 | `configs/README.md` | 结果汇总 | 1.0 KB | 15 |  | 2026-11-26 | configs/：平台级配置 |
-| `datasets/README.md` | 结果汇总 | 3.4 KB | 49 |  | 2026-11-26 | datasets/：数据集 |
+| `datasets/README.md` | 结果汇总 | 2.0 KB | 28 |  | 2026-11-26 | datasets/：Phi-2 指令解析训练集（AST 线） |
 | `docs/00_投稿约束卡_20261027.md` | 手写文档 | 5.5 KB | 68 | 是 | 2026-11-26 | 投稿约束卡（2026-10-27） |
 | `docs/01_实验基座_20261027.md` | 手写文档 | 32.1 KB | 60 | 是 | 2026-11-26 | 实验基座（2026-10-27） |
 | `docs/02_期刊调研_20261027.md` | 手写文档 | 14.9 KB | 67 | 是 | 2026-11-26 | 期刊调研：Aerospace Science and Technology（2026-10-27） |
@@ -62,34 +62,33 @@
 | `docs/04_交叉分析_20261027.md` | 手写文档 | 16.2 KB | 60 | 是 | 2026-11-26 | 交叉分析（2026-10-27） |
 | `docs/05_补实验清单_20261027.md` | 手写文档 | 12.7 KB | 57 | 是 | 2026-11-26 | 补实验清单（2026-10-27） |
 | `docs/10月28日工作记录_20261028.md` | 手写文档 | 3.8 KB | 62 | 是 | 2026-10-27 | 10 月 28 日工作记录（2026-10-28） |
-| `docs/11月10日工作记录_20261110.md` | 手写文档 | 10.4 KB | 144 | 是 | 2026-11-26 | 11 月 10 日工作记录（2026-11-10） |
-| `docs/11月11日工作记录_20261111.md` | 手写文档 | 12.1 KB | 136 | 是 | 2026-11-26 | 11 月 11 日工作记录（2026-11-11） |
-| `docs/11月12日工作记录_20261112.md` | 手写文档 | 12.3 KB | 182 | 是 | 2026-11-26 | 11 月 12 日工作记录（2026-11-12） |
-| `docs/11月13日工作记录_20261113.md` | 手写文档 | 8.3 KB | 195 | 是 | 2026-11-12 | 11 月 13 日工作记录（2026-11-13） |
-| `docs/11月16-20日工作核验与偏差清单_20261120.md` | 手写文档 | 20.1 KB | 69 | 是 | 2026-11-19 | 11/16–11/20 本周工作独立核验与偏差清单（2026-11-20） |
-| `docs/11月16日工作记录_20261116.md` | 手写文档 | 8.2 KB | 169 | 是 | 2026-11-26 | 11 月 16 日工作记录（2026-11-16） |
-| `docs/11月17日工作记录_20261117.md` | 手写文档 | 7.0 KB | 178 | 是 | 2026-11-26 | 11 月 17 日工作记录（2026-11-17） |
-| `docs/11月18日工作记录_20261118.md` | 手写文档 | 8.4 KB | 161 | 是 | 2026-11-26 | 11 月 18 日工作记录（2026-11-18） |
-| `docs/11月19日工作记录_20261119.md` | 手写文档 | 7.9 KB | 238 | 是 | 2026-11-26 | 11 月 19 日工作记录（2026-11-19） |
+| `docs/11月10日工作记录_20261110.md` | 手写文档 | 10.8 KB | 136 | 是 | 2026-11-26 | 11 月 10 日工作记录（2026-11-10） |
+| `docs/11月11日工作记录_20261111.md` | 手写文档 | 12.5 KB | 132 | 是 | 2026-11-26 | 11 月 11 日工作记录（2026-11-11） |
+| `docs/11月12日工作记录_20261112.md` | 手写文档 | 12.8 KB | 174 | 是 | 2026-11-26 | 11 月 12 日工作记录（2026-11-12） |
+| `docs/11月13日工作记录_20261113.md` | 手写文档 | 8.5 KB | 194 | 是 | 2026-11-12 | 11 月 13 日工作记录（2026-11-13） |
+| `docs/11月16日工作记录_20261116.md` | 手写文档 | 8.5 KB | 162 | 是 | 2026-11-26 | 11 月 16 日工作记录（2026-11-16） |
+| `docs/11月17日工作记录_20261117.md` | 手写文档 | 7.3 KB | 169 | 是 | 2026-11-26 | 11 月 17 日工作记录（2026-11-17） |
+| `docs/11月18日工作记录_20261118.md` | 手写文档 | 8.6 KB | 161 | 是 | 2026-11-26 | 11 月 18 日工作记录（2026-11-18） |
+| `docs/11月19日工作记录_20261119.md` | 手写文档 | 8.3 KB | 236 | 是 | 2026-11-26 | 11 月 19 日工作记录（2026-11-19） |
 | `docs/11月2-3日任务核验_20261104.md` | 手写文档 | 3.7 KB | 42 | 是 | 2026-11-26 | 11/2–11/3 任务核验与 11/4 衔接（2026-11-04） |
 | `docs/11月2-3日数值异常诊断_20261103.md` | 手写文档 | 11.5 KB | 114 | 是 | 2026-11-26 | 11/2–11/3 实验数值异常诊断（2026-11-03） |
-| `docs/11月20日工作记录_20261120.md` | 手写文档 | 15.3 KB | 102 | 是 | 2026-11-26 | 11 月 20 日工作记录（2026-11-20） |
-| `docs/11月23日工作记录_20261123.md` | 手写文档 | 7.9 KB | 76 | 是 | 2026-11-26 | 11 月 23 日工作记录（2026-11-23） |
-| `docs/11月24日工作记录_20261124.md` | 手写文档 | 6.2 KB | 93 | 是 | 2026-11-26 | 11 月 24 日工作记录（2026-11-24） |
-| `docs/11月25日工作记录_20261125.md` | 手写文档 | 5.8 KB | 86 | 是 | 2026-11-26 | 11 月 25 日工作记录（2026-11-25） |
-| `docs/11月25日补充工作记录_20261125.md` | 手写文档 | 8.6 KB | 104 | 是 | 2026-11-26 | 11 月 25 日补充工作记录（2026-11-25） |
-| `docs/11月26日工作记录_20261126.md` | 手写文档 | 6.1 KB | 81 | 是 | 2026-11-26 | 11 月 26 日工作记录（2026-11-26） |
-| `docs/11月27日工作记录_20261127.md` | 手写文档 | 6.6 KB | 78 | 是 | 2026-11-26 | 11 月 27 日工作记录（2026-11-27） |
+| `docs/11月20日工作记录_20261120.md` | 手写文档 | 15.8 KB | 101 | 是 | 2026-11-26 | 11 月 20 日工作记录（2026-11-20） |
+| `docs/11月23日工作记录_20261123.md` | 手写文档 | 8.1 KB | 76 | 是 | 2026-11-26 | 11 月 23 日工作记录（2026-11-23） |
+| `docs/11月24日工作记录_20261124.md` | 手写文档 | 6.4 KB | 93 | 是 | 2026-11-26 | 11 月 24 日工作记录（2026-11-24） |
+| `docs/11月25日工作记录_20261125.md` | 手写文档 | 5.9 KB | 86 | 是 | 2026-11-26 | 11 月 25 日工作记录（2026-11-25） |
+| `docs/11月25日补充工作记录_20261125.md` | 手写文档 | 8.7 KB | 103 | 是 | 2026-11-26 | 11 月 25 日补充工作记录（2026-11-25） |
+| `docs/11月26日工作记录_20261126.md` | 手写文档 | 6.2 KB | 81 | 是 | 2026-11-26 | 11 月 26 日工作记录（2026-11-26） |
+| `docs/11月27日工作记录_20261127.md` | 手写文档 | 6.7 KB | 78 | 是 | 2026-11-26 | 11 月 27 日工作记录（2026-11-27） |
 | `docs/11月3日改动清单_20261103.md` | 手写文档 | 4.0 KB | 78 | 是 | 2026-11-26 | 11 月 3 日改动清单（2026-11-03） |
 | `docs/11月4日工作记录_20261104.md` | 手写文档 | 3.1 KB | 84 | 是 | 2026-11-26 | 11 月 4 日工作记录（2026-11-04） |
 | `docs/11月5日工作记录_20261105.md` | 手写文档 | 4.4 KB | 140 | 是 | 2026-11-26 | 11 月 5 日工作记录（2026-11-05） |
 | `docs/11月6日工作记录_20261106.md` | 手写文档 | 5.4 KB | 153 | 是 | 2026-11-26 | 11 月 6 日工作记录（2026-11-06） |
-| `docs/11月9日工作记录_20261109.md` | 手写文档 | 11.3 KB | 189 | 是 | 2026-11-26 | 11 月 9 日工作记录（2026-11-09） |
+| `docs/11月9日工作记录_20261109.md` | 手写文档 | 11.5 KB | 185 | 是 | 2026-11-26 | 11 月 9 日工作记录（2026-11-09） |
 | `docs/2026年8月工作汇报.docx` | 手写文档 | 43.5 KB | — |  | 2026-10-12 |  |
 | `docs/2026年8月工作汇报_舒毓川.docx` | 手写文档 | 53.3 KB | — |  | 2026-10-12 |  |
 | `docs/3D修复四臂实验结果_20261024.md` | 手写文档 | 6.6 KB | 82 | 是 | 2026-10-26 | 3D 控制器修复 + 执行器滞后：四臂实验结果（2026-10-24） |
 | `docs/3D前馈平滑实现记录_20261103.md` | 手写文档 | 8.6 KB | 132 | 是 | 2026-11-26 | 3D 动作前馈/平滑实现记录（2026-11-03） |
-| `docs/3D博弈环境实施记录_20261104.md` | 手写文档 | 16.9 KB | 82 | 是 | 2026-11-26 | 3D 多机博弈环境实施记录（2026-11-04） |
+| `docs/3D博弈环境实施记录_20261104.md` | 手写文档 | 17.1 KB | 82 | 是 | 2026-11-26 | 3D 多机博弈环境实施记录（2026-11-04） |
 | `docs/3D定位决策_20261027.md` | 手写文档 | 3.6 KB | 48 | 是 | 2026-10-27 | 3D 定位决策（2026-10-27，提前于计划中的 10/30 节点） |
 | `docs/3D定位决策_20261030.md` | 手写文档 | 6.9 KB | 76 | 是 | 2026-11-26 | 3D 定位决策（2026-10-30 定稿） |
 | `docs/3D扩展技术方案.md` | 手写文档 | 10.8 KB | 154 |  | 2026-10-19 | 2D → 3D MAPPO 环境扩展技术方案 |
@@ -97,22 +96,12 @@
 | `docs/3D第三轮归因结果_20261027.md` | 手写文档 | 5.4 KB | 79 | 是 | 2026-10-26 | 第三轮归因结果：Arm F / Arm G / 执行器降速 probe（2026-10-27） |
 | `docs/3D第二轮实验结果与归因_20261024.md` | 手写文档 | 5.7 KB | 88 | 是 | 2026-11-12 | 第二轮结果与归因：late 生效后反而退化（2026-10-24） |
 | `docs/3v3对抗系统技术方案.md` | 手写文档 | 9.0 KB | 190 |  | 2026-10-19 | 3v3 无人机对抗系统技术方案 |
-| `docs/3v3随机化3seeds_20261120.md` | 手写文档 | 5.5 KB | 123 | 是 | 2026-11-19 | 3v3 对抗随机化 + 3 seeds 执行报告（2026-11-20） |
 | `docs/AST_GateA2e与冻结tag决策材料_20261126.md` | 手写文档 | 5.2 KB | 62 | 是 | 2026-11-26 | Gate A2e / 冻结 tag / GGUF 回传 决策材料包（2026-11-26） |
 | `docs/AST修改完善方案_20261119.md` | 手写文档 | 34.9 KB | 44 | 是 | 2026-11-26 | AST 投稿修改完善方案（论文 + 实验）（2026-11-19） |
 | `docs/ArmF执行记录_20261027.md` | 手写文档 | 4.2 KB | 77 | 是 | 2026-10-26 | Arm F 执行记录（2026-10-27） |
-| `docs/A方向RepairBeforeAfter_20261110.md` | 手写文档 | 7.1 KB | 173 | 是 | 2026-11-26 | A 方向 Repair Before/After 报告（2026-11-10） |
-| `docs/A方向RepairPilot_v0.2_20261112.md` | 手写文档 | 8.5 KB | 241 | 是 | 2026-11-12 | A 方向 Repair Pilot 数据集 v0.2 报告（2026-11-12） |
-| `docs/A方向v0.2.1_证据修复_20261112.md` | 手写文档 | 4.7 KB | 119 | 是 | 2026-11-12 | A 方向 v0.2.1：分组 split 与指标拆分（P0 修复记录） |
-| `docs/B方向通信因子分析_20261111.md` | 手写文档 | 7.7 KB | 120 | 是 | 2026-11-26 | B 方向通信因子分析（2026-11-11） |
-| `docs/B方向通信扰动实验_20261110.md` | 手写文档 | 7.8 KB | 180 | 是 | 2026-11-12 | B 方向通信扰动重设计实验报告（2026-11-10） |
-| `docs/C方向增强分配40集_20261112.md` | 手写文档 | 8.0 KB | 161 | 是 | 2026-11-12 | C 方向增强分配 40 集结果报告（2026-11-12） |
-| `docs/C方向增强场景Smoke_20261111.md` | 手写文档 | 6.2 KB | 139 | 是 | 2026-11-26 | C 方向增强场景 Smoke 报告（2026-11-11） |
-| `docs/ERRATA_20261112.md` | 手写文档 | 6.5 KB | 98 | 是 | 2026-11-12 | ERRATA（2026-11-12，P0 证据修复） |
+| `docs/ERRATA_20261112.md` | 手写文档 | 6.8 KB | 96 | 是 | 2026-11-12 | ERRATA（2026-11-12，P0 证据修复） |
 | `docs/F_G归因表_20261029.md` | 手写文档 | 6.5 KB | 83 | 是 | 2026-10-27 | F/G 归因表（2026-10-29） |
 | `docs/GitHub多机3D博弈项目对照与数据方案_20261106.md` | 手写文档 | 11.4 KB | 56 | 是 | 2026-11-26 | GitHub 多机 3D 博弈/编队项目对照与本项目数据方案（2026-11-06） |
-| `docs/HiddenCheck迁移对照表_20261116.md` | 手写文档 | 3.9 KB | 46 | 是 | 2026-11-26 | Hidden Check 迁移对照表（MultiUAV-Plat → SafePlan-UAV v0.3） |
-| `docs/HiddenCheck迁移对照表_定稿_20261125.md` | 手写文档 | 8.4 KB | 61 | 是 | 2026-11-26 | Hidden Check 迁移对照表定稿（MultiUAV-Plat → SafePlan-UAV） |
 | `docs/LMUCS_440全量结果_20261104.md` | 手写文档 | 4.0 KB | 100 | 是 | 2026-11-26 | LMUCS adapted 440 + robust 160 全量结果（2026-11-04） |
 | `docs/LMUCS_六指标汇总_20261105.md` | 结果汇总 | 7.2 KB | 171 | 是 | 2026-11-26 | LMUCS 六指标与三口径汇总（2026-11-05） |
 | `docs/LMUCS适配层实现记录_20261103.md` | 手写文档 | 5.8 KB | 114 | 是 | 2026-11-26 | LMUCS 适配层实现记录（2026-11-03） |
@@ -124,24 +113,11 @@
 | `docs/P0-4_接口定义与实施计划.md` | 手写文档 | 4.4 KB | 65 |  | 2026-11-26 | P0-4 接口定义与实施计划（SLM+MAPPO 双机闭环） |
 | `docs/P0_6_清理待确认_20261112.md` | 手写文档 | 5.4 KB | 105 | 是 | 2026-11-12 | P0-6 根目录清理记录（2026-11-12） |
 | `docs/P0_执行手册_20261027.md` | 手写文档 | 15.4 KB | 86 | 是 | 2026-11-26 | P0 执行手册（2026-10-27） |
-| `docs/P0整改记录_20261112.md` | 手写文档 | 5.8 KB | 149 | 是 | 2026-11-12 | P0 整改记录（2026-11-12） |
-| `docs/Qwen05BRepairSFT_smoke_20261119.md` | 手写文档 | 9.7 KB | 238 | 是 | 2026-11-19 | Qwen0.5B Repair SFT Smoke 报告（2026-11-19） |
-| `docs/Qwen05B提示字段消融_20261120.md` | 手写文档 | 9.0 KB | 115 | 是 | 2026-11-19 | Qwen0.5B 提示字段消融：`task_type` / `scenario_family`（2026-11-20） |
-| `docs/README.md` | 结果汇总 | 12.4 KB | 43 |  | 2026-11-26 | docs/：文档索引 |
+| `docs/P0整改记录_20261112.md` | 手写文档 | 6.1 KB | 148 | 是 | 2026-11-12 | P0 整改记录（2026-11-12） |
+| `docs/README.md` | 结果汇总 | 13.6 KB | 45 |  | 2026-11-26 | docs/：文档索引 |
 | `docs/RECONFIGURE修复验证_20261105.md` | 手写文档 | 5.0 KB | 193 | 是 | 2026-11-26 | RECONFIGURE 契约修复与 WSL 部署验证（2026-11-05） |
 | `docs/RECONFIGURE重跑报告_20261106.md` | 手写文档 | 2.5 KB | 50 | 是 | 2026-11-26 | RECONFIGURE 契约修复重跑报告（2026-11-06） |
-| `docs/RUN_META.md` | 手写文档 | 2.9 KB | 69 |  | 2026-11-12 | RUN_META 规范（P0-1） |
-| `docs/RepairPilotA_v0.3三方法heldout对照_20261120.md` | 手写文档 | 22.8 KB | 74 | 是 | 2026-11-19 | RepairPilot A v0.3 三方法 heldout 对照报告（2026-11-20） |
-| `docs/RepairPilotA_v0.3数据生成_20261117.md` | 手写文档 | 8.1 KB | 234 | 是 | 2026-11-19 | Repair Pilot A v0.3 数据生成报告（2026-11-17） |
-| `docs/RepairPilotA_v0.3确定性Pipeline_20261118.md` | 手写文档 | 7.5 KB | 200 | 是 | 2026-11-19 | Repair Pilot A v0.3 确定性 Pipeline 报告（2026-11-18） |
-| `docs/RepairPilotA_v0.3语义后置校验_20261123.md` | 手写文档 | 8.2 KB | 76 | 是 | 2026-11-26 | SafePlan-UAV 语义后置校验（semantic post-validator）评估报告（2026-11-23） |
-| `docs/RepairPilotA_v0.3错误归因与GRPO建议_20261124.md` | 手写文档 | 6.8 KB | 70 | 是 | 2026-11-26 | SLM 错误归因与 GRPO go/no-go 建议（2026-11-24） |
-| `docs/RepairPilotA_v0.4独立heldout与seeds复跑_20261125.md` | 手写文档 | 7.9 KB | 79 | 是 | 2026-11-26 | v0.4 独立 heldout（template-disjoint）与多 seed 复跑报告（2026-11-25） |
-| `docs/SafePlanUAV_ASSIGNMENT_REPAIR接入与契约_20261126.md` | 手写文档 | 4.9 KB | 73 | 是 | 2026-11-26 | ASSIGNMENT_REPAIR 接入执行层：契约与能力验证（2026-11-26） |
-| `docs/SafePlanUAV_deterministic_L0L1恢复为零的设计依据_20261125.md` | 手写文档 | 14.9 KB | 68 | 是 | 2026-11-26 | deterministic 在 L0/L1 的任务恢复为 0：设计依据（2026-11-25） |
-| `docs/SafePlanUAV_mission_recovery指标定义_20261126.md` | 手写文档 | 3.7 KB | 55 | 是 | 2026-11-26 | SafePlan-UAV mission recovery 指标定义（2026-11-26） |
-| `docs/SafePlanUAV_v0.3_schema设计_20261116.md` | 手写文档 | 9.4 KB | 195 | 是 | 2026-11-19 | SafePlan-UAV v0.3 Schema 设计草案（2026-11-16） |
-| `docs/SafePlan_实验基座_20261120.md` | 手写文档 | 8.9 KB | 103 | 是 | 2026-11-19 | SafePlan-UAV 实验基座（2026-11-20，proposed S0 数字源） |
+| `docs/RUN_META.md` | 手写文档 | 3.3 KB | 69 |  | 2026-11-12 | RUN_META 规范（P0-1） |
 | `docs/engineering/01_全量文件梳理.md` | 手写文档 | 6.8 KB | 110 |  | 2026-10-15 | 01 · 全量文件梳理报告 |
 | `docs/engineering/02_命名与目录规范.md` | 手写文档 | 8.3 KB | 104 |  | 2026-10-15 | 02 · 项目命名与目录规范 |
 | `docs/engineering/03_目标架构_3v3对抗.md` | 手写文档 | 11.6 KB | 83 |  | 2026-10-15 | 03 · 目标架构设计（3v3 对抗） |
@@ -156,28 +132,29 @@
 | `docs/overview/baseline/server_inventory_20261126.txt` | 手写文档 | 7.7 KB | 155 | 是 | 2026-11-26 | captured: read-only inventory of /home/abc/桌面/syc (generated by ZCode session, 2026-11-26) |
 | `docs/overview/baseline/validator_baseline_20261126.txt` | 手写文档 | 6.3 KB | 48 | 是 | 2026-11-26 | validator baseline on the snapshot (2026-11-26); interpreter: main checkout .venv, python  |
 | `docs/overview/baseline/verification_stage2_20261126.txt` | 手写文档 | 0.9 KB | 21 | 是 | 2026-11-26 | 阶段 2 验证记录（2026-11-26，分支 restructure/platform-v1，提交前） |
-| `docs/overview/inventory/data_results.md` | 手写文档 | 6.2 KB | 68 |  | 2026-11-26 | 数据与结果目录清单（生成于 2026-11-26，基于提交 `d63e41a 2026-11-26`） |
-| `docs/overview/inventory/documents.md` | 手写文档 | 105.6 KB | 58 |  | 2026-11-26 | 文档清单（生成于 2026-11-26，基于提交 `d63e41a 2026-11-26`） |
-| `docs/overview/inventory/modules.md` | 手写文档 | 48.0 KB | 63 |  | 2026-11-26 | 代码模块清单（生成于 2026-11-26，基于提交 `0bf9b6e 2026-11-26`） |
-| `docs/overview/inventory/tree.md` | 手写文档 | 1.5 KB | 30 |  | 2026-11-26 | 目录结构（生成于 2026-11-26，基于提交 `0bf9b6e 2026-11-26`，跟踪文件 3200 个，共 309.89 MB） |
-| `docs/overview/migrations/stage3a_safeplan.plan.md` | 手写文档 | 16.0 KB | 78 |  |  | 阶段 3a：SafePlan-UAV 线归位的路径映射（待审阅） |
+| `docs/overview/inventory/data_results.md` | 手写文档 | 7.0 KB | 60 |  | 2026-11-26 | 数据与结果目录清单（生成于 2026-11-26，基于提交 `0bf9b6e 2026-11-26`） |
+| `docs/overview/inventory/documents.md` | 手写文档 | 108.4 KB | 57 |  | 2026-11-26 | 文档清单（生成于 2026-11-26，基于提交 `0bf9b6e 2026-11-26`） |
+| `docs/overview/inventory/modules.md` | 手写文档 | 48.8 KB | 63 |  | 2026-11-26 | 代码模块清单（生成于 2026-11-27，基于提交 `2ef9a8f 2026-11-26`） |
+| `docs/overview/inventory/tree.md` | 手写文档 | 1.4 KB | 29 |  | 2026-11-26 | 目录结构（生成于 2026-11-27，基于提交 `2ef9a8f 2026-11-26`，跟踪文件 3213 个，共 310.03 MB） |
+| `docs/overview/migrations/stage3a_safeplan.plan.md` | 手写文档 | 16.0 KB | 84 |  | 2026-11-26 | 阶段 3a：SafePlan-UAV 线归位的路径映射（待审阅） |
 | `docs/overview/migrations/stage3a_safeplan.plan.txt` | 手写文档 | 12.9 KB | 46 |  | 2026-11-26 | mapped files=439 move units=111 destination clashes=0 |
 | `docs/overview/migrations/stage3a_safeplan.rewrite_dryrun.txt` | 手写文档 | 5.8 KB | 95 |  | 2026-11-26 | would rewrite README.md |
-| `docs/overview/项目说明.md` | 手写文档 | 70.0 KB | 73 |  | 2026-11-26 | 项目说明：端侧小模型驱动的多无人机 |
-| `docs/platform/01_目录与项目布局.md` | 手写文档 | 7.2 KB | 94 |  | 2026-11-26 | 01 · 目录与项目布局 |
+| `docs/overview/migrations/stage3a_safeplan.rewrite_log.txt` | 手写文档 | 7.2 KB | 89 |  |  | rewrote README.md |
+| `docs/overview/migrations/stage3a_safeplan.rewrite_log_pass3.txt` | 手写文档 | 1.9 KB | 32 |  |  | rewrote README.md |
+| `docs/overview/项目说明.md` | 手写文档 | 70.8 KB | 73 |  | 2026-11-26 | 项目说明：端侧小模型驱动的多无人机 |
+| `docs/platform/01_目录与项目布局.md` | 手写文档 | 8.1 KB | 86 |  | 2026-11-26 | 01 · 目录与项目布局 |
 | `docs/platform/02_命名规范.md` | 手写文档 | 4.6 KB | 83 |  | 2026-11-26 | 02 · 命名规范 |
-| `docs/platform/03_数据与结果存储规范.md` | 手写文档 | 9.3 KB | 97 |  | 2026-11-26 | 03 · 数据与结果存储规范 |
-| `docs/platform/04_文档体系规范.md` | 手写文档 | 4.8 KB | 88 |  | 2026-11-26 | 04 · 文档体系规范 |
-| `docs/platform/05_证据链与科研工作区规范.md` | 手写文档 | 8.1 KB | 115 |  | 2026-11-26 | 05 · 证据链与科研工作区规范 |
-| `docs/platform/06_环境与依赖.md` | 手写文档 | 3.9 KB | 70 |  | 2026-11-26 | 06 · 环境与依赖 |
-| `docs/platform/07_新增项目流程.md` | 手写文档 | 2.8 KB | 55 |  | 2026-11-26 | 07 · 新增项目流程 |
-| `docs/platform/08_同步runbook.md` | 手写文档 | 5.1 KB | 66 |  | 2026-11-26 | 08 · 同步 runbook |
-| `docs/platform/README.md` | 结果汇总 | 2.3 KB | 21 |  | 2026-11-26 | docs/platform/：平台规范 |
+| `docs/platform/03_数据与结果存储规范.md` | 手写文档 | 10.8 KB | 82 |  | 2026-11-26 | 03 · 数据与结果存储规范 |
+| `docs/platform/04_文档体系规范.md` | 手写文档 | 4.9 KB | 88 |  | 2026-11-26 | 04 · 文档体系规范 |
+| `docs/platform/05_证据链与科研工作区规范.md` | 手写文档 | 12.0 KB | 103 |  | 2026-11-26 | 05 · 证据链与科研工作区规范 |
+| `docs/platform/06_环境与依赖.md` | 手写文档 | 4.7 KB | 72 |  | 2026-11-26 | 06 · 环境与依赖 |
+| `docs/platform/07_新增项目流程.md` | 手写文档 | 3.7 KB | 67 |  | 2026-11-26 | 07 · 新增项目流程 |
+| `docs/platform/08_同步runbook.md` | 手写文档 | 8.9 KB | 61 |  | 2026-11-26 | 08 · 同步 runbook |
+| `docs/platform/README.md` | 结果汇总 | 2.7 KB | 23 |  | 2026-11-26 | docs/platform/：平台规范 |
 | `docs/px4_ws架构分析与Phi2集成记录.docx` | 手写文档 | 43.3 KB | — |  | 2026-10-12 |  |
 | `docs/repo/README.md` | 结果汇总 | 0.6 KB | 12 |  | 2026-11-26 | docs/repo/：仓库级记录 |
 | `docs/reports/README.md` | 结果汇总 | 0.7 KB | 9 |  | 2026-11-26 | docs/reports/：周报、工作记录、工作计划 |
 | `docs/training_runs/20261015_v6_3_4090/train_peak_vram.txt` | 手写文档 | 0.0 KB | 1 |  | 2026-10-22 | 5084.1 |
-| `docs/v0.4提示去字段重训与新heldout_20261120.md` | 手写文档 | 7.2 KB | 141 | 是 | 2026-11-19 | v0.4 提示去字段重训与新 heldout 报告（2026-11-20） |
 | `docs/v6.3_D4门禁报告_20261026.md` | 手写文档 | 4.4 KB | 69 | 是 | 2026-10-26 | v6.3 D4 门禁评测报告（2026-10-26） |
 | `docs/weekly_report_check.docx` | 手写文档 | 26.2 KB | — |  | 2026-11-26 |  |
 | `docs/下一周科研工作计划_20261024-1028_补全版.md` | 手写文档 | 15.5 KB | 65 | 是 | 2026-10-26 | 下一周科研工作计划（10 月 24 日–10 月 28 日）· 补全版 |
@@ -231,13 +208,9 @@
 | `docs/文献精读2026/阅读提纲_Kong2024_20261026.md` | 手写文档 | 2.7 KB | 36 | 是 | 2026-10-26 | 阅读提纲：Kong et al. (2024)（10/24 任务补档） |
 | `docs/文献精读2026/阅读记录_Tang2024_难点方法与数据集_20261027.md` | 手写文档 | 8.0 KB | 77 | 是 | 2026-10-26 | 阅读记录：Tang et al. (2024) 难点、方法与数据集（10/27） |
 | `docs/文献调研与投稿评估报告_2026-10.md` | 手写文档 | 17.4 KB | 73 | 是 | 2026-10-13 | 文献调研与投稿评估报告：从训练时元控制到运行时相位瓶颈 |
-| `docs/方向选择memo_20261113.md` | 手写文档 | 8.0 KB | 221 | 是 | 2026-11-12 | 方向选择 Memo：SafePlan-UAV 主线确定（2026-11-13） |
-| `docs/最小实验汇总表_20261113.md` | 结果汇总 | 10.3 KB | 189 | 是 | 2026-11-12 | A/B/C 最小实验汇总表与 go/no-go 决策（2026-11-13） |
-| `docs/最小方向决策实验结果_20261105.md` | 手写文档 | 10.8 KB | 178 | 是 | 2026-11-26 | 最小方向决策实验结果与建议 |
 | `docs/期刊论文写作流程_20261027.md` | 手写文档 | 4.6 KB | 81 | 是 | 2026-11-26 | 期刊论文写作流程（项目 → 调研 → 实验 → 写作 → 投稿） |
-| `docs/本周工作重新审核报告_20261125.md` | 手写文档 | 17.9 KB | 73 | 是 | 2026-11-26 | 本周（11/23–11/27）工作重新审核报告 |
 | `docs/架构分析与推进方案_2026-10.md` | 手写文档 | 13.3 KB | 103 | 是 | 2026-11-26 | 架构分析与推进方案：相位条件化云-边-端系统 |
-| `docs/科研质量审计_20260912-20261112.md` | 手写文档 | 42.0 KB | 87 | 是 | 2026-11-12 | 科研质量审计报告（2026-09-12—2026-11-12） |
+| `docs/科研质量审计_20260912-20261112.md` | 手写文档 | 42.4 KB | 87 | 是 | 2026-11-12 | 科研质量审计报告（2026-09-12—2026-11-12） |
 | `docs/端侧指令解析Demo验收记录.docx` | 手写文档 | 40.2 KB | — |  | 2026-10-12 |  |
 | `docs/组会报告_研究方向调整建议_20261104.docx` | 手写文档 | 43.3 KB | — | 是 | 2026-11-26 |  |
 | `docs/组会报告_研究方向调整建议_20261104.md` | 手写文档 | 34.1 KB | 122 | 是 | 2026-11-26 | 研究方向调整评估报告 |
@@ -264,7 +237,6 @@
 | `docs/舒毓川_组会汇报_20261116.pptx` | 手写文档 | 429.2 KB | — | 是 | 2026-11-26 |  |
 | `docs/训练迁移指南.md` | 手写文档 | 14.4 KB | 137 |  | 2026-10-15 | Phi-2 QLoRA 训练迁移包 — 实验室主机部署指南 |
 | `docs/论文主体分析提示词_20261027.md` | 手写文档 | 15.2 KB | 83 | 是 | 2026-11-26 | 论文主体分析提示词（实验审计 → 方法梳理 → 文献差距 → 交叉分析 → 补实验） |
-| `docs/问题成因与影响分析_20261120.md` | 手写文档 | 19.9 KB | 44 | 是 | 2026-11-19 | 本周问题成因、影响与处置分析（2026-11-20） |
 | `docs/项目参数总表_20261103.md` | 手写文档 | 29.2 KB | 80 | 是 | 2026-11-26 | 当前项目参数总表与一致性分析（2026-11-03） |
 | `docs/项目参数附录_20261103.md` | 手写文档 | 40.6 KB | 98 | 是 | 2026-11-26 | 项目参数附录（全量中文解析） |
 | `eval_out/phase_consistency_report.md` | 手写文档 | 5.0 KB | 62 |  | 2026-10-18 | 规则引擎 vs 云端 LLM 相位推断一致性报告 |
@@ -273,13 +245,10 @@
 | `evaluation/P0-2plus_v6修复实验记录.md` | 手写文档 | 7.4 KB | 82 |  | 2026-10-13 | v6 z 去指纹修复实验记录（P0-2 深度分析处方 #1 的实施与检验） |
 | `evaluation/P0-3_实验记录.md` | 手写文档 | 5.4 KB | 42 |  | 2026-11-26 | P0-3 Phase 因果消融 · 实验记录（G1-G7 七组对照） |
 | `evaluation/P1_comm/pilot_report.md` | 手写文档 | 1.0 KB | 15 |  | 2026-10-12 | P1 通信故障注入 · 离线 pilot 报告 |
-| `evaluation/README.md` | 结果汇总 | 3.3 KB | 50 |  | 2026-11-26 | evaluation/：评测代码、冻结测试集与判定产物 |
+| `evaluation/README.md` | 结果汇总 | 2.6 KB | 35 |  | 2026-11-26 | evaluation/：AST 线的评测代码、冻结测试集与判定产物 |
 | `evaluation/attestation_reviewer1_20261121.md` | 手写文档 | 1.7 KB | 32 | 是 | 2026-11-26 | Retrospective Attestation — 审查人 1（真实当前日期签署） |
 | `evaluation/attestation_reviewer2_20261121.md` | 手写文档 | 1.7 KB | 32 | 是 | 2026-11-26 | Retrospective Attestation — 审查人 2（真实当前日期签署） |
 | `evaluation/audit_e21_signoff_timeline_v2.md` | 手写文档 | 2.8 KB | 37 |  | 2026-11-26 | E21 双签时间线审计（修订版 v2，2026-11-21） |
-| `evaluation/audit_l0l1_design_basis_20261125/summary.md` | 结果汇总 | 7.8 KB | 61 |  | 2026-11-26 | L0/L1 deterministic recovery = 0: design-basis audit (2026-11-25) |
-| `evaluation/audit_week_20261125/expD_rcA_summary.md` | 手写文档 | 1.0 KB | 16 |  | 2026-11-26 | 实验 D：RC-A 是 shortcut 字段误导还是训练分布缺口 |
-| `evaluation/audit_week_20261125/rejudge_summary.md` | 手写文档 | 2.3 KB | 30 |  | 2026-11-26 | 审核重判摘要（统一口径：真实 SafetyLayer + 含 formation） |
 | `evaluation/b1b_qwen_baseline.md` | 手写文档 | 5.5 KB | 73 |  | 2026-11-26 | B1b：Qwen2.5-0.5B-Instruct 公平外部基线（2026-10-28） |
 | `evaluation/e21_coverage_matrix.md` | 手写文档 | 1.2 KB | 21 |  | 2026-11-26 | E21 v2 覆盖矩阵（冻结） |
 | `evaluation/e21_judge_equivalence.md` | 手写文档 | 0.3 KB | 5 |  | 2026-11-26 | E21 判分等价检查（归档输出重判） |
@@ -306,16 +275,6 @@
 | `evaluation/quant_replication_20261028.md` | 手写文档 | 8.4 KB | 60 | 是 | 2026-11-26 | Q4 悬崖复现报告（2026-10-28） |
 | `evaluation/readme_errata_dualsig_20261121.md` | 结果汇总 | 0.9 KB | 12 | 是 | 2026-11-26 | README 勘误：v3 第 23 行历史表述已被取代（2026-11-21） |
 | `evaluation/reconfigure_shadow_replay_20261106.md` | 手写文档 | 2.1 KB | 58 | 是 | 2026-11-26 | RECONFIGURE shadow replay (2026-11-06) |
-| `evaluation/repair_pilot_a_v0.1_before_after_20261110/summary.md` | 结果汇总 | 1.7 KB | 34 |  | 2026-11-26 | Repair pilot A v0.1 before/after（2026-11-10） |
-| `evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/all/summary.md` | 结果汇总 | 2.4 KB | 40 |  | 2026-11-12 | Repair pilot A repair_pilot_a_v0.2.1 before/after |
-| `evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout/summary.md` | 结果汇总 | 2.4 KB | 40 |  | 2026-11-12 | Repair pilot A repair_pilot_a_v0.2.1 before/after |
-| `evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/train/summary.md` | 结果汇总 | 2.4 KB | 40 |  | 2026-11-12 | Repair pilot A repair_pilot_a_v0.2.1 before/after |
-| `evaluation/repair_pilot_a_v0.2_policy_check_20261112/summary.md` | 结果汇总 | 1.9 KB | 37 |  | 2026-11-19 | Repair pilot A v0.1 before/after（2026-11-10） |
-| `evaluation/repair_pilot_a_v0.3_pipeline_20261118/summary.md` | 结果汇总 | 1.5 KB | 39 |  | 2026-11-19 | Repair Pilot A v0.3 deterministic pipeline（2026-11-18） |
-| `evaluation/repair_pilot_a_v0.3_postvalidator_20261123/summary.md` | 结果汇总 | 0.9 KB | 15 |  | 2026-11-26 | 语义后置校验（semantic post-validator）评估摘要（2026-11-23） |
-| `evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/summary.md` | 结果汇总 | 0.9 KB | 16 |  | 2026-11-26 | SLM 错误归因摘要（2026-11-24） |
-| `evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/ARTIFACT_NOTES.md` | 手写文档 | 1.1 KB | 19 |  | 2026-11-19 | 结果目录产物说明 |
-| `evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/summary.md` | 结果汇总 | 3.2 KB | 76 |  | 2026-11-19 | 三方法 heldout 对照（2026-11-20） |
 | `evaluation/results/dmpc-smoke_basic_summary.md` | 手写文档 | 2.7 KB | 46 |  | 2026-10-12 | dmpc-smoke · basic 评测汇总 |
 | `evaluation/results/dmpc1-Q6_K_basic_summary.md` | 手写文档 | 3.0 KB | 52 |  | 2026-10-12 | dmpc1-Q6_K · basic 评测汇总 |
 | `evaluation/results/matrix_report.md` | 手写文档 | 4.9 KB | 77 |  | 2026-10-12 | 评估体系 v2 · 全量矩阵报告（2026-09-07） |
@@ -552,7 +511,85 @@
 | `projects/_template/results/README.md` | 结果汇总 | 0.5 KB | 11 |  | 2026-11-26 | results/：训练与仿真运行产物 |
 | `projects/_template/scripts/README.md` | 结果汇总 | 0.5 KB | 13 |  | 2026-11-26 | scripts/：本项目专属的实验脚本 |
 | `projects/_template/tests/README.md` | 结果汇总 | 0.3 KB | 11 |  | 2026-11-26 | tests/：本项目专属的测试 |
-| `research/README.md` | 结果汇总 | 3.9 KB | 69 |  | 2026-11-26 | research/：科研 agent 工作区 |
+| `projects/safeplan_uav/README.md` | 结果汇总 | 7.6 KB | 80 |  |  | SafePlan-UAV |
+| `projects/safeplan_uav/datasets/README.md` | 结果汇总 | 3.0 KB | 47 |  |  | datasets/：SafePlan-UAV 的数据集 |
+| `projects/safeplan_uav/docs/11月16-20日工作核验与偏差清单_20261120.md` | 手写文档 | 20.6 KB | 67 | 是 |  | 11/16–11/20 本周工作独立核验与偏差清单（2026-11-20） |
+| `projects/safeplan_uav/docs/3v3随机化3seeds_20261120.md` | 手写文档 | 5.6 KB | 123 | 是 |  | 3v3 对抗随机化 + 3 seeds 执行报告（2026-11-20） |
+| `projects/safeplan_uav/docs/A方向RepairBeforeAfter_20261110.md` | 手写文档 | 7.3 KB | 173 | 是 |  | A 方向 Repair Before/After 报告（2026-11-10） |
+| `projects/safeplan_uav/docs/A方向RepairPilot_v0.2_20261112.md` | 手写文档 | 8.8 KB | 237 | 是 |  | A 方向 Repair Pilot 数据集 v0.2 报告（2026-11-12） |
+| `projects/safeplan_uav/docs/A方向v0.2.1_证据修复_20261112.md` | 手写文档 | 4.9 KB | 119 | 是 |  | A 方向 v0.2.1：分组 split 与指标拆分（P0 修复记录） |
+| `projects/safeplan_uav/docs/B方向通信因子分析_20261111.md` | 手写文档 | 7.8 KB | 119 | 是 |  | B 方向通信因子分析（2026-11-11） |
+| `projects/safeplan_uav/docs/B方向通信扰动实验_20261110.md` | 手写文档 | 8.0 KB | 180 | 是 |  | B 方向通信扰动重设计实验报告（2026-11-10） |
+| `projects/safeplan_uav/docs/C方向增强分配40集_20261112.md` | 手写文档 | 8.2 KB | 159 | 是 |  | C 方向增强分配 40 集结果报告（2026-11-12） |
+| `projects/safeplan_uav/docs/C方向增强场景Smoke_20261111.md` | 手写文档 | 6.4 KB | 138 | 是 |  | C 方向增强场景 Smoke 报告（2026-11-11） |
+| `projects/safeplan_uav/docs/HiddenCheck迁移对照表_20261116.md` | 手写文档 | 3.9 KB | 46 | 是 |  | Hidden Check 迁移对照表（MultiUAV-Plat → SafePlan-UAV v0.3） |
+| `projects/safeplan_uav/docs/HiddenCheck迁移对照表_定稿_20261125.md` | 手写文档 | 8.5 KB | 61 | 是 |  | Hidden Check 迁移对照表定稿（MultiUAV-Plat → SafePlan-UAV） |
+| `projects/safeplan_uav/docs/Qwen05BRepairSFT_smoke_20261119.md` | 手写文档 | 9.9 KB | 237 | 是 |  | Qwen0.5B Repair SFT Smoke 报告（2026-11-19） |
+| `projects/safeplan_uav/docs/Qwen05B提示字段消融_20261120.md` | 手写文档 | 9.1 KB | 115 | 是 |  | Qwen0.5B 提示字段消融：`task_type` / `scenario_family`（2026-11-20） |
+| `projects/safeplan_uav/docs/README.md` | 结果汇总 | 2.7 KB | 23 |  |  | docs/：SafePlan-UAV 的实验报告与设计说明 |
+| `projects/safeplan_uav/docs/RepairPilotA_v0.3三方法heldout对照_20261120.md` | 手写文档 | 23.1 KB | 72 | 是 |  | RepairPilot A v0.3 三方法 heldout 对照报告（2026-11-20） |
+| `projects/safeplan_uav/docs/RepairPilotA_v0.3数据生成_20261117.md` | 手写文档 | 8.3 KB | 233 | 是 |  | Repair Pilot A v0.3 数据生成报告（2026-11-17） |
+| `projects/safeplan_uav/docs/RepairPilotA_v0.3确定性Pipeline_20261118.md` | 手写文档 | 7.6 KB | 194 | 是 |  | Repair Pilot A v0.3 确定性 Pipeline 报告（2026-11-18） |
+| `projects/safeplan_uav/docs/RepairPilotA_v0.3语义后置校验_20261123.md` | 手写文档 | 8.4 KB | 74 | 是 |  | SafePlan-UAV 语义后置校验（semantic post-validator）评估报告（2026-11-23） |
+| `projects/safeplan_uav/docs/RepairPilotA_v0.3错误归因与GRPO建议_20261124.md` | 手写文档 | 7.0 KB | 70 | 是 |  | SLM 错误归因与 GRPO go/no-go 建议（2026-11-24） |
+| `projects/safeplan_uav/docs/RepairPilotA_v0.4独立heldout与seeds复跑_20261125.md` | 手写文档 | 8.1 KB | 79 | 是 |  | v0.4 独立 heldout（template-disjoint）与多 seed 复跑报告（2026-11-25） |
+| `projects/safeplan_uav/docs/SafePlanUAV_ASSIGNMENT_REPAIR接入与契约_20261126.md` | 手写文档 | 5.0 KB | 73 | 是 |  | ASSIGNMENT_REPAIR 接入执行层：契约与能力验证（2026-11-26） |
+| `projects/safeplan_uav/docs/SafePlanUAV_deterministic_L0L1恢复为零的设计依据_20261125.md` | 手写文档 | 14.9 KB | 68 | 是 |  | deterministic 在 L0/L1 的任务恢复为 0：设计依据（2026-11-25） |
+| `projects/safeplan_uav/docs/SafePlanUAV_mission_recovery指标定义_20261126.md` | 手写文档 | 3.7 KB | 55 | 是 |  | SafePlan-UAV mission recovery 指标定义（2026-11-26） |
+| `projects/safeplan_uav/docs/SafePlanUAV_v0.3_schema设计_20261116.md` | 手写文档 | 9.5 KB | 195 | 是 |  | SafePlan-UAV v0.3 Schema 设计草案（2026-11-16） |
+| `projects/safeplan_uav/docs/SafePlan_实验基座_20261120.md` | 手写文档 | 9.3 KB | 97 | 是 |  | SafePlan-UAV 实验基座（2026-11-20，proposed S0 数字源） |
+| `projects/safeplan_uav/docs/v0.4提示去字段重训与新heldout_20261120.md` | 手写文档 | 7.4 KB | 141 | 是 |  | v0.4 提示去字段重训与新 heldout 报告（2026-11-20） |
+| `projects/safeplan_uav/docs/方向选择memo_20261113.md` | 手写文档 | 8.1 KB | 221 | 是 |  | 方向选择 Memo：SafePlan-UAV 主线确定（2026-11-13） |
+| `projects/safeplan_uav/docs/最小实验汇总表_20261113.md` | 结果汇总 | 10.5 KB | 187 | 是 |  | A/B/C 最小实验汇总表与 go/no-go 决策（2026-11-13） |
+| `projects/safeplan_uav/docs/最小方向决策实验结果_20261105.md` | 手写文档 | 11.0 KB | 177 | 是 |  | 最小方向决策实验结果与建议 |
+| `projects/safeplan_uav/docs/本周工作重新审核报告_20261125.md` | 手写文档 | 18.1 KB | 73 | 是 |  | 本周（11/23–11/27）工作重新审核报告 |
+| `projects/safeplan_uav/docs/问题成因与影响分析_20261120.md` | 手写文档 | 19.9 KB | 44 | 是 |  | 本周问题成因、影响与处置分析（2026-11-20） |
+| `projects/safeplan_uav/evaluation/README.md` | 结果汇总 | 2.9 KB | 34 |  |  | evaluation/：SafePlan-UAV 的判定产物 |
+| `projects/safeplan_uav/evaluation/audit_l0l1_design_basis_20261125/summary.md` | 结果汇总 | 7.8 KB | 61 |  |  | L0/L1 deterministic recovery = 0: design-basis audit (2026-11-25) |
+| `projects/safeplan_uav/evaluation/audit_week_20261125/expD_rcA_summary.md` | 手写文档 | 1.0 KB | 16 |  |  | 实验 D：RC-A 是 shortcut 字段误导还是训练分布缺口 |
+| `projects/safeplan_uav/evaluation/audit_week_20261125/rejudge_summary.md` | 手写文档 | 2.3 KB | 30 |  |  | 审核重判摘要（统一口径：真实 SafetyLayer + 含 formation） |
+| `projects/safeplan_uav/evaluation/repair_pilot_a_v0.1_before_after_20261110/summary.md` | 结果汇总 | 1.7 KB | 34 |  |  | Repair pilot A v0.1 before/after（2026-11-10） |
+| `projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/all/summary.md` | 结果汇总 | 2.4 KB | 40 |  |  | Repair pilot A repair_pilot_a_v0.2.1 before/after |
+| `projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/heldout/summary.md` | 结果汇总 | 2.4 KB | 40 |  |  | Repair pilot A repair_pilot_a_v0.2.1 before/after |
+| `projects/safeplan_uav/evaluation/repair_pilot_a_v0.2.1_policy_check_20261112/train/summary.md` | 结果汇总 | 2.4 KB | 40 |  |  | Repair pilot A repair_pilot_a_v0.2.1 before/after |
+| `projects/safeplan_uav/evaluation/repair_pilot_a_v0.2_policy_check_20261112/summary.md` | 结果汇总 | 1.9 KB | 37 |  |  | Repair pilot A v0.1 before/after（2026-11-10） |
+| `projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_pipeline_20261118/summary.md` | 结果汇总 | 1.5 KB | 39 |  |  | Repair Pilot A v0.3 deterministic pipeline（2026-11-18） |
+| `projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_postvalidator_20261123/summary.md` | 结果汇总 | 0.9 KB | 15 |  |  | 语义后置校验（semantic post-validator）评估摘要（2026-11-23） |
+| `projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/summary.md` | 结果汇总 | 0.9 KB | 16 |  |  | SLM 错误归因摘要（2026-11-24） |
+| `projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/ARTIFACT_NOTES.md` | 手写文档 | 1.1 KB | 19 |  |  | 结果目录产物说明 |
+| `projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_three_method_heldout_20261120/summary.md` | 结果汇总 | 3.2 KB | 76 |  |  | 三方法 heldout 对照（2026-11-20） |
+| `projects/safeplan_uav/research/README.md` | 结果汇总 | 3.5 KB | 53 |  |  | projects/safeplan_uav/research/：SafePlan-UAV 独立科研工作区 |
+| `projects/safeplan_uav/research/analysis/audit_20261120.md` | 手写文档 | 51.1 KB | 25 | 是 |  | 审计 SafePlan-UAV claims E/F/G/H（2026-11-20 名义日） |
+| `projects/safeplan_uav/research/analysis/audit_20261120_rerun.md` | 手写文档 | 40.0 KB | 33 | 是 |  | 审计 SafePlan-UAV E1/E2/F/G1/G2/H（rerun，2026-11-20 名义日） |
+| `projects/safeplan_uav/research/archive/README.md` | 结果汇总 | 0.3 KB | 6 |  |  | archive/：归档 |
+| `projects/safeplan_uav/research/archive/audit_20261120.md` | 手写文档 | 31.3 KB | 66 | 是 |  | 归档审计 2026-11-20 |
+| `projects/safeplan_uav/research/brief/decision_rules.md` | 手写文档 | 3.2 KB | 63 |  |  | 决策规则（SafePlan-UAV，S0 frozen） |
+| `projects/safeplan_uav/research/brief/decisions.md` | 手写文档 | 15.7 KB | 71 |  |  | 决策日志（SafePlan-UAV ADR） |
+| `projects/safeplan_uav/research/brief/research_brief.md` | 手写文档 | 7.0 KB | 81 |  |  | Research Brief：SafePlan-UAV（独立论文；S0–S5 批准冻结 + 文档一致性修订，2026-11-19） |
+| `projects/safeplan_uav/research/evidence/README.md` | 结果汇总 | 1.8 KB | 39 |  |  | evidence_ledger.jsonl：证据台账 |
+| `projects/safeplan_uav/research/experiments/README.md` | 结果汇总 | 0.7 KB | 8 |  |  | experiments/：实验台账与协议 |
+| `projects/safeplan_uav/research/manuscript/README.md` | 结果汇总 | 1.2 KB | 18 |  |  | projects/safeplan_uav/research/manuscript/ |
+| `projects/safeplan_uav/research/manuscript/experiments_safeplan_20261120.md` | 手写文档 | 16.2 KB | 43 | 是 |  | Experiments（SafePlan-UAV，2026-11-20） |
+| `projects/safeplan_uav/research/manuscript/methods_safeplan_20261120.md` | 手写文档 | 14.2 KB | 34 | 是 |  | Methods（SafePlan-UAV，2026-11-20） |
+| `projects/safeplan_uav/research/manuscript/outline_safeplan_20261120.md` | 手写文档 | 22.7 KB | 58 | 是 |  | SafePlan-UAV：Methods + Experiments 写作大纲（2026-11-20） |
+| `projects/safeplan_uav/research/papers/README.md` | 结果汇总 | 0.8 KB | 8 |  |  | papers/：文献地形与取证笔记 |
+| `projects/safeplan_uav/research/papers/paper_notes/MULTIUAV-PLAT.md` | 手写文档 | 29.5 KB | 77 |  |  | MULTIUAV-PLAT 证据笔记 |
+| `projects/safeplan_uav/research/review/README.md` | 结果汇总 | 0.4 KB | 7 |  |  | research/review/ |
+| `projects/safeplan_uav/research/templates/experiment_protocol.md` | 模板 | 0.6 KB | 34 |  |  | 实验协议：<experiment_id> |
+| `projects/safeplan_uav/research/templates/paper_note.md` | 模板 | 0.6 KB | 33 |  |  | <paper_id>：<标题> |
+| `projects/safeplan_uav/research/templates/review.md` | 模板 | 0.5 KB | 30 |  |  | 红队评审：<date/范围> |
+| `projects/safeplan_uav/results/README.md` | 结果汇总 | 2.7 KB | 28 |  |  | results/：SafePlan-UAV 的训练与仿真运行产物 |
+| `projects/safeplan_uav/results/alloc_enhanced_40_20261112/alloc_40_summary.md` | 手写文档 | 1.9 KB | 37 |  |  | C 方向增强分配 40 集结果（2026-11-12） |
+| `projects/safeplan_uav/results/alloc_enhanced_40_20261112/s50/summary.md` | 结果汇总 | 1.1 KB | 14 |  |  | Minimal Direction Pilot Summary |
+| `projects/safeplan_uav/results/alloc_enhanced_40_20261112/s60/summary.md` | 结果汇总 | 1.1 KB | 14 |  |  | Minimal Direction Pilot Summary |
+| `projects/safeplan_uav/results/alloc_enhanced_smoke_20261111/summary.md` | 结果汇总 | 1.1 KB | 14 |  |  | Minimal Direction Pilot Summary |
+| `projects/safeplan_uav/results/comm_factorial_20261111/summary.md` | 结果汇总 | 2.9 KB | 31 |  |  | Minimal Direction Pilot Summary |
+| `projects/safeplan_uav/results/comm_pilot_extended_ttl20_20261110/summary.md` | 结果汇总 | 1.3 KB | 18 |  |  | Minimal Direction Pilot Summary |
+| `projects/safeplan_uav/results/direction_pilot_20261105/summary.md` | 结果汇总 | 1.8 KB | 39 |  |  | Minimal Direction Pilot Summary |
+| `projects/safeplan_uav/results/game_3v3_train100/README.md` | 结果汇总 | 0.7 KB | 7 |  |  | 3v3 MAPPO 100 集训练（负结果） |
+| `projects/safeplan_uav/scripts/README.md` | 结果汇总 | 4.8 KB | 51 |  |  | scripts/：SafePlan-UAV 的实验脚本 |
+| `projects/safeplan_uav/tests/README.md` | 结果汇总 | 1.3 KB | 24 |  |  | tests/：SafePlan-UAV 的测试 |
+| `research/README.md` | 结果汇总 | 4.1 KB | 71 |  | 2026-11-26 | research/：科研 agent 工作区 |
 | `research/agent_package.md` | 手写文档 | 2.4 KB | 43 |  | 2026-11-26 | 科研 agent 包 |
 | `research/archive/README.md` | 结果汇总 | 0.3 KB | 6 |  | 2026-11-26 | research/archive/ |
 | `research/brief/_backup_20261120/decision_rules.md` | 手写文档 | 2.3 KB | 53 |  | 2026-11-26 | 决策规则（S0 artifact） |
@@ -560,7 +597,7 @@
 | `research/brief/_backup_20261120/research_brief.md` | 手写文档 | 3.0 KB | 47 |  | 2026-11-26 | Research Brief：相位感知 LLM × 云-边 UAV 集群 |
 | `research/brief/decision_rules.md` | 手写文档 | 2.3 KB | 53 |  | 2026-11-26 | 决策规则（S0 artifact） |
 | `research/brief/decisions.md` | 手写文档 | 29.7 KB | 71 |  | 2026-11-26 | 决策日志（ADR） |
-| `research/brief/research_brief.md` | 手写文档 | 3.2 KB | 51 |  | 2026-11-26 | Research Brief：相位感知 LLM × 云-边 UAV 集群 |
+| `research/brief/research_brief.md` | 手写文档 | 3.4 KB | 53 |  | 2026-11-26 | Research Brief：相位感知 LLM × 云-边 UAV 集群 |
 | `research/evidence/README.md` | 结果汇总 | 1.4 KB | 36 |  | 2026-11-26 | evidence_ledger.jsonl：证据台账 |
 | `research/experiments/README.md` | 结果汇总 | 0.5 KB | 8 |  | 2026-11-26 | research/experiments/ |
 | `research/experiments/protocol_E20_ablation.md` | 手写文档 | 13.3 KB | 47 |  | 2026-11-26 | 实验协议：E20 受控消融（C-replay / B′ 等长非相位 / D′ 同义扰动 / E′ 反事实相位探针） |
@@ -588,26 +625,6 @@
 | `research/templates/experiment_protocol.md` | 模板 | 0.6 KB | 34 |  | 2026-11-26 | 实验协议：<experiment_id> |
 | `research/templates/paper_note.md` | 模板 | 0.6 KB | 33 |  | 2026-11-26 | <paper_id>：<标题> |
 | `research/templates/review.md` | 模板 | 0.5 KB | 30 |  | 2026-11-26 | 红队评审：<date/范围> |
-| `research_safeplan/README.md` | 结果汇总 | 3.4 KB | 53 |  | 2026-11-19 | research_safeplan/：SafePlan-UAV 独立科研工作区 |
-| `research_safeplan/analysis/audit_20261120.md` | 手写文档 | 49.9 KB | 26 | 是 | 2026-11-19 | 审计 SafePlan-UAV claims E/F/G/H（2026-11-20 名义日） |
-| `research_safeplan/analysis/audit_20261120_rerun.md` | 手写文档 | 39.2 KB | 34 | 是 | 2026-11-19 | 审计 SafePlan-UAV E1/E2/F/G1/G2/H（rerun，2026-11-20 名义日） |
-| `research_safeplan/archive/README.md` | 结果汇总 | 0.3 KB | 6 |  | 2026-11-26 | archive/：归档 |
-| `research_safeplan/archive/audit_20261120.md` | 手写文档 | 29.8 KB | 69 | 是 | 2026-11-19 | 归档审计 2026-11-20 |
-| `research_safeplan/brief/decision_rules.md` | 手写文档 | 3.2 KB | 63 |  | 2026-11-19 | 决策规则（SafePlan-UAV，S0 frozen） |
-| `research_safeplan/brief/decisions.md` | 手写文档 | 10.2 KB | 73 |  | 2026-11-19 | 决策日志（SafePlan-UAV ADR） |
-| `research_safeplan/brief/research_brief.md` | 手写文档 | 7.0 KB | 81 |  | 2026-11-19 | Research Brief：SafePlan-UAV（独立论文；S0–S5 批准冻结 + 文档一致性修订，2026-11-19） |
-| `research_safeplan/evidence/README.md` | 结果汇总 | 1.8 KB | 39 |  | 2026-11-26 | evidence_ledger.jsonl：证据台账 |
-| `research_safeplan/experiments/README.md` | 结果汇总 | 0.7 KB | 8 |  | 2026-11-26 | experiments/：实验台账与协议 |
-| `research_safeplan/manuscript/README.md` | 结果汇总 | 1.2 KB | 18 |  | 2026-11-19 | research_safeplan/manuscript/ |
-| `research_safeplan/manuscript/experiments_safeplan_20261120.md` | 手写文档 | 16.1 KB | 43 | 是 | 2026-11-19 | Experiments（SafePlan-UAV，2026-11-20） |
-| `research_safeplan/manuscript/methods_safeplan_20261120.md` | 手写文档 | 14.2 KB | 34 | 是 | 2026-11-19 | Methods（SafePlan-UAV，2026-11-20） |
-| `research_safeplan/manuscript/outline_safeplan_20261120.md` | 手写文档 | 22.7 KB | 58 | 是 | 2026-11-19 | SafePlan-UAV：Methods + Experiments 写作大纲（2026-11-20） |
-| `research_safeplan/papers/README.md` | 结果汇总 | 0.7 KB | 8 |  | 2026-11-26 | papers/：文献地形与取证笔记 |
-| `research_safeplan/papers/paper_notes/MULTIUAV-PLAT.md` | 手写文档 | 29.4 KB | 77 |  | 2026-11-19 | MULTIUAV-PLAT 证据笔记 |
-| `research_safeplan/review/README.md` | 结果汇总 | 0.4 KB | 7 |  | 2026-11-19 | research/review/ |
-| `research_safeplan/templates/experiment_protocol.md` | 模板 | 0.6 KB | 34 |  | 2026-11-19 | 实验协议：<experiment_id> |
-| `research_safeplan/templates/paper_note.md` | 模板 | 0.6 KB | 33 |  | 2026-11-19 | <paper_id>：<标题> |
-| `research_safeplan/templates/review.md` | 模板 | 0.5 KB | 30 |  | 2026-11-19 | 红队评审：<date/范围> |
 | `results/3d_f10seeds_20261027/00_F10seeds结果说明.md` | 结果汇总 | 3.0 KB | 51 |  | 2026-11-26 | Arm F 扩至 10 seeds：预注册两指标结果（2026-10-27） |
 | `results/3d_f10seeds_20261027/README.md` | 结果汇总 | 2.1 KB | 41 |  | 2026-10-26 | Arm F 10-seed 结果（2026-10-27） |
 | `results/3d_f10seeds_20261027/analysis_armF_10seeds/analysis_summary.md` | 结果汇总 | 1.0 KB | 31 |  | 2026-10-26 | 3D protocol analysis |
@@ -634,15 +651,7 @@
 | `results/3d_round3_20261027/README.md` | 结果汇总 | 2.7 KB | 49 |  | 2026-10-26 | 3D 第三轮结果：Arm F / Arm G / 降速 probe（2026-10-27） |
 | `results/3d_round3_20261027/analysis_armF/analysis_summary.md` | 结果汇总 | 1.5 KB | 37 |  | 2026-10-26 | 3D protocol analysis |
 | `results/3d_round3_20261027/analysis_armG/analysis_summary.md` | 结果汇总 | 1.4 KB | 37 |  | 2026-10-26 | 3D protocol analysis |
-| `results/README.md` | 结果汇总 | 3.0 KB | 42 |  | 2026-11-26 | results/：训练与仿真运行的原始产物 |
-| `results/alloc_enhanced_40_20261112/alloc_40_summary.md` | 手写文档 | 1.9 KB | 37 |  | 2026-11-26 | C 方向增强分配 40 集结果（2026-11-12） |
-| `results/alloc_enhanced_40_20261112/s50/summary.md` | 结果汇总 | 1.1 KB | 14 |  | 2026-11-26 | Minimal Direction Pilot Summary |
-| `results/alloc_enhanced_40_20261112/s60/summary.md` | 结果汇总 | 1.1 KB | 14 |  | 2026-11-26 | Minimal Direction Pilot Summary |
-| `results/alloc_enhanced_smoke_20261111/summary.md` | 结果汇总 | 1.1 KB | 14 |  | 2026-11-26 | Minimal Direction Pilot Summary |
-| `results/comm_factorial_20261111/summary.md` | 结果汇总 | 2.9 KB | 31 |  | 2026-11-26 | Minimal Direction Pilot Summary |
-| `results/comm_pilot_extended_ttl20_20261110/summary.md` | 结果汇总 | 1.3 KB | 18 |  | 2026-11-26 | Minimal Direction Pilot Summary |
-| `results/direction_pilot_20261105/summary.md` | 结果汇总 | 1.8 KB | 39 |  | 2026-11-26 | Minimal Direction Pilot Summary |
-| `results/game_3v3_train100/README.md` | 结果汇总 | 0.7 KB | 7 |  | 2026-11-12 | 3v3 MAPPO 100 集训练（负结果） |
+| `results/README.md` | 结果汇总 | 2.2 KB | 28 |  | 2026-11-26 | results/：AST 线的训练与仿真运行产物 |
 | `results/p04_reconfigure_20261106/README.md` | 结果汇总 | 1.4 KB | 36 |  | 2026-11-26 | RECONFIGURE 契约修复闭环重跑（2026-11-06） |
 | `results/p04_sim_20261029/README.md` | 结果汇总 | 1.1 KB | 16 |  | 2026-11-26 | P0-4 四机闭环日志（2026-10-29） |
 | `results/p04_sim_A/README.md` | 结果汇总 | 0.9 KB | 21 |  | 2026-11-26 | P0-4 experiment A logs (2026-10-29) |
@@ -690,11 +699,11 @@
 | `results/quant_3seeds_server_20261027/results_v2/v5_s20261029-Q8_0_robust_summary.md` | 手写文档 | 4.9 KB | 73 | 是 | 2026-11-26 | v5_s20261029-Q8_0 · robust 评测汇总（v2 六指标） |
 | `results/sim_bridge_2d/README.md` | 结果汇总 | 0.5 KB | 7 |  | 2026-11-26 | results/sim_bridge_2d |
 | `results/sim_bridge_3d/README.md` | 结果汇总 | 0.4 KB | 7 |  | 2026-11-26 | results/sim_bridge_3d |
-| `scripts/README.md` | 结果汇总 | 6.0 KB | 86 |  | 2026-11-26 | scripts/：平台工具与尚未归属到项目的脚本 |
+| `scripts/README.md` | 结果汇总 | 3.4 KB | 46 |  | 2026-11-26 | scripts/：平台工具与尚未归属到项目的脚本 |
 | `src/README.md` | 结果汇总 | 3.1 KB | 50 |  | 2026-11-26 | src/：公共代码 |
 | `src/common/README.md` | 结果汇总 | 3.3 KB | 50 |  | 2026-11-26 | src/common/：两条线共用的核心库 |
 | `src/evaluation/README.md` | 结果汇总 | 3.4 KB | 45 |  | 2026-11-26 | src/evaluation/：Phi-2 评测体系（AST 线） |
 | `src/nodes/README.md` | 结果汇总 | 2.2 KB | 32 |  | 2026-11-26 | src/nodes/：ROS 2 节点（部署层） |
 | `src/training/README.md` | 结果汇总 | 3.0 KB | 64 |  | 2026-11-26 | src/training/：训练 |
-| `tests/README.md` | 结果汇总 | 1.6 KB | 38 |  | 2026-11-26 | tests/：公共模块的测试 |
-| `tools/README.md` | 结果汇总 | 5.0 KB | 75 |  | 2026-11-26 | tools/：仓库工具 |
+| `tests/README.md` | 结果汇总 | 2.4 KB | 41 |  | 2026-11-26 | tests/：公共模块与仓库工具的测试 |
+| `tools/README.md` | 结果汇总 | 7.7 KB | 80 |  | 2026-11-26 | tools/：仓库工具 |

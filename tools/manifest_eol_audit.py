@@ -39,7 +39,7 @@ BINARY_SUFFIXES = {".gz", ".zip", ".npz", ".png", ".pth", ".pt", ".safetensors",
 TOP_DIRS = {
     "adapters", "archive", "assets", "configs", "datasets", "docs", "evaluation",
     "experiments", "knowledge_base", "launch", "logs", "projects", "research",
-    "research_safeplan", "results", "scripts", "src", "tests", "tools",
+    "results", "scripts", "src", "tests", "tools",
 }
 
 
@@ -121,15 +121,23 @@ def ignore_rules(root: Path, paths: list[str]) -> dict[str, str]:
     return rules
 
 
-def manifest_base(root: Path, manifest: Path, entries: list[tuple[str, str]]) -> Path:
-    """Dataset manifests are repo-root relative; evaluation/result manifests
-    are directory-relative."""
-    first = entries[0][1].lstrip("./")
-    if first.split("/", 1)[0] in TOP_DIRS:
-        return root
-    repo_hits = sum(1 for _, rel in entries if (root / rel).exists())
-    dir_hits = sum(1 for _, rel in entries if (manifest.parent / rel).exists())
-    return root if repo_hits > dir_hits else manifest.parent
+def manifest_base(root: Path, manifest: Path, entries: list[tuple[str, str]]) -> tuple[Path, str]:
+    """Return the directory that manifest entries are relative to, and its name.
+
+    A manifest inside a result directory lists its own files; a cross-directory
+    manifest inside a project lists paths from that project's root; the rest
+    are repository-relative.  The entries decide: the nearest directory under
+    which they exist wins."""
+    candidates: list[tuple[Path, str]] = [(manifest.parent, "dir")]
+    parts = manifest.relative_to(root).parts
+    if len(parts) > 3 and parts[0] == "projects":
+        candidates.append((root / parts[0] / parts[1], "project"))
+    candidates.append((root, "repo"))
+    hits = [sum(1 for _, rel in entries if (base / rel).exists()) for base, _ in candidates]
+    if max(hits) == 0:
+        first = entries[0][1].lstrip("./")
+        return (root, "repo") if first.split("/", 1)[0] in TOP_DIRS else (manifest.parent, "dir")
+    return candidates[hits.index(max(hits))]
 
 
 def is_binary(work: bytes, path: Path) -> bool:
@@ -178,9 +186,9 @@ def audit(root: Path, verify: bool) -> dict:
             if nonstandard:
                 report["nonstandard"].append(name)
             continue
-        base = manifest_base(root, manifest, entries)
+        base, base_name = manifest_base(root, manifest, entries)
         owner = manifest.parent.relative_to(root).as_posix()
-        info = {"manifest": name, "owner": owner, "base": base == root,
+        info = {"manifest": name, "owner": owner, "base": base_name,
                 "entries": len(entries), "ok": 0, "mismatch": 0, "missing": 0}
         report["manifests"].append(info)
         for digest, rel in entries:
@@ -258,7 +266,7 @@ def main() -> int:
     report = audit(root, args.verify)
 
     for info in report["manifests"]:
-        print(f"{info['manifest']} base={'repo' if info['base'] else 'dir'} entries={info['entries']} "
+        print(f"{info['manifest']} base={info['base']} entries={info['entries']} "
               f"ok={info['ok']} mismatch={info['mismatch']} missing={info['missing']}")
     for name in report["nonstandard"]:
         print(f"NONSTANDARD {name}")

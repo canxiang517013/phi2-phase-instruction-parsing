@@ -18,7 +18,7 @@
 
 ## 2. 安全扫描状态（如实披露）
 
-- **normal 深度：完整**（completeness=complete，gaps 空）：131 条静态发现（105 high / 26 low），**全部位于既有代码**（llama.cpp 78、src 32、scripts 12、evaluation 6、research_safeplan/_tmp 2、knowledge_base/notebooks 1）；Gate A2d 新归档 7 文件 **0 条**。
+- **normal 深度：完整**（completeness=complete，gaps 空）：131 条静态发现（105 high / 26 low），**全部位于既有代码**（llama.cpp 78、src 32、scripts 12、evaluation 6、projects/safeplan_uav/research/_tmp 2、knowledge_base/notebooks 1）；Gate A2d 新归档 7 文件 **0 条**。
 - **deep 深度：inconclusive**（completeness=partial），仅作补充，不作为 PASS。
 - Git pre-commit hook 自身报 `scanner_enobufs`——若 A2e 要求 hook 内嵌扫描通过，则该项仍 BLOCKED。
 

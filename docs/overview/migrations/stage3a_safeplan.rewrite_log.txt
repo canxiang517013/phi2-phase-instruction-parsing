@@ -1,0 +1,112 @@
+  rewrote README.md
+  rewrote configs/manifest_external_assets.json
+  rewrote configs/research_workspaces.json
+  rewrote docs/11月10日工作记录_20261110.md
+  rewrote docs/11月11日工作记录_20261111.md
+  rewrote docs/11月12日工作记录_20261112.md
+  rewrote docs/11月13日工作记录_20261113.md
+  rewrote docs/11月16日工作记录_20261116.md
+  rewrote docs/11月17日工作记录_20261117.md
+  rewrote docs/11月18日工作记录_20261118.md
+  rewrote docs/11月19日工作记录_20261119.md
+  rewrote docs/11月20日工作记录_20261120.md
+  rewrote docs/11月23日工作记录_20261123.md
+  rewrote docs/11月24日工作记录_20261124.md
+  rewrote docs/11月25日工作记录_20261125.md
+  rewrote docs/11月25日补充工作记录_20261125.md
+  rewrote docs/11月26日工作记录_20261126.md
+  rewrote docs/11月27日工作记录_20261127.md
+  rewrote docs/11月9日工作记录_20261109.md
+  rewrote docs/3D博弈环境实施记录_20261104.md
+  rewrote docs/AST修改完善方案_20261119.md
+  rewrote docs/ERRATA_20261112.md
+  rewrote docs/P0整改记录_20261112.md
+  rewrote docs/RUN_META.md
+  rewrote docs/overview/inventory/data_results.md
+  rewrote docs/overview/inventory/documents.md
+  rewrote docs/overview/inventory/modules.md
+  rewrote docs/overview/项目说明.md
+  NOT REVERSIBLE, left untouched: docs/platform/02_命名规范.md
+  rewrote docs/platform/03_数据与结果存储规范.md
+  rewrote docs/platform/04_文档体系规范.md
+  rewrote docs/platform/05_证据链与科研工作区规范.md
+  rewrote docs/platform/07_新增项目流程.md
+  rewrote docs/文献精读2026/alpha3Bench_Safety_Network_补充_20261110.md
+  rewrote docs/文献精读2026/三方法对照表_RoSLM_PRISM_SafePlan_20261125.md
+  rewrote docs/文献精读2026/读书笔记_RoSLM_20261111.md
+  rewrote docs/文献精读2026/读书笔记_alpha3Bench_20261109.md
+  rewrote docs/科研质量审计_20260912-20261112.md
+  rewrote docs/舒毓川_下一周科研工作计划_20261116-1120.md
+  rewrote evaluation/results_e23/gold_freeze_20261125/ERRATA.md
+  rewrote projects/safeplan_uav/datasets/qwen05b_v04_sft_20261120/MANIFEST.sha256
+  rewrote projects/safeplan_uav/datasets/qwen_ablation_prompt_fields_20261120/MANIFEST.sha256
+  rewrote projects/safeplan_uav/datasets/repair_pilot_a_v0.3_manifest.sha256
+  rewrote projects/safeplan_uav/datasets/repair_pilot_a_v0.4_manifest.sha256
+  rewrote projects/safeplan_uav/docs/11月16-20日工作核验与偏差清单_20261120.md
+  rewrote projects/safeplan_uav/docs/3v3随机化3seeds_20261120.md
+  rewrote projects/safeplan_uav/docs/A方向RepairBeforeAfter_20261110.md
+  rewrote projects/safeplan_uav/docs/A方向RepairPilot_v0.2_20261112.md
+  rewrote projects/safeplan_uav/docs/A方向v0.2.1_证据修复_20261112.md
+  rewrote projects/safeplan_uav/docs/B方向通信因子分析_20261111.md
+  rewrote projects/safeplan_uav/docs/B方向通信扰动实验_20261110.md
+  rewrote projects/safeplan_uav/docs/C方向增强分配40集_20261112.md
+  rewrote projects/safeplan_uav/docs/C方向增强场景Smoke_20261111.md
+  rewrote projects/safeplan_uav/docs/HiddenCheck迁移对照表_定稿_20261125.md
+  rewrote projects/safeplan_uav/docs/Qwen05BRepairSFT_smoke_20261119.md
+  rewrote projects/safeplan_uav/docs/Qwen05B提示字段消融_20261120.md
+  rewrote projects/safeplan_uav/docs/RepairPilotA_v0.3三方法heldout对照_20261120.md
+  rewrote projects/safeplan_uav/docs/RepairPilotA_v0.3数据生成_20261117.md
+  rewrote projects/safeplan_uav/docs/RepairPilotA_v0.3确定性Pipeline_20261118.md
+  rewrote projects/safeplan_uav/docs/RepairPilotA_v0.3语义后置校验_20261123.md
+  rewrote projects/safeplan_uav/docs/RepairPilotA_v0.3错误归因与GRPO建议_20261124.md
+  rewrote projects/safeplan_uav/docs/RepairPilotA_v0.4独立heldout与seeds复跑_20261125.md
+  rewrote projects/safeplan_uav/docs/SafePlanUAV_ASSIGNMENT_REPAIR接入与契约_20261126.md
+  rewrote projects/safeplan_uav/docs/SafePlanUAV_deterministic_L0L1恢复为零的设计依据_20261125.md
+  rewrote projects/safeplan_uav/docs/SafePlanUAV_v0.3_schema设计_20261116.md
+  rewrote projects/safeplan_uav/docs/SafePlan_实验基座_20261120.md
+  rewrote projects/safeplan_uav/docs/v0.4提示去字段重训与新heldout_20261120.md
+  rewrote projects/safeplan_uav/docs/方向选择memo_20261113.md
+  rewrote projects/safeplan_uav/docs/最小实验汇总表_20261113.md
+  rewrote projects/safeplan_uav/docs/最小方向决策实验结果_20261105.md
+  rewrote projects/safeplan_uav/docs/本周工作重新审核报告_20261125.md
+  rewrote projects/safeplan_uav/docs/问题成因与影响分析_20261120.md
+  rewrote projects/safeplan_uav/evaluation/audit_l0l1_design_basis_20261125/MANIFEST.sha256
+  rewrote projects/safeplan_uav/evaluation/audit_week_20261125/MANIFEST.sha256
+  rewrote projects/safeplan_uav/research/README.md
+  rewrote projects/safeplan_uav/research/analysis/audit_20261120.md
+  rewrote projects/safeplan_uav/research/analysis/audit_20261120_rerun.md
+  rewrote projects/safeplan_uav/research/analysis/claim_evidence_matrix.csv
+  rewrote projects/safeplan_uav/research/archive/audit_20261120.md
+  rewrote projects/safeplan_uav/research/brief/decision_rules.md
+  rewrote projects/safeplan_uav/research/brief/decisions.md
+  rewrote projects/safeplan_uav/research/brief/research_brief.md
+  rewrote projects/safeplan_uav/research/evidence/evidence_ledger.jsonl
+  rewrote projects/safeplan_uav/research/experiments/README.md
+  rewrote projects/safeplan_uav/research/experiments/experiments.json
+  rewrote projects/safeplan_uav/research/manuscript/README.md
+  rewrote projects/safeplan_uav/research/manuscript/experiments_safeplan_20261120.md
+  rewrote projects/safeplan_uav/research/manuscript/methods_safeplan_20261120.md
+  rewrote projects/safeplan_uav/research/manuscript/outline_safeplan_20261120.md
+  rewrote projects/safeplan_uav/research/papers/README.md
+  rewrote projects/safeplan_uav/research/papers/paper_notes/MULTIUAV-PLAT.md
+  rewrote research/brief/research_brief.md
+  rewrote research/experiments/experiments.json
+  rewrote scripts/README.md
+  rewrote src/common/README.md
+  rewrote src/training/README.md
+rewrote files=95
+  NOT REVERSIBLE, left untouched: README.md
+  NOT REVERSIBLE, left untouched: configs/research_workspaces.json
+  NOT REVERSIBLE, left untouched: docs/11月27日工作记录_20261127.md
+  NOT REVERSIBLE, left untouched: docs/overview/inventory/documents.md
+  rewrote docs/overview/inventory/tree.md
+  NOT REVERSIBLE, left untouched: docs/overview/项目说明.md
+  NOT REVERSIBLE, left untouched: docs/platform/02_命名规范.md
+  NOT REVERSIBLE, left untouched: projects/safeplan_uav/research/README.md
+  NOT REVERSIBLE, left untouched: projects/safeplan_uav/research/analysis/audit_20261120_rerun.md
+  NOT REVERSIBLE, left untouched: projects/safeplan_uav/research/brief/decisions.md
+  rewrote projects/safeplan_uav/research/evidence/README.md
+  rewrote research/README.md
+  NOT REVERSIBLE, left untouched: research/brief/research_brief.md
+  NOT REVERSIBLE, left untouched: research/experiments/experiments.json
+rewrote files=3

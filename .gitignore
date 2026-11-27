@@ -140,3 +140,12 @@ research_safeplan/papers/_tmp/
 docs/.weekly_*_extracted.md
 # SafePlan v0.4 多 seed 复训的 LoRA adapter（可由 base+seed 重建；sha256 记录于所在目录的 MANIFEST.sha256）
 results/*/adapter_*/
+
+# ===== 2026-11-27 SafePlan 线归位 =====
+# 项目目录沿用仓库根的目录名，所以上面按旧位置写的 adapter 与临时文件规则，在新位置各有一条对应的规则。
+# 旧规则暂时保留：落回主工作区之前，磁盘上还可能有留在旧位置的文件。
+projects/*/results/*/adapter/
+projects/*/results/*/*/adapter/
+projects/*/results/*/*/*/adapter/
+projects/*/results/*/adapter_*/
+projects/*/research/papers/_tmp/

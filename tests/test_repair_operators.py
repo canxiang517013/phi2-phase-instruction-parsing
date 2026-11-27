@@ -254,7 +254,8 @@ def test_phase_and_id_repairs_pass_deterministic_validator_when_provenance_exist
 
 
 def test_dataset_v01_counts_labels_and_traceability():
-    path = ROOT / "datasets" / "repair_pilot_a_v0.1.jsonl"
+    # the dataset belongs to the SafePlan-UAV project; see docs/platform/01_目录与项目布局.md
+    path = ROOT / "projects" / "safeplan_uav" / "datasets" / "repair_pilot_a_v0.1.jsonl"
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     assert len(rows) == 165
     assert len({row["repair_id"] for row in rows}) == 165

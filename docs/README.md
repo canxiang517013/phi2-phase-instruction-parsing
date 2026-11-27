@@ -1,7 +1,8 @@
 # docs/：文档索引
 
-> 状态：现行索引（2026-11-26）。`docs/` 顶层目前是平铺的，本文件是查找入口。**全量清单**（每份文档的类型、大小、行数、最后提交日期）由工具生成：[`overview/inventory/documents.md`](overview/inventory/documents.md)。
+> 状态：现行索引（2026-11-27）。`docs/` 顶层目前是平铺的，本文件是查找入口。**全量清单**（每份文档的类型、大小、行数、最后提交日期）由工具生成：[`overview/inventory/documents.md`](overview/inventory/documents.md)。
 > 带日期的文档是不可变记录，写完不再改；状态以文件开头为准。
+> SafePlan-UAV 线的 30 份文档已于 2026-11-27 迁到 [`../projects/safeplan_uav/docs/`](../projects/safeplan_uav/docs/README.md)，下表"SafePlan-UAV 线"一节的链接指向新位置。
 
 ## 从哪里开始
 
@@ -13,14 +14,14 @@
 | 新建一个课题 | [`platform/07_新增项目流程.md`](platform/07_新增项目流程.md) |
 | 把改动同步到主工作区或服务器 | [`platform/08_同步runbook.md`](platform/08_同步runbook.md) |
 | 看某条线的数字 | 该线的数字唯一源（下表第一行），别处不另存 |
-| 看某条线的 claim 与决策 | 该线工作区的 `brief/`：`research/brief/`、`research_safeplan/brief/` |
+| 看某条线的 claim 与决策 | 该线工作区的 `brief/`：`research/brief/`、`projects/safeplan_uav/research/brief/` |
 
 ## 两条线的数字唯一源
 
 | 线 | 文件 | 说明 |
 |---|---|---|
 | AST 线 | [`01_实验基座_20261027.md`](01_实验基座_20261027.md) | 指标字典、实验清单 E1–E20、方法清单、结果表、一致性核查、设计审计、证据分级；§10 是 E20，§11 是 E21 |
-| SafePlan-UAV 线 | [`SafePlan_实验基座_20261120.md`](SafePlan_实验基座_20261120.md) | v0.3 数据集、确定性管线、SFT 冒烟、三方法对照、v0.4、字段消融、3v3 负对照 |
+| SafePlan-UAV 线 | [`SafePlan_实验基座_20261120.md`](../projects/safeplan_uav/docs/SafePlan_实验基座_20261120.md) | v0.3 数据集、确定性管线、SFT 冒烟、三方法对照、v0.4、字段消融、3v3 负对照 |
 
 ## AST 线
 
@@ -37,15 +38,17 @@
 
 ## SafePlan-UAV 线
 
+文件在 `projects/safeplan_uav/docs/`，按问题查找的入口见 [`../projects/safeplan_uav/docs/README.md`](../projects/safeplan_uav/docs/README.md)。
+
 | 类别 | 文档 |
 |---|---|
-| 方向决策（2026-11-10 至 13） | [`方向选择memo_20261113.md`](方向选择memo_20261113.md)、[`最小实验汇总表_20261113.md`](最小实验汇总表_20261113.md)、[`最小方向决策实验结果_20261105.md`](最小方向决策实验结果_20261105.md) |
-| A 方向的最小实验 | [`A方向RepairBeforeAfter_20261110.md`](A方向RepairBeforeAfter_20261110.md)、[`A方向RepairPilot_v0.2_20261112.md`](A方向RepairPilot_v0.2_20261112.md)（已被取代）、[`A方向v0.2.1_证据修复_20261112.md`](A方向v0.2.1_证据修复_20261112.md) |
-| B、C 方向（已并入 SafePlan） | [`B方向通信扰动实验_20261110.md`](B方向通信扰动实验_20261110.md)、[`B方向通信因子分析_20261111.md`](B方向通信因子分析_20261111.md)、[`C方向增强场景Smoke_20261111.md`](C方向增强场景Smoke_20261111.md)、[`C方向增强分配40集_20261112.md`](C方向增强分配40集_20261112.md) |
-| 数据与管线 | [`SafePlanUAV_v0.3_schema设计_20261116.md`](SafePlanUAV_v0.3_schema设计_20261116.md)、[`RepairPilotA_v0.3数据生成_20261117.md`](RepairPilotA_v0.3数据生成_20261117.md)、[`RepairPilotA_v0.3确定性Pipeline_20261118.md`](RepairPilotA_v0.3确定性Pipeline_20261118.md) |
-| 模型 | [`Qwen05BRepairSFT_smoke_20261119.md`](Qwen05BRepairSFT_smoke_20261119.md)、[`Qwen05B提示字段消融_20261120.md`](Qwen05B提示字段消融_20261120.md)、[`v0.4提示去字段重训与新heldout_20261120.md`](v0.4提示去字段重训与新heldout_20261120.md) |
-| 对照与核验（冻结时） | [`RepairPilotA_v0.3三方法heldout对照_20261120.md`](RepairPilotA_v0.3三方法heldout对照_20261120.md)、[`11月16-20日工作核验与偏差清单_20261120.md`](11月16-20日工作核验与偏差清单_20261120.md)、[`问题成因与影响分析_20261120.md`](问题成因与影响分析_20261120.md)、[`3v3随机化3seeds_20261120.md`](3v3随机化3seeds_20261120.md) |
-| 冻结之后（未入账） | [`RepairPilotA_v0.3语义后置校验_20261123.md`](RepairPilotA_v0.3语义后置校验_20261123.md)、[`RepairPilotA_v0.3错误归因与GRPO建议_20261124.md`](RepairPilotA_v0.3错误归因与GRPO建议_20261124.md)、[`RepairPilotA_v0.4独立heldout与seeds复跑_20261125.md`](RepairPilotA_v0.4独立heldout与seeds复跑_20261125.md)、[`SafePlanUAV_deterministic_L0L1恢复为零的设计依据_20261125.md`](SafePlanUAV_deterministic_L0L1恢复为零的设计依据_20261125.md)、[`SafePlanUAV_mission_recovery指标定义_20261126.md`](SafePlanUAV_mission_recovery指标定义_20261126.md)、[`SafePlanUAV_ASSIGNMENT_REPAIR接入与契约_20261126.md`](SafePlanUAV_ASSIGNMENT_REPAIR接入与契约_20261126.md)、[`本周工作重新审核报告_20261125.md`](本周工作重新审核报告_20261125.md)（**读冻结后的文档之前先读它**，它改写了其中四项结论）、[`HiddenCheck迁移对照表_定稿_20261125.md`](HiddenCheck迁移对照表_定稿_20261125.md)（取代 `_20261116`） |
+| 方向决策（2026-11-10 至 13） | [`方向选择memo_20261113.md`](../projects/safeplan_uav/docs/方向选择memo_20261113.md)、[`最小实验汇总表_20261113.md`](../projects/safeplan_uav/docs/最小实验汇总表_20261113.md)、[`最小方向决策实验结果_20261105.md`](../projects/safeplan_uav/docs/最小方向决策实验结果_20261105.md) |
+| A 方向的最小实验 | [`A方向RepairBeforeAfter_20261110.md`](../projects/safeplan_uav/docs/A方向RepairBeforeAfter_20261110.md)、[`A方向RepairPilot_v0.2_20261112.md`](../projects/safeplan_uav/docs/A方向RepairPilot_v0.2_20261112.md)（已被取代）、[`A方向v0.2.1_证据修复_20261112.md`](../projects/safeplan_uav/docs/A方向v0.2.1_证据修复_20261112.md) |
+| B、C 方向（已并入 SafePlan） | [`B方向通信扰动实验_20261110.md`](../projects/safeplan_uav/docs/B方向通信扰动实验_20261110.md)、[`B方向通信因子分析_20261111.md`](../projects/safeplan_uav/docs/B方向通信因子分析_20261111.md)、[`C方向增强场景Smoke_20261111.md`](../projects/safeplan_uav/docs/C方向增强场景Smoke_20261111.md)、[`C方向增强分配40集_20261112.md`](../projects/safeplan_uav/docs/C方向增强分配40集_20261112.md) |
+| 数据与管线 | [`SafePlanUAV_v0.3_schema设计_20261116.md`](../projects/safeplan_uav/docs/SafePlanUAV_v0.3_schema设计_20261116.md)、[`RepairPilotA_v0.3数据生成_20261117.md`](../projects/safeplan_uav/docs/RepairPilotA_v0.3数据生成_20261117.md)、[`RepairPilotA_v0.3确定性Pipeline_20261118.md`](../projects/safeplan_uav/docs/RepairPilotA_v0.3确定性Pipeline_20261118.md) |
+| 模型 | [`Qwen05BRepairSFT_smoke_20261119.md`](../projects/safeplan_uav/docs/Qwen05BRepairSFT_smoke_20261119.md)、[`Qwen05B提示字段消融_20261120.md`](../projects/safeplan_uav/docs/Qwen05B提示字段消融_20261120.md)、[`v0.4提示去字段重训与新heldout_20261120.md`](../projects/safeplan_uav/docs/v0.4提示去字段重训与新heldout_20261120.md) |
+| 对照与核验（冻结时） | [`RepairPilotA_v0.3三方法heldout对照_20261120.md`](../projects/safeplan_uav/docs/RepairPilotA_v0.3三方法heldout对照_20261120.md)、[`11月16-20日工作核验与偏差清单_20261120.md`](../projects/safeplan_uav/docs/11月16-20日工作核验与偏差清单_20261120.md)、[`问题成因与影响分析_20261120.md`](../projects/safeplan_uav/docs/问题成因与影响分析_20261120.md)、[`3v3随机化3seeds_20261120.md`](../projects/safeplan_uav/docs/3v3随机化3seeds_20261120.md) |
+| 冻结之后（未入账） | [`RepairPilotA_v0.3语义后置校验_20261123.md`](../projects/safeplan_uav/docs/RepairPilotA_v0.3语义后置校验_20261123.md)、[`RepairPilotA_v0.3错误归因与GRPO建议_20261124.md`](../projects/safeplan_uav/docs/RepairPilotA_v0.3错误归因与GRPO建议_20261124.md)、[`RepairPilotA_v0.4独立heldout与seeds复跑_20261125.md`](../projects/safeplan_uav/docs/RepairPilotA_v0.4独立heldout与seeds复跑_20261125.md)、[`SafePlanUAV_deterministic_L0L1恢复为零的设计依据_20261125.md`](../projects/safeplan_uav/docs/SafePlanUAV_deterministic_L0L1恢复为零的设计依据_20261125.md)、[`SafePlanUAV_mission_recovery指标定义_20261126.md`](../projects/safeplan_uav/docs/SafePlanUAV_mission_recovery指标定义_20261126.md)、[`SafePlanUAV_ASSIGNMENT_REPAIR接入与契约_20261126.md`](../projects/safeplan_uav/docs/SafePlanUAV_ASSIGNMENT_REPAIR接入与契约_20261126.md)、[`本周工作重新审核报告_20261125.md`](../projects/safeplan_uav/docs/本周工作重新审核报告_20261125.md)（**读冻结后的文档之前先读它**，它改写了其中四项结论）、[`HiddenCheck迁移对照表_定稿_20261125.md`](../projects/safeplan_uav/docs/HiddenCheck迁移对照表_定稿_20261125.md)（取代 `_20261116`） |
 
 ## 跨线与仓库级
 

@@ -1,10 +1,9 @@
-# datasets/：数据集
+# datasets/：Phi-2 指令解析训练集（AST 线）
 
-> 状态：现行说明（2026-11-26）。条数为 2026-11-26 实测行数。规范见 `docs/platform/03_数据与结果存储规范.md`。
+> 状态：现行说明（2026-11-27）。条数为 2026-11-26 实测行数。规范见 `docs/platform/03_数据与结果存储规范.md`。
+> SafePlan-UAV 的 repair 数据集与 SFT 数据不在这里：它们属于 `projects/safeplan_uav/`，说明见 [`projects/safeplan_uav/datasets/README.md`](../projects/safeplan_uav/datasets/README.md)。
 
-## Phi-2 指令解析训练集（AST 线，冻结资产，只读）
-
-每行 `{instruction, input, output}`，`output` 是 JSON 字符串 `{mode, formation, uav_ids, target}`。
+本目录只剩 AST 线的训练集，全部是冻结资产，只读。每行 `{instruction, input, output}`，`output` 是 JSON 字符串 `{mode, formation, uav_ids, target}`。
 
 | 文件 | 条数 | 语义版本 | 说明 |
 |---|---|---|---|
@@ -27,23 +26,3 @@ PHI2_SMOKE=40 python src/training/train_qlora.py      # 冒烟，产物 adapters
 PHI2_DATA=dataset_v6_3.jsonl PHI2_VER=v6_3 python src/training/train_qlora.py   # 环境变量切换数据集/版本
 python src/training/train_qlora_v6lc.py               # v6lc 长上下文
 ```
-
-## Repair 数据集与 SFT 数据（SafePlan 线）
-
-| 文件或目录 | 条数 | 说明 |
-|---|---|---|
-| `repair_pilot_a_v0.1.jsonl` | 165 | 最初的 repair pilot |
-| `repair_pilot_a_v0.2.jsonl` | 265 | 加自然语言边界增强。按 `SHA-256(repair_id) % 5` 做条目级划分，**heldout 与 train 高度重叠** |
-| `repair_pilot_a_v0.2.1.jsonl` | 265 | 改为分组划分（210 / 55），精确泄漏清零 |
-| `repair_pilot_a_v0.3.jsonl` | 1200 | 946 train / 254 heldout（84 组）。其中 52 条带 `final_eval_exclusion=true`，不进主分析 |
-| `repair_pilot_a_v0.4.jsonl` | 1746 | 提示里去掉 `task_type`、`scenario_family` 两个捷径字段 |
-| `repair_pilot_a_v0.3_schema_draft.json`、`repair_pilot_a_v0.4_schema.json` | — | 字段定义 |
-| `qwen05b_repair_sft_train_v03_20261119.jsonl` | 946 | 从 v0.3 训练集构建的 SFT 数据 |
-| `qwen_ablation_prompt_fields_20261120/` | 752 / 194 | 提示字段消融：三个变体各有 train 与 dev |
-| `qwen05b_v04_sft_20261120/` | 1586 / 160 | v0.4 SFT 数据（fields、nofields）与同模板 heldout |
-| `qwen05b_v04_sft_20261125/` | 150 | v0.4 模板不相交 dev 集（22 个模板） |
-| `audit_week_20261125/` | 254 | v0.3 heldout 转成 v0.4 提示口径的 dev 集 |
-
-字段结构见各 `_schema.json` 与 `docs/platform/03_数据与结果存储规范.md` §6.3。
-
-清单有两种写法：`qwen*/` 目录内是 `MANIFEST.sha256`（路径相对目录）；`repair_pilot_a_v0.3_manifest.sha256`、`repair_pilot_a_v0.4_manifest.sha256` 在本目录下，路径相对**仓库根**，验证器对这两种都支持。
