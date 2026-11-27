@@ -160,3 +160,16 @@ python projects/safeplan_uav/scripts/run_repair_pilot_a_v03_pipeline_20261118.py
   projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_postvalidator_20261123/{MANIFEST.sha256, postvalidator.csv, run_meta.json, summary.json, summary.md}
   projects/safeplan_uav/evaluation/repair_pilot_a_v0.3_slm_error_attribution_20261124/{MANIFEST.sha256, attribution.csv, run_meta.json, summary.json, summary.md}
 其中 6 个数据文件重算后与原文件逐字节相同；4 个（两份 run_meta.json、两份 MANIFEST.sha256）内容变了，已用 git checkout 从暂存区恢复。恢复后对两个目录的全部 10 个文件做 git hash-object --no-filters，与 2ef9a8f 里的原文件逐个相同。主工作区与远程未受影响。
+
+## 8. 干净检出（提交 8c505d5）
+
+方法：用 git clone --local 把分支克隆到一个临时目录，在克隆里重跑第 3、4、5 节的命令。做了两次：一次用本机默认的 core.autocrlf=true（Windows 上的常见配置），一次用 core.autocrlf=input（相当于 Linux 的 LF 检出，与服务器一致）。克隆里没有不入库的 adapter，所以受检的哈希文件是 1409 个，而不是 1453 个。
+
+| 配置 | git status | 清单审计 | 验证器 | pytest |
+|---|---|---|---|---|
+| core.autocrlf=true | 干净 | hashed files=1409，not-byte-exact=0，verify-failed=0 | SafePlan OK: 15 warning(s)；AST OK: 8 warning(s) | 157 passed / 1 skipped |
+| core.autocrlf=input | 干净 | 同上 | 同上 | 157 passed / 1 skipped |
+
+LF 检出下，projects/safeplan_uav 里带 text eol=crlf 规则的 20 个文件仍是 CRLF，带 -text 规则的文件与 blob 逐字节相同。在 projects/safeplan_uav 目录下对 6 份跨目录清单执行 sha256sum -c，43 个条目全部 OK（4、4、5、7、7、16）。
+
+为什么要做这一步：搬迁后的文件此前只是被 git mv 换了位置，从未按新路径重新检出过。如果 .gitattributes 对某个新路径缺规则，只有重新检出时才会暴露。这一步确认规则在两种换行约定下都成立。

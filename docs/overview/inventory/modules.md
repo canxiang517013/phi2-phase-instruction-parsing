@@ -1,6 +1,6 @@
 <!-- 由 tools/inventory.py 生成，请勿手工编辑；重新生成：python tools/inventory.py -->
 
-# 代码模块清单（生成于 2026-11-27，基于提交 `2ef9a8f 2026-11-26`）
+# 代码模块清单（生成于 2026-11-27，基于提交 `8c505d5 2026-11-27`）
 
 ## 按区域汇总
 
@@ -16,7 +16,7 @@
 | src/nodes | 18 | 3884 |
 | src/common | 10 | 1879 |
 | tests | 9 | 1528 |
-| tools | 5 | 1347 |
+| tools | 5 | 1348 |
 | evaluation/results_e20 | 6 | 1306 |
 | knowledge_base/site | 2 | 638 |
 | launch | 7 | 618 |
@@ -346,5 +346,5 @@
 | `tools/check_doc_links.py` | 186 | Find repository paths quoted in tracked text files that no longer exist. | 是 |  |
 | `tools/inventory.py` | 245 | Generate the asset inventories referenced by docs/overview/. | 是 |  |
 | `tools/manifest_eol_audit.py` | 317 | Audit line endings of every file listed by a SHA-256 manifest. | 是 |  |
-| `tools/path_map.py` | 556 | Move tracked files with a reversible path map and prove nothing else changed. | 是 |  |
+| `tools/path_map.py` | 557 | Move tracked files with a reversible path map and prove nothing else changed. | 是 |  |
 | `tools/run.py` | 43 | Run a project script with the repository root importable. | 是 |  |
